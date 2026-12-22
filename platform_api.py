@@ -54,9 +54,7 @@ def handle(c,h,path,p):
    require(); ids=p['problems'];assert isinstance(ids,list) and len(ids)<=500 and 0<len(p['title'])<=100;c.execute('insert into collections values (?,?,?,?,?)',(secrets.token_hex(12),name,p['title'],json.dumps(ids),int(bool(p.get('public')))));return reply({'ok':True})
   return reply([dict(id=r[0],owner=r[1],title=r[2],problems=json.loads(r[3]),public=bool(r[4])) for r in c.execute('select * from collections where public=1 or owner=?',(name,))])
  if action=='contests':
-  if method=='POST':
-   assert is_admin(h),'Invalid admin key';assert 60<=int(p['duration'])<=86400*7;c.execute('insert into contests values (?,?,?,?,?)',(secrets.token_hex(12),p['title'],int(p['start']),int(p['duration']),json.dumps(p['problems'])));return reply({'ok':True})
-  return reply([dict(id=r[0],title=r[1],start=r[2],duration=r[3],problems=json.loads(r[4])) for r in c.execute('select * from contests order by start desc')])
+  return __import__('contest23').handle(c,h,['create' if method=='POST' else 'list'],p)
  if action=='join' and method=='POST':
   import contest23; contest23.init(c); return contest23.handle(c,h,['join'],p)
   require();return __import__('contest23').handle(c,h,['join'],p)

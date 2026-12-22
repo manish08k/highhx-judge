@@ -87,7 +87,9 @@ def job(id,token,lang,code,cases):
             except Exception:
                 result={'status':'error','error':'Permanent submission storage unavailable; please retry','results':[],'passed':0,'total':len(results)}
         c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
-with db() as c: cloud_records.restore(c)
+with db() as c:
+    import contest_storage
+    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c)
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -143,6 +145,11 @@ class Handler(BaseHTTPRequestHandler):
                     if CONFIG.production and not remote_runner.enabled():return self.reply({'error':'Remote execution not configured'},503)
                     if not platform_api.user(c,self):return self.reply({'error':'Sign in required'},401)
                     r=c.execute('select data from problems where id=?',(p['problem_id'],)).fetchone();assert r
+                    if p.get('contest'):
+                        name=platform_api.user(c,self); assert name,'Sign in required'
+                        reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,p['contest'])).fetchone()
+                        assert reg and reg[0]<=time.time()<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Contest not active or registration missing'
+                        r=c.execute('select data from contest_problem_snapshot where contest=? and problem=?',(p['contest'],p['problem_id'])).fetchone() or r
                     problem=json.loads(r[0]);assert problem.get('published');cases=problem['cases']
                     if path[0]=='precheck':cases=[x for x in cases if not x['hidden']]
                     if path[0]=='run' and p.get('custom_cases'):
