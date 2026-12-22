@@ -3,11 +3,13 @@ CATEGORIES=['Algorithms','Interview Experiences','Career','System Design','Proje
 def init(c):
  c.executescript('''create table if not exists community(id text primary key,owner text,title text,body text,category text,created integer);create table if not exists comments(id text primary key,post text,parent text,owner text,body text,created integer);create table if not exists reactions(post text,owner text,value integer,primary key(post,owner));create table if not exists saved_posts(post text,owner text,primary key(post,owner));create table if not exists reports(post text,owner text,reason text,primary key(post,owner));''')
 def handle(c,h,path,p):
- owner=platform_api.user(c,h); assert owner,'Sign in first'; a=path[0]; now=int(time.time()); write=h.command=='POST'
+ owner=platform_api.user(c,h); a=path[0]; now=int(time.time()); write=h.command=='POST'
+ if not owner and (write or a not in ('community','comments')): return h.reply({'error':'Sign in first'},401)
  if a=='community':
   if write:
-   assert p['category'] in CATEGORIES and 0<len(p['title'].strip())<=200 and 0<len(p['body'].strip())<=20000
+   if p.get('category') not in CATEGORIES or not isinstance(p.get('title'),str) or not isinstance(p.get('body'),str) or not 0<len(p['title'].strip())<=200 or not 0<len(p['body'].strip())<=20000: return h.reply({'error':'Invalid title, category or discussion body'},400)
    c.execute('insert into community values (?,?,?,?,?,?)',(uuid.uuid4().hex,owner,p['title'].strip(),p['body'].strip(),p['category'],now))
+   c.commit()
   return h.reply([dict(id=r[0],owner=r[1],title=r[2],body=r[3],category=r[4],created=r[5],score=r[6],comments=r[7]) for r in c.execute('select p.*,coalesce((select sum(value) from reactions where post=p.id),0),(select count(*) from comments where post=p.id) from community p order by created desc')])
  if a in ('comments','vote','save','report'):
   post=p.get('post') if write else path[1]; assert c.execute('select 1 from community where id=?',(post,)).fetchone(),'Unknown post'
