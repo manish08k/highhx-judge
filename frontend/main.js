@@ -14,7 +14,7 @@ let activeContest=null,contestOpening=false;
 let problems=[],current=null,editing=null,cases=[],custom=false,bookmarks=read('bookmarks',[]),history=[],onlySaved=false,busy=false,reviewOnly=false;
 const editor=new EditorManager($('editor'));
 const selector=document.createElement('select');selector.setAttribute('aria-label','Code editor');for(const [v,n] of [['monaco','Monaco'],['codemirror','CodeMirror 6'],['ace','Ace'],['codejar','CodeJar'],['native','Basic']])selector.add(new Option(n,v));selector.value=read('editor-choice',matchMedia('(pointer:coarse)').matches?'codemirror':'monaco');$('lang').after(selector);selector.onchange=()=>{store('editor-choice',selector.value);editor.switchTo(selector.value)};
-const keys=document.createElement('select');keys.setAttribute('aria-label','CodeMirror keybindings');for(const k of ['default','vim','emacs'])keys.add(new Option(k,k));keys.value=read('editor-keys','default');selector.after(keys);keys.onchange=()=>{store('editor-keys',keys.value);editor.keys(keys.value)};editor.keys(keys.value);editor.onStatus=n=>{selector.value=n;keys.hidden=n!=='codemirror';const b=document.querySelector('.editor-status');if(b)b.textContent=n+' editor'};let editorStarted=false;
+const keys=document.createElement('select');keys.setAttribute('aria-label','CodeMirror keybindings');for(const k of ['default','vim','emacs'])keys.add(new Option(k,k));keys.value=read('editor-keys','default');selector.after(keys);keys.onchange=()=>{store('editor-keys',keys.value);editor.keys(keys.value)};editor.keys(keys.value);editor.onStatus=n=>{selector.value=n;keys.hidden=n!=='codemirror';const b=document.querySelector('.editor-status');if(b)b.textContent=n+' editor'};let editorStarted=false,loadingPracticeCode=false;
 
 async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();
 if(r.status===401){
@@ -30,7 +30,7 @@ function render(){const solved=new Set(history.filter(x=>x.status==='accepted'&&
 async function syncHistory(){const rows=await api('v18/submissions');history=rows.map(r=>({...r,submit:true,title:problems.find(p=>p.id===r.problem)?.title||r.problem,date:new Date(r.created*1000).toLocaleString()}));}
 async function refresh(){try{problems=await api('problems');if(!location.pathname.endsWith('developer.html'))await syncHistory();if($('topic')){const v=$('topic').value;$('topic').replaceChildren(new Option('All topics',''),...[...new Set(problems.flatMap(p=>p.topics||[]))].sort().map(t=>new Option(t,t)));$('topic').value=v;}render()}catch(e){$('stats').textContent=e.message}}
 function draftKey(){return `draft:${current?.id}:${$('lang').value}`}
-function loadCode(){monaco.editor.setModelLanguage(editor.getModel(),$('lang').value==='c'?'cpp':$('lang').value);editor.setValue(read(draftKey(),current?.starter?.[$('lang').value]||''))}
+function loadCode(){const prior=loadingPracticeCode;loadingPracticeCode=true;try{monaco.editor.setModelLanguage(editor.getModel(),$('lang').value==='c'?'cpp':$('lang').value);editor.setValue(read(draftKey(),current?.starter?.[$('lang').value]||''))}finally{loadingPracticeCode=prior}}
 editor.onDidChangeModelContent(()=>{if(current)store(draftKey(),editor.getValue())});
 function open(p){if(busy)return;window.scrollTo(0,0);current=p;if($('notesText')){$('notesText').value=read('notes:'+p.id,'');$('verdict').textContent='';}show('workspace');$('problemTitle').textContent=p.title;$('descTab').click();for(const opt of $('lang').options)opt.disabled=p.languages?.length?!p.languages.includes(opt.value):p.mode==='function'?!['python','javascript'].includes(opt.value):['sql','shell'].includes(opt.value);if(!$('lang').selectedOptions[0]||$('lang').selectedOptions[0].disabled)$('lang').value=[...$('lang').options].find(o=>!o.disabled).value;loadCode();$('caseTabs').replaceChildren();(p.cases||[]).forEach((c,i)=>$('caseTabs').append(button(`Case ${i+1}`,()=>{custom=false;$('stdin').value=c.input;$('stdin').readOnly=true;$('expected').textContent='Expected: '+c.output})));if($('caseTabs').firstChild)$('caseTabs').firstChild.click();else $('custom').click();$('result').textContent=''}
 $('descTab').onclick=()=>{$('problemText').textContent=`${current.difficulty}\n\n${current.description}`};$('editorialTab').onclick=()=>{$('problemText').textContent=current.editorial||'No editorial yet.'};$('subTab').onclick=()=>{$('problemText').textContent=history.filter(x=>x.problem===current.id).map(x=>`${x.date}  ${x.language}  ${x.status}`).join('\n')||'No submissions yet.'};$('lang').onchange=loadCode;$('reset').onclick=()=>{if(confirm('Reset code?'))editor.setValue(current.starter?.[$('lang').value]||'')};$('custom').onclick=()=>{custom=true;$('stdin').readOnly=false;$('stdin').value='';$('expected').textContent='Custom input (no expected output)'};
@@ -87,7 +87,15 @@ if(!developer){
  const safe=fn=>async()=>{try{await fn()}catch(e){showNotice(e.message)}};
  const tools=document.querySelector('.coding .toolbar');
  const restore=button('Code Restore',safe(async()=>{const local=history.find(x=>x.submit&&x.problem===current.id&&x.language===$('lang').value);let code=local?.code;if(read('v5-session',null)){const r=await extra('restore',{problem:current.id,language:$('lang').value});code=r.code??code}if(code==null)throw Error('No previous submission');if(confirm('Replace current draft?'))editor.setValue(code)}));tools.insertBefore(restore,$('reset'));$('reset').textContent='Reset Workspace';
- const clock=el('span','00:00');tools.prepend(clock);let last=null,start=Date.now();setInterval(()=>{if(current?.id!==last){last=current?.id;start=Date.now()}const sec=Math.floor((Date.now()-start)/1000);clock.textContent=`Solve Clock ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`},1000);
+ const clock=el('span','00:00','solve-time');clock.id='solveTime';clock.setAttribute('aria-label','Active practice time');tools.prepend(clock);
+ let tracked=null,elapsed=0,started=null;
+ const visible=()=>tracked&&current?.id===tracked&&!$('workspace').hidden&&!document.hidden;
+ function updateClock(){const now=performance.now();if(started!==null){elapsed+=Math.max(0,now-started);started=null;}if(visible())started=now;const sec=Math.floor(elapsed/1000);clock.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;clock.title=tracked?'Active practice time (pauses when hidden)':'Starts when you edit or press Start';}
+ function begin(){if(!current||$('workspace').hidden||tracked===current.id)return;tracked=current.id;elapsed=0;updateClock();startButton.textContent='Restart timer';}
+ const startButton=button('Start timer',()=>{tracked=null;started=null;elapsed=0;begin()});startButton.id='solveStart';clock.after(startButton);
+ editor.onDidChangeModelContent(()=>{if(!loadingPracticeCode)begin()});
+ const beforeOpen=open;open=function(p){if(busy)return;tracked=null;elapsed=0;started=null;clock.textContent='0:00';startButton.textContent='Start timer';loadingPracticeCode=true;try{beforeOpen(p)}finally{loadingPracticeCode=false}};
+ document.addEventListener('visibilitychange',updateClock);setInterval(updateClock,250);
  const file=el('input');file.type='file';file.hidden=true;file.onchange=safe(async()=>{if(file.files[0].size>65536)throw Error('File too large');editor.setValue(await file.files[0].text());file.value=''});tools.append(file,button('Source Upload',()=>file.click()));
  const testbar=document.querySelector('.tests .toolbar');testbar.append(button('Raw / structured',()=>{if(!current)return;const t=$('stdin');try{const v=JSON.parse(t.value);t.value=t.value.includes('\n')?JSON.stringify(v):JSON.stringify(v,null,2)}catch{alert('Structured view requires JSON input')}}));
  const panel=$('insights'),nav=document.querySelector('#dashboard aside');
@@ -395,4 +403,25 @@ if(!developer){
  async function updateBell(){if(!read('v5-session',null)?.token){notice.hidden=true;return}notice.hidden=false;try{const rows=await api('engagement/notifications');bell.textContent='🔔'+(rows.length?' '+rows.length:'');panel.replaceChildren(el('strong','Notifications'));if(!rows.length)panel.append(el('p','You’re all caught up.'));for(const n of rows){const b=button(n.message,()=>{notice.open=false;n.type==='friend'?showFriends():$('contestNav').click()});panel.append(b)}}catch(e){panel.replaceChildren(el('p','Unable to load notifications.'),button('Retry',updateBell))}}
  notice.addEventListener('toggle',()=>{if(notice.open)updateBell()});document.addEventListener('click',e=>{if(!notice.contains(e.target))notice.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')notice.open=false});updateBell();setInterval(updateBell,60000);
  if(new URLSearchParams(location.search).has('progress')){const me=read('v5-session',null)?.name;if(me)showPublicProfile(me);else $('home').click()}
+}
+
+// Compact practice workspace. Contest workspace has its own restricted controls.
+if(!developer){
+ const tools=document.querySelector('#workspace .coding > .toolbar');
+ const tabs=document.querySelector('#workspace .description > .toolbar');
+ const find=(host,label)=>[...host.querySelectorAll('button')].find(b=>b.textContent===label);
+ const more=el('details','','workspace-more'),summary=el('summary','More'),menu=el('div','','workspace-menu');more.append(summary,menu);
+ for(const label of ['Code Restore','Reset Workspace','Focus','Notes','Source Upload','Compare last']){const b=find(tools,label);if(b){if(label==='Code Restore')b.textContent='Restore code';if(label==='Reset Workspace')b.textContent='Reset code';if(label==='Source Upload')b.textContent='Upload code';menu.append(b)}}
+ find(tools,'Preliminary Validation')?.remove();find(tools,'Format')?.remove();
+ const settings=el('details','','workspace-more'),settingsMenu=el('div','','workspace-menu');settings.append(el('summary','Editor'),settingsMenu);settingsMenu.append(selector,keys);tools.querySelector('.editor-status')?.remove();
+ $('submit').textContent='Submit';$('run').textContent='▶ Run';
+ const upload=tools.querySelector('input[type=file]');tools.replaceChildren(...(upload?[upload]:[]),$('lang'),$('solveStart'),$('solveTime'),settings,more,el('span','','spacer'),$('run'),$('submit'));
+ const extraTabs=el('details','','workspace-more'),extraMenu=el('div','','workspace-menu');extraTabs.append(el('summary','More'),extraMenu);
+ for(const label of ['Runtime Insights','Memory Insights','Solution Explorer','Hints','Similar']){const b=find(tabs,label);if(b)extraMenu.append(b)}
+ find(tabs,'Complexity Insights')?.remove();tabs.append(extraTabs);
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of tabs.querySelectorAll('button'))x.classList.toggle('active',x===b);extraTabs.open=false});
+ menu.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false});
+ document.addEventListener('click',e=>{for(const d of [more,settings,extraTabs])if(!d.contains(e.target))d.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of [more,settings,extraTabs])d.open=false});
+ const originalOpen=open;open=function(p){if(busy)return;originalOpen(p);for(const b of document.querySelectorAll('header nav button'))b.classList.toggle('active',b===$('home'));};
 }
