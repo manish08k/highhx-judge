@@ -265,14 +265,14 @@ if(!developer){
 // V21 persistent practice dashboard and submission analytics.
 if(!developer){
  const side=document.querySelector('#dashboard aside');
- side.append(button('Practice analytics',()=>{}),button('Submission analytics',()=>{}));
+ 
  document.querySelector('.catalog .toolbar').append(button('Random problem',async()=>{try{const q=new URLSearchParams({query:$('search').value,difficulty:$('filter').value,topic:$('topic')?.value||''});const r=await api('v21/random?'+q);const p=problems.find(x=>x.id===r?.id);if(p)open(p);else showNotice('No matching problems')}catch(e){showNotice(e.message)}}));
 }
 
 // One account-scoped data source for all four activity destinations.
 if (!developer) {
  const side=document.querySelector('#dashboard aside'), area=document.querySelector('.dedicated-content');
- const names=['My submissions','Progress','Practice analytics','Submission analytics'];
+ const names=['My submissions','Progress'];
 
  let revision=0;
  const previousShow=show;show=function(id){revision++;previousShow(id)};
