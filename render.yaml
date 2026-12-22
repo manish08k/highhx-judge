@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: bash build-render.sh
-    startCommand: python server.py
+    startCommand: bash start-render.sh
     healthCheckPath: /health
     envVars:
       - key: HIGHHX_ENV
