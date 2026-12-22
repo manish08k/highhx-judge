@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HIGHHX_WASM_ENABLED=1 python - <<'PY'
+HIGHHX_WASM_TIMEOUT=120 HIGHHX_WASM_ENABLED=1 python - <<'PY'
 import wasm_runner
 
 result = wasm_runner.execute("print(60)", "")
