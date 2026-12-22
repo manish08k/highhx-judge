@@ -1,3 +1,4 @@
+import remote_runner
 from production import is_admin
 import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,8 @@ with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
 def execute(lang,code,stdin):
+    if CONFIG.production:
+        return remote_runner.execute(lang,code,stdin)
     if CONFIG.production or os.environ.get('HIGHHX_TRUSTED_LOCAL')!='1':return 'error','Execution disabled. Enable trusted local mode explicitly.',None
     if lang=="sql": return v9.sql(code,stdin)
     specs={'shell':('main.sh',None,['bash','main.sh']), 'python':('main.py',None,['python3','main.py']), 'javascript':('main.cjs',None,['node','main.cjs']), 'typescript':('main.ts',None,['node','--experimental-strip-types','main.ts']), 'c':('main.c',['cc','main.c','-o','program'],['./program']), 'cpp':('main.cpp',['c++','-std=c++17','main.cpp','-o','program'],['./program']), 'rust':('main.rs',['rustc','main.rs','-o','program'],['./program']), 'go':('main.go',['go','build','-o','program','main.go'],['./program']), 'java':('Main.java',['javac','Main.java'],['java','Main'])}
@@ -122,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path[0]=='check':
                     r=c.execute('select data from jobs where id=? and token=?',(path[1],path[2])).fetchone();return self.reply(json.loads(r[0]) if r else {},200 if r else 404)
                 if path[0] in ('run','submit','precheck') and method=='POST':
-                    if CONFIG.production:return self.reply({'error':'Public execution disabled until a secure sandbox is available'},503)
+                    if CONFIG.production and not remote_runner.enabled():return self.reply({'error':'Remote execution not configured'},503)
                     if not platform_api.user(c,self):return self.reply({'error':'Sign in required'},401)
                     r=c.execute('select data from problems where id=?',(p['problem_id'],)).fetchone();assert r
                     problem=json.loads(r[0]);assert problem.get('published');cases=problem['cases']
@@ -152,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({},404)
         except Exception as e:self.reply({'error':str(e)},400)
     def do_GET(self):
-        if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':not CONFIG.production and os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
+        if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':remote_runner.enabled() if CONFIG.production else os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
         if self.path.startswith('/api/'): return self.handle_api()
         import mimetypes
         from urllib.parse import urlsplit, unquote
