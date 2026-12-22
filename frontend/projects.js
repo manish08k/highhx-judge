@@ -1,0 +1,19 @@
+import {EditorManager} from './editor-manager.js';
+const $=id=>document.getElementById(id), editor=new EditorManager($('source'));editor.switchTo('monaco');
+let catalog=[],progress={},files={},current='',busy=false,loading=false;
+const key=()=> $('project').value;
+async function api(path,body){const session=JSON.parse(localStorage.getItem('v5-session')||'null');const r=await fetch('/api/projects/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?.token||'')},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok)throw Error(data.error||r.status);return data;}
+function snapshot(){if(current&&!loading)files[current]=editor.getValue();}
+function persist(){snapshot();if(key())localStorage.setItem('engineering:'+key(),JSON.stringify(files));}
+editor.onDidChangeModelContent(()=>{if(!loading){persist();milestones({});}});
+function open(n){loading=true;current=n;$('filename').textContent=n;editor.language(({py:'python',js:'javascript',html:'html',css:'css',md:'markdown'})[n.split('.').pop()]||'plaintext');editor.setValue(files[n]);loading=false;renderFiles();}
+function renderFiles(){$('files').replaceChildren(...Object.keys(files).map(n=>{const b=document.createElement('button');b.textContent=(n===current?'● ':'')+n;b.onclick=()=>{persist();open(n);};return b;}));}
+function milestones(result){const p=catalog.find(p=>p.id===key());$('milestones').replaceChildren(...p.milestones.map((m,i)=>{const d=document.createElement('p');d.textContent=(result.tests?.[i]?.passed?'✓ ': '○ ')+m;return d;}));}
+function load(){const p=catalog.find(p=>p.id===key());$('description').textContent=p.description;const local=localStorage.getItem('engineering:'+key());files=local?JSON.parse(local):structuredClone(progress[key()]?.files||p.starter);open(Object.keys(files)[0]);milestones(JSON.stringify(files)===JSON.stringify(progress[key()]?.files)?progress[key()].result:{});$('output').textContent='';$('frame').srcdoc='';}
+$('project').onchange=load;
+$('add').onclick=()=>{const n=prompt('Filename');if(!n||! /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}$/.test(n)||n in files)return;persist();files[n]='';open(n);persist();};
+$('remove').onclick=()=>{if(Object.keys(files).length<2||!confirm('Delete '+current+'?'))return;delete files[current];open(Object.keys(files)[0]);persist();milestones({});};
+async function task(fn){if(busy)return;busy=true;for(const id of ['project','save','test','run','add','remove'])$(id).disabled=true;try{await fn();}catch(e){$('output').textContent=e.message;}finally{busy=false;for(const id of ['project','save','test','run','add','remove'])$(id).disabled=false;}}
+for(const action of ['save','test','run'])$(action).onclick=()=>task(async()=>{persist();const sent=structuredClone(files);$('output').textContent='Working…';const r=await api(action,{project:key(),files:sent,file:current,stdin:$('stdin').value});$('output').textContent=JSON.stringify(r,null,2);if(action==='test'&&JSON.stringify(sent)===JSON.stringify(files))milestones(r);});
+$('preview').onclick=()=>{persist();const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'";const css=(files['style.css']||'').replace(/<\/style/gi,'<\\/style');const js=(files['app.js']||'').replace(/<\/script/gi,'<\\/script');$('frame').srcdoc=`<!doctype html><meta http-equiv="Content-Security-Policy" content="${policy}"><style>${css}</style>${files['index.html']||'<p>No index.html</p>'}<script>${js}</script>`;};
+task(async()=>{catalog=await api('catalog');try{for(const p of await api('progress'))progress[p.project]=p;}catch(e){$('output').textContent=e.message;}$('project').replaceChildren(...catalog.map(p=>new Option(p.title,p.id)));load();});
