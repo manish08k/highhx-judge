@@ -348,3 +348,32 @@ if(!developer){
  for(const scope of document.querySelectorAll('header nav,#dashboard aside,.account-popover')){const seen=new Set();for(const b of scope.children){if(!b.matches('button,a'))continue;const key=b.textContent.trim();if(seen.has(key))b.remove();else seen.add(key)}}
  render();
 }
+
+// Practice hub: UTC challenges and account-specific progress from real submissions.
+if(!developer){
+ const side=document.querySelector('#dashboard aside');
+ let practiceRevision=0;
+ const hub=async(kind)=>{
+  const rev=++practiceRevision;const a=socialScreen(kind);const loading=el('p','Loading practice records…');a.append(loading);
+  try{
+   await refresh();if(rev!==practiceRevision||a.querySelector('h1')?.textContent!==kind||a.hidden)return;
+   loading.remove();
+   const pool=problems.filter(p=>(p.category||'Algorithms')==='Algorithms').sort((x,y)=>x.id.localeCompare(y.id));
+   const solved=new Set(history.filter(r=>r.status==='accepted').map(r=>r.problem));
+   const attempts=new Map();for(const r of history){if(!['queued','running'].includes(r.status)&&!attempts.has(r.problem))attempts.set(r.problem,r);}
+   const topics=[...new Set(pool.flatMap(p=>p.topics||[]))].sort();
+   const mastery=topics.map(t=>{const list=pool.filter(p=>p.topics.includes(t));return {t,list,n:list.filter(p=>solved.has(p.id)).length};});
+   const cards=(list)=>{const wrap=el('div','','practice-cards');for(const p of list){const card=el('section','','dash-card');card.append(el('strong',p.title),el('p',p.difficulty+' · '+p.topics.join(', ')),button(solved.has(p.id)?'Review':'Solve',()=>open(p)));wrap.append(card)}a.append(wrap);if(!list.length)a.append(el('p','No matching practice problems.'));};
+   const day=Math.floor(Date.now()/86400000);
+   if(kind==='Daily challenge'||kind==='Problem of the week'){const index=kind==='Daily challenge'?day:Math.floor((day+3)/7);a.append(el('p','Rotates at midnight UTC.'));cards(pool.length?[pool[index%pool.length]]:[]);}
+   else if(kind==='Personalized practice'){a.append(el('p','Prioritizes topics with the lowest solved percentage.'));cards(mastery.sort((x,y)=>x.n/x.list.length-y.n/y.list.length).flatMap(m=>m.list.filter(p=>!solved.has(p.id)).slice(0,3)).filter((p,i,all)=>all.indexOf(p)===i).slice(0,18));}
+   else if(kind==='Spaced repetition'){a.append(el('p','Unsolved failed submissions become due after one day; oldest attempts first.'));cards(pool.filter(p=>!solved.has(p.id)&&attempts.has(p.id)&&Date.now()/1000-attempts.get(p.id).created>=86400).sort((x,y)=>attempts.get(x.id).created-attempts.get(y.id).created).slice(0,30));}
+   else if(kind==='Topic mastery'){for(const m of mastery){const c=el('section','','dash-card'),bar=el('progress');bar.max=m.list.length;bar.value=m.n;c.append(el('strong',m.t),el('p',`${m.n}/${m.list.length} · ${Math.round(100*m.n/m.list.length)}%`),bar);a.append(c);}}
+   else if(kind==='Study plans'||kind==='Company preparation'){
+    const pick=el('select');const options=kind==='Study plans'?['30','60','100']:['Google','Amazon','Microsoft','Meta'];for(const v of options)pick.add(new Option(kind==='Study plans'?v+' days':v,v));a.append(pick);const start=a.children.length;
+    const draw=()=>{while(a.children.length>start)a.lastChild.remove();let list=[];if(kind==='Study plans'){const groups=mastery.map(m=>m.list.slice());while(groups.some(g=>g.length)&&list.length<Number(pick.value)){for(const g of groups){const p=g.shift();if(p&&!list.includes(p)&&list.length<Number(pick.value))list.push(p);}}a.append(el('p',`${list.filter(p=>solved.has(p.id)).length}/${list.length} completed · one problem per day`));}else{const focus={Google:['Binary Search','Dynamic Programming','Hash map'],Amazon:['Arrays','Hash map','Sliding Window'],Microsoft:['Sorting','Strings','Arrays'],Meta:['Hash map','Arrays','Prefix Sum']}[pick.value];list=pool.filter(p=>p.topics.some(t=>focus.includes(t))).slice(0,40);a.append(el('p','Suggested interview-topic practice, not verified company interview questions.'));}cards(list);};pick.onchange=draw;draw();
+   }
+  }catch(e){loading.textContent=e.message;}
+ };
+ for(const name of ['Daily challenge','Problem of the week','Personalized practice','Company preparation','Study plans','Spaced repetition','Topic mastery']){const existing=[...side.querySelectorAll('button')].find(b=>b.textContent===name);if(existing)existing.onclick=()=>hub(name);else side.append(button(name,()=>hub(name)));}
+}

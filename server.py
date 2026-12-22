@@ -1,4 +1,5 @@
 import social
+import practice_library
 import remote_runner
 import wasm_runner
 import cloud_records
@@ -34,6 +35,7 @@ with db() as c: platform_api.init(c); social.init(c); extras.init(c); v7.init(c)
 with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
+with db() as c: practice_library.seed(c)
 def execute(lang,code,stdin):
     if CONFIG.production:
         return remote_runner.execute(lang,code,stdin)
