@@ -1,4 +1,5 @@
 import remote_runner
+import cloud_records
 from production import is_admin
 import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -73,7 +74,16 @@ def job(id,token,lang,code,cases):
         results.append(r)
         if status not in ('accepted','finished') and overall=='accepted':overall=status
     if overall=='accepted' and all(r['status']=='finished' for r in results):overall='finished'
-    with db() as c:c.execute('update jobs set data=? where id=?',(json.dumps(dict(status=overall,results=results,passed=sum(r['status']=='accepted' for r in results),total=len(results))),id))
+    result=dict(status=overall,results=results,passed=sum(r['status']=='accepted' for r in results),total=len(results))
+    with db() as c:
+        row=c.execute('select * from submissions where id=?',(id,)).fetchone()
+        if row:
+            try: cloud_records.save({'submission':list(row),'result':result})
+            except Exception:
+                result={'status':'error','error':'Permanent submission storage unavailable; please retry','results':[],'passed':0,'total':len(results)}
+        c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
+with db() as c: cloud_records.restore(c)
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
         b=json.dumps(data).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
