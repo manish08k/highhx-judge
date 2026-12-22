@@ -9,6 +9,8 @@ def main():
     config = wasmtime.Config()
     config.consume_fuel = True
     config.parallel_compilation = False
+    if sys.platform == 'linux':
+        config.target = 'x86_64-unknown-linux-gnu'
     config.cache = True
     engine = wasmtime.Engine(config)
     store = wasmtime.Store(engine)

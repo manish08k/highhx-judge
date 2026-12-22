@@ -23,6 +23,7 @@ import wasmtime
 config = wasmtime.Config()
 config.consume_fuel = True
 config.parallel_compilation = False
+config.target = 'x86_64-unknown-linux-gnu'
 
 engine = wasmtime.Engine(config)
 module = wasmtime.Module.from_file(
