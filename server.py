@@ -108,6 +108,15 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply({'name':name} if name else {'error':'Sign in required'},200 if name else 401)
                 if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
                 if path[0]=="integrity":return integrity.handle(c,self,path[1:],p)
+                # Contest problems remain available, but authored help is embargoed
+                # for everyone during the live round (including anonymous callers).
+                now=time.time()
+                embargo={pid for (ids,) in c.execute('select problems from contests where start<=? and start+duration>?',(now,now)) for pid in json.loads(ids)}
+                if not is_admin(self):
+                    if path[0]=='posts' and len(path)==2 and path[1] in embargo:
+                        return self.reply({'error':'Discussion and solutions unlock after the contest'},403)
+                    if path==['v7','solutions'] and p.get('problem') in embargo:
+                        return self.reply({'error':'Solutions unlock after the contest'},403)
                 if path[0]=='v21':return v21.handle(c,self,path[1:],p)
                 if path[0]=='v20':return v20.handle(c,self,path[1:],p)
                 if path[0]=='v18':return v18.handle(c,self,path[1:],p)
@@ -133,6 +142,10 @@ class Handler(BaseHTTPRequestHandler):
                     rows=[json.loads(r[0]) for r in c.execute('select data from problems')]
                     if path==['problems']:
                         rows=[{**r,'cases':[x for x in r['cases'] if not x['hidden']]} for r in rows if r.get('published')];[r.pop('reference',None) for r in rows]; [r.setdefault('rating',{'Easy':800,'Medium':1400,'Hard':2200}.get(r.get('difficulty'),1200)) for r in rows]
+                    if path==['problems'] and not is_admin(self):
+                        for r in rows:
+                            if r['id'] in embargo:
+                                for field in ('editorial','hints','solution','solutions'):r.pop(field,None)
                     return self.reply(rows)
                 if path==['admin','problems'] and method=='POST':
                     assert p['title'].strip() and 0<len(p['cases'])<=1000
