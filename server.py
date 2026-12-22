@@ -1,3 +1,4 @@
+import engagement
 import social
 import practice_library
 import remote_runner
@@ -93,7 +94,7 @@ def job(id,token,lang,code,cases):
         c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
 with db() as c:
     import contest_storage
-    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c)
+    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); engagement.init(c)
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -126,6 +127,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
                     return self.reply({'name':name} if name else {'error':'Sign in required'},200 if name else 401)
+                if path[0]=="engagement":return engagement.handle(c,self,path[1:],p)
                 if path[0]=="social":return social.handle(c,self,path[1:],p)
                 if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
                 if path[0]=="integrity":return integrity.handle(c,self,path[1:],p)
@@ -221,4 +223,14 @@ class Handler(BaseHTTPRequestHandler):
         if not target.is_relative_to(root) or not target.is_file(): return self.send_error(404)
         data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
-if __name__=='__main__':ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()
+def engagement_loop():
+    import logging
+    while True:
+        try:
+            with db() as c: engagement.maintain(c)
+        except Exception: logging.exception('Weekly contest maintenance failed')
+        time.sleep(60)
+
+if __name__=='__main__':
+    threading.Thread(target=engagement_loop,daemon=True).start()
+    ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()
