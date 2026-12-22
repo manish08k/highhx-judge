@@ -28,7 +28,6 @@ def execute(code, stdin):
         root = Path(directory)
         guest = root / 'guest'
         guest.mkdir()
-        shutil.copytree(RUNTIME / 'lib', guest / 'lib')
         (guest / 'program.py').write_text(code, encoding='utf-8')
         (root / 'stdin').write_text(stdin, encoding='utf-8')
         # Apply OS file-size limit before launching the worker, without preexec_fn.

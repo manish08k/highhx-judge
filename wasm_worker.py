@@ -20,7 +20,14 @@ def main():
     wasi.argv = ['python', '-B', '/sandbox/program.py']
     wasi.env = [('PYTHONHOME', '/sandbox')]
     # The directory is a private disposable copy, never the shared runtime.
-    wasi.preopen_dir(str(root / 'guest'), '/sandbox')
+    wasi.preopen_dir(
+        str(root / 'guest'), '/sandbox', fs_mutable=False
+    )
+    wasi.preopen_dir(
+        str(Path(sys.argv[2]).resolve().parent / 'lib'),
+        '/sandbox/lib',
+        fs_mutable=False
+    )
     wasi.stdin_file = str(root / 'stdin')
     wasi.stdout_file = str(root / 'stdout')
     wasi.stderr_file = str(root / 'stderr')
