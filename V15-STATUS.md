@@ -1,0 +1,2 @@
+V15 incremental upgrade, not the complete requested release.
+New: persistent community posts, search, nested replies, up/down voting, save API, report API and upcoming contest unregister API. Existing V14 retained. Report and unregister UI not added. Markdown, attachments, moderation, notifications, 1000 problems, Monaco, isolated execution, debugger, complete courses, interviews, rating and ranking expansions remain incomplete. Existing native execution is trusted-local only. Syntax checks only; browser not verified.

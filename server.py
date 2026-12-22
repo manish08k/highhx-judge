@@ -1,0 +1,164 @@
+from production import is_admin
+import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from judge import compare, wrap
+import platform_api, extras, v7, v8, v9, upgrade
+import sys, arena, v18, v20, v21, integrity, contest23
+from concurrent.futures import ThreadPoolExecutor
+POOL=ThreadPoolExecutor(max_workers=2)
+SLOTS=threading.BoundedSemaphore(16)
+ROOT=pathlib.Path(__file__).resolve().parent
+from production import Settings, SQLiteRepository
+CONFIG=Settings()
+DB=CONFIG.database
+REPOSITORY=SQLiteRepository(DB)
+def db(): return REPOSITORY.connect()
+with db() as c: c.execute('create table if not exists problems(id text primary key,data text)'); c.execute('create table if not exists jobs(id text primary key,token text,data text)')
+with db() as c:
+    c.execute('create table if not exists settings(key text primary key)')
+    if not c.execute("select 1 from settings where key='seeded'").fetchone():
+        if not c.execute('select 1 from problems limit 1').fetchone():
+            c.execute('insert into problems values (?,?)',('two-sum',(ROOT/'default-problem.json').read_text()))
+        c.execute("insert into settings values ('seeded')")
+with db() as c:
+    c.execute('create table if not exists posts(id text primary key, problem text, data text)')
+    if not c.execute("select 1 from settings where key='catalog-v4'").fetchone():
+        for problem in json.loads((ROOT/'catalog.json').read_text()):
+            c.execute('insert or ignore into problems values (?,?)',(problem['id'],json.dumps(problem)))
+        c.execute("insert into settings values ('catalog-v4')")
+with db() as c: platform_api.init(c); extras.init(c); v7.init(c); v8.init(c); v9.init(c); upgrade.init(c); v18.init(c); v20.init(c); integrity.init(c)
+with db() as c:
+    for problem in json.loads((ROOT/"catalog.json").read_text()):
+        if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
+def execute(lang,code,stdin):
+    if CONFIG.production or os.environ.get('HIGHHX_TRUSTED_LOCAL')!='1':return 'error','Execution disabled. Enable trusted local mode explicitly.',None
+    if lang=="sql": return v9.sql(code,stdin)
+    specs={'shell':('main.sh',None,['bash','main.sh']), 'python':('main.py',None,['python3','main.py']), 'javascript':('main.cjs',None,['node','main.cjs']), 'typescript':('main.ts',None,['node','--experimental-strip-types','main.ts']), 'c':('main.c',['cc','main.c','-o','program'],['./program']), 'cpp':('main.cpp',['c++','-std=c++17','main.cpp','-o','program'],['./program']), 'rust':('main.rs',['rustc','main.rs','-o','program'],['./program']), 'go':('main.go',['go','build','-o','program','main.go'],['./program']), 'java':('Main.java',['javac','Main.java'],['java','Main'])}
+    filename,compile_cmd,run=specs[lang]
+    with tempfile.TemporaryDirectory() as d:
+        pathlib.Path(d,filename).write_text(code)
+        def call(cmd,limit,data=''):
+            with tempfile.TemporaryFile() as out:
+                metric=pathlib.Path(d,'metric.json'); metric.unlink(missing_ok=True)
+                p=subprocess.Popen([sys.executable,str(ROOT/'meter.py'),str(metric),*cmd],cwd=d,stdin=subprocess.PIPE,stdout=out,stderr=out,start_new_session=True)
+                try:p.communicate(data.encode(),timeout=limit)
+                except subprocess.TimeoutExpired:
+                    os.killpg(p.pid,signal.SIGKILL);p.wait();return None,'Time limit exceeded',None
+                finally:
+                    try:os.killpg(p.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                out.seek(0);return p.returncode,out.read(65536).decode(errors='replace'),json.loads(metric.read_text())['memory_bytes'] if metric.exists() else None
+        try:
+            if compile_cmd:
+                rc,out,memory=call(compile_cmd,30)
+                if rc!=0:return 'compilation_error',out,None
+            rc,out,memory=call(run,5,stdin)
+            return ('finished' if rc==0 else 'time_limit_exceeded' if rc is None else 'runtime_error'),out,memory
+        except OSError as e:return 'error',str(e),None
+def job(id,token,lang,code,cases):
+    with db() as c:c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running'}),id))
+    results=[]; overall='accepted'
+
+    for case in cases:
+        start=time.monotonic()
+        try:
+            status,out,memory=execute(lang,wrap(lang,code,case),case['input'])
+            if status=='finished' and case.get('output') is not None:status='accepted' if compare(out,case['output'],case.get('checker')) else 'wrong_answer'
+        except Exception as e:status,out,memory='error',str(e),None
+        r=dict(memory_bytes=memory,status=status,hidden=case.get('hidden',False),elapsed_ms=round((time.monotonic()-start)*1000))
+        if not r['hidden']:r.update(input=case['input'],output=out,expected=case.get('output'))
+        results.append(r)
+        if status not in ('accepted','finished') and overall=='accepted':overall=status
+    if overall=='accepted' and all(r['status']=='finished' for r in results):overall='finished'
+    with db() as c:c.execute('update jobs set data=? where id=?',(json.dumps(dict(status=overall,results=results,passed=sum(r['status']=='accepted' for r in results),total=len(results))),id))
+class Handler(BaseHTTPRequestHandler):
+    def reply(self,data,status=200):
+        b=json.dumps(data).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
+    def handle_api(self):
+        path=self.path.split('?')[0].split('/')[2:]; method=self.command
+        try:
+            n=int(self.headers.get('Content-Length',0));
+            if not 0<=n<=4_000_000:return self.reply({'error':'Invalid request size'},413)
+            p=json.loads(self.rfile.read(n)) if n else {}
+            if path[0]=='admin' and not is_admin(self):return self.reply({'error':'Invalid admin key'},403)
+            with db() as c:
+                if path==['local-preview']:return self.reply({'error':'Preview login disabled'},410)
+                if path==['platform','me']:
+                    name=platform_api.user(c,self)
+                    return self.reply({'name':name} if name else {'error':'Sign in required'},200 if name else 401)
+                if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
+                if path[0]=="integrity":return integrity.handle(c,self,path[1:],p)
+                if path[0]=='v21':return v21.handle(c,self,path[1:],p)
+                if path[0]=='v20':return v20.handle(c,self,path[1:],p)
+                if path[0]=='v18':return v18.handle(c,self,path[1:],p)
+                if path[0]=='arena':return arena.handle(c,self,path[1:],p)
+                if path[0]=='upgrade':return upgrade.handle(c,self,path[1:],p)
+                if path[0]=='v9':return v9.handle(c,self,path[1:],p)
+                if path[0]=='v8':return v8.handle(c,self,path[1:],p)
+                if path[0]=='v7':return v7.handle(c,self,path[1:],p)
+                if path[0]=='extras':return extras.handle(c,self,path[1:],p)
+                if path[0]=='platform':return platform_api.handle(c,self,path[1:],p)
+                if path[0]=='posts' and len(path)==2:
+                    row=c.execute('select data from problems where id=?',(path[1],)).fetchone()
+                    if not row or not json.loads(row[0]).get('published'):return self.reply({},404)
+                    if method=='GET':return self.reply([json.loads(r[0]) for r in c.execute('select data from posts where problem=? order by rowid desc limit 100',(path[1],))])
+                    if method=='POST':
+                        name=platform_api.user(c,self)
+                        if not name:return self.reply({'error':'Sign in required'},401)
+                        p['name']=name
+                        assert p['kind'] in ('discussion','solution') and 0<len(p['body'].strip())<=20000 and 0<len(p['name'].strip())<=80
+                        post=dict(kind=p['kind'],name=p['name'].strip(),body=p['body'].strip(),date=time.strftime('%Y-%m-%d %H:%M'))
+                        c.execute('insert into posts values (?,?,?)',(str(uuid.uuid4()),path[1],json.dumps(post)));return self.reply(post,201)
+                if method=='GET' and path in (['problems'],['admin','problems']):
+                    rows=[json.loads(r[0]) for r in c.execute('select data from problems')]
+                    if path==['problems']:
+                        rows=[{**r,'cases':[x for x in r['cases'] if not x['hidden']]} for r in rows if r.get('published')];[r.pop('reference',None) for r in rows]; [r.setdefault('rating',{'Easy':800,'Medium':1400,'Hard':2200}.get(r.get('difficulty'),1200)) for r in rows]
+                    return self.reply(rows)
+                if path==['admin','problems'] and method=='POST':
+                    assert p['title'].strip() and 0<len(p['cases'])<=200
+                    assert all(isinstance(x['input'],str) and isinstance(x['output'],str) and isinstance(x['hidden'],bool) for x in p['cases'])
+                    p['id']=p.get('id') or str(uuid.uuid4());c.execute('insert or replace into problems values (?,?)',(p['id'],json.dumps(p)));return self.reply({'id':p['id']})
+                if path[:2]==['admin','problems'] and method=='DELETE':c.execute('delete from problems where id=?',(path[2],));return self.reply({'deleted':True})
+                if path[0]=='check':
+                    r=c.execute('select data from jobs where id=? and token=?',(path[1],path[2])).fetchone();return self.reply(json.loads(r[0]) if r else {},200 if r else 404)
+                if path[0] in ('run','submit','precheck') and method=='POST':
+                    if CONFIG.production:return self.reply({'error':'Public execution disabled until a secure sandbox is available'},503)
+                    if not platform_api.user(c,self):return self.reply({'error':'Sign in required'},401)
+                    r=c.execute('select data from problems where id=?',(p['problem_id'],)).fetchone();assert r
+                    problem=json.loads(r[0]);assert problem.get('published');cases=problem['cases']
+                    if path[0]=='precheck':cases=[x for x in cases if not x['hidden']]
+                    if path[0]=='run' and p.get('custom_cases'):
+                        assert isinstance(p['custom_cases'],list) and 1<=len(p['custom_cases'])<=20
+                        cases=[{'input':str(x['input']),'output':str(x['output']) if x.get('output') is not None else None} for x in p['custom_cases']]
+                    elif path[0]=='run':cases=[{'input':p.get('stdin','')}] if p.get('custom') else [x for x in cases if not x['hidden']]
+                    assert cases and len(p['code'])<=65536
+                    assert p['language'] in ('python','javascript','typescript','c','cpp','rust','go','java','sql','shell')
+                    assert not problem.get('languages') or p['language'] in problem['languages']
+                    if problem.get('mode')=='function':assert p['language'] in ('python','javascript')
+                    cases=[{**x,**{k:problem.get(k) for k in ('mode','function','checker')}} for x in cases]
+                    id,token=str(uuid.uuid4()),str(uuid.uuid4());c.execute('insert into jobs values (?,?,?)',(id,token,json.dumps({'status':'queued'})));
+                    name=platform_api.user(c,self)
+                    if path[0]=='submit' and name:
+                        contest=p.get('contest'); now=int(time.time())
+                        if contest:
+                            reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,contest)).fetchone();assert reg and reg[0]<=now<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Invalid contest submission'
+                        c.execute('insert into submissions values (?,?,?,?,?,?,?)',(id,name,p['problem_id'],p['language'],p['code'],now,contest))
+                    if not SLOTS.acquire(blocking=False):
+                        c.rollback();return self.reply({'error':'Judge queue full'},429)
+                    c.commit()
+                    future=POOL.submit(job,id,token,p['language'],p['code'],cases)
+                    future.add_done_callback(lambda _:SLOTS.release())
+                    return self.reply({'id':id,'token':token})
+            self.reply({},404)
+        except Exception as e:self.reply({'error':str(e)},400)
+    def do_GET(self):
+        if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':not CONFIG.production and os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
+        if self.path.startswith('/api/'): return self.handle_api()
+        import mimetypes
+        from urllib.parse import urlsplit, unquote
+        root=(ROOT/'frontend').resolve()
+        target=(root/(unquote(urlsplit(self.path).path).lstrip('/') or 'index.html')).resolve()
+        if not target.is_relative_to(root) or not target.is_file(): return self.send_error(404)
+        data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
+    do_POST=do_DELETE=handle_api
+if __name__=='__main__':ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()

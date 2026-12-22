@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+.env
+node_modules/
+public-build/
+editor-dist/
+
+.env
+.env.*
+!.env.example
+.vercel/
+*.db
+*.sqlite3
+__pycache__/

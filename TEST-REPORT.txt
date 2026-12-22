@@ -1,0 +1,37 @@
+test_rename (test_v16.Tests.test_rename) ... ok
+test_standings (test_v16.Tests.test_standings) ... ok
+test_ast (test_v18.Tests.test_ast) ... ok
+test_rating (test_v18.Tests.test_rating) ... ok
+test_stats (test_v18.Tests.test_stats) ... ok
+test_tiers (test_v18.Tests.test_tiers) ... ok
+test_catalog (test_v19.Integration.test_catalog) ... ok
+test_custom (test_v19.Integration.test_custom) ... ok
+test_float (test_v19.Integration.test_float) ... ok
+test_home (test_v19.Integration.test_home) ... ok
+test_runtime (test_v19.Integration.test_runtime) ... ok
+test_submission (test_v19.Integration.test_submission) ... ok
+test_wrong (test_v19.Integration.test_wrong) ... ok
+test_acceptance (test_v20.Practice.test_acceptance) ... ok
+test_attempted (test_v20.Practice.test_attempted) ... ok
+test_bookmark (test_v20.Practice.test_bookmark) ... ok
+test_company (test_v20.Practice.test_company) ... ok
+test_difficulty (test_v20.Practice.test_difficulty) ... ok
+test_difficulty_stats (test_v20.Practice.test_difficulty_stats) ... ok
+test_heatmap (test_v20.Practice.test_heatmap) ... ok
+test_needs_practice (test_v20.Practice.test_needs_practice) ... ok
+test_privacy (test_v20.Practice.test_privacy) ... ok
+test_rating (test_v20.Practice.test_rating) ... ok
+test_recent (test_v20.Practice.test_recent) ... ok
+test_search_id (test_v20.Practice.test_search_id) ... ok
+test_search_name (test_v20.Practice.test_search_name) ... ok
+test_solved (test_v20.Practice.test_solved) ... ok
+test_solved_total (test_v20.Practice.test_solved_total) ... ok
+test_streak (test_v20.Practice.test_streak) ... ok
+test_topic (test_v20.Practice.test_topic) ... ok
+test_topics (test_v20.Practice.test_topics) ... ok
+test_unsolved (test_v20.Practice.test_unsolved) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 30.334s
+
+OK

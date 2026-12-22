@@ -1,0 +1,46 @@
+{
+  "id": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "topics": [
+    "Arrays",
+    "Hash map"
+  ],
+  "description": "Given an array of integers nums and an integer target, return two distinct indices whose values sum to target. Exactly one valid pair exists. Return indices in any order.\n\nExample 1\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nExample 2\nInput: nums = [3,2,4], target = 6\nOutput: [1,2]\n\nConstraints\n2 \u2264 nums.length \u2264 10000.",
+  "editorial": "Use a hash map of previously seen values and indices. For each number, look up target minus the number. Time O(n), space O(n).",
+  "mode": "function",
+  "function": "twoSum",
+  "checker": "unordered",
+  "published": true,
+  "starter": {
+    "python": "class Solution:\n    def twoSum(self, nums, target):\n        pass",
+    "javascript": "class Solution {\n  twoSum(nums, target) {\n  }\n}"
+  },
+  "cases": [
+    {
+      "input": "[[2, 7, 11, 15], 9]",
+      "output": "[0, 1]",
+      "hidden": false
+    },
+    {
+      "input": "[[3, 2, 4], 6]",
+      "output": "[1, 2]",
+      "hidden": false
+    },
+    {
+      "input": "[[3, 3], 6]",
+      "output": "[0, 1]",
+      "hidden": true
+    },
+    {
+      "input": "[[-3, 4, 3, 90], 0]",
+      "output": "[0, 2]",
+      "hidden": true
+    },
+    {
+      "input": "[[0, 4, 3, 0], 0]",
+      "output": "[0, 3]",
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "python",
+    "title": "Python fundamentals",
+    "track": "Python",
+    "body": "Use lists to store ordered values, dictionaries to map keys to values, and for loops to iterate. Example: sum([1,2,3]) returns 6.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "c",
+    "title": "C fundamentals",
+    "track": "C",
+    "body": "Declare types explicitly. Use scanf to read values and printf to write output. Arrays have fixed bounds; avoid out-of-bounds access.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "c++",
+    "title": "C++ fundamentals",
+    "track": "C++",
+    "body": "Use std::vector for dynamic arrays and std::sort for sorting. Include the relevant standard headers.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "java",
+    "title": "Java fundamentals",
+    "track": "Java",
+    "body": "Use a Main class with public static void main(String[] args). Scanner reads input; ArrayList stores dynamic collections.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript fundamentals",
+    "track": "JavaScript",
+    "body": "Use const for fixed bindings and let for reassignment. Array.map transforms elements; Array.reduce combines them.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "rust",
+    "title": "Rust fundamentals",
+    "track": "Rust",
+    "body": "Ownership controls resource lifetimes. Use Vec for dynamic arrays and borrow with & when ownership should remain unchanged.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "go",
+    "title": "Go fundamentals",
+    "track": "Go",
+    "body": "Use slices for dynamic sequences and range for iteration. The main package and main function define executable programs.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "dsa",
+    "title": "DSA fundamentals",
+    "track": "DSA",
+    "body": "A hash map can reduce repeated lookup from linear scans to expected constant time. Try Two Sum with a map of previously seen values.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  },
+  {
+    "id": "sql",
+    "title": "SQL fundamentals",
+    "track": "SQL",
+    "body": "SELECT chooses columns, WHERE filters rows, ORDER BY sorts results. Try the Active customers problem.",
+    "problems": [
+      "sql-active"
+    ],
+    "video": ""
+  },
+  {
+    "id": "interview-preparation",
+    "title": "Interview preparation fundamentals",
+    "track": "Interview preparation",
+    "body": "Clarify constraints, explain a brute-force approach, improve it, and test edge cases before submitting.",
+    "problems": [
+      "two-sum"
+    ],
+    "video": ""
+  }
+]

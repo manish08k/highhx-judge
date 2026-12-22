@@ -1,0 +1,28 @@
+import json,time,uuid,platform_api
+CATEGORIES=['Algorithms','Interview Experiences','Career','System Design','Projects','AI','Competitive Programming','General Discussions']
+def init(c):
+ c.executescript('''create table if not exists community(id text primary key,owner text,title text,body text,category text,created integer);create table if not exists comments(id text primary key,post text,parent text,owner text,body text,created integer);create table if not exists reactions(post text,owner text,value integer,primary key(post,owner));create table if not exists saved_posts(post text,owner text,primary key(post,owner));create table if not exists reports(post text,owner text,reason text,primary key(post,owner));''')
+def handle(c,h,path,p):
+ owner=platform_api.user(c,h); assert owner,'Sign in first'; a=path[0]; now=int(time.time()); write=h.command=='POST'
+ if a=='community':
+  if write:
+   assert p['category'] in CATEGORIES and 0<len(p['title'].strip())<=200 and 0<len(p['body'].strip())<=20000
+   c.execute('insert into community values (?,?,?,?,?,?)',(uuid.uuid4().hex,owner,p['title'].strip(),p['body'].strip(),p['category'],now))
+  return h.reply([dict(id=r[0],owner=r[1],title=r[2],body=r[3],category=r[4],created=r[5],score=r[6],comments=r[7]) for r in c.execute('select p.*,coalesce((select sum(value) from reactions where post=p.id),0),(select count(*) from comments where post=p.id) from community p order by created desc')])
+ if a in ('comments','vote','save','report'):
+  post=p.get('post') if write else path[1]; assert c.execute('select 1 from community where id=?',(post,)).fetchone(),'Unknown post'
+  if a=='comments':
+   if write:
+    parent=p.get('parent'); assert not parent or c.execute('select 1 from comments where id=? and post=?',(parent,post)).fetchone();assert 0<len(p['body'].strip())<=10000
+    c.execute('insert into comments values (?,?,?,?,?,?)',(uuid.uuid4().hex,post,parent,owner,p['body'].strip(),now))
+   return h.reply([dict(id=r[0],parent=r[1],owner=r[2],body=r[3]) for r in c.execute('select id,parent,owner,body from comments where post=? order by created',(post,))])
+  assert write
+  if a=='vote':
+   assert p['value'] in (-1,0,1);c.execute('insert or replace into reactions values (?,?,?)',(post,owner,p['value']))
+  if a=='save':c.execute('insert or ignore into saved_posts values (?,?)',(post,owner))
+  if a=='report':
+   assert 0<len(p['reason'])<=1000;c.execute('insert or replace into reports values (?,?,?)',(post,owner,p['reason']))
+  return h.reply({'ok':True})
+ if a=='unregister' and write:
+  c.execute('delete from registrations where contest=? and name=? and start>?',(p['id'],owner,now));return h.reply({'ok':True})
+ return h.reply({'error':'Unknown endpoint'},404)

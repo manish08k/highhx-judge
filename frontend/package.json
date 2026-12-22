@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "build:editor": "node editor-build.mjs"
+  },
+  "dependencies": {
+    "vite": "6.1.0",
+    "monaco-editor": "0.52.2"
+  },
+  "name": "highhx-judge-frontend",
+  "version": "17.0.0"
+}
