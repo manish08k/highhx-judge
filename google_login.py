@@ -1,3 +1,4 @@
+import urllib.error
 """Google authorization-code exchange. No email-based account linking."""
 import os, json, urllib.request, urllib.parse, secrets, hashlib, time, re
 
@@ -22,7 +23,6 @@ def handle(c,h,action,p):
         sub=info['sub']
         if not isinstance(sub,str) or not sub or info.get('email_verified') is not True:raise ValueError()
     except Exception as exc:
-        import urllib.error
         print("Google OAuth failure:", type(exc).__name__, flush=True)
         if isinstance(exc, urllib.error.HTTPError):
             print("Google OAuth HTTP status:", exc.code, flush=True)
