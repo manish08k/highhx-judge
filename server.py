@@ -1,3 +1,4 @@
+import collaboration
 import battles
 import projects
 import lld
@@ -40,7 +41,7 @@ with db() as c: platform_api.init(c); social.init(c); extras.init(c); v7.init(c)
 with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
-with db() as c: practice_library.seed(c); lld.init(c); projects.init(c); battles.init(c)
+with db() as c: practice_library.seed(c); lld.init(c); projects.init(c); battles.init(c); collaboration.init(c)
 def execute(lang,code,stdin):
     if CONFIG.production:
         return remote_runner.execute(lang,code,stdin)
@@ -133,6 +134,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path[0]=="lld":return lld.handle(c,self,path[1:],p,execute)
                 if path[0]=="projects":return projects.handle(c,self,path[1:],p)
                 if path[0]=="battles":return battles.handle(c,self,path[1:],p)
+                if path[0]=="collaboration":return collaboration.handle(c,self,path[1:],p)
                 if path[0]=="engagement":return engagement.handle(c,self,path[1:],p)
                 if path[0]=="social":return social.handle(c,self,path[1:],p)
                 if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
