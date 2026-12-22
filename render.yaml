@@ -7,6 +7,8 @@ services:
     startCommand: bash start-render.sh
     healthCheckPath: /health
     envVars:
+      - key: HIGHHX_WASM_ENABLED
+        value: '1'
       - key: HIGHHX_ENV
         value: production
       - key: HIGHHX_DB_PATH
