@@ -16,7 +16,13 @@ const editor=new EditorManager($('editor'));
 const selector=document.createElement('select');selector.setAttribute('aria-label','Code editor');for(const [v,n] of [['monaco','Monaco'],['codemirror','CodeMirror 6'],['ace','Ace'],['codejar','CodeJar'],['native','Basic']])selector.add(new Option(n,v));selector.value=read('editor-choice',matchMedia('(pointer:coarse)').matches?'codemirror':'monaco');$('lang').after(selector);selector.onchange=()=>{store('editor-choice',selector.value);editor.switchTo(selector.value)};
 const keys=document.createElement('select');keys.setAttribute('aria-label','CodeMirror keybindings');for(const k of ['default','vim','emacs'])keys.add(new Option(k,k));keys.value=read('editor-keys','default');selector.after(keys);keys.onchange=()=>{store('editor-keys',keys.value);editor.keys(keys.value)};editor.keys(keys.value);editor.onStatus=n=>{selector.value=n;keys.hidden=n!=='codemirror';const b=document.querySelector('.editor-status');if(b)b.textContent=n+' editor'};let editorStarted=false;
 
-async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();if(!r.ok)throw Error(data.error||`Request failed (${r.status})`);return data}
+async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();
+if(r.status===401){
+    localStorage.removeItem('v5-session');
+    location.replace('/account.html');
+    throw Error('Session expired. Please sign in again.');
+}
+if(!r.ok)throw Error(data.error||`Request failed (${r.status})`);return data}
 function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.switchTo(selector.value)}}
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
