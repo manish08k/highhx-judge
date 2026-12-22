@@ -1,3 +1,4 @@
+import social
 import remote_runner
 import wasm_runner
 import cloud_records
@@ -29,7 +30,7 @@ with db() as c:
         for problem in json.loads((ROOT/'catalog.json').read_text()):
             c.execute('insert or ignore into problems values (?,?)',(problem['id'],json.dumps(problem)))
         c.execute("insert into settings values ('catalog-v4')")
-with db() as c: platform_api.init(c); extras.init(c); v7.init(c); v8.init(c); v9.init(c); upgrade.init(c); v18.init(c); v20.init(c); integrity.init(c)
+with db() as c: platform_api.init(c); social.init(c); extras.init(c); v7.init(c); v8.init(c); v9.init(c); upgrade.init(c); v18.init(c); v20.init(c); integrity.init(c)
 with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
@@ -89,7 +90,7 @@ def job(id,token,lang,code,cases):
         c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
 with db() as c:
     import contest_storage
-    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c)
+    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c)
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -106,6 +107,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
                     return self.reply({'name':name} if name else {'error':'Sign in required'},200 if name else 401)
+                if path[0]=="social":return social.handle(c,self,path[1:],p)
                 if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
                 if path[0]=="integrity":return integrity.handle(c,self,path[1:],p)
                 # Contest problems remain available, but authored help is embargoed
