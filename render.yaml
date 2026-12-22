@@ -3,7 +3,7 @@ services:
     name: highhx-judge-api
     runtime: python
     plan: free
-    buildCommand: python -m compileall -q .
+    buildCommand: bash build-render.sh
     startCommand: python server.py
     healthCheckPath: /health
     envVars:

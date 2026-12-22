@@ -136,6 +136,7 @@ class Handler(BaseHTTPRequestHandler):
                     elif path[0]=='run':cases=[{'input':p.get('stdin','')}] if p.get('custom') else [x for x in cases if not x['hidden']]
                     assert cases and len(p['code'])<=65536
                     assert p['language'] in ('python','javascript','typescript','c','cpp','rust','go','java','sql','shell')
+                    if CONFIG.production and p['language'] not in remote_runner.available_languages():return self.reply({'error':'Execution backend unavailable for this language'},503)
                     assert not problem.get('languages') or p['language'] in problem['languages']
                     if problem.get('mode')=='function':assert p['language'] in ('python','javascript')
                     cases=[{**x,**{k:problem.get(k) for k in ('mode','function','checker')}} for x in cases]

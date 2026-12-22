@@ -16,3 +16,5 @@ await cp('editor-dist', 'public-build/editor-dist', {
 });
 
 console.log('Production build completed with Monaco Editor');
+
+await cp('alternative-dist','public-build/alternative-dist',{recursive:true});

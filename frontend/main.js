@@ -6,16 +6,18 @@ if (!location.pathname.endsWith('developer.html')) {
 }
 // Native editor adapter; optional Monaco can be restored in a later build.
 function showNotice(message){let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';n.setAttribute('role','status');document.body.append(n)}n.textContent=message;n.hidden=false;setTimeout(()=>n.hidden=true,6000)}
-const fallbackMonaco={KeyMod:{CtrlCmd:1,Shift:2},KeyCode:{Enter:4},editor:{setModelLanguage(){},setTheme(){},create(host){const t=document.createElement('textarea');t.className='source-editor';t.spellcheck=false;t.setAttribute('aria-label','Source code');host.append(t);return {getValue:()=>t.value,setValue:v=>{t.value=v},getModel:()=>t,layout(){},onDidChangeModelContent:f=>t.addEventListener('input',f),addCommand:(k,f)=>t.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&e.shiftKey===Boolean(k&2)){e.preventDefault();f()}if(e.key==='Tab'){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}})}}}};
-let monaco=fallbackMonaco;
-try { monaco=await import('./editor-dist/monaco-bundle.js'); const css=document.createElement('link');css.rel='stylesheet';css.href='/editor-dist/monaco-bundle.css';document.head.append(css); } catch { console.info('Using local textarea editor; run npm build:editor to enable Monaco.'); }
+import {EditorManager} from './editor-manager.js';
+const monaco={KeyMod:{CtrlCmd:1,Shift:2},KeyCode:{Enter:4},editor:{setModelLanguage:(m,l)=>m.language(l),setTheme:t=>editor.theme(t)}};
 const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(storageKey(k)))??d}catch{return d}},store=(k,v)=>localStorage.setItem(storageKey(k),JSON.stringify(v));
 function storageKey(k){if(k==='v5-session')return k;let n;try{n=JSON.parse(localStorage.getItem('v5-session'))?.name}catch{}return 'account:'+ (n||'guest')+':'+k;}
 let activeContest=null,contestOpening=false;
 let problems=[],current=null,editing=null,cases=[],custom=false,bookmarks=read('bookmarks',[]),history=read('history',[]),onlySaved=false,busy=false,reviewOnly=false;
-const editor=monaco.editor.create($('editor'),{value:'',language:'python',theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontSize:14});
+const editor=new EditorManager($('editor'));
+const selector=document.createElement('select');selector.setAttribute('aria-label','Code editor');for(const [v,n] of [['monaco','Monaco'],['codemirror','CodeMirror 6'],['ace','Ace'],['codejar','CodeJar'],['native','Basic']])selector.add(new Option(n,v));selector.value=read('editor-choice',matchMedia('(pointer:coarse)').matches?'codemirror':'monaco');$('lang').after(selector);selector.onchange=()=>{store('editor-choice',selector.value);editor.switchTo(selector.value)};
+const keys=document.createElement('select');keys.setAttribute('aria-label','CodeMirror keybindings');for(const k of ['default','vim','emacs'])keys.add(new Option(k,k));keys.value=read('editor-keys','default');selector.after(keys);keys.onchange=()=>{store('editor-keys',keys.value);editor.keys(keys.value)};editor.keys(keys.value);editor.onStatus=n=>{selector.value=n;keys.hidden=n!=='codemirror';const b=document.querySelector('.editor-status');if(b)b.textContent=n+' editor'};let editorStarted=false;
+
 async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();if(!r.ok)throw Error(data.error||`Request failed (${r.status})`);return data}
-function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout()}
+function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.switchTo(selector.value)}}
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
 function render(){const solved=new Set(history.filter(x=>x.status==='accepted'&&x.submit).map(x=>x.problem));$('stats').replaceChildren(...[`${problems.length} problems`,`${solved.size} solved`,`${history.length} executions`].map(x=>el('div',x)));$('rows').replaceChildren();for(const p of problems.filter(p=>(!$('categoryFilter')?.value||(p.category||'Algorithms')===$('categoryFilter').value)&&(!onlySaved||bookmarks.includes(p.id))&&(!reviewOnly||!solved.has(p.id))&&(!$('topic')?.value||p.topics.includes($('topic').value))&&(!$('filter').value||p.difficulty===$('filter').value)&&`${p.id} ${p.title} ${p.topics}`.toLowerCase().includes($('search').value.toLowerCase()))){const tr=el('tr');const name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+p.title,()=>open(p)));const mark=el('td');mark.append(button(bookmarks.includes(p.id)?'★':'☆',()=>{bookmarks=bookmarks.includes(p.id)?bookmarks.filter(x=>x!==p.id):[...bookmarks,p.id];store('bookmarks',bookmarks);render()}));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),mark);$('rows').append(tr)}}
@@ -240,7 +242,7 @@ if(!developer){
  const home=$('home').onclick;$('home').onclick=()=>{activeContest=null;home();};
  const oldOpen=open;open=function(p){if(activeContest&&!contestOpening)activeContest=null;oldOpen(p);};
  for(const b of side.querySelectorAll('button'))b.addEventListener('click',()=>{for(const x of side.querySelectorAll('button'))x.classList.toggle('selected-nav',x===b);});
- const badge=el('span',monaco===fallbackMonaco?'Basic editor':'Monaco editor','editor-status');$('lang').after(badge);
+ const badge=el('span',editor.name+' editor','editor-status');$('lang').after(badge);
 }
 
 // V18 catalog and workspace enhancements.

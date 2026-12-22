@@ -13,3 +13,6 @@ editor-dist/
 *.db
 *.sqlite3
 __pycache__/
+
+runtimes/
+alternative-dist/

@@ -1,3 +1,4 @@
+import wasm_runner
 import os
 import json
 import urllib.request
@@ -18,7 +19,10 @@ LANGUAGES = {
 }
 
 def enabled():
-    return bool(os.getenv("JUDGE0_URL"))
+    return bool(available_languages())
+
+def available_languages():
+    return list(LANGUAGES) if os.getenv("JUDGE0_URL") else (["python"] if wasm_runner.available() else [])
 
 def request(path, payload=None):
     base = os.environ["JUDGE0_URL"].rstrip("/")
@@ -43,7 +47,7 @@ def request(path, payload=None):
     with urllib.request.urlopen(req, timeout=20) as response:
         return json.loads(response.read())
 
-def execute(lang, code, stdin):
+def judge0_execute(lang, code, stdin):
     if lang not in LANGUAGES:
         return "error", "Unsupported language", None
 
@@ -105,3 +109,13 @@ def execute(lang, code, stdin):
 
     except Exception:
         return "error", "Remote execution unavailable", None
+
+
+def execute(lang, code, stdin):
+    if os.getenv("JUDGE0_URL"):
+        result = judge0_execute(lang, code, stdin)
+        if result[0] != "error" or lang != "python" or not wasm_runner.available():
+            return result
+    if lang == "python" and wasm_runner.available():
+        return wasm_runner.execute(code, stdin)
+    return "error", "Execution backend unavailable for this language", None
