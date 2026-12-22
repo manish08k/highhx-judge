@@ -29,3 +29,5 @@ services:
         value: highhx_judge
       - key: APPWRITE_BACKUP_BUCKET
         value: judge-backups
+      - key: HIGHHX_CLOUD_RECORDS
+        value: '1'

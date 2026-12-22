@@ -1,4 +1,5 @@
 import remote_runner
+import wasm_runner
 import cloud_records
 from production import is_admin
 import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
@@ -63,13 +64,17 @@ def job(id,token,lang,code,cases):
     with db() as c:c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running'}),id))
     results=[]; overall='accepted'
 
-    for case in cases:
+    batch = None
+    if CONFIG.production and lang == 'python' and wasm_runner.available() and not os.getenv('JUDGE0_URL'):
+        batch = wasm_runner.execute_batch([(wrap(lang,code,c),c['input']) for c in cases])
+    for index, case in enumerate(cases):
         start=time.monotonic()
         try:
-            status,out,memory=execute(lang,wrap(lang,code,case),case['input'])
+            if batch is None: status,out,memory=execute(lang,wrap(lang,code,case),case['input'])
+            else: status,out,memory,elapsed=batch[index]
             if status=='finished' and case.get('output') is not None:status='accepted' if compare(out,case['output'],case.get('checker')) else 'wrong_answer'
         except Exception as e:status,out,memory='error',str(e),None
-        r=dict(memory_bytes=memory,status=status,hidden=case.get('hidden',False),elapsed_ms=round((time.monotonic()-start)*1000))
+        r=dict(memory_bytes=memory,status=status,hidden=case.get('hidden',False),elapsed_ms=batch[index][3] if batch is not None else round((time.monotonic()-start)*1000))
         if not r['hidden']:r.update(input=case['input'],output=out,expected=case.get('output'))
         results.append(r)
         if status not in ('accepted','finished') and overall=='accepted':overall=status
@@ -119,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
                         name=platform_api.user(c,self)
                         if not name:return self.reply({'error':'Sign in required'},401)
                         p['name']=name
-                        assert p['kind'] in ('discussion','solution') and 0<len(p['body'].strip())<=20000 and 0<len(p['name'].strip())<=80
+                        assert p['kind'] in ('discussion','solution') and 0<len(p['body'].strip())<=100000 and 0<len(p['name'].strip())<=80
                         post=dict(kind=p['kind'],name=p['name'].strip(),body=p['body'].strip(),date=time.strftime('%Y-%m-%d %H:%M'))
                         c.execute('insert into posts values (?,?,?)',(str(uuid.uuid4()),path[1],json.dumps(post)));return self.reply(post,201)
                 if method=='GET' and path in (['problems'],['admin','problems']):
@@ -128,7 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                         rows=[{**r,'cases':[x for x in r['cases'] if not x['hidden']]} for r in rows if r.get('published')];[r.pop('reference',None) for r in rows]; [r.setdefault('rating',{'Easy':800,'Medium':1400,'Hard':2200}.get(r.get('difficulty'),1200)) for r in rows]
                     return self.reply(rows)
                 if path==['admin','problems'] and method=='POST':
-                    assert p['title'].strip() and 0<len(p['cases'])<=200
+                    assert p['title'].strip() and 0<len(p['cases'])<=1000
                     assert all(isinstance(x['input'],str) and isinstance(x['output'],str) and isinstance(x['hidden'],bool) for x in p['cases'])
                     p['id']=p.get('id') or str(uuid.uuid4());c.execute('insert or replace into problems values (?,?)',(p['id'],json.dumps(p)));return self.reply({'id':p['id']})
                 if path[:2]==['admin','problems'] and method=='DELETE':c.execute('delete from problems where id=?',(path[2],));return self.reply({'deleted':True})

@@ -17,3 +17,5 @@ body{height:100dvh;overflow:hidden}header{position:relative;height:64px}main#das
 .compare18{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:85vw}.compare18 pre{overflow:auto;max-height:65vh}dialog{max-width:95vw;color:inherit;background:var(--panel,#fff)}
 
 #editor{position:relative}.editor-stage{position:absolute;inset:0;overflow:hidden}.editor-stage .source-editor,.jar-editor{width:100%;height:100%;box-sizing:border-box;overflow:auto;font:14px monospace;white-space:pre;tab-size:4}.jar-editor{margin:0;padding:12px;background:#1e1e1e;color:#eee}.jar-editor[data-theme=vs]{background:white;color:#222}.jar-editor .token.keyword{color:#c586c0}.jar-editor .token.string{color:#ce9178}.jar-editor .token.comment{color:#6a9955}
+
+#workspace #editor{height:43vh;min-height:260px;flex:0 0 auto;resize:vertical} #workspace .coding{min-width:0;overflow:auto} #editor .editor-stage{width:100%;height:100%} #editor .source-editor{display:block;background:#1e1e1e;color:#eee;padding:12px}

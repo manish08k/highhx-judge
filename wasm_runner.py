@@ -48,3 +48,26 @@ def execute(code, stdin):
         if result.returncode == 124: return 'time_limit_exceeded', '', None
         if result.returncode == 0: return 'finished', read('stdout'), None
         return 'runtime_error', read('stderr') or f'WASM worker failed: exit code {result.returncode}', None
+
+
+def execute_batch(cases):
+    """One isolated worker per submission; a fresh WASI store per case."""
+    import json
+    if not available():
+        return [('error', 'Python WASM unavailable', None, 0)] * len(cases)
+    if any(len(code.encode()) > 65536 or len(stdin.encode()) > 65536 for code, stdin in cases):
+        return [('error', 'Input limit exceeded', None, 0)] * len(cases)
+    with LOCK, tempfile.TemporaryDirectory(prefix='highhx-batch-') as directory:
+        cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--batch', str(RUNTIME / 'python.wasm')]
+        try:
+            result = subprocess.run(cmd, input=json.dumps(cases).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=directory, env={'PATH':os.defpath,'HOME':str(Path.home())}, timeout=int(os.getenv('HIGHHX_BATCH_TIMEOUT','60')))
+            output, fallback = result.stdout, 'error'
+        except subprocess.TimeoutExpired as exc:
+            output, fallback = exc.stdout or b'', 'time_limit_exceeded'
+        rows = []
+        for line in output.splitlines():
+            try:
+                row = json.loads(line)
+                if len(row) == 4: rows.append(tuple(row))
+            except (ValueError, TypeError): break
+        return rows[:len(cases)] + [(fallback, 'Batch interrupted', None, 0)] * max(0,len(cases)-len(rows))

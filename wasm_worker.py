@@ -1,11 +1,11 @@
 """Isolated worker: only a disposable runtime directory is exposed to WASI."""
 import sys
+import json, time, tempfile, resource
 from pathlib import Path
 import wasmtime
 
 
-def main():
-    root = Path(sys.argv[1]).resolve()
+def load():
     config = wasmtime.Config()
     config.consume_fuel = True
     config.parallel_compilation = False
@@ -13,6 +13,15 @@ def main():
         config.target = 'x86_64-unknown-linux-gnu'
     config.cache = True
     engine = wasmtime.Engine(config)
+    linker = wasmtime.Linker(engine)
+    linker.define_wasi()
+    compiled = Path(sys.argv[2]).with_suffix('.cwasm')
+    module = (wasmtime.Module.deserialize_file(engine, str(compiled))
+              if compiled.is_file() else
+              wasmtime.Module.from_file(engine, sys.argv[2]))
+    return engine, linker, module
+
+def run(root, engine, linker, module):
     store = wasmtime.Store(engine)
     store.set_fuel(5_000_000_000)
     store.set_limits(memory_size=128 * 1024 * 1024)
@@ -32,18 +41,33 @@ def main():
     wasi.stdout_file = str(root / 'stdout')
     wasi.stderr_file = str(root / 'stderr')
     store.set_wasi(wasi)
-    linker = wasmtime.Linker(engine)
-    linker.define_wasi()
-    compiled = Path(sys.argv[2]).with_suffix('.cwasm')
-    module = (wasmtime.Module.deserialize_file(engine, str(compiled))
-              if compiled.is_file() else
-              wasmtime.Module.from_file(engine, sys.argv[2]))
     try:
         linker.instantiate(store, module).exports(store)['_start'](store)
     except wasmtime.ExitTrap as exc:
         return 0 if exc.code == 0 else 1
     except wasmtime.Trap as exc:
         return 124 if 'fuel' in str(exc).lower() else 1
+    return 0
+
+def main():
+    engine, linker, module = load()
+    if sys.argv[1] != '--batch':
+        return run(Path(sys.argv[1]).resolve(), engine, linker, module)
+    cases = json.load(sys.stdin)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))
+    for code, stdin in cases:
+        start = time.monotonic()
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
+            root = Path(directory)
+            (root / 'guest').mkdir()
+            (root / 'guest/program.py').write_text(code)
+            (root / 'stdin').write_text(stdin)
+            rc = run(root, engine, linker, module)
+            def read(name):
+                p = root / name
+                return p.read_bytes()[:65536].decode('utf-8','replace') if p.exists() else ''
+            status = 'finished' if rc == 0 else 'time_limit_exceeded' if rc == 124 else 'runtime_error'
+            print(json.dumps([status, read('stdout' if rc == 0 else 'stderr'), None, round((time.monotonic()-start)*1000)]), flush=True)
     return 0
 
 if __name__ == '__main__':
