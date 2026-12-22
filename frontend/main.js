@@ -1,8 +1,7 @@
-// Require a valid personal account before loading the workspace.
+// Guests may browse; validate existing sessions without redirecting.
 if (!location.pathname.endsWith('developer.html')) {
  let session;try{session=JSON.parse(localStorage.getItem('v5-session'))}catch{}
- const response=await fetch('/api/platform/me',{headers:{Authorization:'Bearer '+(session?.token||'')}});
- if(!response.ok){localStorage.removeItem('v5-session');location.replace('/account.html');await new Promise(()=>{});}
+ if(session?.token){try{const response=await fetch('/api/platform/me',{headers:{Authorization:'Bearer '+session.token}});if(response.status===401)localStorage.removeItem('v5-session')}catch{}}
 }
 // Native editor adapter; optional Monaco can be restored in a later build.
 function showNotice(message){let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';n.setAttribute('role','status');document.body.append(n)}n.textContent=message;n.hidden=false;setTimeout(()=>n.hidden=true,6000)}
@@ -19,15 +18,14 @@ const keys=document.createElement('select');keys.setAttribute('aria-label','Code
 async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();
 if(r.status===401){
     localStorage.removeItem('v5-session');
-    location.replace('/account.html');
-    throw Error('Session expired. Please sign in again.');
+    throw Error('Please sign in to use this feature.');
 }
 if(!r.ok)throw Error(data.error||`Request failed (${r.status})`);return data}
 function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.switchTo(selector.value)}}
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
 function render(){const solved=new Set(history.filter(x=>x.status==='accepted'&&x.submit).map(x=>x.problem));$('stats').replaceChildren(...[`${problems.length} problems`,`${solved.size} solved`,`${history.length} submissions`].map(x=>el('div',x)));$('rows').replaceChildren();for(const p of problems.filter(p=>(!$('categoryFilter')?.value||(p.category||'Algorithms')===$('categoryFilter').value)&&(!onlySaved||bookmarks.includes(p.id))&&(!reviewOnly||!solved.has(p.id))&&(!$('topic')?.value||(p.topics||[]).includes($('topic').value))&&(!$('filter').value||p.difficulty===$('filter').value)&&`${p.id} ${p.title} ${p.topics}`.toLowerCase().includes($('search').value.toLowerCase()))){const tr=el('tr');const name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+p.title,()=>open(p)));const mark=el('td',String(p.rating??'—'));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),mark);$('rows').append(tr)}}
-async function syncHistory(){const rows=await api('v18/submissions');history=rows.map(r=>({...r,submit:true,title:problems.find(p=>p.id===r.problem)?.title||r.problem,date:new Date(r.created*1000).toLocaleString()}));}
+async function syncHistory(){if(!read('v5-session',null)?.token){history=[];return}const rows=await api('v18/submissions');history=rows.map(r=>({...r,submit:true,title:problems.find(p=>p.id===r.problem)?.title||r.problem,date:new Date(r.created*1000).toLocaleString()}));}
 async function refresh(){try{problems=await api('problems');if(!location.pathname.endsWith('developer.html'))await syncHistory();if($('topic')){const v=$('topic').value;$('topic').replaceChildren(new Option('All topics',''),...[...new Set(problems.flatMap(p=>p.topics||[]))].sort().map(t=>new Option(t,t)));$('topic').value=v;}render()}catch(e){$('stats').textContent=e.message}}
 function draftKey(){return `draft:${current?.id}:${$('lang').value}`}
 function loadCode(){const prior=loadingPracticeCode;loadingPracticeCode=true;try{monaco.editor.setModelLanguage(editor.getModel(),$('lang').value==='c'?'cpp':$('lang').value);editor.setValue(read(draftKey(),current?.starter?.[$('lang').value]||''))}finally{loadingPracticeCode=prior}}
@@ -443,3 +441,5 @@ if(!developer){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of [more,settings,extraTabs])d.open=false});
  const originalOpen=open;open=function(p){if(busy)return;originalOpen(p);for(const b of document.querySelectorAll('header nav button'))b.classList.toggle('active',b===$('home'));};
 }
+
+if(!developer&&!read('v5-session',null)?.token){const menu=document.querySelector('header nav .account-menu:not(.notification-menu) .account-popover');if(menu){menu.replaceChildren(button('Sign in',()=>location.href='/account.html?mode=login'),button('Create account',()=>location.href='/account.html?mode=register'));}for(const id of ['run','submit']){const b=$(id);if(b)b.onclick=()=>location.href='/account.html?mode=login';}}

@@ -12,6 +12,9 @@ def handle(c,h,path,p):
  def reply(x):return h.reply(x)
  def require():
   if not name:raise ValueError('Sign in first')
+ if action in ('google-config','google-login'):
+  import google_login
+  return google_login.handle(c,h,action,p)
  if action in ('register','login') and method=='POST':
   n=p['name'].strip().lower(); pw=p['password']; assert re.fullmatch('[a-z0-9_]{3,32}',n) and 8<=len(pw)<=256,'Invalid username or password length'
   if n=='local_preview':return h.reply({'error':'Reserved username'},400)
@@ -30,7 +33,7 @@ def handle(c,h,path,p):
    if c.execute('select 1 from users where name=?',(n,)).fetchone():return h.reply({'error':'Username unavailable'},409)
    salt=secrets.token_hex(16);c.execute('insert into users values (?,?,?)',(n,salt,digest(pw,salt)))
   else:
-   r=c.execute('select salt,password from users where name=?',(n,)).fetchone();assert r and r[0]!='appwrite' and hmac.compare_digest(digest(pw,r[0]),r[1]),'Invalid credentials'
+   r=c.execute('select salt,password from users where name=?',(n,)).fetchone();assert r and r[0] not in ('appwrite','google') and hmac.compare_digest(digest(pw,r[0]),r[1]),'Invalid credentials'
   token=secrets.token_urlsafe(32);c.execute('insert into sessions values (?,?,?)',(hashlib.sha256(token.encode()).hexdigest(),n,now+86400*7));return reply({'token':token,'name':n})
  if action=='logout' and method=='POST':
   c.execute('delete from sessions where token=?',(hashlib.sha256(h.headers.get('Authorization','').removeprefix('Bearer ').encode()).hexdigest(),));return reply({'ok':True})
