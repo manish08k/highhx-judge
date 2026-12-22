@@ -2,19 +2,15 @@ services:
   - type: web
     name: highhx-judge-api
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: python -m compileall -q .
     startCommand: python server.py
     healthCheckPath: /health
-    disk:
-      name: judge-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: HIGHHX_ENV
         value: production
       - key: HIGHHX_DB_PATH
-        value: /var/data/judge.sqlite3
+        value: /tmp/judge.sqlite3
       - key: ADMIN_KEY
         generateValue: true
       - key: PYTHON_VERSION
@@ -24,8 +20,10 @@ services:
       - key: APPWRITE_ENDPOINT
         value: https://sgp.cloud.appwrite.io/v1
       - key: APPWRITE_PROJECT_ID
-        sync: false
+        value: 6b2a0c24003a37bfcb19
       - key: APPWRITE_API_KEY
         sync: false
+      - key: APPWRITE_DATABASE_ID
+        value: highhx_judge
       - key: APPWRITE_BACKUP_BUCKET
         value: judge-backups
