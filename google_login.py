@@ -21,7 +21,19 @@ def handle(c,h,action,p):
         info=request_json('https://openidconnect.googleapis.com/v1/userinfo',headers={'Authorization':'Bearer '+token['access_token']})
         sub=info['sub']
         if not isinstance(sub,str) or not sub or info.get('email_verified') is not True:raise ValueError()
-    except Exception:return h.reply({'error':'Google authorization failed. Please try again.'},401)
+    except Exception as exc:
+        import urllib.error
+        print("Google OAuth failure:", type(exc).__name__, flush=True)
+        if isinstance(exc, urllib.error.HTTPError):
+            print("Google OAuth HTTP status:", exc.code, flush=True)
+            try:
+                details = json.loads(exc.read())
+                error = details.get("error")
+                allowed = {"invalid_client", "invalid_grant", "redirect_uri_mismatch", "unauthorized_client", "invalid_request", "invalid_token"}
+                print("Google OAuth error:", error if isinstance(error, str) and error in allowed else "other", flush=True)
+            except Exception:
+                pass
+        return h.reply({'error':'Google authorization failed. Please try again.'},401)
     c.execute('create table if not exists google_identities(subject text primary key, name text unique not null)')
     row=c.execute('select name from google_identities where subject=?',(sub,)).fetchone()
     if row:name=row[0]
