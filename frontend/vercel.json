@@ -3,5 +3,24 @@
   "buildCommand": "node deploy-build.mjs",
   "outputDirectory": "public-build",
   "installCommand": "npm install",
-  "headers": [{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"X-Frame-Options","value":"DENY"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "https://highhx-judge-api.onrender.com/health"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://highhx-judge-api.onrender.com/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "X-Frame-Options", "value": "DENY"},
+        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}
+      ]
+    }
+  ]
 }
