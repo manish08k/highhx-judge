@@ -1,6 +1,7 @@
 import social
 import practice_library
 import remote_runner
+from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
 import cloud_records
 from production import is_admin
@@ -10,7 +11,7 @@ from judge import compare, wrap
 import platform_api, extras, v7, v8, v9, upgrade
 import sys, arena, v18, v20, v21, integrity, contest23
 from concurrent.futures import ThreadPoolExecutor
-POOL=ThreadPoolExecutor(max_workers=2)
+POOL=ThreadPoolExecutor(max_workers=max(1,min(4,int(os.getenv("HIGHHX_WORKERS","2")))))
 SLOTS=threading.BoundedSemaphore(16)
 ROOT=pathlib.Path(__file__).resolve().parent
 from production import Settings, SQLiteRepository
@@ -96,9 +97,25 @@ with db() as c:
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
-        b=json.dumps(data).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
+        b=json.dumps(data).encode()
+        b, zipped=compress(b,self.headers.get('Accept-Encoding',''))
+        record(status)
+        self.send_response(status)
+        self.send_header('Content-Type','application/json')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Vary','Accept-Encoding')
+        if zipped: self.send_header('Content-Encoding','gzip')
+        if status==429: self.send_header('Retry-After','60')
+        self.send_header('Content-Length',str(len(b)))
+        self.end_headers(); self.wfile.write(b)
     def handle_api(self):
         path=self.path.split('?')[0].split('/')[2:]; method=self.command
+        if not LIMITER.allow(self.client_address[0]):
+            self.close_connection=True
+            return self.reply({'error':'Rate limit exceeded'},429)
+        if path==['admin','metrics'] and method=='GET':
+            return self.reply(metrics()) if is_admin(self) else self.reply({'error':'Forbidden'},403)
         try:
             n=int(self.headers.get('Content-Length',0));
             if not 0<=n<=4_000_000:return self.reply({'error':'Invalid request size'},413)
