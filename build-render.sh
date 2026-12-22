@@ -16,3 +16,21 @@ test -s runtimes/python/python.wasm
 python -m compileall -q -x 'runtimes|node_modules' .
 
 echo "Runtime installation completed"
+
+python - <<'PY'
+import wasmtime
+
+config = wasmtime.Config()
+config.consume_fuel = True
+config.parallel_compilation = False
+
+engine = wasmtime.Engine(config)
+module = wasmtime.Module.from_file(
+    engine, "runtimes/python/python.wasm"
+)
+
+with open("runtimes/python/python.cwasm", "wb") as f:
+    f.write(module.serialize())
+
+print("WASM precompilation completed", flush=True)
+PY

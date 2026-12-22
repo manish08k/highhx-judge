@@ -8,6 +8,7 @@ def main():
     root = Path(sys.argv[1]).resolve()
     config = wasmtime.Config()
     config.consume_fuel = True
+    config.parallel_compilation = False
     config.cache = True
     engine = wasmtime.Engine(config)
     store = wasmtime.Store(engine)
@@ -24,7 +25,10 @@ def main():
     store.set_wasi(wasi)
     linker = wasmtime.Linker(engine)
     linker.define_wasi()
-    module = wasmtime.Module.from_file(engine, sys.argv[2])
+    compiled = Path(sys.argv[2]).with_suffix('.cwasm')
+    module = (wasmtime.Module.deserialize_file(engine, str(compiled))
+              if compiled.is_file() else
+              wasmtime.Module.from_file(engine, sys.argv[2]))
     try:
         linker.instantiate(store, module).exports(store)['_start'](store)
     except wasmtime.ExitTrap as exc:

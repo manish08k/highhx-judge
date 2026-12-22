@@ -39,7 +39,7 @@ def execute(code, stdin):
             result = subprocess.run([sys.executable, '-I', '-c', launcher,
                 str(ROOT / 'wasm_worker.py'), str(root), str(RUNTIME / 'python.wasm')],
                 cwd=root, env={'PATH':os.defpath, 'HOME':str(Path.home())}, stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=int(os.getenv('HIGHHX_WASM_TIMEOUT', '15')))
+                stdout=subprocess.DEVNULL, stderr=None, timeout=int(os.getenv('HIGHHX_WASM_TIMEOUT', '15')))
         except subprocess.TimeoutExpired:
             return 'time_limit_exceeded', '', None
         def read(name):
@@ -48,4 +48,4 @@ def execute(code, stdin):
             with path.open('rb') as stream: return stream.read(65536).decode('utf-8','replace')
         if result.returncode == 124: return 'time_limit_exceeded', '', None
         if result.returncode == 0: return 'finished', read('stdout'), None
-        return 'runtime_error', read('stderr') or 'WASM worker failed', None
+        return 'runtime_error', read('stderr') or f'WASM worker failed: exit code {result.returncode}', None
