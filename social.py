@@ -51,7 +51,17 @@ def stats(c,n):
         day=datetime.datetime.fromtimestamp(created,datetime.timezone.utc).date().isoformat(); days[day]=days.get(day,0)+1
     badges=[label for count,label in [(1,'First Solve'),(10,'Ten Solves'),(50,'Fifty Solves'),(100,'Century')] if len(solved)>=count]
     if len(days)>=7: badges.append('Seven Active Days')
-    return dict(name=n,solved=len(solved),submissions=total,accepted=accepted,acceptance=round(100*accepted/total,1) if total else 0,heatmap=days,badges=badges)
+    import engagement, v18
+    rows=engagement.accepted(c,n)
+    today=datetime.datetime.now(datetime.timezone.utc).date()
+    dates=sorted({datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date() for _,t in rows})
+    longest=run=0; previous=None
+    for day in dates:
+        run=run+1 if previous and (day-previous).days==1 else 1
+        longest=max(longest,run); previous=day
+    history=[dict(contest=k,rating=r,created=t) for k,r,t in c.execute('select contest,rating,created from ratings18 where name=? order by created,rowid',(n,))]
+    rating=history[-1]['rating'] if history else None
+    return dict(streak=engagement.streak(rows,today),longest=longest,history=history,rating=rating,tier=v18.tier(rating) if rating is not None else 'Unrated',name=n,solved=len(solved),submissions=total,accepted=accepted,acceptance=round(100*accepted/total,1) if total else 0,heatmap=days,badges=badges)
 
 def handle(c,h,path,p):
     from platform_api import user
