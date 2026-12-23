@@ -1,6 +1,8 @@
 """Opt-in experimental Python WASI adapter; never runs native user code."""
 import importlib.util
 import free_mode
+from runtime_pool import Pool
+PERSISTENT = Pool()
 import os
 from pathlib import Path
 import shutil
@@ -114,6 +116,13 @@ def _execute_chunk(cases, language='python'):
         return [('error', 'Input limit exceeded', None, 0)] * len(cases)
     if javascript:
         cases = [(JS_SHIM + code, stdin) for code, stdin in cases]
+    if os.getenv('HIGHHX_PERSISTENT_WASM', '1' if free_mode.enabled() else '0') == '1':
+        cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--persistent', str(QJS if javascript else RUNTIME / 'python.wasm'), language]
+        try:
+            with LOCK:
+                return PERSISTENT.execute(cmd, {'PATH':os.defpath,'HOME':str(Path.home())}, cases, max(60, len(cases)*15))
+        except Exception:
+            return [('error', 'Persistent judge worker interrupted', None, 0)] * len(cases)
     with LOCK, tempfile.TemporaryDirectory(prefix='highhx-batch-') as directory:
         cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--batch', str(QJS if javascript else RUNTIME / 'python.wasm'), language]
         try:

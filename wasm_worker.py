@@ -48,12 +48,22 @@ def run(root, engine, linker, module, language='python'):
 
 def main():
     engine, linker, module = load()
-    if sys.argv[1] != '--batch':
+    if sys.argv[1] not in ('--batch', '--persistent'):
         return run(Path(sys.argv[1]).resolve(), engine, linker, module)
     language = sys.argv[3] if len(sys.argv) > 3 else 'python'
     source = 'program.js' if language == 'javascript' else 'program.py'
-    cases = json.load(sys.stdin)
     resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))
+    if sys.argv[1] == '--persistent':
+        for line in sys.stdin:
+            cases = json.loads(line)
+            print(json.dumps(run_cases(cases, engine, linker, module, language, source)), flush=True)
+    else:
+        for row in run_cases(json.load(sys.stdin), engine, linker, module, language, source):
+            print(json.dumps(row), flush=True)
+    return 0
+
+def run_cases(cases, engine, linker, module, language, source):
+    rows = []
     for code, stdin in cases:
         start = time.monotonic()
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
@@ -66,8 +76,8 @@ def main():
                 p = root / name
                 return p.read_bytes()[:65536].decode('utf-8','replace') if p.exists() else ''
             status = 'finished' if rc == 0 else 'time_limit_exceeded' if rc == 124 else 'runtime_error'
-            print(json.dumps([status, read('stdout' if rc == 0 else 'stderr'), None, round((time.monotonic()-start)*1000)]), flush=True)
-    return 0
+            rows.append([status, read('stdout' if rc == 0 else 'stderr'), None, round((time.monotonic()-start)*1000)])
+    return rows
 
 if __name__ == '__main__':
     sys.exit(main())
