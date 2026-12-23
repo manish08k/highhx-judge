@@ -9,6 +9,12 @@ services:
     envVars:
       - key: JUDGE0_URL
         sync: false
+      - key: JUDGE0_API_KEY
+        sync: false
+      - key: JUDGE0_API_HOST
+        sync: false
+      - key: PASSWORD_RESET_URL
+        sync: false
       - key: HIGHHX_WASM_ENABLED
         value: '1'
       - key: HIGHHX_ENV

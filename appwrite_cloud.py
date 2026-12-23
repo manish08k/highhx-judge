@@ -13,9 +13,9 @@ class AppwriteClient:
         u=urlsplit(self.endpoint)
         if u.scheme!='https' or not u.hostname or not u.hostname.endswith('.cloud.appwrite.io') or u.path!='/v1' or u.username or u.query or u.fragment:
             raise ValueError('Invalid Appwrite Cloud endpoint')
-    def request(self, method, path, payload=None, session=None, raw=False, content_type='application/json'):
+    def request(self, method, path, payload=None, session=None, raw=False, content_type='application/json', guest=False):
         headers={'X-Appwrite-Project':self.project,'X-Appwrite-Response-Format':'1.6.0'}
-        headers['X-Appwrite-Session' if session else 'X-Appwrite-Key']=session or self.key
+        if not guest: headers['X-Appwrite-Session' if session else 'X-Appwrite-Key']=session or self.key
         if payload is not None: headers['Content-Type']=content_type
         data=payload if isinstance(payload,bytes) else json.dumps(payload).encode() if payload is not None else None
         try:

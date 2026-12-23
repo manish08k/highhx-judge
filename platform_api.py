@@ -12,6 +12,9 @@ def handle(c,h,path,p):
  def reply(x):return h.reply(x)
  def require():
   if not name:raise ValueError('Sign in first')
+ if action in ('reset-config','recover','reset-password'):
+  import password_reset
+  return password_reset.handle(c,h,action,p)
  if action in ('google-config','google-login'):
   import google_login
   return google_login.handle(c,h,action,p)

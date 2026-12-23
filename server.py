@@ -10,6 +10,7 @@ import remote_runner
 from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
 import cloud_records
+import snapshot
 from production import is_admin
 import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +24,7 @@ ROOT=pathlib.Path(__file__).resolve().parent
 from production import Settings, SQLiteRepository
 CONFIG=Settings()
 DB=CONFIG.database
+snapshot.restore(DB)
 REPOSITORY=SQLiteRepository(DB)
 def db(): return REPOSITORY.connect()
 with db() as c: c.execute('create table if not exists problems(id text primary key,data text)'); c.execute('create table if not exists jobs(id text primary key,token text,data text)')
@@ -115,11 +117,22 @@ class Handler(BaseHTTPRequestHandler):
         if status==429: self.send_header('Retry-After','60')
         self.send_header('Content-Length',str(len(b)))
         self.end_headers(); self.wfile.write(b)
+    def within_limit(self,path):
+        # Signed-in users are limited per account. Guests are limited per forwarded
+        # client address, with a shared ceiling because that header can be forged.
+        with db() as c: name=platform_api.user(c,self)
+        ip=self.headers.get('X-Forwarded-For','').split(',')[0].strip()[:64] or self.client_address[0]
+        who='user:'+name if name else 'ip:'+ip
+        if path[:1]==['check']: return LIMITER.allow('check:'+who,600)
+        if path[:1]==['platform'] and path[-1] in ('login','register','recover','reset-password'):
+            if not LIMITER.allow('auth:'+ip,20): return False
+        if not name and not LIMITER.allow('guests',3000): return False
+        return LIMITER.allow(who,300)
     def handle_api(self):
         path=self.path.split('?')[0].split('/')[2:]; method=self.command
-        if not LIMITER.allow(self.client_address[0]):
+        if not self.within_limit(path):
             self.close_connection=True
-            return self.reply({'error':'Rate limit exceeded'},429)
+            return self.reply({'error':'Too many requests. Please wait a minute.'},429)
         if path==['admin','metrics'] and method=='GET':
             return self.reply(metrics()) if is_admin(self) else self.reply({'error':'Forbidden'},403)
         try:
@@ -128,6 +141,7 @@ class Handler(BaseHTTPRequestHandler):
             p=json.loads(self.rfile.read(n)) if n else {}
             if path[0]=='admin' and not is_admin(self):return self.reply({'error':'Invalid admin key'},403)
             with db() as c:
+                if path==['languages']:return self.reply(remote_runner.available_languages() if CONFIG.production else list(remote_runner.LANGUAGES))
                 if path==['local-preview']:return self.reply({'error':'Preview login disabled'},410)
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
@@ -242,4 +256,5 @@ def engagement_loop():
 
 if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
+    snapshot.start(DB)
     ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()

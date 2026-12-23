@@ -13,3 +13,15 @@ try{google=await call('google-config');$('google-area').hidden=!mode||!google.en
 if(session?.token){try{const me=await call('me');$('guest').hidden=$('auth').hidden=$('google-area').hidden=true;$('signed').hidden=false;$('heading').textContent='Your account';$('identity').textContent='Signed in as '+(me.display_name||me.name);$('display-name').value=me.display_name||me.name;$('handle').value=me.handle||me.name;$('private-email').value=me.email||'';$('bio').value=me.bio||'';if(me.avatar){$('avatar').src=me.avatar;$('avatar').hidden=false}localStorage.setItem('v5-session',JSON.stringify({...session,display_name:me.display_name,handle:me.handle,avatar:me.avatar}))}catch(e){if(e.status===401)localStorage.removeItem('v5-session');else $('message').textContent=e.message}}
 
 $('profile-settings').onsubmit=async e=>{e.preventDefault();try{const r=await call('profile-settings',{display_name:$('display-name').value,handle:$('handle').value,bio:$('bio').value});localStorage.setItem('v5-session',JSON.stringify({...session,display_name:r.display_name,handle:r.handle,avatar:r.avatar}));$('identity').textContent='Signed in as '+r.display_name;$('message').textContent='Profile saved.'}catch(e){$('message').textContent=e.message}};
+
+// Password reset
+const reset={userId:params.get('userId'),secret:params.get('secret')};
+function only(id,heading){for(const x of ['guest','auth','google-area','signed','forgot','recover','new-password'])$(x).hidden=x!==id;$('heading').textContent=heading;$('message').textContent=''}
+for(const id of ['login','register','back','switch'])$(id).addEventListener('click',()=>{$('forgot').hidden=!canReset||mode!=='login'});
+let canReset=false;
+try{canReset=(await call('reset-config')).enabled}catch{}
+$('forgot').hidden=!canReset||mode!=='login'||!!session?.token;
+$('forgot').onclick=()=>only('recover','Reset your password');
+$('recover').onsubmit=async e=>{e.preventDefault();try{await call('recover',{email:$('recover-email').value});$('message').textContent='If that email has an account, a reset link is on its way.'}catch(x){$('message').textContent=x.message}};
+if(reset.userId&&reset.secret){history.replaceState(null,'','/account.html');only('new-password','Choose a new password')}
+$('new-password').onsubmit=async e=>{e.preventDefault();try{await call('reset-password',{...reset,password:$('reset-password').value});localStorage.removeItem('v5-session');location.replace('/account.html?mode=login')}catch(x){$('message').textContent=x.message}};

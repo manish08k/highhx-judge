@@ -8,7 +8,7 @@ class RateLimiter:
         self.entries = OrderedDict()
         self.lock = threading.Lock()
 
-    def allow(self, key):
+    def allow(self, key, limit=None):
         now = time.monotonic()
         with self.lock:
             start, count = self.entries.get(key, (now, 0))
@@ -18,7 +18,7 @@ class RateLimiter:
                 if now-stamp < self.window: return False
                 self.entries.pop(oldest)
             self.entries[key] = (start, count+1)
-            return count < self.limit
+            return count < (limit or self.limit)
 
 LIMITER = RateLimiter()
 METRICS = Counter()
