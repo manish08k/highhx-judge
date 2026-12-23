@@ -21,20 +21,40 @@
       "destination": "https://highhx-judge-api.onrender.com/llms.txt"
     },
     {
+      "source": "/problems",
+      "destination": "https://highhx-judge-api.onrender.com/problems/"
+    },
+    {
       "source": "/problems/:path*",
       "destination": "https://highhx-judge-api.onrender.com/problems/:path*"
+    },
+    {
+      "source": "/discover",
+      "destination": "https://highhx-judge-api.onrender.com/discover/"
     },
     {
       "source": "/discover/:path*",
       "destination": "https://highhx-judge-api.onrender.com/discover/:path*"
     },
     {
+      "source": "/about",
+      "destination": "https://highhx-judge-api.onrender.com/about/"
+    },
+    {
       "source": "/about/:path*",
       "destination": "https://highhx-judge-api.onrender.com/about/:path*"
     },
     {
+      "source": "/guides",
+      "destination": "https://highhx-judge-api.onrender.com/guides/"
+    },
+    {
       "source": "/guides/:path*",
       "destination": "https://highhx-judge-api.onrender.com/guides/:path*"
+    },
+    {
+      "source": "/topics",
+      "destination": "https://highhx-judge-api.onrender.com/topics/"
     },
     {
       "source": "/topics/:path*",
