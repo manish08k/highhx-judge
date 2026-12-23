@@ -80,14 +80,14 @@ def execute(lang,code,stdin):
             rc,out,memory=call(run,5,stdin)
             return ('finished' if rc==0 else 'time_limit_exceeded' if rc is None else 'runtime_error'),out,memory
         except OSError as e:return 'error',str(e),None
-def job(id,token,lang,code,cases):
-    with db() as c:c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running'}),id))
+def job(id,token,lang,code,cases,owner=None):
+    with durable_jobs.fenced(db,id,owner) as c:c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running'}),id))
     results=[]; overall='accepted'
 
     batch = None
     if CONFIG.production or scale_queue.enabled() or remote_runner.available_languages():
         def progress(rows):
-            with db() as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
+            with durable_jobs.fenced(db,id,owner) as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
         try:
             items = [(wrap(lang,code,c),c['input']) for c in cases]
             batch = scale_queue.execute_batch(lang, items) if scale_queue.enabled() else remote_runner.execute_batch(lang, items, progress)
@@ -106,7 +106,7 @@ def job(id,token,lang,code,cases):
         if status not in ('accepted','finished') and overall=='accepted':overall=status
     if overall=='accepted' and all(r['status']=='finished' for r in results):overall='finished'
     result=dict(status=overall,results=results,passed=sum(r['status']=='accepted' for r in results),total=len(results))
-    with db() as c:
+    with durable_jobs.fenced(db,id,owner) as c:
         row=c.execute('select * from submissions where id=?',(id,)).fetchone()
         if row:
             try: cloud_records.save({'submission':list(row),'result':result})
@@ -245,7 +245,7 @@ class Handler(BaseHTTPRequestHandler):
                         if contest:
                             reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,contest)).fetchone();assert reg and reg[0]<=now<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Invalid contest submission'
                         c.execute('insert into submissions values (?,?,?,?,?,?,?)',(id,name,p['problem_id'],p['language'],p['code'],now,contest))
-                    if scale_queue.enabled() and CONFIG.production:
+                    if scale_queue.enabled() and (CONFIG.production or os.getenv("HIGHHX_DATABASE_URL")):
                         durable_jobs.enqueue(c,id,token,p['language'],p['code'],cases)
                         c.commit()
                         return self.reply({'id':id,'token':token})
@@ -285,7 +285,7 @@ def engagement_loop():
 
 if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
-    if CONFIG.production and scale_queue.enabled():
+    if scale_queue.enabled() and (CONFIG.production or os.getenv("HIGHHX_DATABASE_URL")):
         threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),daemon=True).start()
     if not os.getenv("HIGHHX_DATABASE_URL"): snapshot.start(DB)
     ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()

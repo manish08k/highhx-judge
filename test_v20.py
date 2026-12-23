@@ -3,6 +3,7 @@ import v20,platform_api
 class Practice(unittest.TestCase):
  def setUp(self):
   self.c=sqlite3.connect(':memory:');platform_api.init(self.c);v20.init(self.c)
+  self.addCleanup(self.c.close)
   self.c.executescript('CREATE TABLE problems(id text,data text);CREATE TABLE jobs(id text,data text);')
   for i,d in enumerate(('Easy','Medium','Hard')):
    self.c.execute('INSERT INTO problems VALUES (?,?)',(str(i),json.dumps(dict(title='Problem '+str(i),published=True,difficulty=d,tags=['array' if i==0 else 'graph'],companies=['Example'] if i==0 else []))))

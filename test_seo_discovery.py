@@ -10,6 +10,7 @@ class Handler:
 class DiscoveryTests(unittest.TestCase):
     def test_catalog(self):
         c=sqlite3.connect(':memory:'); c.execute('create table problems(data text)')
+        self.addCleanup(c.close)
         with open('catalog.json', encoding='utf-8') as f: catalog=json.load(f)
         c.executemany('insert into problems values (?)',[(json.dumps(p),) for p in catalog]); c.execute('insert into problems values (?)',(json.dumps({'id':'private-test','published':False}),))
         @contextmanager

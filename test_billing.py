@@ -4,6 +4,7 @@ import billing, sql_runner
 class Billing(unittest.TestCase):
     def setUp(self):
         self.c = sqlite3.connect(':memory:'); billing.init(self.c)
+        self.addCleanup(self.c.close)
         self.c.execute("insert into billing_orders values('o','a','monthly',199,30,0,0)")
     def test_payment_counts_once(self):
         billing.activate(self.c, 'o'); first = billing.active_until(self.c, 'a')

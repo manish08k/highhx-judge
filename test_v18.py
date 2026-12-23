@@ -3,6 +3,7 @@ import v18,platform_api
 class Tests(unittest.TestCase):
  def setUp(self):
   self.c=sqlite3.connect(':memory:');platform_api.init(self.c);v18.init(self.c);self.c.execute('create table jobs(id text,token text,data text)')
+  self.addCleanup(self.c.close)
  def test_tiers(self):
   self.assertEqual([v18.tier(x) for x in [0,1200,1400,1600,1900,2100,2400,3000]],['Newbie','Pupil','Specialist','Expert','Candidate Master','Master','Grandmaster','Legend'])
  def test_stats(self):

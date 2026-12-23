@@ -1,6 +1,7 @@
 """Server-only Appwrite REST adapter; credentials never reach the browser."""
 import json, os, re, urllib.request, urllib.error, uuid, sqlite3, pathlib, tempfile
 from urllib.parse import urlsplit
+from contextlib import closing
 
 class CloudError(Exception):
     pass
@@ -36,7 +37,7 @@ class AppwriteClient:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,35}',bucket): raise ValueError('Invalid bucket ID')
         with tempfile.TemporaryDirectory() as d:
             target=pathlib.Path(d)/'judge.sqlite3'
-            with sqlite3.connect(path) as src, sqlite3.connect(target) as dst: src.backup(dst)
+            with closing(sqlite3.connect(path)) as src, closing(sqlite3.connect(target)) as dst: src.backup(dst)
             data=target.read_bytes()
         if len(data)>5*1024*1024: raise ValueError('Backup exceeds single upload limit; use chunked backup tooling')
         boundary=uuid.uuid4().hex; fid=uuid.uuid4().hex

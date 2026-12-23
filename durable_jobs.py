@@ -1,46 +1,93 @@
-"""Persistent single-dispatcher outbox; retries interrupted jobs on restart."""
+"""Durable dispatcher with transactional claims and fenced completion."""
 import json
 import logging
 import time
+import uuid
+from contextlib import contextmanager
+
+LEASE = 120
 
 
 def init(c):
     c.execute('create table if not exists judge_outbox(id text primary key, payload text, attempts integer not null default 0)')
+    if hasattr(c, 'raw'):
+        c.execute('alter table judge_outbox add column if not exists owner text')
+        c.execute('alter table judge_outbox add column if not exists lease_until double precision')
+        c.execute('create index if not exists judge_outbox_lease on judge_outbox(lease_until, attempts, id)')
 
 
 def enqueue(c, id, token, lang, code, cases):
     c.execute('insert into judge_outbox(id,payload) values (?,?)', (id, json.dumps([id,token,lang,code,cases])))
 
 
+def claim(c, owner):
+    pg = hasattr(c, 'raw')
+    if not pg:
+        c.execute('begin immediate')
+    query = 'select id,payload,attempts from judge_outbox'
+    if pg:
+        query += ' where lease_until is null or lease_until < extract(epoch from clock_timestamp())'
+    query += ' order by attempts,id limit 1'
+    if pg: query += ' for update skip locked'
+    row = c.execute(query).fetchone()
+    if not row: return None
+    id, payload, attempts = row
+    state = c.execute('select data from jobs where id=?',(id,)).fetchone()
+    if not state or json.loads(state[0]).get('status') not in ('queued','running') or attempts >= 3:
+        if state and json.loads(state[0]).get('status') in ('queued','running'):
+            c.execute('update jobs set data=? where id=?',(json.dumps({'status':'error','error':'Judge retry limit reached'}),id))
+        c.execute('delete from judge_outbox where id=?',(id,))
+        return None
+    if pg:
+        c.execute('update judge_outbox set attempts=attempts+1,owner=?,lease_until=extract(epoch from clock_timestamp())+? where id=?',(owner,LEASE,id))
+    else:
+        c.execute('update judge_outbox set attempts=attempts+1 where id=?',(id,))
+    return id, json.loads(payload)
+
+
+@contextmanager
+def fenced(db, id, owner):
+    with db() as c:
+        if owner is not None:
+            row = c.execute('select owner from judge_outbox where id=? and lease_until >= extract(epoch from clock_timestamp()) for update',(id,)).fetchone()
+            if not row or row[0] != owner:
+                raise RuntimeError('Judge lease lost')
+        yield c
+
+
 def drain(db, job, pool, slots):
     active = {}
+    with db() as c: pg = hasattr(c, 'raw')
     while True:
         try:
-            for id, future in list(active.items()):
-                if not future.done(): continue
+            for id, (future, owner) in list(active.items()):
+                if not future.done():
+                    if pg:
+                        with db() as c:
+                            c.execute('update judge_outbox set lease_until=extract(epoch from clock_timestamp())+? where id=? and owner=? and lease_until >= extract(epoch from clock_timestamp())',(LEASE,id,owner))
+                    continue
                 try:
                     future.result()
-                    with db() as c: c.execute('delete from judge_outbox where id=?',(id,))
+                    with db() as c:
+                        if pg: c.execute('delete from judge_outbox where id=? and owner=?',(id,owner))
+                        else: c.execute('delete from judge_outbox where id=?',(id,))
                 except Exception:
                     logging.exception('Judge job failed; will retry')
+                    if pg:
+                        with db() as c: c.execute('update judge_outbox set lease_until=null,owner=null where id=? and owner=?',(id,owner))
                 finally:
                     del active[id]
                     slots.release()
-            with db() as c:
-                rows = c.execute('select id,payload,attempts from judge_outbox order by attempts,id limit 128').fetchall()
-            for id, payload, attempts in rows:
-                if id in active: continue
+            # Do not claim more work than can actually run. SQLite remains single-dispatcher.
+            while len(active) < (pool._max_workers if pg else 1):
                 if not slots.acquire(blocking=False): break
                 try:
-                    with db() as c:
-                        row=c.execute('select data from jobs where id=?',(id,)).fetchone()
-                        if not row or json.loads(row[0]).get('status') not in ('queued','running'):
-                            c.execute('delete from judge_outbox where id=?',(id,)); slots.release(); continue
-                        if attempts >= 3:
-                            c.execute('update jobs set data=? where id=?',(json.dumps({'status':'error','error':'Judge retry limit reached'}),id))
-                            c.execute('delete from judge_outbox where id=?',(id,)); slots.release(); continue
-                        c.execute('update judge_outbox set attempts=attempts+1 where id=?',(id,))
-                    active[id]=pool.submit(job,*json.loads(payload))
+                    owner = uuid.uuid4().hex if pg else None
+                    with db() as c: claimed = claim(c,owner)
+                    if not claimed:
+                        slots.release(); break
+                    id, payload = claimed
+                    active[id] = (pool.submit(job,*payload,owner=owner),owner)
                 except Exception:
                     slots.release(); raise
         except Exception:

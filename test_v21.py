@@ -3,6 +3,7 @@ import v21, v20, platform_api
 class Analytics(unittest.TestCase):
  def setUp(self):
   self.c=sqlite3.connect(':memory:');platform_api.init(self.c);v20.init(self.c)
+  self.addCleanup(self.c.close)
   self.c.executescript('CREATE TABLE jobs(id text,data text);CREATE TABLE problems(id text,data text);')
   self.c.execute('INSERT INTO problems VALUES (?,?)',('p',json.dumps(dict(title='Example',published=True,difficulty='Easy'))))
   for i,owner,lang,status in [('1','alice','python','accepted'),('2','alice','cpp','wrong_answer'),('3','bob','python','accepted')]:
