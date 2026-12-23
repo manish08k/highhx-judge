@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
+import logging
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 ROOT = Path(__file__).resolve().parent
@@ -56,13 +58,15 @@ def execute(code, stdin):
 def execute_batch(cases, progress=None):
     # Shared bounded pool across submissions; preserve original case ordering.
     rows = [None] * len(cases)
-    offsets = iter(range(0, len(cases), 8))
+    chunk_size = max(8, min(64, (len(cases) + WORKERS - 1) // WORKERS))
+    offsets = iter(range(0, len(cases), chunk_size))
+    started = time.monotonic()
     pending = {}
     completed = 0
     def schedule():
         offset = next(offsets, None)
         if offset is not None:
-            chunk = cases[offset:offset+8]
+            chunk = cases[offset:offset+chunk_size]
             pending[POOL.submit(_execute_chunk, chunk)] = (offset, len(chunk))
     for _ in range(WORKERS):
         schedule()
@@ -79,6 +83,7 @@ def execute_batch(cases, progress=None):
             if progress:
                 progress([row for row in rows if row is not None])
             schedule()
+    logging.warning("WASM batch: cases=%d workers=%d chunk=%d wall=%.3fs", len(cases), WORKERS, chunk_size, time.monotonic()-started)
     return rows
 
 def _execute_chunk(cases):
@@ -91,7 +96,7 @@ def _execute_chunk(cases):
     with LOCK, tempfile.TemporaryDirectory(prefix='highhx-batch-') as directory:
         cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--batch', str(RUNTIME / 'python.wasm')]
         try:
-            result = subprocess.run(cmd, input=json.dumps(cases).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=directory, env={'PATH':os.defpath,'HOME':str(Path.home())}, timeout=int(os.getenv('HIGHHX_BATCH_TIMEOUT','60')))
+            result = subprocess.run(cmd, input=json.dumps(cases).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=directory, env={'PATH':os.defpath,'HOME':str(Path.home())}, timeout=max(int(os.getenv('HIGHHX_BATCH_TIMEOUT','60')), len(cases)*15))
             output, fallback = result.stdout, 'error'
         except subprocess.TimeoutExpired as exc:
             output, fallback = exc.stdout or b'', 'error'
