@@ -1,0 +1,11 @@
+/* Shared minimal presentation */
+[hidden]{display:none!important}
+.product-hero,.hub-hero,.side-note{display:none!important}
+.notification-menu summary{display:flex;align-items:center;justify-content:center;gap:5px;color:inherit}
+.notification-menu summary::-webkit-details-marker{display:none}
+.profile-page .profile-activity{padding:16px;overflow-x:auto;min-height:0}
+.profile-page .dash-card{box-shadow:none;border-radius:10px}
+.profile-page .social-stats .dash-card{padding:14px}
+.profile-page h2{margin-block:16px 10px}
+header strong{letter-spacing:.015em}
+@media(max-width:700px){.profile-page .social-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
