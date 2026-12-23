@@ -7,10 +7,13 @@ import subprocess
 import sys
 import tempfile
 import threading
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 ROOT = Path(__file__).resolve().parent
 RUNTIME = ROOT / 'runtimes' / 'python'
-LOCK = threading.BoundedSemaphore(1)
+WORKERS = max(1, min(4, int(os.getenv("HIGHHX_WASM_WORKERS", "2"))))
+LOCK = threading.BoundedSemaphore(WORKERS)
+POOL = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="wasi")
 
 
 def available():
@@ -51,14 +54,32 @@ def execute(code, stdin):
 
 
 def execute_batch(cases, progress=None):
-    rows = []
-    # Bound each worker invocation independently; never classify unrun cases as TLE.
-    for offset in range(0, len(cases), 8):
-        rows.extend(_execute_chunk(cases[offset:offset+8]))
-        if progress: progress(rows)
-        if any(row[0] == "error" for row in rows):
-            break
-    return rows + [("error", "Case not executed", None, 0)] * (len(cases)-len(rows))
+    # Shared bounded pool across submissions; preserve original case ordering.
+    rows = [None] * len(cases)
+    offsets = iter(range(0, len(cases), 8))
+    pending = {}
+    completed = 0
+    def schedule():
+        offset = next(offsets, None)
+        if offset is not None:
+            chunk = cases[offset:offset+8]
+            pending[POOL.submit(_execute_chunk, chunk)] = (offset, len(chunk))
+    for _ in range(WORKERS):
+        schedule()
+    while pending:
+        done, _ = wait(pending, return_when=FIRST_COMPLETED)
+        for future in done:
+            offset, size = pending.pop(future)
+            try:
+                result = future.result()
+            except Exception:
+                result = [("error", "Judge worker failed", None, 0)] * size
+            rows[offset:offset+size] = result
+            completed += size
+            if progress:
+                progress([row for row in rows if row is not None])
+            schedule()
+    return rows
 
 def _execute_chunk(cases):
     """One isolated worker per submission; a fresh WASI store per case."""
