@@ -31,6 +31,17 @@ def create_order(amount):
     with urllib.request.urlopen(request, timeout=15) as response:
         return json.load(response)['id']
 
+def fetch_order(order):
+    auth = base64.b64encode(f"{os.environ['RAZORPAY_KEY_ID']}:{os.environ['RAZORPAY_KEY_SECRET']}".encode()).decode()
+    from urllib.parse import quote
+    req = urllib.request.Request('https://api.razorpay.com/v1/orders/' + quote(order, safe=''), headers={'Authorization': 'Basic ' + auth})
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return json.load(response)
+
+def paid_order(c, order, entity):
+    row = c.execute('select amount from billing_orders where id=?', (order,)).fetchone()
+    return bool(row and entity.get('id') == order and entity.get('status') == 'paid' and entity.get('currency') == 'INR' and entity.get('amount_paid') == row[0]*100 and entity.get('amount') == row[0]*100)
+
 def signed(secret, message, signature):
     expected = hmac.new(secret.encode(), message, hashlib.sha256).hexdigest()
     return bool(secret) and hmac.compare_digest(expected.encode(), str(signature).encode())
@@ -51,7 +62,10 @@ def handle(c, h, path, p, persist):
         if not signed(os.getenv('RAZORPAY_WEBHOOK_SECRET', ''), h.raw_body, h.headers.get('X-Razorpay-Signature', '')):
             return h.reply({'error': 'Invalid signature'}, 400)
         if p.get('event') == 'order.paid':
-            activate(c, p['payload']['order']['entity']['id'])
+            entity = p['payload']['order']['entity']
+            if not paid_order(c, entity['id'], entity):
+                return h.reply({'error': 'Order not recorded or payment mismatch'}, 409)
+            activate(c, entity['id'])
             c.commit(); persist()
         return h.reply({'ok': True})
     name = platform_api.user(c, h)
@@ -67,12 +81,18 @@ def handle(c, h, path, p, persist):
         except (urllib.error.URLError, OSError, KeyError, ValueError):
             return h.reply({'error': 'Payment service unavailable, please retry'}, 502)
         c.execute('insert into billing_orders(id,name,plan,amount,days,created) values(?,?,?,?,?,?)', (order, name, p['plan'], plan['amount'], plan['days'], int(time.time())))
+        c.commit(); persist()
         return h.reply({'order_id': order, 'key': os.environ['RAZORPAY_KEY_ID'], 'amount': plan['amount'] * 100})
     if action == 'verify':
         order, payment = str(p.get('razorpay_order_id', '')), str(p.get('razorpay_payment_id', ''))
         owned = c.execute('select 1 from billing_orders where id=? and name=?', (order, name)).fetchone()
         if not owned or not signed(os.environ['RAZORPAY_KEY_SECRET'], f'{order}|{payment}'.encode(), p.get('razorpay_signature', '')):
             return h.reply({'error': 'Payment could not be verified'}, 400)
+        try: entity = fetch_order(order)
+        except (urllib.error.URLError, OSError, ValueError):
+            return h.reply({'error': 'Payment verification temporarily unavailable. Refresh status later.'}, 502)
+        if not paid_order(c, order, entity):
+            return h.reply({'error': 'Payment is not captured yet. Refresh status later.'}, 409)
         activate(c, order)
         c.commit(); persist()
         return h.reply({'until': active_until(c, name)})

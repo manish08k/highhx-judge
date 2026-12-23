@@ -30,20 +30,22 @@ const loadCheckout = () => new Promise((resolve, reject) => {
 });
 
 async function buy(plan, button) {
-  if (!token) return location.assign('/account.html?mode=login');
+  if (!token) return location.assign('/account.html?mode=login&next=/pricing.html');
   button.disabled = true;
   try {
     await loadCheckout();
     const order = await api('order', {plan});
-    new window.Razorpay({
-      key: order.key, order_id: order.order_id, amount: order.amount, currency: 'INR', name: 'HIGHHXCODE Pro',
+    const checkout = new window.Razorpay({
+      key: order.key, order_id: order.order_id, amount: order.amount, currency: 'INR', name: 'HIGHH Pro',
+      modal: {ondismiss: () => { button.disabled = false; $('status').textContent = 'Checkout closed. Refresh status if you completed payment.'; }},
       handler: async result => {
-        try { await api('verify', result); await render(); } catch (error) { $('status').textContent = error.message; }
+        try { await api('verify', result); await render(); } catch (error) { $('status').textContent = error.message; button.disabled = false; }
       }
-    }).open();
+    });
+    checkout.on('payment.failed', () => { $('status').textContent = 'Payment failed. Please retry or refresh status.'; button.disabled = false; });
+    checkout.open();
   } catch (error) {
     $('status').textContent = error.message;
-  } finally {
     button.disabled = false;
   }
 }
@@ -68,13 +70,15 @@ async function render() {
   const saving = Math.round(100 - yearly.amount * 100 / (monthly.amount * 12));
   const pro = ['Everything in Free', 'C, C++, Java, Go and Rust', 'TypeScript and Shell'];
   const label = !data.enabled ? 'Coming soon' : data.until ? 'Extend access' : data.signed_in ? 'Subscribe' : 'Sign in to subscribe';
-  const action = plan => data.enabled ? button => buy(plan, button) : null;
+  const action = plan => data.enabled ? button => data.signed_in ? buy(plan, button) : location.assign('/account.html?mode=login&next=/pricing.html') : null;
   $('plans').replaceChildren(
     card('Free', '₹0', '', ['All practice problems', 'Contests and discussions', 'Python, JavaScript and SQL'], 'Included', null),
     card('Monthly', '₹' + monthly.amount, ' / month', pro, label, action('monthly')),
     card(`Yearly · save ${saving}%`, '₹' + yearly.amount, ' / year', pro, label, action('yearly'), true));
   $('status').textContent = data.until ? 'Pro is active until ' + new Date(data.until * 1000).toLocaleDateString()
-    : data.enabled ? '' : 'Pro is not on sale yet.';
+    : data.enabled ? '' : 'Payments are currently unavailable. Please check again later.';
 }
 
 render().catch(error => { $('status').textContent = error.message; });
+
+$('refresh').onclick = () => render().catch(error => { $('status').textContent = error.message; });
