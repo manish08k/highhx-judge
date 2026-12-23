@@ -16,12 +16,21 @@ RUNTIME = ROOT / 'runtimes' / 'python'
 WORKERS = max(1, min(4, int(os.getenv("HIGHHX_WASM_WORKERS", "2"))))
 LOCK = threading.BoundedSemaphore(WORKERS)
 POOL = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="wasi")
+QJS = ROOT / 'runtimes' / 'javascript' / 'qjs.wasm'
+# QuickJS is not Node: provide the one call that function-style problems use.
+JS_SHIM = ("globalThis.require=n=>{if(n!=='fs')throw Error('Module not available: '+n);"
+           "return{readFileSync:()=>std.in.readAsString()}};")
 
 
 def available():
     return (os.getenv('HIGHHX_WASM_ENABLED') == '1' and
             importlib.util.find_spec('wasmtime') is not None and
             (RUNTIME / 'python.wasm').is_file() and (RUNTIME / 'lib').is_dir())
+
+
+def javascript_available():
+    return (os.getenv('HIGHHX_WASM_ENABLED') == '1' and
+            importlib.util.find_spec('wasmtime') is not None and QJS.is_file())
 
 
 def execute(code, stdin):
@@ -55,7 +64,7 @@ def execute(code, stdin):
         return 'runtime_error', read('stderr') or f'WASM worker failed: exit code {result.returncode}', None
 
 
-def execute_batch(cases, progress=None):
+def execute_batch(cases, progress=None, language='python'):
     # Shared bounded pool across submissions; preserve original case ordering.
     rows = [None] * len(cases)
     chunk_size = max(8, min(64, (len(cases) + WORKERS - 1) // WORKERS))
@@ -67,7 +76,7 @@ def execute_batch(cases, progress=None):
         offset = next(offsets, None)
         if offset is not None:
             chunk = cases[offset:offset+chunk_size]
-            pending[POOL.submit(_execute_chunk, chunk)] = (offset, len(chunk))
+            pending[POOL.submit(_execute_chunk, chunk, language)] = (offset, len(chunk))
     for _ in range(WORKERS):
         schedule()
     while pending:
@@ -86,15 +95,18 @@ def execute_batch(cases, progress=None):
     logging.warning("WASM batch: cases=%d workers=%d chunk=%d wall=%.3fs", len(cases), WORKERS, chunk_size, time.monotonic()-started)
     return rows
 
-def _execute_chunk(cases):
+def _execute_chunk(cases, language='python'):
     """One isolated worker per submission; a fresh WASI store per case."""
     import json
-    if not available():
-        return [('error', 'Python WASM unavailable', None, 0)] * len(cases)
+    javascript = language == 'javascript'
+    if not (javascript_available() if javascript else available()):
+        return [('error', 'Runtime unavailable', None, 0)] * len(cases)
     if any(len(code.encode()) > 65536 or len(stdin.encode()) > 65536 for code, stdin in cases):
         return [('error', 'Input limit exceeded', None, 0)] * len(cases)
+    if javascript:
+        cases = [(JS_SHIM + code, stdin) for code, stdin in cases]
     with LOCK, tempfile.TemporaryDirectory(prefix='highhx-batch-') as directory:
-        cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--batch', str(RUNTIME / 'python.wasm')]
+        cmd = [sys.executable, '-I', str(ROOT / 'wasm_worker.py'), '--batch', str(QJS if javascript else RUNTIME / 'python.wasm'), language]
         try:
             result = subprocess.run(cmd, input=json.dumps(cases).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=directory, env={'PATH':os.defpath,'HOME':str(Path.home())}, timeout=max(int(os.getenv('HIGHHX_BATCH_TIMEOUT','60')), len(cases)*15))
             output, fallback = result.stdout, 'error'

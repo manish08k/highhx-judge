@@ -19,21 +19,10 @@ python -m compileall -q -x 'runtimes|node_modules' .
 
 echo "Runtime installation completed"
 
-python - <<'PY'
-import wasmtime
+mkdir -p runtimes/javascript
+curl --fail --location --retry 3 \
+  https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/qjs-wasi.wasm \
+  -o runtimes/javascript/qjs.wasm
+echo "2c218412cb8b17e46ee91bea7556ec38f5b9b6bd6312fddd3ceeed14aa71eaaa  runtimes/javascript/qjs.wasm" | sha256sum -c -
 
-config = wasmtime.Config()
-config.consume_fuel = True
-config.parallel_compilation = False
-config.target = 'x86_64-unknown-linux-gnu'
-
-engine = wasmtime.Engine(config)
-module = wasmtime.Module.from_file(
-    engine, "runtimes/python/python.wasm"
-)
-
-with open("runtimes/python/python.cwasm", "wb") as f:
-    f.write(module.serialize())
-
-print("WASM precompilation completed", flush=True)
-PY
+python build_runtimes.py

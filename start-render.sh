@@ -9,6 +9,10 @@ assert result[0] == "finished", result
 assert result[1].strip() == "60", result
 batch = wasm_runner.execute_batch([("print(60)", ""), ("print(61)", "")])
 assert [r[:2] for r in batch] == [("finished", "60\n"), ("finished", "61\n")], batch
+import remote_runner
+for lang, code, stdin in (("javascript", "console.log(60)", ""), ("sql", "select 60", "")):
+    row = remote_runner.execute(lang, code, stdin)
+    assert row[0] == "finished" and "60" in row[1], (lang, row)
 print("WASM production smoke test passed", flush=True)
 PY
 

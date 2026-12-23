@@ -1,4 +1,6 @@
+import base64
 import wasm_runner
+import sql_runner
 import os
 import json
 import urllib.request
@@ -18,11 +20,19 @@ LANGUAGES = {
     "sql": 82,
 }
 
-def enabled():
-    return bool(available_languages())
+def local_languages():
+    """Languages that run in our own sandbox: free, and no network round trip."""
+    found = []
+    if wasm_runner.available(): found.append("python")
+    if wasm_runner.javascript_available(): found.append("javascript")
+    if found: found.append("sql")
+    return found
 
 def available_languages():
-    return list(LANGUAGES) if os.getenv("JUDGE0_URL") else (["python"] if wasm_runner.available() else [])
+    return list(LANGUAGES) if os.getenv("JUDGE0_URL") else local_languages()
+
+def enabled():
+    return bool(available_languages())
 
 def request(path, payload=None):
     base = os.environ["JUDGE0_URL"].rstrip("/")
@@ -47,75 +57,57 @@ def request(path, payload=None):
     with urllib.request.urlopen(req, timeout=20) as response:
         return json.loads(response.read())
 
-def judge0_execute(lang, code, stdin):
-    if lang not in LANGUAGES:
-        return "error", "Unsupported language", None
+def encode(text):
+    return base64.b64encode(text.encode()).decode()
 
+def decode(text):
+    return base64.b64decode(text).decode(errors="replace") if text else ""
+
+def verdict_of(result):
+    status = result.get("status", {}).get("id", 0)
+    verdict = {3: "finished", 4: "wrong_answer", 5: "time_limit_exceeded",
+               6: "compilation_error", 13: "error", 14: "error"}.get(status, "runtime_error")
+    output = decode(result.get("stdout")) if verdict == "finished" else (
+        decode(result.get("compile_output")) or decode(result.get("stderr")) or decode(result.get("message")))
+    memory = result.get("memory")
+    elapsed = round(float(result.get("time") or 0) * 1000)
+    return verdict, output[:65536], int(memory * 1024) if memory is not None else None, elapsed
+
+def judge0_batch(lang, items):
+    """items is a list of (source, stdin). Judge0 accepts 20 submissions per batch."""
+    results = []
     try:
-        submission = request(
-            "/submissions?base64_encoded=false&wait=false",
-            {
-                "language_id": LANGUAGES[lang],
-                "source_code": code,
-                "stdin": stdin,
-                "cpu_time_limit": 5,
-                "wall_time_limit": 10,
-                "memory_limit": 128000,
-                "enable_network": False,
-            },
-        )
-
-        token = submission["token"]
-        deadline = time.monotonic() + 45
-
-        while time.monotonic() < deadline:
-            result = request(
-                f"/submissions/{token}?base64_encoded=false"
-            )
-
-            status = result.get("status", {}).get("id", 0)
-
-            if status in (1, 2):
-                time.sleep(1)
-                continue
-
-            verdict = {
-                3: "finished",
-                4: "wrong_answer",
-                5: "time_limit_exceeded",
-                6: "compilation_error",
-                13: "error",
-                14: "error",
-            }.get(status, "runtime_error")
-
-            output = (
-                result.get("stdout")
-                if verdict == "finished"
-                else result.get("compile_output")
-                or result.get("stderr")
-                or result.get("message")
-            ) or ""
-
-            memory = result.get("memory")
-
-            return (
-                verdict,
-                output[:65536],
-                int(memory * 1024)
-                if memory is not None else None,
-            )
-
-        return "error", "Execution service timeout", None
-
+        for start in range(0, len(items), 20):
+            payload = {"submissions": [{"language_id": LANGUAGES[lang], "source_code": encode(code),
+                       "stdin": encode(stdin), "cpu_time_limit": 5, "wall_time_limit": 10,
+                       "memory_limit": 128000, "enable_network": False} for code, stdin in items[start:start + 20]]}
+            tokens = [row["token"] for row in request("/submissions/batch?base64_encoded=true", payload)]
+            deadline, delay = time.monotonic() + 60, 0.2
+            while True:
+                rows = request("/submissions/batch?base64_encoded=true&tokens=" + ",".join(tokens) +
+                               "&fields=status,stdout,stderr,compile_output,message,memory,time")["submissions"]
+                if all(row["status"]["id"] > 2 for row in rows): break
+                if time.monotonic() > deadline: raise TimeoutError()
+                time.sleep(delay)
+                delay = min(delay * 1.5, 1)
+            results += [verdict_of(row) for row in rows]
     except Exception:
-        return "error", "Remote execution unavailable", None
+        results += [("error", "Remote execution unavailable", None, 0)] * (len(items) - len(results))
+    return results
 
+def execute_batch(lang, items, progress=None):
+    """Returns (status, output, memory_bytes, elapsed_ms) for each (source, stdin)."""
+    if lang in local_languages():
+        if lang != "sql":
+            return wasm_runner.execute_batch(items, progress, lang)
+        rows = []
+        for code, stdin in items:
+            start = time.monotonic()
+            rows.append((*sql_runner.execute(code, stdin), round((time.monotonic() - start) * 1000)))
+        return rows
+    if os.getenv("JUDGE0_URL") and lang in LANGUAGES:
+        return judge0_batch(lang, items)
+    return [("error", "Execution backend unavailable for this language", None, 0)] * len(items)
 
 def execute(lang, code, stdin):
-    if os.getenv("JUDGE0_URL"):
-        result = judge0_execute(lang, code, stdin)
-        if result[0] != "error" or lang != "python" or not wasm_runner.available():
-            return result
-    if lang == "python" and wasm_runner.available():
-        return wasm_runner.execute(code, stdin)
-    return "error", "Execution backend unavailable for this language", None
+    return execute_batch(lang, [(code, stdin)])[0][:3]

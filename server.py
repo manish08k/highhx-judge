@@ -12,6 +12,7 @@ from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
 import cloud_records
 import snapshot
+import billing
 from production import is_admin
 import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -45,7 +46,7 @@ with db() as c: platform_api.init(c); social.init(c); extras.init(c); v7.init(c)
 with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
-with db() as c: practice_library.seed(c); lld.init(c); projects.init(c); battles.init(c); collaboration.init(c)
+with db() as c: practice_library.seed(c); lld.init(c); projects.init(c); battles.init(c); collaboration.init(c); billing.init(c)
 def execute(lang,code,stdin):
     if CONFIG.production:
         return remote_runner.execute(lang,code,stdin)
@@ -78,11 +79,11 @@ def job(id,token,lang,code,cases):
     results=[]; overall='accepted'
 
     batch = None
-    if CONFIG.production and lang == 'python' and wasm_runner.available() and not os.getenv('JUDGE0_URL'):
+    if CONFIG.production:
         def progress(rows):
             with db() as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
         try:
-            batch = wasm_runner.execute_batch([(wrap(lang,code,c),c['input']) for c in cases], progress)
+            batch = remote_runner.execute_batch(lang, [(wrap(lang,code,c),c['input']) for c in cases], progress)
         except Exception:
             batch = [('error', 'Judge infrastructure failed', None, 0)] * len(cases)
     for index, case in enumerate(cases):
@@ -144,7 +145,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n=int(self.headers.get('Content-Length',0));
             if not 0<=n<=4_000_000:return self.reply({'error':'Invalid request size'},413)
-            p=json.loads(self.rfile.read(n)) if n else {}
+            self.raw_body=self.rfile.read(n) if n else b''
+            p=json.loads(self.raw_body) if n else {}
             if path[0]=='admin' and not is_admin(self):return self.reply({'error':'Invalid admin key'},403)
             with db() as c:
                 if path==['languages']:return self.reply(remote_runner.available_languages() if CONFIG.production else list(remote_runner.LANGUAGES))
@@ -152,6 +154,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
                     return self.reply(user_profiles.public(c,name,True) if name else {'error':'Sign in required'},200 if name else 401)
+                if path[0]=="billing":return billing.handle(c,self,path[1:],p,lambda:snapshot.save(DB))
                 if path[0]=="lld":return lld.handle(c,self,path[1:],p,execute)
                 if path[0]=="projects":return projects.handle(c,self,path[1:],p)
                 if path[0]=="battles":return battles.handle(c,self,path[1:],p)
@@ -209,6 +212,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path[0] in ('run','submit','precheck') and method=='POST':
                     if CONFIG.production and not remote_runner.enabled():return self.reply({'error':'Remote execution not configured'},503)
                     if not platform_api.user(c,self):return self.reply({'error':'Sign in required'},401)
+                    if not p.get('contest') and billing.locked(c,platform_api.user(c,self),p['language']):return self.reply({'error':'This language needs Pro. See Subscription.'},402)
                     r=c.execute('select data from problems where id=?',(p['problem_id'],)).fetchone();assert r
                     if p.get('contest'):
                         name=platform_api.user(c,self); assert name,'Sign in required'

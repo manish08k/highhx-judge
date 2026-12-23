@@ -5,14 +5,16 @@ from pathlib import Path
 import wasmtime
 
 
-def load():
+def make_engine():
     config = wasmtime.Config()
     config.consume_fuel = True
     config.parallel_compilation = False
     if sys.platform == 'linux':
         config.target = 'x86_64-unknown-linux-gnu'
-    config.cache = True
-    engine = wasmtime.Engine(config)
+    return wasmtime.Engine(config)
+
+def load():
+    engine = make_engine()
     linker = wasmtime.Linker(engine)
     linker.define_wasi()
     compiled = Path(sys.argv[2]).with_suffix('.cwasm')
@@ -21,22 +23,19 @@ def load():
               wasmtime.Module.from_file(engine, sys.argv[2]))
     return engine, linker, module
 
-def run(root, engine, linker, module):
+def run(root, engine, linker, module, language='python'):
     store = wasmtime.Store(engine)
     store.set_fuel(5_000_000_000)
     store.set_limits(memory_size=128 * 1024 * 1024)
     wasi = wasmtime.WasiConfig()
-    wasi.argv = ['python', '-B', '/sandbox/program.py']
-    wasi.env = [('PYTHONHOME', '/sandbox')]
     # The directory is a private disposable copy, never the shared runtime.
-    wasi.preopen_dir(
-        str(root / 'guest'), '/sandbox', fs_mutable=False
-    )
-    wasi.preopen_dir(
-        str(Path(sys.argv[2]).resolve().parent / 'lib'),
-        '/sandbox/lib',
-        fs_mutable=False
-    )
+    wasi.preopen_dir(str(root / 'guest'), '/sandbox', fs_mutable=False)
+    if language == 'javascript':
+        wasi.argv = ['qjs', '--std', '/sandbox/program.js']
+    else:
+        wasi.argv = ['python', '-B', '/sandbox/program.py']
+        wasi.env = [('PYTHONHOME', '/sandbox')]
+        wasi.preopen_dir(str(Path(sys.argv[2]).resolve().parent / 'lib'), '/sandbox/lib', fs_mutable=False)
     wasi.stdin_file = str(root / 'stdin')
     wasi.stdout_file = str(root / 'stdout')
     wasi.stderr_file = str(root / 'stderr')
@@ -53,6 +52,8 @@ def main():
     engine, linker, module = load()
     if sys.argv[1] != '--batch':
         return run(Path(sys.argv[1]).resolve(), engine, linker, module)
+    language = sys.argv[3] if len(sys.argv) > 3 else 'python'
+    source = 'program.js' if language == 'javascript' else 'program.py'
     cases = json.load(sys.stdin)
     resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))
     for code, stdin in cases:
@@ -60,9 +61,9 @@ def main():
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
             root = Path(directory)
             (root / 'guest').mkdir()
-            (root / 'guest/program.py').write_text(code)
+            (root / 'guest' / source).write_text(code)
             (root / 'stdin').write_text(stdin)
-            rc = run(root, engine, linker, module)
+            rc = run(root, engine, linker, module, language)
             def read(name):
                 p = root / name
                 return p.read_bytes()[:65536].decode('utf-8','replace') if p.exists() else ''
