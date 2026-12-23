@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python -m pip install -r requirements-wasm.txt
+python -m pip install -r requirements-wasm.txt -r requirements-scale.txt
 
 mkdir -p runtimes/python
 

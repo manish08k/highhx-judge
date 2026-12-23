@@ -9,6 +9,7 @@ import user_profiles
 import practice_library
 import remote_runner
 import scale_queue
+import durable_jobs
 from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
 import cloud_records
@@ -43,7 +44,7 @@ with db() as c:
         for problem in json.loads((ROOT/'catalog.json').read_text()):
             c.execute('insert or ignore into problems values (?,?)',(problem['id'],json.dumps(problem)))
         c.execute("insert into settings values ('catalog-v4')")
-with db() as c: platform_api.init(c); social.init(c); extras.init(c); v7.init(c); v8.init(c); v9.init(c); upgrade.init(c); v18.init(c); v20.init(c); integrity.init(c)
+with db() as c: durable_jobs.init(c); platform_api.init(c); social.init(c); extras.init(c); v7.init(c); v8.init(c); v9.init(c); upgrade.init(c); v18.init(c); v20.init(c); integrity.init(c)
 with db() as c:
     for problem in json.loads((ROOT/"catalog.json").read_text()):
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
@@ -240,6 +241,10 @@ class Handler(BaseHTTPRequestHandler):
                         if contest:
                             reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,contest)).fetchone();assert reg and reg[0]<=now<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Invalid contest submission'
                         c.execute('insert into submissions values (?,?,?,?,?,?,?)',(id,name,p['problem_id'],p['language'],p['code'],now,contest))
+                    if scale_queue.enabled() and CONFIG.production:
+                        durable_jobs.enqueue(c,id,token,p['language'],p['code'],cases)
+                        c.commit()
+                        return self.reply({'id':id,'token':token})
                     if not SLOTS.acquire(blocking=False):
                         c.rollback();return self.reply({'error':'Judge queue full'},429)
                     c.commit()
@@ -276,5 +281,7 @@ def engagement_loop():
 
 if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
+    if CONFIG.production and scale_queue.enabled():
+        threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),daemon=True).start()
     snapshot.start(DB)
     ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()

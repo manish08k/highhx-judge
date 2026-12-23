@@ -12,9 +12,14 @@ def app():
     return a
 
 def execute_batch(lang, items):
+    if not items: return []
+    from celery import group
     a = app()
-    result = a.send_task('highh.execute', args=[lang, items])
+    size = max(1, min(100, int(os.getenv('HIGHHX_TASK_CHUNK', '25'))))
+    tasks = group(a.signature('highh.execute', args=[lang, items[i:i+size]]) for i in range(0,len(items),size))
+    result = tasks.apply_async()
     try:
-        return result.get(timeout=3600)
+        batches = result.get(timeout=3600)
+        return [row for batch in batches for row in batch]
     finally:
         result.forget()

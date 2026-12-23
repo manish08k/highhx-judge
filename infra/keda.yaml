@@ -1,0 +1,30 @@
+# Replace the CPU HPA in workers.yaml before applying this resource.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: highh-redis
+spec:
+  secretTargetRef:
+    - parameter: address
+      name: highh-keda-redis
+      key: address
+    - parameter: password
+      name: highh-keda-redis
+      key: password
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: highh-worker
+spec:
+  scaleTargetRef:
+    name: highh-worker
+  minReplicaCount: 2
+  maxReplicaCount: 50
+  triggers:
+    - type: redis
+      metadata:
+        listName: celery
+        listLength: '10'
+      authenticationRef:
+        name: highh-redis
