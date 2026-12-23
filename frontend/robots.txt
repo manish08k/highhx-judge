@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /developer.html
+Disallow: /integrity.html
+Disallow: /api/

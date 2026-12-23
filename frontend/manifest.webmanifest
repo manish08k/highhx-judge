@@ -1,0 +1,18 @@
+{
+  "name": "HIGHH",
+  "short_name": "HIGHH",
+  "description": "Coding practice, contests and software engineering.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#08766d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

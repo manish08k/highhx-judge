@@ -6,7 +6,7 @@ await rm('public-build', { recursive: true, force: true });
 await mkdir('public-build');
 
 for (const file of await readdir('.')) {
-    if (/\.(html|css|js)$/.test(file) && file !== 'monaco-entry.js') {
+    if (/\.(html|css|js|svg|webmanifest|txt)$/.test(file) && file !== 'monaco-entry.js') {
         await copyFile(file, 'public-build/' + file);
     }
 }
