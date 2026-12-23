@@ -6,6 +6,10 @@ import json
 import urllib.request
 import urllib.error
 import time
+import threading
+
+_catalog_lock = threading.Lock()
+_catalog_cache = {}
 
 LANGUAGES = {
     "python": 71,
@@ -29,7 +33,7 @@ def local_languages():
     return found
 
 def available_languages():
-    return list(LANGUAGES) if judge_url() else local_languages()
+    return list(dict.fromkeys(local_languages() + list(native_languages())))
 
 def enabled():
     return bool(available_languages())
@@ -41,7 +45,26 @@ def judge_url():
         raise ValueError("Unknown native backend")
     return os.getenv(keys[backend], "").rstrip("/")
 
-def request(path, payload=None):
+def native_languages():
+    """Discover supported configured IDs; never advertise an unreachable backend."""
+    url = judge_url()
+    if not url:
+        return {}
+    with _catalog_lock:
+        expires, cached = _catalog_cache.get(url, (0, {}))
+        if time.monotonic() < expires:
+            return cached.copy()
+        try:
+            rows = request('/languages', timeout=3)
+            ids = {row['id'] for row in rows if not row.get('is_archived', False)}
+            found = {lang: ident for lang, ident in LANGUAGES.items() if ident in ids}
+            ttl = 60
+        except Exception:
+            found, ttl = {}, 5
+        _catalog_cache[url] = (time.monotonic() + ttl, found)
+        return found.copy()
+
+def request(path, payload=None, timeout=20):
     base = judge_url()
     if not base:
         raise RuntimeError("Native execution endpoint unavailable")
@@ -63,7 +86,7 @@ def request(path, payload=None):
         method="POST" if payload is not None else "GET",
     )
 
-    with urllib.request.urlopen(req, timeout=20) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read())
 
 def encode(text):
@@ -89,7 +112,7 @@ def judge0_batch(lang, items):
         for start in range(0, len(items), 20):
             payload = {"submissions": [{"language_id": LANGUAGES[lang], "source_code": encode(code),
                        "stdin": encode(stdin), "cpu_time_limit": 5, "wall_time_limit": 10,
-                       "memory_limit": 128000, "enable_network": False} for code, stdin in items[start:start + 20]]}
+                       "memory_limit": 128000, "max_file_size": 64, "max_processes_and_or_threads": 60, "enable_network": False} for code, stdin in items[start:start + 20]]}
             tokens = [row["token"] for row in request("/submissions/batch?base64_encoded=true", payload)]
             deadline, delay = time.monotonic() + 60, 0.2
             while True:
@@ -114,7 +137,7 @@ def execute_batch(lang, items, progress=None):
             start = time.monotonic()
             rows.append((*sql_runner.execute(code, stdin), round((time.monotonic() - start) * 1000)))
         return rows
-    if judge_url() and lang in LANGUAGES:
+    if lang in native_languages():
         return judge0_batch(lang, items)
     return [("error", "Execution backend unavailable for this language", None, 0)] * len(items)
 

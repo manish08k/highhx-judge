@@ -156,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
             p=json.loads(self.raw_body) if n else {}
             if path[0]=='admin' and not is_admin(self):return self.reply({'error':'Invalid admin key'},403)
             with db() as c:
-                if path==['languages']:return self.reply(remote_runner.available_languages() if CONFIG.production else list(remote_runner.LANGUAGES))
+                if path==['languages']:return self.reply(remote_runner.available_languages() if CONFIG.production or scale_queue.enabled() or os.getenv("HIGHHX_TRUSTED_LOCAL") != "1" else list(remote_runner.LANGUAGES))
                 if path==['local-preview']:return self.reply({'error':'Preview login disabled'},410)
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
@@ -234,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
                     elif path[0]=='run':cases=[{'input':p.get('stdin','')}] if p.get('custom') else [x for x in cases if not x['hidden']]
                     assert cases and len(p['code'])<=65536
                     assert p['language'] in ('python','javascript','typescript','c','cpp','rust','go','java','sql','shell')
-                    if CONFIG.production and p['language'] not in remote_runner.available_languages():return self.reply({'error':'Execution backend unavailable for this language'},503)
+                    if (CONFIG.production or scale_queue.enabled() or os.getenv('HIGHHX_TRUSTED_LOCAL') != '1') and p['language'] not in remote_runner.available_languages():return self.reply({'error':'Execution backend unavailable for this language'},503)
                     assert not problem.get('languages') or p['language'] in problem['languages']
                     if problem.get('mode')=='function':assert p['language'] in ('python','javascript','typescript','c','cpp','java','rust','go')
                     cases=[{**x,**{k:problem.get(k) for k in ('mode','function','checker')}} for x in cases]
