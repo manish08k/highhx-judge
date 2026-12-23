@@ -248,6 +248,8 @@ class Handler(BaseHTTPRequestHandler):
         if seo.handle(self,db,self.path.split('?')[0]): return
         import mimetypes
         from urllib.parse import urlsplit, unquote
+        path=urlsplit(self.path).path
+        if seo.handle(self,db,path): return
         root=(ROOT/'frontend').resolve()
         target=(root/(unquote(urlsplit(self.path).path).lstrip('/') or 'index.html')).resolve()
         if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
