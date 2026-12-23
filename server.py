@@ -78,7 +78,9 @@ def job(id,token,lang,code,cases):
 
     batch = None
     if CONFIG.production and lang == 'python' and wasm_runner.available() and not os.getenv('JUDGE0_URL'):
-        batch = wasm_runner.execute_batch([(wrap(lang,code,c),c['input']) for c in cases])
+        def progress(rows):
+            with db() as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
+        batch = wasm_runner.execute_batch([(wrap(lang,code,c),c['input']) for c in cases], progress)
     for index, case in enumerate(cases):
         start=time.monotonic()
         try:

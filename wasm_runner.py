@@ -50,7 +50,17 @@ def execute(code, stdin):
         return 'runtime_error', read('stderr') or f'WASM worker failed: exit code {result.returncode}', None
 
 
-def execute_batch(cases):
+def execute_batch(cases, progress=None):
+    rows = []
+    # Bound each worker invocation independently; never classify unrun cases as TLE.
+    for offset in range(0, len(cases), 8):
+        rows.extend(_execute_chunk(cases[offset:offset+8]))
+        if progress: progress(rows)
+        if any(row[0] == "error" for row in rows):
+            break
+    return rows + [("error", "Case not executed", None, 0)] * (len(cases)-len(rows))
+
+def _execute_chunk(cases):
     """One isolated worker per submission; a fresh WASI store per case."""
     import json
     if not available():
@@ -63,11 +73,11 @@ def execute_batch(cases):
             result = subprocess.run(cmd, input=json.dumps(cases).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=directory, env={'PATH':os.defpath,'HOME':str(Path.home())}, timeout=int(os.getenv('HIGHHX_BATCH_TIMEOUT','60')))
             output, fallback = result.stdout, 'error'
         except subprocess.TimeoutExpired as exc:
-            output, fallback = exc.stdout or b'', 'time_limit_exceeded'
+            output, fallback = exc.stdout or b'', 'error'
         rows = []
         for line in output.splitlines():
             try:
                 row = json.loads(line)
                 if len(row) == 4: rows.append(tuple(row))
             except (ValueError, TypeError): break
-        return rows[:len(cases)] + [(fallback, 'Batch interrupted', None, 0)] * max(0,len(cases)-len(rows))
+        return rows[:len(cases)] + [(fallback, 'Judge infrastructure interrupted; case not executed', None, 0)] * max(0,len(cases)-len(rows))
