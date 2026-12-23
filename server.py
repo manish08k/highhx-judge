@@ -28,8 +28,12 @@ ROOT=pathlib.Path(__file__).resolve().parent
 from production import Settings, SQLiteRepository
 CONFIG=Settings()
 DB=CONFIG.database
-snapshot.restore(DB)
-REPOSITORY=SQLiteRepository(DB)
+if os.getenv('HIGHHX_DATABASE_URL'):
+    from postgres_repository import PostgresRepository
+    REPOSITORY=PostgresRepository(os.environ['HIGHHX_DATABASE_URL'])
+else:
+    snapshot.restore(DB)
+    REPOSITORY=SQLiteRepository(DB)
 def db(): return REPOSITORY.connect()
 with db() as c: c.execute('create table if not exists problems(id text primary key,data text)'); c.execute('create table if not exists jobs(id text primary key,token text,data text)')
 with db() as c:
@@ -50,7 +54,7 @@ with db() as c:
         if problem.get("category"): c.execute("insert or ignore into problems values (?,?)",(problem["id"],json.dumps(problem)))
 with db() as c: practice_library.seed(c); lld.init(c); projects.init(c); battles.init(c); collaboration.init(c); billing.init(c)
 def execute(lang,code,stdin):
-    if CONFIG.production:
+    if CONFIG.production or scale_queue.enabled() or remote_runner.available_languages():
         return remote_runner.execute(lang,code,stdin)
     if CONFIG.production or os.environ.get('HIGHHX_TRUSTED_LOCAL')!='1':return 'error','Execution disabled. Enable trusted local mode explicitly.',None
     if lang=="sql": return v9.sql(code,stdin)
@@ -81,7 +85,7 @@ def job(id,token,lang,code,cases):
     results=[]; overall='accepted'
 
     batch = None
-    if CONFIG.production:
+    if CONFIG.production or scale_queue.enabled() or remote_runner.available_languages():
         def progress(rows):
             with db() as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
         try:
@@ -157,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
                     return self.reply(user_profiles.public(c,name,True) if name else {'error':'Sign in required'},200 if name else 401)
-                if path[0]=="billing":return billing.handle(c,self,path[1:],p,lambda:snapshot.save(DB))
+                if path[0]=="billing":return billing.handle(c,self,path[1:],p,lambda: None if os.getenv("HIGHHX_DATABASE_URL") else snapshot.save(DB))
                 if path[0]=="lld":return lld.handle(c,self,path[1:],p,execute)
                 if path[0]=="projects":return projects.handle(c,self,path[1:],p)
                 if path[0]=="battles":return battles.handle(c,self,path[1:],p)
@@ -283,5 +287,5 @@ if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
     if CONFIG.production and scale_queue.enabled():
         threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),daemon=True).start()
-    snapshot.start(DB)
+    if not os.getenv("HIGHHX_DATABASE_URL"): snapshot.start(DB)
     ThreadingHTTPServer((CONFIG.host,CONFIG.port),Handler).serve_forever()

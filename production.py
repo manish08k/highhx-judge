@@ -14,7 +14,7 @@ class Settings:
         if self.production:
             if len(self.admin_key) < 32 or self.admin_key == 'highhx-local':
                 raise RuntimeError('Set a strong ADMIN_KEY (32+ characters)')
-            if not os.getenv('HIGHHX_DB_PATH'):
+            if not os.getenv('HIGHHX_DB_PATH') and not os.getenv('HIGHHX_DATABASE_URL'):
                 raise RuntimeError('Set HIGHHX_DB_PATH on a persistent disk')
             if os.getenv('HIGHHX_TRUSTED_LOCAL') == '1':
                 raise RuntimeError('Trusted local execution is forbidden in production')
