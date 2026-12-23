@@ -1,5 +1,5 @@
 import {EditorManager} from './editor-manager.js';
-const $=id=>document.getElementById(id), editor=new EditorManager($('source')); editor.language('python');editor.switchTo('monaco');
+const $=id=>document.getElementById(id), editor=new EditorManager($('source')); editor.language('python');editor.start('lld');
 let catalog=[], files={}, current='solution.py', nodes=[], edges=[], selected=null, loading=false;
 const key=()=>`lld:${$('challenge').value}`;
 function save(){if(loading)return;files[current]=editor.getValue();localStorage.setItem(key(),JSON.stringify({files,nodes,edges}));}

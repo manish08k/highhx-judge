@@ -1,5 +1,5 @@
 import {EditorManager} from './editor-manager.js';
-const $=id=>document.getElementById(id),editor=new EditorManager($('source'));editor.switchTo('monaco');let match=null,offset=0,busy=false,polling=false;
+const $=id=>document.getElementById(id),editor=new EditorManager($('source'));editor.start('battle');let match=null,offset=0,busy=false,polling=false;
 const session=()=>JSON.parse(localStorage.getItem('v5-session')||'null');
 async function api(action,body){const r=await fetch('/api/battles/'+action,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session()?.token||'')},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d;}
 const key=()=>`battle:${session()?.name}:${match?.id}:${$('language').value}`;

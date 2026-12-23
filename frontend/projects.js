@@ -1,5 +1,5 @@
 import {EditorManager} from './editor-manager.js';
-const $=id=>document.getElementById(id), editor=new EditorManager($('source'));editor.switchTo('monaco');
+const $=id=>document.getElementById(id), editor=new EditorManager($('source'));editor.start('engineering');
 let catalog=[],progress={},files={},current='',busy=false,loading=false;
 const key=()=> $('project').value;
 async function api(path,body){const session=JSON.parse(localStorage.getItem('v5-session')||'null');const r=await fetch('/api/projects/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?.token||'')},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok)throw Error(data.error||r.status);return data;}

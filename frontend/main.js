@@ -13,8 +13,7 @@ let activeContest=null,contestOpening=false;
 let runnable=null;fetch('/api/languages').then(r=>r.ok?r.json():null).then(list=>{if(Array.isArray(list))runnable=list}).catch(()=>{});
 let problems=[],current=null,editing=null,cases=[],custom=false,bookmarks=read('bookmarks',[]),history=[],onlySaved=false,busy=false,reviewOnly=false;
 const editor=new EditorManager($('editor'));
-const selector=document.createElement('select');selector.setAttribute('aria-label','Code editor');for(const [v,n] of [['monaco','Monaco'],['codemirror','CodeMirror 6'],['ace','Ace'],['codejar','CodeJar'],['native','Basic']])selector.add(new Option(n,v));selector.value=read('editor-choice',matchMedia('(pointer:coarse)').matches?'codemirror':'monaco');$('lang').after(selector);selector.onchange=()=>{store('editor-choice',selector.value);editor.switchTo(selector.value)};
-const keys=document.createElement('select');keys.setAttribute('aria-label','CodeMirror keybindings');for(const k of ['default','vim','emacs'])keys.add(new Option(k,k));keys.value=read('editor-keys','default');selector.after(keys);keys.onchange=()=>{store('editor-keys',keys.value);editor.keys(keys.value)};editor.keys(keys.value);editor.onStatus=n=>{selector.value=n;keys.hidden=n!=='codemirror';const b=document.querySelector('.editor-status');if(b)b.textContent=n+' editor'};let editorStarted=false,loadingPracticeCode=false;
+editor.keys('default');let editorStarted=false,loadingPracticeCode=false;
 
 async function api(path,options={}){const r=await fetch('/api/'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(read('v5-session',null)?.token||''),...(location.pathname.endsWith('developer.html')?{'x-admin-key':$('key').value}:{}),...options.headers}});const data=await r.json();
 if(r.status===401){
@@ -22,7 +21,7 @@ if(r.status===401){
     throw Error('Please sign in to use this feature.');
 }
 if(!r.ok)throw Error(data.error||`Request failed (${r.status})`);return data}
-function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.switchTo(selector.value)}}
+function show(id){for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.start('practice')}}
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
 function render(){const solved=new Set(history.filter(x=>x.status==='accepted'&&x.submit).map(x=>x.problem));$('stats').replaceChildren(...[`${problems.length} problems`,`${solved.size} solved`,`${history.length} submissions`].map(x=>el('div',x)));$('rows').replaceChildren();for(const p of problems.filter(p=>(!$('categoryFilter')?.value||(p.category||'Algorithms')===$('categoryFilter').value)&&(!onlySaved||bookmarks.includes(p.id))&&(!reviewOnly||!solved.has(p.id))&&(!$('topic')?.value||(p.topics||[]).includes($('topic').value))&&(!$('filter').value||p.difficulty===$('filter').value)&&`${p.id} ${p.title} ${p.topics}`.toLowerCase().includes($('search').value.toLowerCase()))){const tr=el('tr');const name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+p.title,()=>open(p)));const mark=el('td',String(p.rating??'—'));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),mark);$('rows').append(tr)}}
@@ -299,7 +298,6 @@ if(!developer){
  const home=$('home').onclick;$('home').onclick=()=>{activeContest=null;home();};
  const oldOpen=open;open=function(p){if(activeContest&&!contestOpening)activeContest=null;oldOpen(p);};
  for(const b of side.querySelectorAll('button'))b.addEventListener('click',()=>{for(const x of side.querySelectorAll('button'))x.classList.toggle('selected-nav',x===b);});
- const badge=el('span',editor.name+' editor','editor-status');$('lang').after(badge);
 }
 
 // V18 catalog and workspace enhancements.
@@ -455,16 +453,15 @@ if(!developer){
  const more=el('details','','workspace-more'),summary=el('summary','More'),menu=el('div','','workspace-menu');more.append(summary,menu);
  for(const label of ['Code Restore','Reset Workspace','Focus','Notes','Source Upload','Compare last']){const b=find(tools,label);if(b){if(label==='Code Restore')b.textContent='Restore code';if(label==='Reset Workspace')b.textContent='Reset code';if(label==='Source Upload')b.textContent='Upload code';menu.append(b)}}
  find(tools,'Preliminary Validation')?.remove();find(tools,'Format')?.remove();
- const settings=el('details','','workspace-more'),settingsMenu=el('div','','workspace-menu');settings.append(el('summary','⚙'),settingsMenu);settings.querySelector('summary').setAttribute('aria-label','Editor settings');settingsMenu.append(selector,keys);tools.querySelector('.editor-status')?.remove();
  $('submit').textContent='Submit';$('run').textContent='▶ Run';
- const upload=tools.querySelector('input[type=file]');tools.replaceChildren(...(upload?[upload]:[]),$('lang'),$('solveStart'),$('solveTime'),settings,more,el('span','','spacer'),$('run'),$('submit'));
+ const upload=tools.querySelector('input[type=file]');tools.replaceChildren(...(upload?[upload]:[]),$('lang'),$('solveStart'),$('solveTime'),more,el('span','','spacer'),$('run'),$('submit'));
  const extraTabs=el('details','','workspace-more'),extraMenu=el('div','','workspace-menu');extraTabs.append(el('summary','More'),extraMenu);
  for(const label of ['Runtime Insights','Memory Insights','Solution Explorer','Hints','Similar']){const b=find(tabs,label);if(b)extraMenu.append(b)}
  find(tabs,'Complexity Insights')?.remove();tabs.append(extraTabs);
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of tabs.querySelectorAll('button'))x.classList.toggle('active',x===b);extraTabs.open=false});
  menu.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false});
- document.addEventListener('click',e=>{for(const d of [more,settings,extraTabs])if(!d.contains(e.target))d.open=false});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of [more,settings,extraTabs])d.open=false});
+ document.addEventListener('click',e=>{for(const d of [more,extraTabs])if(!d.contains(e.target))d.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of [more,extraTabs])d.open=false});
  const originalOpen=open;open=function(p){if(busy)return;originalOpen(p);for(const b of document.querySelectorAll('header nav button'))b.classList.toggle('active',b===$('home'));};
 }
 
