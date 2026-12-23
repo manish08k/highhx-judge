@@ -65,10 +65,16 @@ def execute(code, stdin):
         return 'runtime_error', read('stderr') or f'WASM worker failed: exit code {result.returncode}', None
 
 
+def batch_size(count):
+    # Bound captured output and worker lifetime while amortizing module loading.
+    cap = free_mode.limit('HIGHHX_WASM_CHUNK', 24 if free_mode.enabled() else 64, 64)
+    return max(1, min(cap, (count + WORKERS - 1) // WORKERS))
+
+
 def execute_batch(cases, progress=None, language='python'):
     # Shared bounded pool across submissions; preserve original case ordering.
     rows = [None] * len(cases)
-    chunk_size = max(1, min(8 if free_mode.enabled() else 64, (len(cases) + WORKERS - 1) // WORKERS))
+    chunk_size = batch_size(len(cases))
     offsets = iter(range(0, len(cases), chunk_size))
     started = time.monotonic()
     pending = {}
@@ -88,6 +94,8 @@ def execute_batch(cases, progress=None, language='python'):
                 result = future.result()
             except Exception:
                 result = [("error", "Judge worker failed", None, 0)] * size
+            if len(result) != size:
+                result = [("error", "Invalid worker response", None, 0)] * size
             rows[offset:offset+size] = result
             completed += size
             if progress:

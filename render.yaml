@@ -13,6 +13,8 @@ services:
         value: '1'
       - key: HIGHHX_WASM_WORKERS
         value: '1'
+      - key: HIGHHX_WASM_CHUNK
+        value: '24'
       - key: HIGHHX_QUEUE_SLOTS
         value: '4'
       - key: PASSWORD_RESET_URL

@@ -9,8 +9,6 @@ def make_engine():
     config = wasmtime.Config()
     config.consume_fuel = True
     config.parallel_compilation = False
-    if sys.platform == 'linux':
-        config.target = 'x86_64-unknown-linux-gnu'
     return wasmtime.Engine(config)
 
 def load():
