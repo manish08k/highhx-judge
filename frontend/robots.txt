@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /developer.html
-Disallow: /integrity.html
 Disallow: /api/
+Sitemap: https://highh.space/sitemap.xml

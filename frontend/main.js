@@ -466,3 +466,5 @@ if(!developer){
 }
 
 if(!developer&&!read('v5-session',null)?.token){const menu=document.querySelector('header nav .account-menu:not(.notification-menu) .account-popover');if(menu){menu.replaceChildren(button('Sign in',()=>location.href='/account.html?mode=login'),button('Create account',()=>location.href='/account.html?mode=register'));}for(const id of ['run','submit']){const b=$(id);if(b)b.onclick=()=>location.href='/account.html?mode=login';}}
+
+if(!developer){const id=new URLSearchParams(location.search).get("problem");if(id){refresh().then(()=>{const p=problems.find(p=>p.id===id);if(p)open(p);else showNotice("Problem unavailable");});}}

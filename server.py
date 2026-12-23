@@ -1,3 +1,4 @@
+import seo
 import collaboration
 import battles
 import projects
@@ -244,11 +245,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':remote_runner.enabled() if CONFIG.production else os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
         if self.path.startswith('/api/'): return self.handle_api()
+        if seo.handle(self,db,self.path.split('?')[0]): return
         import mimetypes
         from urllib.parse import urlsplit, unquote
         root=(ROOT/'frontend').resolve()
         target=(root/(unquote(urlsplit(self.path).path).lstrip('/') or 'index.html')).resolve()
-        if not target.is_relative_to(root) or not target.is_file(): return self.send_error(404)
+        if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
         data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
 def engagement_loop():

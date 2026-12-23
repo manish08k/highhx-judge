@@ -11,15 +11,40 @@
     {
       "source": "/api/:path*",
       "destination": "https://highhx-judge-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://highhx-judge-api.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://highhx-judge-api.onrender.com/llms.txt"
+    },
+    {
+      "source": "/problems",
+      "destination": "https://highhx-judge-api.onrender.com/problems"
+    },
+    {
+      "source": "/problems/:path*",
+      "destination": "https://highhx-judge-api.onrender.com/problems/:path*"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {"key": "X-Content-Type-Options", "value": "nosniff"},
-        {"key": "X-Frame-Options", "value": "DENY"},
-        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]
