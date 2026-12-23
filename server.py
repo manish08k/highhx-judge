@@ -205,7 +205,7 @@ class Handler(BaseHTTPRequestHandler):
                     assert p['language'] in ('python','javascript','typescript','c','cpp','rust','go','java','sql','shell')
                     if CONFIG.production and p['language'] not in remote_runner.available_languages():return self.reply({'error':'Execution backend unavailable for this language'},503)
                     assert not problem.get('languages') or p['language'] in problem['languages']
-                    if problem.get('mode')=='function':assert p['language'] in ('python','javascript')
+                    if problem.get('mode')=='function':assert p['language'] in ('python','javascript','typescript','c','cpp','java','rust','go')
                     cases=[{**x,**{k:problem.get(k) for k in ('mode','function','checker')}} for x in cases]
                     id,token=str(uuid.uuid4()),str(uuid.uuid4());c.execute('insert into jobs values (?,?,?)',(id,token,json.dumps({'status':'queued'})));
                     name=platform_api.user(c,self)

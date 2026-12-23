@@ -27,5 +27,6 @@ def wrap(lang,code,case):
     f=case.get('function','')
     if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',f):raise ValueError('Invalid function name')
     if lang=='python':return code+'\nimport json,sys\nprint(json.dumps(Solution().'+f+'(*json.load(sys.stdin))))\n'
-    if lang=='javascript':return code+'\nconsole.log(JSON.stringify(new Solution().'+f+'(...JSON.parse(require("fs").readFileSync(0,"utf8")))));\n'
-    raise ValueError('Function mode currently supports Python and JavaScript only')
+    if lang in ('javascript','typescript'):return code+'\nconsole.log(JSON.stringify(new Solution().'+f+'(...JSON.parse(require("fs").readFileSync(0,"utf8")))));\n'
+    if lang in ('c','cpp','java','rust','go'):return code
+    raise ValueError('Unsupported function language')
