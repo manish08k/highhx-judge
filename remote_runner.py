@@ -29,13 +29,22 @@ def local_languages():
     return found
 
 def available_languages():
-    return list(LANGUAGES) if os.getenv("JUDGE0_URL") else local_languages()
+    return list(LANGUAGES) if judge_url() else local_languages()
 
 def enabled():
     return bool(available_languages())
 
+def judge_url():
+    backend = os.getenv("HIGHHX_NATIVE_BACKEND", "judge0")
+    keys = {"judge0": "JUDGE0_URL", "isolate": "HIGHHX_ISOLATE_JUDGE0_URL", "firecracker": "HIGHHX_FIRECRACKER_JUDGE0_URL"}
+    if backend not in keys:
+        raise ValueError("Unknown native backend")
+    return os.getenv(keys[backend], "").rstrip("/")
+
 def request(path, payload=None):
-    base = os.environ["JUDGE0_URL"].rstrip("/")
+    base = judge_url()
+    if not base:
+        raise RuntimeError("Native execution endpoint unavailable")
     headers = {"Content-Type": "application/json"}
 
     key = os.getenv("JUDGE0_API_KEY")
@@ -105,7 +114,7 @@ def execute_batch(lang, items, progress=None):
             start = time.monotonic()
             rows.append((*sql_runner.execute(code, stdin), round((time.monotonic() - start) * 1000)))
         return rows
-    if os.getenv("JUDGE0_URL") and lang in LANGUAGES:
+    if judge_url() and lang in LANGUAGES:
         return judge0_batch(lang, items)
     return [("error", "Execution backend unavailable for this language", None, 0)] * len(items)
 

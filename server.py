@@ -8,6 +8,7 @@ import social
 import user_profiles
 import practice_library
 import remote_runner
+import scale_queue
 from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
 import cloud_records
@@ -83,7 +84,8 @@ def job(id,token,lang,code,cases):
         def progress(rows):
             with db() as c: c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running','completed':len(rows),'total':len(cases)}),id))
         try:
-            batch = remote_runner.execute_batch(lang, [(wrap(lang,code,c),c['input']) for c in cases], progress)
+            items = [(wrap(lang,code,c),c['input']) for c in cases]
+            batch = scale_queue.execute_batch(lang, items) if scale_queue.enabled() else remote_runner.execute_batch(lang, items, progress)
         except Exception:
             batch = [('error', 'Judge infrastructure failed', None, 0)] * len(cases)
     for index, case in enumerate(cases):
@@ -247,6 +249,11 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({},404)
         except Exception as e:self.reply({'error':str(e)},400)
     def do_GET(self):
+        if self.path.split('?')[0]=='/metrics':
+            import hmac
+            if not CONFIG.admin_key or not hmac.compare_digest(self.headers.get('Authorization',''), 'Bearer '+CONFIG.admin_key): return self.reply({'error':'Forbidden'},403)
+            body = ('# TYPE highh_http_responses_total counter\n' + ''.join(f'highh_http_responses_total{{status="{k}"}} {v}\n' for k,v in metrics()['http_responses'].items())).encode()
+            self.send_response(200); self.send_header('Content-Type','text/plain; version=0.0.4'); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body); return
         if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':remote_runner.enabled() if CONFIG.production else os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
         if self.path.startswith('/api/'): return self.handle_api()
         if seo.handle(self,db,self.path.split('?')[0]): return
