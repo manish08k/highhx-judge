@@ -27,8 +27,6 @@
     {
       "source": "/problems/:path*",
       "destination": "https://highhx-judge-api.onrender.com/problems/:path*"
-<<<<<<< ours
-=======
     },
     {
       "source": "/discover",
@@ -61,7 +59,6 @@
     {
       "source": "/topics/:path*",
       "destination": "https://highhx-judge-api.onrender.com/topics/:path*"
->>>>>>> theirs
     }
   ],
   "headers": [

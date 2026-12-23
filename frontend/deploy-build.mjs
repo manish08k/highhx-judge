@@ -19,15 +19,8 @@ console.log('Production build completed with Monaco Editor');
 
 await cp('alternative-dist','public-build/alternative-dist',{recursive:true});
 
-<<<<<<< ours
 const key = process.env.HIGHH_INDEXNOW_KEY;
 if (key && /^[A-Za-z0-9-]{8,128}$/.test(key)) {
     const {writeFile} = await import('node:fs/promises');
     await writeFile(`public-build/${key}.txt`, key);
-=======
-const key = process.env.HIGHH_INDEXNOW_KEY || '';
-if (/^[A-Za-z0-9-]{8,128}$/.test(key)) {
-    const { writeFile } = await import('node:fs/promises');
-    await writeFile('public-build/'+key+'.txt',key);
->>>>>>> theirs
 }
