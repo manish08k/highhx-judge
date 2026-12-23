@@ -7,14 +7,29 @@ def query(code, setup):
     connection.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
     try:
         # Setup text can come from a custom run, so it must never reach the filesystem.
-        connection.set_authorizer(lambda action, *_: sqlite3.SQLITE_DENY if action in (sqlite3.SQLITE_ATTACH, sqlite3.SQLITE_DETACH) else sqlite3.SQLITE_OK)
+        if hasattr(connection, "enable_load_extension"):
+            connection.enable_load_extension(False)
+        connection.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1024 * 1024)
+        connection.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, 65536)
+        def setup_authorizer(action, arg1, arg2, *_):
+            if action in (sqlite3.SQLITE_ATTACH, sqlite3.SQLITE_DETACH, sqlite3.SQLITE_PRAGMA):
+                return sqlite3.SQLITE_DENY
+            if action == sqlite3.SQLITE_FUNCTION and (arg2 or '').lower() in ('load_extension', 'writefile', 'readfile'):
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+        connection.set_authorizer(setup_authorizer)
         connection.executescript(setup)
+        connection.set_authorizer(None)
         connection.execute('pragma query_only=on')
         allowed = (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE)
         connection.set_authorizer(lambda action, *_: sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY)
-        rows = connection.execute(code).fetchmany(10001)
-        if len(rows) > 10000: raise ValueError('Too many rows')
-        return 'finished', json.dumps(rows)[:65536], None
+        rows = []
+        size = 2
+        for row in connection.execute(code):
+            size += len(json.dumps(row).encode()) + 2
+            if len(rows) >= 10000 or size > 65536: raise ValueError('Query output exceeds limit')
+            rows.append(row)
+        return 'finished', json.dumps(rows), None
     except (sqlite3.Error, sqlite3.Warning, ValueError, TypeError, MemoryError) as error:
         return 'runtime_error', str(error), None
     finally:

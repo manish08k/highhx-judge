@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export HIGHHX_FREE_MODE="${HIGHHX_FREE_MODE:-1}"
+if [[ "$HIGHHX_FREE_MODE" == 1 ]]; then
+  export HIGHHX_WORKERS="${HIGHHX_WORKERS:-1}"
+  export HIGHHX_WASM_WORKERS="${HIGHHX_WASM_WORKERS:-1}"
+  export HIGHHX_QUEUE_SLOTS="${HIGHHX_QUEUE_SLOTS:-4}"
+fi
+
 HIGHHX_WASM_TIMEOUT=120 HIGHHX_WASM_ENABLED=1 python - <<'PY'
 import wasm_runner
 

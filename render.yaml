@@ -7,12 +7,14 @@ services:
     startCommand: bash start-render.sh
     healthCheckPath: /health
     envVars:
-      - key: JUDGE0_URL
-        sync: false
-      - key: JUDGE0_API_KEY
-        sync: false
-      - key: JUDGE0_API_HOST
-        sync: false
+      - key: HIGHHX_FREE_MODE
+        value: '1'
+      - key: HIGHHX_WORKERS
+        value: '1'
+      - key: HIGHHX_WASM_WORKERS
+        value: '1'
+      - key: HIGHHX_QUEUE_SLOTS
+        value: '4'
       - key: PASSWORD_RESET_URL
         sync: false
       - key: RAZORPAY_KEY_ID

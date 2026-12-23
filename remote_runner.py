@@ -1,4 +1,5 @@
 import base64
+import free_mode
 import wasm_runner
 import sql_runner
 import os
@@ -29,7 +30,7 @@ def local_languages():
     found = []
     if wasm_runner.available(): found.append("python")
     if wasm_runner.javascript_available(): found.append("javascript")
-    if found: found.append("sql")
+    if found or free_mode.enabled(): found.append("sql")
     return found
 
 def available_languages():
@@ -47,6 +48,8 @@ def judge_url():
 
 def native_languages():
     """Discover supported configured IDs; never advertise an unreachable backend."""
+    if free_mode.enabled():
+        return {}
     url = judge_url()
     if not url:
         return {}

@@ -1,8 +1,9 @@
 """Optional Redis/Celery execution queue. Workers return results; API owns SQLite."""
 import os
+import free_mode
 
 def enabled():
-    return bool(os.getenv('HIGHHX_REDIS_URL'))
+    return not free_mode.enabled() and bool(os.getenv('HIGHHX_REDIS_URL'))
 
 def app():
     from celery import Celery

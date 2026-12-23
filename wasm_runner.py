@@ -1,5 +1,6 @@
 """Opt-in experimental Python WASI adapter; never runs native user code."""
 import importlib.util
+import free_mode
 import os
 from pathlib import Path
 import shutil
@@ -13,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 ROOT = Path(__file__).resolve().parent
 RUNTIME = ROOT / 'runtimes' / 'python'
-WORKERS = max(1, min(4, int(os.getenv("HIGHHX_WASM_WORKERS", "2"))))
+WORKERS = max(1, min(4, int(os.getenv("HIGHHX_WASM_WORKERS", "1" if free_mode.enabled() else "2"))))
 LOCK = threading.BoundedSemaphore(WORKERS)
 POOL = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="wasi")
 QJS = ROOT / 'runtimes' / 'javascript' / 'qjs.wasm'
@@ -67,7 +68,7 @@ def execute(code, stdin):
 def execute_batch(cases, progress=None, language='python'):
     # Shared bounded pool across submissions; preserve original case ordering.
     rows = [None] * len(cases)
-    chunk_size = max(8, min(64, (len(cases) + WORKERS - 1) // WORKERS))
+    chunk_size = max(1, min(8 if free_mode.enabled() else 64, (len(cases) + WORKERS - 1) // WORKERS))
     offsets = iter(range(0, len(cases), chunk_size))
     started = time.monotonic()
     pending = {}

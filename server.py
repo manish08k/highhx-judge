@@ -9,6 +9,7 @@ import user_profiles
 import practice_library
 import remote_runner
 import scale_queue
+import free_mode
 import durable_jobs
 from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
@@ -23,7 +24,7 @@ import platform_api, extras, v7, v8, v9, upgrade
 import sys, arena, v18, v20, v21, integrity, contest23
 from concurrent.futures import ThreadPoolExecutor
 POOL=ThreadPoolExecutor(max_workers=max(1,min(4,int(os.getenv("HIGHHX_WORKERS","2")))))
-SLOTS=threading.BoundedSemaphore(16)
+SLOTS=threading.BoundedSemaphore(free_mode.limit("HIGHHX_QUEUE_SLOTS", 4 if free_mode.enabled() else 16, 64))
 ROOT=pathlib.Path(__file__).resolve().parent
 from production import Settings, SQLiteRepository
 CONFIG=Settings()
@@ -232,6 +233,7 @@ class Handler(BaseHTTPRequestHandler):
                         assert isinstance(p['custom_cases'],list) and 1<=len(p['custom_cases'])<=20
                         cases=[{'input':str(x['input']),'output':str(x['output']) if x.get('output') is not None else None} for x in p['custom_cases']]
                     elif path[0]=='run':cases=[{'input':p.get('stdin','')}] if p.get('custom') else [x for x in cases if not x['hidden']]
+                    if free_mode.enabled(): free_mode.validate(p['code'], cases)
                     assert cases and len(p['code'])<=65536
                     assert p['language'] in ('python','javascript','typescript','c','cpp','rust','go','java','sql','shell')
                     if (CONFIG.production or scale_queue.enabled() or os.getenv('HIGHHX_TRUSTED_LOCAL') != '1') and p['language'] not in remote_runner.available_languages():return self.reply({'error':'Execution backend unavailable for this language'},503)
@@ -251,8 +253,12 @@ class Handler(BaseHTTPRequestHandler):
                         return self.reply({'id':id,'token':token})
                     if not SLOTS.acquire(blocking=False):
                         c.rollback();return self.reply({'error':'Judge queue full'},429)
-                    c.commit()
-                    future=POOL.submit(job,id,token,p['language'],p['code'],cases)
+                    try:
+                        c.commit()
+                        future=POOL.submit(job,id,token,p['language'],p['code'],cases)
+                    except Exception:
+                        SLOTS.release()
+                        raise
                     future.add_done_callback(lambda _:SLOTS.release())
                     return self.reply({'id':id,'token':token})
             self.reply({},404)
