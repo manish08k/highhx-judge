@@ -68,8 +68,13 @@ def handle(c,h,path,p):
     me=user(c,h); action=path[0] if path else ''
     if action=='profile' and h.command=='GET' and len(path)==2:
         n=path[1]
+        import user_profiles
+        user_profiles.init(c)
+        alias=c.execute('select name from user_profiles where handle=?',(n,)).fetchone()
+        if alias: n=alias[0]
         if not exists(c,n): return h.reply({'error':'User not found'},404)
-        return h.reply(stats(c,n))
+        import user_profiles
+        return h.reply({**stats(c,n),**user_profiles.public(c,n)})
     if not me: return h.reply({'error':'Sign in first'},401)
     if action in ('friends','leaderboard') and h.command=='GET':
         rows=[dict(name=b if a==me else a,state=state,incoming=sender!=me) for a,b,sender,state in c.execute("select * from friendships where (a=? or b=?) and state!='removed'",(me,me))]

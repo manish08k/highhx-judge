@@ -15,8 +15,14 @@ def handle(c,h,path,p):
  if action in ('google-config','google-login'):
   import google_login
   return google_login.handle(c,h,action,p)
+ if action=='profile-settings' and method=='POST':
+  import user_profiles
+  return user_profiles.edit(c,h,name,p)
  if action in ('register','login') and method=='POST':
   n=p['name'].strip().lower(); pw=p['password']; assert re.fullmatch('[a-z0-9_]{3,32}',n) and 8<=len(pw)<=256,'Invalid username or password length'
+  import user_profiles
+  user_profiles.init(c)
+  if action=='register' and not user_profiles.available(c,n,n):return h.reply({'error':'Username unavailable'},409)
   if n=='local_preview':return h.reply({'error':'Reserved username'},400)
   if enabled():
    email=p.get('email','').strip()

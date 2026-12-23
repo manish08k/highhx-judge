@@ -4,6 +4,7 @@ import projects
 import lld
 import engagement
 import social
+import user_profiles
 import practice_library
 import remote_runner
 from runtime_controls import LIMITER, record, metrics, compress
@@ -98,7 +99,7 @@ def job(id,token,lang,code,cases):
         c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
 with db() as c:
     import contest_storage
-    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); engagement.init(c)
+    contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); user_profiles.restore(c); engagement.init(c)
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
@@ -130,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['local-preview']:return self.reply({'error':'Preview login disabled'},410)
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
-                    return self.reply({'name':name} if name else {'error':'Sign in required'},200 if name else 401)
+                    return self.reply(user_profiles.public(c,name,True) if name else {'error':'Sign in required'},200 if name else 401)
                 if path[0]=="lld":return lld.handle(c,self,path[1:],p,execute)
                 if path[0]=="projects":return projects.handle(c,self,path[1:],p)
                 if path[0]=="battles":return battles.handle(c,self,path[1:],p)

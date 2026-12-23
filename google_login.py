@@ -34,6 +34,7 @@ def handle(c,h,action,p):
             except Exception:
                 pass
         return h.reply({'error':'Google authorization failed. Please try again.'},401)
+    c.execute('begin immediate')
     c.execute('create table if not exists google_identities(subject text primary key, name text unique not null)')
     row=c.execute('select name from google_identities where subject=?',(sub,)).fetchone()
     if row:name=row[0]
@@ -41,7 +42,9 @@ def handle(c,h,action,p):
         name='google_'+secrets.token_hex(10)
         c.execute('insert into users values (?,?,?)',(name,'google',''))
         c.execute('insert into google_identities values (?,?)',(sub,name))
+    import user_profiles
+    profile=user_profiles.google(c,name,sub,info)
     session=secrets.token_urlsafe(32)
     c.execute('insert into sessions values (?,?,?)',(hashlib.sha256(session.encode()).hexdigest(),name,int(time.time())+604800))
     c.commit()
-    return h.reply({'token':session,'name':name})
+    return h.reply({'token':session,**profile})
