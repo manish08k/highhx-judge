@@ -1,0 +1,8 @@
+# Single Linux host: docker compose -f infra/docker-compose.scale.yaml up -d
+# First:  docker build -t highh-sandbox sandbox/
+services:
+  redis:
+    image: redis:7
+    command: [redis-server, --appendonly, "yes", --bind, 127.0.0.1]
+    network_mode: host
+    restart: unless-stopped

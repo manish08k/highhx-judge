@@ -20,16 +20,18 @@ def enqueue(c, id, token, lang, code, cases):
     c.execute('insert into judge_outbox(id,payload) values (?,?)', (id, json.dumps([id,token,lang,code,cases])))
 
 
-def claim(c, owner):
+def claim(c, owner, skip=()):
     pg = hasattr(c, 'raw')
     if not pg:
         c.execute('begin immediate')
     query = 'select id,payload,attempts from judge_outbox'
     if pg:
         query += ' where lease_until is null or lease_until < extract(epoch from clock_timestamp())'
+    elif skip:
+        query += ' where id not in (' + ','.join('?' * len(skip)) + ')'
     query += ' order by attempts,id limit 1'
     if pg: query += ' for update skip locked'
-    row = c.execute(query).fetchone()
+    row = c.execute(query, () if pg else tuple(skip)).fetchone()
     if not row: return None
     id, payload, attempts = row
     state = c.execute('select data from jobs where id=?',(id,)).fetchone()
@@ -55,10 +57,10 @@ def fenced(db, id, owner):
         yield c
 
 
-def drain(db, job, pool, slots):
+def drain(db, job, pool, slots, ready=lambda: True, stop=None):
     active = {}
     with db() as c: pg = hasattr(c, 'raw')
-    while True:
+    while not (stop and stop.is_set()):
         try:
             for id, (future, owner) in list(active.items()):
                 if not future.done():
@@ -79,11 +81,12 @@ def drain(db, job, pool, slots):
                     del active[id]
                     slots.release()
             # Do not claim more work than can actually run. SQLite remains single-dispatcher.
-            while len(active) < (pool._max_workers if pg else 1):
+            # Without a healthy worker jobs stay queued and keep their retry attempts.
+            while len(active) < pool._max_workers and ready():
                 if not slots.acquire(blocking=False): break
                 try:
                     owner = uuid.uuid4().hex if pg else None
-                    with db() as c: claimed = claim(c,owner)
+                    with db() as c: claimed = claim(c,owner,tuple(active))
                     if not claimed:
                         slots.release(); break
                     id, payload = claimed

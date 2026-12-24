@@ -1,0 +1,8 @@
+.git
+*.sqlite3*
+.env
+.env.*
+node_modules
+__pycache__
+frontend
+runtimes

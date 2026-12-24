@@ -1,4 +1,5 @@
 """Opt-in PostgreSQL adapter for the application's existing SQL subset."""
+import os
 import re
 from contextlib import contextmanager
 
@@ -54,7 +55,7 @@ class Connection:
 class PostgresRepository:
     def __init__(self, url):
         from psycopg_pool import ConnectionPool
-        self.pool = ConnectionPool(url, min_size=1, max_size=10, open=False)
+        self.pool = ConnectionPool(url, min_size=1, max_size=int(os.getenv('HIGHHX_DB_POOL', '20')), timeout=120, open=False)
         self.pool.open(wait=True)
 
     @contextmanager

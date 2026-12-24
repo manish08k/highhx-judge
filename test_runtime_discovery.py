@@ -1,11 +1,15 @@
 import unittest
 from unittest.mock import patch
+import os
 import remote_runner as runner
 
 
 class RuntimeDiscovery(unittest.TestCase):
     def setUp(self):
         runner._catalog_cache.clear()
+        previous = os.environ.get('HIGHHX_ALLOW_EXTERNAL_JUDGE')
+        os.environ['HIGHHX_ALLOW_EXTERNAL_JUDGE'] = '1'
+        self.addCleanup(lambda: os.environ.pop('HIGHHX_ALLOW_EXTERNAL_JUDGE') if previous is None else None)
 
     @patch.object(runner, 'local_languages', return_value=['python', 'sql'])
     @patch.object(runner, 'judge_url', return_value='http://private')
