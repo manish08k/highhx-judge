@@ -16,9 +16,26 @@ def load():
     linker = wasmtime.Linker(engine)
     linker.define_wasi()
     compiled = Path(sys.argv[2]).with_suffix('.cwasm')
-    module = (wasmtime.Module.deserialize_file(engine, str(compiled))
-              if compiled.is_file() else
-              wasmtime.Module.from_file(engine, sys.argv[2]))
+    module = None
+    if compiled.is_file():
+        try:
+            module = wasmtime.Module.deserialize_file(engine, str(compiled))
+        except wasmtime.WasmtimeError:
+            pass
+    if module is None:
+        module = wasmtime.Module.from_file(engine, sys.argv[2])
+        # Cache only host-compatible compiled code, atomically.
+        try:
+            with tempfile.NamedTemporaryFile(dir=compiled.parent, delete=False) as f:
+                temp = Path(f.name)
+                try:
+                    f.write(module.serialize())
+                    f.close()
+                    temp.replace(compiled)
+                finally:
+                    temp.unlink(missing_ok=True)
+        except OSError:
+            pass
     return engine, linker, module
 
 def run(root, engine, linker, module, language='python'):
