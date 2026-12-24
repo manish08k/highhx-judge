@@ -10,9 +10,6 @@ import practice_library
 import remote_runner
 import scale_queue
 import free_mode
-import judge_health
-import docker_runner
-import sql_runner
 import durable_jobs
 from runtime_controls import LIMITER, record, metrics, compress
 import wasm_runner
@@ -26,11 +23,10 @@ from judge import compare, wrap
 import platform_api, extras, v7, v8, v9, upgrade
 import sys, arena, v18, v20, v21, integrity, contest23
 from concurrent.futures import ThreadPoolExecutor
-# With a queue these threads only wait for workers; everything else stays in the database.
-DISPATCH=free_mode.limit("HIGHHX_DISPATCH",2,64) if scale_queue.enabled() else free_mode.limit("HIGHHX_WORKERS",2,4)
-MAX_BACKLOG=free_mode.limit("HIGHHX_MAX_BACKLOG",200,5000)
+# With a queue these threads only wait for workers, so many can be in flight at once.
+DISPATCH=free_mode.limit("HIGHHX_WORKERS",512,1024) if scale_queue.enabled() else free_mode.limit("HIGHHX_WORKERS",2,4)
 POOL=ThreadPoolExecutor(max_workers=DISPATCH)
-SLOTS=threading.BoundedSemaphore(DISPATCH if scale_queue.enabled() else free_mode.limit("HIGHHX_QUEUE_SLOTS", 4 if free_mode.enabled() else 16, 64))
+SLOTS=threading.BoundedSemaphore(free_mode.limit("HIGHHX_QUEUE_SLOTS", DISPATCH, 1024) if scale_queue.enabled() else free_mode.limit("HIGHHX_QUEUE_SLOTS", 4 if free_mode.enabled() else 16, 64))
 ROOT=pathlib.Path(__file__).resolve().parent
 from production import Settings, SQLiteRepository
 CONFIG=Settings()
@@ -64,9 +60,29 @@ def execute(lang,code,stdin):
     if CONFIG.production or scale_queue.enabled() or remote_runner.available_languages():
         return remote_runner.execute(lang,code,stdin)
     if CONFIG.production or os.environ.get('HIGHHX_TRUSTED_LOCAL')!='1':return 'error','Execution disabled. Enable trusted local mode explicitly.',None
-    if lang=="sql": return sql_runner.execute(code,stdin)
-    # Local development uses the same sandbox as production; code never runs directly on the host.
-    return docker_runner.execute_batch(lang,[(code,stdin)])[0][:3]
+    if lang=="sql": return v9.sql(code,stdin)
+    specs={'shell':('main.sh',None,['bash','main.sh']), 'python':('main.py',None,['python3','main.py']), 'javascript':('main.cjs',None,['node','main.cjs']), 'typescript':('main.ts',None,['node','--experimental-strip-types','main.ts']), 'c':('main.c',['cc','main.c','-o','program'],['./program']), 'cpp':('main.cpp',['c++','-std=c++17','main.cpp','-o','program'],['./program']), 'rust':('main.rs',['rustc','main.rs','-o','program'],['./program']), 'go':('main.go',['go','build','-o','program','main.go'],['./program']), 'java':('Main.java',['javac','Main.java'],['java','Main'])}
+    filename,compile_cmd,run=specs[lang]
+    with tempfile.TemporaryDirectory() as d:
+        pathlib.Path(d,filename).write_text(code)
+        def call(cmd,limit,data=''):
+            with tempfile.TemporaryFile() as out:
+                metric=pathlib.Path(d,'metric.json'); metric.unlink(missing_ok=True)
+                p=subprocess.Popen([sys.executable,str(ROOT/'meter.py'),str(metric),*cmd],cwd=d,stdin=subprocess.PIPE,stdout=out,stderr=out,start_new_session=True)
+                try:p.communicate(data.encode(),timeout=limit)
+                except subprocess.TimeoutExpired:
+                    os.killpg(p.pid,signal.SIGKILL);p.wait();return None,'Time limit exceeded',None
+                finally:
+                    try:os.killpg(p.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                out.seek(0);return p.returncode,out.read(65536).decode(errors='replace'),json.loads(metric.read_text())['memory_bytes'] if metric.exists() else None
+        try:
+            if compile_cmd:
+                rc,out,memory=call(compile_cmd,30)
+                if rc!=0:return 'compilation_error',out,None
+            rc,out,memory=call(run,5,stdin)
+            return ('finished' if rc==0 else 'time_limit_exceeded' if rc is None else 'runtime_error'),out,memory
+        except OSError as e:return 'error',str(e),None
 def job(id,token,lang,code,cases,owner=None):
     with durable_jobs.fenced(db,id,owner) as c:c.execute('update jobs set data=? where id=?',(json.dumps({'status':'running'}),id))
     results=[]; overall='accepted'
@@ -79,7 +95,6 @@ def job(id,token,lang,code,cases,owner=None):
             items = [(wrap(lang,code,c),c['input']) for c in cases]
             batch = scale_queue.execute_batch(lang, items) if scale_queue.enabled() else remote_runner.execute_batch(lang, items, progress)
         except Exception:
-            if scale_queue.enabled(): raise  # the dispatcher retries abandoned work
             batch = [('error', 'Judge infrastructure failed', None, 0)] * len(cases)
     for index, case in enumerate(cases):
         start=time.monotonic()
@@ -239,8 +254,6 @@ class Handler(BaseHTTPRequestHandler):
                             reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,contest)).fetchone();assert reg and reg[0]<=now<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Invalid contest submission'
                         c.execute('insert into submissions values (?,?,?,?,?,?,?)',(id,name,p['problem_id'],p['language'],p['code'],now,contest))
                     if scale_queue.enabled():
-                        if c.execute('select count(*) from judge_outbox').fetchone()[0]>=MAX_BACKLOG:
-                            c.rollback();return self.reply({'error':'Judge queue full'},429)
                         durable_jobs.enqueue(c,id,token,p['language'],p['code'],cases)
                         c.commit()
                         return self.reply({'id':id,'token':token})
@@ -262,11 +275,7 @@ class Handler(BaseHTTPRequestHandler):
             if not CONFIG.admin_key or not hmac.compare_digest(self.headers.get('Authorization',''), 'Bearer '+CONFIG.admin_key): return self.reply({'error':'Forbidden'},403)
             body = ('# TYPE highh_http_responses_total counter\n' + ''.join(f'highh_http_responses_total{{status="{k}"}} {v}\n' for k,v in metrics()['http_responses'].items())).encode()
             self.send_response(200); self.send_header('Content-Type','text/plain; version=0.0.4'); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body); return
-        if self.path.split('?')[0]=='/health':
-            health={'status':'ok','execution_enabled':remote_runner.enabled() if CONFIG.production or scale_queue.enabled() else os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'}
-            if remote_runner.judge_http_client.enabled(): health['judge']={'mode':'http','languages':remote_runner.available_languages()}
-            elif remote_runner.docker_backend() and scale_queue.enabled(): health['judge']=judge_health.status()
-            return self.reply(health)
+        if self.path.split('?')[0]=='/health':return self.reply({'status':'ok','execution_enabled':remote_runner.enabled() if CONFIG.production else os.getenv('HIGHHX_TRUSTED_LOCAL')=='1'})
         if self.path.startswith('/api/'): return self.handle_api()
         if seo.handle(self,db,self.path.split('?')[0]): return
         import mimetypes
@@ -289,6 +298,6 @@ def engagement_loop():
 if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
     if scale_queue.enabled():
-        threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),kwargs={'ready':lambda: not remote_runner.docker_backend() or judge_health.status()['workers']>0},daemon=True).start()
+        threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),daemon=True).start()
     if not os.getenv("HIGHHX_DATABASE_URL"): snapshot.start(DB)
     Server((CONFIG.host,CONFIG.port),Handler).serve_forever()

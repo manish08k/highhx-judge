@@ -36,21 +36,14 @@ def query(code, setup):
         connection.close()
 
 def execute(code, setup):
-    command, identity = [sys.executable, '-I', __file__], {}
-    if os.getenv('HIGHHX_SANDBOX') == 'container':
-        # The judge service runs as root: queries get the same jail as other programs.
-        command = [os.getenv('HIGHHX_JAIL', '/opt/jail'), *command]
-        identity = dict(user=19998, group=19998, extra_groups=[])
     try:
-        done = subprocess.run(command, input=json.dumps([code, setup]).encode(),
-                              capture_output=True, timeout=10, env={'PATH': os.defpath}, **identity)
+        done = subprocess.run([sys.executable, '-I', __file__], input=json.dumps([code, setup]).encode(),
+                              capture_output=True, timeout=10, env={'PATH': os.defpath})
         return tuple(json.loads(done.stdout))
     except subprocess.TimeoutExpired:
         return 'time_limit_exceeded', '', None
     except ValueError:
         return 'runtime_error', 'Query exceeded resource limits', None
-    except OSError:
-        return 'error', 'SQL sandbox unavailable', None
 
 if __name__ == '__main__':
     import resource

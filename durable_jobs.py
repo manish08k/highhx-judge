@@ -57,10 +57,10 @@ def fenced(db, id, owner):
         yield c
 
 
-def drain(db, job, pool, slots, ready=lambda: True, stop=None):
+def drain(db, job, pool, slots):
     active = {}
     with db() as c: pg = hasattr(c, 'raw')
-    while not (stop and stop.is_set()):
+    while True:
         try:
             for id, (future, owner) in list(active.items()):
                 if not future.done():
@@ -81,8 +81,7 @@ def drain(db, job, pool, slots, ready=lambda: True, stop=None):
                     del active[id]
                     slots.release()
             # Do not claim more work than can actually run. SQLite remains single-dispatcher.
-            # Without a healthy worker jobs stay queued and keep their retry attempts.
-            while len(active) < pool._max_workers and ready():
+            while len(active) < pool._max_workers:
                 if not slots.acquire(blocking=False): break
                 try:
                     owner = uuid.uuid4().hex if pg else None

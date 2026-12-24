@@ -25,24 +25,14 @@ def command(name, slots):
             os.getenv('HIGHHX_SANDBOX_IMAGE', 'highh-sandbox')]
 
 
-def cpu_share():
-    """CPUs this container may really use; can be a fraction on small plans."""
+def cpus():
+    """CPUs this container may really use (os.cpu_count reports the whole host)."""
     try:
         with open('/sys/fs/cgroup/cpu.max') as limit:
             quota, period = limit.read().split()
-        return int(quota) / int(period)
+        return max(1, int(quota) // int(period))
     except (OSError, ValueError):
-        return float(len(os.sched_getaffinity(0)))
-
-
-def container_memory_mb():
-    if not in_container():
-        return number('HIGHHX_DOCKER_MEMORY_MB', 1536, 256, 16384)
-    try:
-        with open('/sys/fs/cgroup/memory.max') as limit:
-            return int(limit.read()) // (1024 * 1024)
-    except (OSError, ValueError):
-        return os.sysconf('SC_PHYS_PAGES') * os.sysconf('SC_PAGE_SIZE') // (1024 * 1024)
+        return len(os.sched_getaffinity(0))
 
 
 def in_container():
@@ -51,31 +41,21 @@ def in_container():
 
 
 def run_source(lang, source, inputs):
-    share = cpu_share() if in_container() else 2.0
-    # Leave room for the worker itself, then divide what is left.
-    memory = max(192, container_memory_mb() - 180)
-    fitting = max(1, min(32, int(share), memory // 200))
-    slots = number('HIGHHX_CASE_PARALLEL', fitting, 1, 32)
+    slots = number('HIGHHX_CASE_PARALLEL', min(32, cpus()) if in_container() else 2, 1, 32)
     budget = number('HIGHHX_SUBMISSION_BUDGET', 120, 5, 1800)
-    compile_seconds = number('HIGHHX_COMPILE_SECONDS', 60, 5, 300)
     job = dict(language=lang, source=source, inputs=inputs, slots=slots, budget=budget,
                time_limit=number('HIGHHX_CASE_SECONDS', 2, 1, 30),
-               wall_factor=max(2.0, min(20.0, slots / max(share, 0.05))),
-               memory_mb=number('HIGHHX_CASE_MEMORY_MB', min(256, max(64, memory // slots)), 64, 2048),
-               compile_seconds=compile_seconds,
-               compile_mb=number('HIGHHX_COMPILE_MEMORY_MB', min(1024, memory), 128, 8192),
-               output_total=number('HIGHHX_OUTPUT_TOTAL_MB', 2, 1, 64) * 1024 * 1024)
+               memory_mb=number('HIGHHX_CASE_MEMORY_MB', 256, 64, 2048))
     name = 'highh-' + uuid.uuid4().hex
     if in_container():
         # A clean environment keeps the queue password away from the judging process.
-        run = ['python3', '-I', os.getenv('HIGHHX_RUNNER', '/opt/runner.py')]
-        env = {'PATH': os.environ.get('PATH', os.defpath), 'HIGHHX_JAIL': os.getenv('HIGHHX_JAIL', '/opt/jail')}
+        run, env = ['python3', '-I', '/opt/runner.py'], {'PATH': os.environ.get('PATH', os.defpath)}
     else:
         run, env = command(name, slots), None
     with tempfile.TemporaryFile() as output:
         try:
             subprocess.run(run, input=json.dumps(job).encode(), stdout=output,
-                           stderr=subprocess.DEVNULL, timeout=budget + compile_seconds + 60, env=env)
+                           stderr=subprocess.DEVNULL, timeout=budget + 90, env=env)
         except subprocess.TimeoutExpired:
             if not in_container():
                 subprocess.run(['docker', 'kill', name], capture_output=True, timeout=30)

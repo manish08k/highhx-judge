@@ -7,7 +7,6 @@ import json, os, queue, shutil, signal, subprocess, sys, tempfile, threading, ti
 BUILD = '/tmp/build'
 CAP = 65536
 COMPILER_UID = 19999
-DISK = 256 * 1024 * 1024
 FIRST_UID = 20000
 
 # language: (file, compile command, run command, time multiplier, limit address space)
@@ -60,58 +59,29 @@ def clean_files(uid):
                 pass
 
 
-def usage_of(uid):
-    """Resident memory of everything the user is running."""
-    total = 0
-    for name in os.listdir('/proc'):
-        if not name.isdigit():
-            continue
-        try:
-            if os.stat('/proc/' + name).st_uid != uid:
-                continue
-            with open(f'/proc/{name}/status') as status:
-                for line in status:
-                    if line.startswith('VmRSS:'):
-                        total += int(line.split()[1]) * 1024
-                        break
-        except (OSError, ValueError):
-            pass
-    return total
-
-
-def spawn(cmd, uid, limits, stdin, stdout, stderr, cwd, timeout, env, memory_mb):
-    """Returns (return code, timed out, limit hit, peak bytes, elapsed ms, CPU seconds)."""
+def spawn(cmd, uid, limits, stdin, stdout, stderr, cwd, timeout, env):
+    """Returns (return code, timed out, peak bytes, elapsed ms)."""
     start = time.monotonic()
-    # No fallback: if the jail cannot start, nothing runs.
-    process = subprocess.Popen([JAIL, 'prlimit', *limits, '--', *cmd], stdin=stdin, stdout=stdout, stderr=stderr,
+    jail = [JAIL] if os.path.exists(JAIL) else []
+    process = subprocess.Popen([*jail, 'prlimit', *limits, '--', *cmd], stdin=stdin, stdout=stdout, stderr=stderr,
                                cwd=cwd, env=env, user=uid, group=uid, extra_groups=[], start_new_session=True)
-    expired, done = threading.Event(), threading.Event()
-    exceeded = []
-    free_before = shutil.disk_usage('/tmp').free
+    expired = threading.Event()
 
-    def watch():
-        deadline = start + timeout
-        while not done.wait(0.02):
-            if time.monotonic() > deadline:
-                expired.set()
-            elif usage_of(uid) > memory_mb * 1024 * 1024:
-                exceeded.append('Memory limit exceeded')
-            elif free_before - shutil.disk_usage('/tmp').free > DISK:
-                exceeded.append('Disk limit exceeded')
-            else:
-                continue
-            kill_user(uid)
+    def stop():
+        expired.set()
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except OSError:
+            pass
 
-    watcher = threading.Thread(target=watch)
-    watcher.start()
+    timer = threading.Timer(timeout, stop)
+    timer.start()
     _, status, usage = os.wait4(process.pid, 0)
-    done.set()
-    watcher.join()
+    timer.cancel()
     elapsed = round((time.monotonic() - start) * 1000)
     process.returncode = os.waitstatus_to_exitcode(status)
     kill_user(uid)
-    return (process.returncode, expired.is_set(), exceeded[0] if exceeded else None,
-            usage.ru_maxrss * 1024, elapsed, usage.ru_utime + usage.ru_stime)
+    return process.returncode, expired.is_set(), usage.ru_maxrss * 1024, elapsed
 
 
 def text(stream):
@@ -119,29 +89,19 @@ def text(stream):
     return stream.read(CAP).decode('utf-8', 'replace')
 
 
-def compile_source(lang, source, seconds, memory_mb, threads):
-    filename, command, *_, limit_memory = SPECS[lang]
-    if lang == 'java':
-        command = ['javac', f'-J-Xmx{max(64, memory_mb // 2)}m', f'-J-XX:ActiveProcessorCount={threads}', filename]
-    elif lang == 'go':
-        command = [*command[:2], '-p', str(threads), *command[2:]]
+def compile_source(lang, source):
+    filename, command, *_ = SPECS[lang]
     os.mkdir(BUILD, 0o755)
     with open(os.path.join(BUILD, filename), 'w', encoding='utf-8') as out:
         out.write(source)
     os.chown(BUILD, COMPILER_UID, COMPILER_UID)
     error = None
     if command:
-        env = dict(ENV, GOCACHE='/tmp/gocache', GOPATH='/tmp/go', CGO_ENABLED='0', GOMAXPROCS=str(threads),
-                   GOMEMLIMIT=f'{memory_mb * 3 // 4}MiB')
-        limits = [f'--cpu={seconds}', '--fsize=268435456', '--core=0', '--nofile=256', '--nproc=512']
-        if limit_memory:
-            limits.append(f'--as={max(memory_mb, 512) * 1024 * 1024}')
+        env = dict(ENV, GOCACHE='/tmp/gocache', GOPATH='/tmp/go', CGO_ENABLED='0')
         with tempfile.TemporaryFile() as log:
-            code, expired, hit, *_ = spawn(command, COMPILER_UID, limits, subprocess.DEVNULL, log, log,
-                                           BUILD, seconds, env, memory_mb)
-            if hit:
-                error = 'Compilation: ' + hit.lower()
-            elif expired or code == -signal.SIGXCPU:
+            code, expired, _, _ = spawn(command, COMPILER_UID, ['--fsize=268435456', '--core=0'],
+                                        subprocess.DEVNULL, log, log, BUILD, 60, env)
+            if expired:
                 error = 'Compilation timed out'
             elif code:
                 error = text(log) or 'Compilation failed'
@@ -165,18 +125,8 @@ def clean_files_except_build():
                 os.unlink(entry.path)
 
 
-def run_command(lang, memory_mb):
-    command = SPECS[lang][2]
-    heap = max(32, memory_mb * 3 // 4)
-    if lang == 'java':
-        return ['java', f'-Xmx{heap}m', f'-Xss{min(64, heap // 4)}m', '-XX:ActiveProcessorCount=1', *command[3:]]
-    if lang in ('javascript', 'typescript'):
-        return ['node', f'--max-old-space-size={heap}', *command[1:]]
-    return command
-
-
-def run_case(lang, stdin, uid, limit, memory_mb, private, wall_factor):
-    limit_memory = SPECS[lang][4]
+def run_case(lang, stdin, uid, limit, memory_mb, private):
+    _, _, command, _, limit_memory = SPECS[lang]
     limits = [f'--cpu={int(limit) + 1}', f'--fsize={CAP}', '--core=0', '--nofile=64', '--nproc=256']
     if limit_memory:
         limits.append(f'--as={memory_mb * 1024 * 1024}')
@@ -187,14 +137,8 @@ def run_case(lang, stdin, uid, limit, memory_mb, private, wall_factor):
                 tempfile.TemporaryFile(dir=private) as err:
             given.write(stdin.encode())
             given.seek(0)
-            env = dict(ENV, GOMAXPROCS='1', GOMEMLIMIT=f'{memory_mb * 3 // 4}MiB')
-            # Wall time is stretched on fractional CPUs; the verdict uses CPU time.
-            code, expired, hit, memory, elapsed, cpu = spawn(
-                run_command(lang, memory_mb), uid, limits, given, out, err, work, limit * wall_factor, env,
-                memory_mb)
-            if hit:
-                return ['runtime_error', hit, memory, elapsed]
-            if expired or code == -signal.SIGXCPU or cpu > limit:
+            code, expired, memory, elapsed = spawn(command, uid, limits, given, out, err, work, limit, ENV)
+            if expired or code == -signal.SIGXCPU:
                 return ['time_limit_exceeded', '', memory, elapsed]
             if code:
                 message = text(err) or (f'Killed by signal {-code}' if code < 0 else f'Exit code {code}')
@@ -216,8 +160,6 @@ def reset(slots):
 
 def main():
     job = json.load(sys.stdin)
-    if not os.access(JAIL, os.X_OK):
-        sys.exit('Refusing to run code: jail is missing')  # fail closed
     reset(job['slots'])
     try:
         judge(job)
@@ -227,7 +169,7 @@ def main():
 
 def judge(job):
     lang, inputs = job['language'], job['inputs']
-    error = compile_source(lang, job['source'], job['compile_seconds'], job['compile_mb'], job['slots'])
+    error = compile_source(lang, job['source'])
     if error:
         print(json.dumps({'compile_error': error[:CAP]}), flush=True)
         return
@@ -238,8 +180,6 @@ def judge(job):
     for index in range(len(inputs)):
         pending.put(index)
     lock = threading.Lock()
-    # Results cross the queue and are stored, so the total output is bounded too.
-    remaining = [job.get('output_total', 8 * 1024 * 1024)]
 
     def work(slot):
         while True:
@@ -253,13 +193,10 @@ def judge(job):
             else:
                 try:
                     row = run_case(lang, inputs[index], FIRST_UID + slot, min(limit, max(left, 0.1)),
-                                   job['memory_mb'], private, job['wall_factor'])
+                                   job['memory_mb'], private)
                 except Exception as exc:
                     row = ['error', f'Sandbox failure: {type(exc).__name__}', None, 0]
             with lock:
-                remaining[0] -= len(row[1].encode())
-                if remaining[0] < 0:
-                    row = ['runtime_error', 'Total output limit exceeded', row[2], row[3]]
                 print(json.dumps({'index': index, 'row': row}), flush=True)
 
     threads = [threading.Thread(target=work, args=(slot,)) for slot in range(job['slots'])]

@@ -2,9 +2,8 @@
 set -euo pipefail
 
 export HIGHHX_FREE_MODE="${HIGHHX_FREE_MODE:-1}"
-if [[ -n "${HIGHHX_JUDGE_URL:-}" ]]; then exec python server.py; fi
 # Code runs on the judge service, so there is nothing to smoke test here.
-if [[ "${HIGHHX_NATIVE_BACKEND:-}" == docker && -n "${HIGHHX_REDIS_URL:-}" ]]; then exec python server.py; fi
+if [[ "${HIGHHX_NATIVE_BACKEND:-}" == docker ]]; then exec python server.py; fi
 if [[ "$HIGHHX_FREE_MODE" == 1 ]]; then
   export HIGHHX_WORKERS="${HIGHHX_WORKERS:-1}"
   export HIGHHX_WASM_WORKERS="${HIGHHX_WASM_WORKERS:-1}"

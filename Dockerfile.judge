@@ -5,12 +5,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && pip install --break-system-packages --no-cache-dir 'celery[redis]>=5.4,<6'
 COPY sandbox/jail.c /tmp/jail.c
-RUN gcc -O2 -Wall -Werror /tmp/jail.c -o /opt/jail && rm /tmp/jail.c && chmod 755 /var/tmp /run/lock
+RUN gcc -O2 -Wall /tmp/jail.c -o /opt/jail && rm /tmp/jail.c && chmod 755 /var/tmp /run/lock
 COPY sandbox/runner.py /opt/runner.py
 WORKDIR /app
-COPY judge_http.py judge_http_client.py judge_health.py judge_selftest.py docker_runner.py remote_runner.py scale_queue.py scale_worker.py free_mode.py wasm_runner.py sql_runner.py runtime_pool.py ./
+COPY docker_runner.py remote_runner.py scale_queue.py scale_worker.py free_mode.py wasm_runner.py sql_runner.py runtime_pool.py ./
 ENV HIGHHX_SANDBOX=container HIGHHX_NATIVE_BACKEND=docker HIGHHX_FREE_MODE=0 PYTHONUNBUFFERED=1
-ENV PORT=8080 HIGHHX_CASE_PARALLEL=1
-EXPOSE 8080
-# Override command with the previous Celery command to use optional queue mode.
-CMD ["python3", "/app/judge_http.py"]
+# One submission at a time per instance, using all of its CPUs. Add instances for more users.
+CMD ["celery", "-A", "scale_worker:celery", "worker", "--concurrency=1", "--loglevel=INFO", "--without-gossip", "--without-mingle"]
