@@ -1,9 +1,12 @@
 import base64
+import logging
 import free_mode
 import wasm_runner
 import sql_runner
 import docker_runner
 import scale_queue
+import judge_health
+import judge_http_client
 import os
 import json
 import urllib.request
@@ -13,6 +16,7 @@ import threading
 
 _catalog_lock = threading.Lock()
 _catalog_cache = {}
+INTERACTIVE = threading.BoundedSemaphore(max(1, int(os.getenv("HIGHHX_INTERACTIVE_SLOTS", "2"))))
 
 LANGUAGES = {
     "python": 71,
@@ -28,7 +32,9 @@ LANGUAGES = {
 }
 
 def docker_backend():
-    return not free_mode.enabled() and os.getenv("HIGHHX_NATIVE_BACKEND") == "docker"
+    if os.getenv("HIGHHX_NATIVE_BACKEND") != "docker":
+        return False
+    return not free_mode.enabled() or scale_queue.enabled()
 
 def local_languages():
     """Languages that run in our own sandbox: free, and no network round trip."""
@@ -39,6 +45,9 @@ def local_languages():
     return found
 
 def available_languages():
+    if judge_http_client.enabled(): return judge_http_client.languages()
+    if docker_backend() and scale_queue.enabled():
+        return judge_health.status()["languages"]  # only what live workers passed
     return list(dict.fromkeys(local_languages() + list(native_languages())))
 
 def enabled():
@@ -53,10 +62,11 @@ def judge_url():
 
 def native_languages():
     """Discover supported configured IDs; never advertise an unreachable backend."""
-    if free_mode.enabled():
-        return {}
     if docker_backend():
         return dict.fromkeys(docker_runner.LANGUAGES)
+    # An external Judge0 cannot be verified from here, so it is off unless chosen.
+    if os.getenv("HIGHHX_ALLOW_EXTERNAL_JUDGE") != "1":
+        return {}
     url = judge_url()
     if not url:
         return {}
@@ -78,7 +88,10 @@ def request(path, payload=None, timeout=20):
     base = judge_url()
     if not base:
         raise RuntimeError("Native execution endpoint unavailable")
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "User-Agent": "highhx-judge"}
+    token = os.getenv("JUDGE0_AUTH_TOKEN")
+    if token:
+        headers["X-Auth-Token"] = token
 
     key = os.getenv("JUDGE0_API_KEY")
     host = os.getenv("JUDGE0_API_HOST")
@@ -139,6 +152,7 @@ def judge0_batch(lang, items):
 
 def execute_batch(lang, items, progress=None):
     """Returns (status, output, memory_bytes, elapsed_ms) for each (source, stdin)."""
+    if judge_http_client.enabled(): return judge_http_client.execute_batch(lang, items, progress)
     if docker_backend() and lang in docker_runner.LANGUAGES:
         return docker_runner.execute_batch(lang, items, progress)
     if lang in local_languages():
@@ -154,6 +168,18 @@ def execute_batch(lang, items, progress=None):
     return [("error", "Execution backend unavailable for this language", None, 0)] * len(items)
 
 def execute(lang, code, stdin):
+    if judge_http_client.enabled(): return execute_batch(lang, [(code, stdin)])[0][:3]
     # With a queue, only the workers have Docker; the API must not run code itself.
-    run = scale_queue.execute_batch if docker_backend() and scale_queue.enabled() else execute_batch
-    return run(lang, [(code, stdin)])[0][:3]
+    if not (docker_backend() and scale_queue.enabled()):
+        return execute_batch(lang, [(code, stdin)])[0][:3]
+    # An HTTP request is waiting on this: bounded in time and in number.
+    wait = max(10, int(os.getenv("HIGHHX_INTERACTIVE_TIMEOUT", "90")))
+    if not INTERACTIVE.acquire(blocking=False):
+        return "error", "Judge is busy; please retry", None
+    try:
+        return tuple(scale_queue.execute_batch(lang, [(code, stdin)], timeout=wait)[0][:3])
+    except Exception:
+        logging.exception("Interactive run failed")
+        return "error", "Judge is busy or unavailable; please retry", None
+    finally:
+        INTERACTIVE.release()

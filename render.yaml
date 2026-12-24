@@ -2,26 +2,21 @@ services:
   - type: web
     name: highhx-judge-api
     runtime: python
-    plan: starter
-    disk:
-      name: highhx-data
-      mountPath: /var/data
-      sizeGB: 1
-    buildCommand: pip install -r requirements-scale.txt -r requirements-postgres.txt
+    plan: free
+    buildCommand: bash build-render.sh
     startCommand: bash start-render.sh
     healthCheckPath: /health
     envVars:
       - key: HIGHHX_FREE_MODE
-        value: '0'
-      - key: HIGHHX_NATIVE_BACKEND
-        value: docker
-      - key: HIGHHX_REDIS_URL
-        fromService:
-          type: keyvalue
-          name: highhx-queue
-          property: connectionString
+        value: '1'
       - key: HIGHHX_WORKERS
-        value: '512'
+        value: '1'
+      - key: HIGHHX_WASM_WORKERS
+        value: '1'
+      - key: HIGHHX_WASM_CHUNK
+        value: '24'
+      - key: HIGHHX_QUEUE_SLOTS
+        value: '4'
       - key: PASSWORD_RESET_URL
         sync: false
       - key: RAZORPAY_KEY_ID
@@ -30,10 +25,18 @@ services:
         sync: false
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
+      - key: HIGHHX_WASM_ENABLED
+        value: '1'
+      - key: HIGHHX_ALLOW_EXTERNAL_JUDGE
+        value: '1'
+      - key: JUDGE0_URL
+        value: https://api.onlinecompiler.io/api/judge0
+      - key: JUDGE0_AUTH_TOKEN
+        sync: false
       - key: HIGHHX_ENV
         value: production
       - key: HIGHHX_DB_PATH
-        value: /var/data/judge.sqlite3
+        value: /tmp/judge.sqlite3
       - key: ADMIN_KEY
         generateValue: true
       - key: PYTHON_VERSION
@@ -52,14 +55,3 @@ services:
         value: judge-backups
       - key: HIGHHX_CLOUD_RECORDS
         value: '1'
-
-  - type: keyvalue
-    # region: singapore   # must match the API service region
-    name: highhx-queue
-    plan: starter
-    maxmemoryPolicy: noeviction
-    # Northflank connects from outside Render with the password over TLS.
-    # Narrow this to your Northflank egress IP if you have a fixed one.
-    ipAllowList:
-      - source: 0.0.0.0/0
-        description: judge service

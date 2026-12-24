@@ -4,8 +4,14 @@ class Integration(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.tmp=tempfile.TemporaryDirectory(); root=pathlib.Path(cls.tmp.name)/'app'; shutil.copytree(pathlib.Path(__file__).parent,root,ignore=shutil.ignore_patterns('*.sqlite3','__pycache__','node_modules'))
+  cls.sandbox=sys.platform=='linux' and os.geteuid()==0 and bool(shutil.which('gcc') and shutil.which('prlimit'))
+  extra={}
+  if cls.sandbox:
+   os.chmod(cls.tmp.name,0o755)
+   jail=str(pathlib.Path(cls.tmp.name)/'jail');subprocess.run(['gcc','-O2',str(root/'sandbox'/'jail.c'),'-o',jail],check=True)
+   extra={'HIGHHX_SANDBOX':'container','HIGHHX_JAIL':jail,'HIGHHX_RUNNER':str(root/'sandbox'/'runner.py')}
   with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
-  cls.url=f'http://127.0.0.1:{port}';cls.proc=subprocess.Popen([sys.executable,'server.py'],cwd=root,env={**os.environ,'API_PORT':str(port),'HIGHHX_TRUSTED_LOCAL':'1'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  cls.url=f'http://127.0.0.1:{port}';cls.proc=subprocess.Popen([sys.executable,'server.py'],cwd=root,env={**os.environ,**extra,'API_PORT':str(port),'HIGHHX_TRUSTED_LOCAL':'1'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   for _ in range(100):
    try:cls.req('problems');break
    except OSError:time.sleep(.05)
@@ -16,6 +22,7 @@ class Integration(unittest.TestCase):
  def req(cls,path,data=None,token=None):
   req=urllib.request.Request(cls.url+'/api/'+path,data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+(token or '')});return json.load(urllib.request.urlopen(req,timeout=15))
  def runjob(self,code,action='submit',**extra):
+  if not self.sandbox:self.skipTest('code execution needs the Linux sandbox')
   j=self.req(action,dict(problem_id='two-sum',language='python',code=code,**extra),self.token)
   for _ in range(1000):
    r=self.req('check/'+j['id']+'/'+j['token']);

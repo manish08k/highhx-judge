@@ -1,6 +1,8 @@
 /* Start a user program with no network and no way to inspect other processes. */
+#define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <sched.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <unistd.h>
@@ -21,6 +23,9 @@
 #define DENY(name) BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_##name, 0, 1), \
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM)
 
+#define NAMESPACES (CLONE_NEWNS | CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC | \
+    CLONE_NEWUSER | CLONE_NEWPID | CLONE_NEWNET)
+
 int main(int argc, char **argv) {
     struct sock_filter filter[] = {
         BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, arch)),
@@ -34,6 +39,15 @@ int main(int argc, char **argv) {
         DENY(socket), DENY(io_uring_setup), DENY(ptrace), DENY(process_vm_readv), DENY(process_vm_writev),
         DENY(unshare), DENY(setns), DENY(bpf), DENY(perf_event_open), DENY(keyctl), DENY(add_key),
         DENY(shmget), DENY(msgget), DENY(semget), DENY(mq_open),
+        /* clone3 hides its flags in memory; ENOSYS makes libc fall back to clone. */
+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_clone3, 0, 1),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | ENOSYS),
+        /* Threads and child processes are fine, new namespaces are not. */
+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_clone, 0, 4),
+        BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, args[0])),
+        BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, NAMESPACES, 0, 1),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
         BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
     };
     struct sock_fprog program = { sizeof filter / sizeof filter[0], filter };
