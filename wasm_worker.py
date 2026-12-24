@@ -9,6 +9,8 @@ def make_engine():
     config = wasmtime.Config()
     config.consume_fuel = True
     config.parallel_compilation = False
+    if hasattr(type(config), "memory_init_cow"):
+        config.memory_init_cow = False
     return wasmtime.Engine(config)
 
 def load():
@@ -55,12 +57,21 @@ def run(root, engine, linker, module, language='python'):
     wasi.stdout_file = str(root / 'stdout')
     wasi.stderr_file = str(root / 'stderr')
     store.set_wasi(wasi)
+    # Wasmtime may create large internal backing files during instantiation.
+    instance = linker.instantiate(store, module)
+    old_limit = resource.getrlimit(resource.RLIMIT_FSIZE)
+    cap = min(65536, old_limit[1]) if old_limit[1] != resource.RLIM_INFINITY else 65536
+    resource.setrlimit(resource.RLIMIT_FSIZE, (cap, old_limit[1]))
     try:
-        linker.instantiate(store, module).exports(store)['_start'](store)
+        instance.exports(store)['_start'](store)
     except wasmtime.ExitTrap as exc:
         return 0 if exc.code == 0 else 1
     except wasmtime.Trap as exc:
         return 124 if 'fuel' in str(exc).lower() else 1
+    except (wasmtime.WasmtimeError, OSError):
+        return 1
+    finally:
+        resource.setrlimit(resource.RLIMIT_FSIZE, old_limit)
     return 0
 
 def main():
@@ -69,7 +80,6 @@ def main():
         return run(Path(sys.argv[1]).resolve(), engine, linker, module)
     language = sys.argv[3] if len(sys.argv) > 3 else 'python'
     source = 'program.js' if language == 'javascript' else 'program.py'
-    resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))
     if sys.argv[1] == '--persistent':
         for line in sys.stdin:
             cases = json.loads(line)

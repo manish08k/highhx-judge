@@ -47,12 +47,9 @@ def execute(code, stdin):
         guest.mkdir()
         (guest / 'program.py').write_text(code, encoding='utf-8')
         (root / 'stdin').write_text(stdin, encoding='utf-8')
-        # Apply OS file-size limit before launching the worker, without preexec_fn.
-        launcher = ('import resource,runpy,sys; '
-                    'resource.setrlimit(resource.RLIMIT_FSIZE,(65536,65536)); '
-                    'sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name="__main__")')
+        # Worker applies the output limit after Wasmtime initialization.
         try:
-            result = subprocess.run([sys.executable, '-I', '-c', launcher,
+            result = subprocess.run([sys.executable, '-I',
                 str(ROOT / 'wasm_worker.py'), str(root), str(RUNTIME / 'python.wasm')],
                 cwd=root, env={'PATH':os.defpath, 'HOME':str(Path.home())}, stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL, stderr=None, timeout=int(os.getenv('HIGHHX_WASM_TIMEOUT', '15')))
