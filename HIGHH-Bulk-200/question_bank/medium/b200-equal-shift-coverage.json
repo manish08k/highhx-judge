@@ -1,0 +1,73 @@
+{
+ "id": "b200-equal-shift-coverage",
+ "slug": "equal-shift-coverage",
+ "title": "Equal Shift Coverage",
+ "difficulty": "Medium",
+ "rating": 1300,
+ "topics": [
+  "Prefix Sum",
+  "Hash Map"
+ ],
+ "description": "A duty roster is a string of 'D' (day) and 'N' (night) shifts. Find the longest contiguous stretch containing equally many day and night shifts.\n\nInput format\nA single line containing the roster.\n\nOutput format\nA single integer, 0 if no such stretch exists.\n\nConstraints\n• 1 ≤ length ≤ 2000\n\nExample 1\nInput:\nDNNDN\nOutput:\n4\nExplanation: The first four shifts are balanced.\n\nExample 2\nInput:\nDDD\nOutput:\n0\nExplanation: No night shift exists.\n\nExample 3\nInput:\nND\nOutput:\n2\nExplanation: The whole roster is balanced.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line containing the roster.",
+ "output_format": "A single integer, 0 if no such stretch exists.",
+ "constraints": [
+  "1 ≤ length ≤ 2000"
+ ],
+ "examples": [
+  {
+   "input": "DNNDN",
+   "output": "4",
+   "explanation": "The first four shifts are balanced."
+  },
+  {
+   "input": "DDD",
+   "output": "0",
+   "explanation": "No night shift exists."
+  },
+  {
+   "input": "ND",
+   "output": "2",
+   "explanation": "The whole roster is balanced."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line containing the roster.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line containing the roster.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line containing the roster.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line containing the roster.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line containing the roster.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line containing the roster.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line containing the roster.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line containing the roster.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Treat D as +1 and N as -1.",
+  "A balanced stretch has sum zero.",
+  "Store the first index at which each prefix sum appears."
+ ],
+ "editorial": "With D = +1 and N = -1, a substring is balanced when the prefix sums at its ends are equal. Record the earliest position of each prefix value and, whenever it reappears, measure the distance. The maximum distance is the answer.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "DNNDN",
+   "output": "4"
+  },
+  {
+   "input": "DDD",
+   "output": "0"
+  },
+  {
+   "input": "ND",
+   "output": "2"
+  }
+ ]
+}

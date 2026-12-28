@@ -1,0 +1,74 @@
+{
+ "id": "b200-seating-gap-maximiser",
+ "slug": "seating-gap-maximiser",
+ "title": "Seating Gap Maximiser",
+ "difficulty": "Easy",
+ "rating": 1000,
+ "topics": [
+  "Arrays",
+  "Greedy"
+ ],
+ "description": "A row of chairs is described by a string where '1' is occupied and '0' is free. A newcomer picks the free chair whose distance to the nearest occupied chair is as large as possible. Report that distance.\n\nInput format\nA single line containing the string.\n\nOutput format\nA single integer.\n\nConstraints\n• 2 ≤ length ≤ 2000\n• the string contains at least one '0' and at least one '1'\n\nExample 1\nInput:\n1000101\nOutput:\n2\nExplanation: The middle of the three free chairs is 2 away from either neighbour.\n\nExample 2\nInput:\n0001\nOutput:\n3\nExplanation: The far left chair is 3 away.\n\nExample 3\nInput:\n10\nOutput:\n1\nExplanation: The only free chair is adjacent.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line containing the string.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "2 ≤ length ≤ 2000",
+  "the string contains at least one '0' and at least one '1'"
+ ],
+ "examples": [
+  {
+   "input": "1000101",
+   "output": "2",
+   "explanation": "The middle of the three free chairs is 2 away from either neighbour."
+  },
+  {
+   "input": "0001",
+   "output": "3",
+   "explanation": "The far left chair is 3 away."
+  },
+  {
+   "input": "10",
+   "output": "1",
+   "explanation": "The only free chair is adjacent."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line containing the string.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line containing the string.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line containing the string.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line containing the string.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line containing the string.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line containing the string.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line containing the string.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line containing the string.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Think about runs of consecutive free chairs.",
+  "A run at either end behaves differently from a run in the middle.",
+  "An end run of length L gives L; an interior run gives (L + 1) // 2."
+ ],
+ "editorial": "Free chairs before the first occupied one can reach a distance equal to the run length, and the same holds after the last. Between two occupied chairs a run of L free chairs allows distance (L+1)//2 by sitting in the middle. Take the maximum over all runs.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "1000101",
+   "output": "2"
+  },
+  {
+   "input": "0001",
+   "output": "3"
+  },
+  {
+   "input": "10",
+   "output": "1"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "b200-treasure-chest-keys",
+ "slug": "treasure-chest-keys",
+ "title": "Treasure Chest Keys",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Hash Set",
+  "Simulation"
+ ],
+ "description": "Chests are opened in a fixed order. Opening chest i requires key type r_i to be already in your bag, unless r_i is 0. Each chest contains one key of type g_i. Keys are never used up. A locked chest is skipped forever. How many chests do you open, and how many distinct key types do you end with?\n\nInput format\nThe first line contains n. Each of the next n lines contains r_i and g_i.\n\nOutput format\nTwo space-separated integers.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ r_i ≤ 1000000\n• 1 ≤ g_i ≤ 1000000\n\nExample 1\nInput:\n3\n0 5\n5 6\n7 8\nOutput:\n2 2\nExplanation: The third chest needs key 7, which you never get.\n\nExample 2\nInput:\n1\n2 3\nOutput:\n0 0\nExplanation: The only chest is locked.\n\nExample 3\nInput:\n2\n0 1\n1 1\nOutput:\n2 1\nExplanation: Both open but only one key type.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. Each of the next n lines contains r_i and g_i.",
+ "output_format": "Two space-separated integers.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ r_i ≤ 1000000",
+  "1 ≤ g_i ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "3\n0 5\n5 6\n7 8",
+   "output": "2 2",
+   "explanation": "The third chest needs key 7, which you never get."
+  },
+  {
+   "input": "1\n2 3",
+   "output": "0 0",
+   "explanation": "The only chest is locked."
+  },
+  {
+   "input": "2\n0 1\n1 1",
+   "output": "2 1",
+   "explanation": "Both open but only one key type."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. Each of the next n lines contains r_i and g_i.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. Each of the next n lines contains r_i and g_i.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Keep a set of the keys you hold.",
+  "A chest opens if r_i is 0 or in the set.",
+  "Add the key only when the chest is opened."
+ ],
+ "editorial": "Process chests in order with a set of keys. If the requirement is 0 or present, count the chest and insert its key; otherwise ignore it permanently. The set size at the end is the number of distinct key types.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "3\n0 5\n5 6\n7 8",
+   "output": "2 2"
+  },
+  {
+   "input": "1\n2 3",
+   "output": "0 0"
+  },
+  {
+   "input": "2\n0 1\n1 1",
+   "output": "2 1"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "b200-playlist-without-echoes",
+ "slug": "playlist-without-echoes",
+ "title": "Playlist Without Echoes",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Greedy",
+  "Heap",
+  "Strings"
+ ],
+ "description": "A playlist is described by one letter per song, the letter naming the artist. Reorder all songs so that no two adjacent songs share an artist, choosing the alphabetically smallest such ordering. Print IMPOSSIBLE if none exists.\n\nInput format\nA single line of lowercase letters.\n\nOutput format\nThe reordered string, or IMPOSSIBLE.\n\nConstraints\n• 1 ≤ length ≤ 2000\n\nExample 1\nInput:\naab\nOutput:\naba\nExplanation: The only valid ordering.\n\nExample 2\nInput:\naaab\nOutput:\nIMPOSSIBLE\nExplanation: Three a's cannot be separated by one b.\n\nExample 3\nInput:\ncbba\nOutput:\nabcb\nExplanation: Start with a, then alternate so both b's stay apart.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line of lowercase letters.",
+ "output_format": "The reordered string, or IMPOSSIBLE.",
+ "constraints": [
+  "1 ≤ length ≤ 2000"
+ ],
+ "examples": [
+  {
+   "input": "aab",
+   "output": "aba",
+   "explanation": "The only valid ordering."
+  },
+  {
+   "input": "aaab",
+   "output": "IMPOSSIBLE",
+   "explanation": "Three a's cannot be separated by one b."
+  },
+  {
+   "input": "cbba",
+   "output": "abcb",
+   "explanation": "Start with a, then alternate so both b's stay apart."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line of lowercase letters.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line of lowercase letters.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line of lowercase letters.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line of lowercase letters.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line of lowercase letters.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line of lowercase letters.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line of lowercase letters.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line of lowercase letters.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "An ordering exists only if the most common letter appears at most (n+1)/2 times.",
+  "Build the answer one letter at a time.",
+  "Use the smallest letter that differs from the previous one, unless some letter is so frequent that it must be placed now."
+ ],
+ "editorial": "At each position with m songs left, a letter whose count exceeds m/2 (so it needs every other slot starting now) is forced. Otherwise take the smallest available letter different from the previous one. The forced-letter rule keeps the remainder feasible, so greedy gives the lexicographically smallest result.\n\nComplexity: time O(26n), extra space O(26).",
+ "complexity": {
+  "time": "O(26n)",
+  "space": "O(26)"
+ },
+ "public_testcases": [
+  {
+   "input": "aab",
+   "output": "aba"
+  },
+  {
+   "input": "aaab",
+   "output": "IMPOSSIBLE"
+  },
+  {
+   "input": "cbba",
+   "output": "abcb"
+  }
+ ]
+}

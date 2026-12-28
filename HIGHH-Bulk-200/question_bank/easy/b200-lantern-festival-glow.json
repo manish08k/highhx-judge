@@ -1,0 +1,74 @@
+{
+ "id": "b200-lantern-festival-glow",
+ "slug": "lantern-festival-glow",
+ "title": "Lantern Festival Glow",
+ "difficulty": "Easy",
+ "rating": 800,
+ "topics": [
+  "Arrays",
+  "Simulation"
+ ],
+ "description": "A row of n lanterns is lit for a festival. Lantern i has brightness a_i. A lantern is called radiant when its brightness is strictly greater than the average brightness of the whole row. Count the radiant lanterns.\n\nInput format\nThe first line contains n. The second line contains n integers a_1..a_n.\n\nOutput format\nA single integer: the number of radiant lanterns.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ a_i ≤ 1000000\n\nExample 1\nInput:\n4\n1 2 3 4\nOutput:\n2\nExplanation: The average is 2.5, so only 3 and 4 are above it.\n\nExample 2\nInput:\n3\n7 7 7\nOutput:\n0\nExplanation: Every lantern equals the average, none is strictly above.\n\nExample 3\nInput:\n5\n0 0 0 0 10\nOutput:\n1\nExplanation: The average is 2 and only the last lantern exceeds it.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n integers a_1..a_n.",
+ "output_format": "A single integer: the number of radiant lanterns.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ a_i ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "4\n1 2 3 4",
+   "output": "2",
+   "explanation": "The average is 2.5, so only 3 and 4 are above it."
+  },
+  {
+   "input": "3\n7 7 7",
+   "output": "0",
+   "explanation": "Every lantern equals the average, none is strictly above."
+  },
+  {
+   "input": "5\n0 0 0 0 10",
+   "output": "1",
+   "explanation": "The average is 2 and only the last lantern exceeds it."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n integers a_1..a_n.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n integers a_1..a_n.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "What is the average in terms of the total sum?",
+  "Avoid floating point: compare a_i multiplied by n with the sum.",
+  "Compute the sum once, then count in a second pass."
+ ],
+ "editorial": "An element exceeds the average exactly when a_i * n > S, where S is the sum. Comparing integers this way avoids rounding errors that appear when the average is stored as a float. One pass computes S and a second pass counts the elements that satisfy the inequality. When all values are equal the answer is 0 because the comparison is strict.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n1 2 3 4",
+   "output": "2"
+  },
+  {
+   "input": "3\n7 7 7",
+   "output": "0"
+  },
+  {
+   "input": "5\n0 0 0 0 10",
+   "output": "1"
+  }
+ ]
+}

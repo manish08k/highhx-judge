@@ -1,0 +1,76 @@
+{
+ "id": "b200-fuel-stop-minimiser",
+ "slug": "fuel-stop-minimiser",
+ "title": "Fuel Stop Minimiser",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Greedy",
+  "Heap"
+ ],
+ "description": "A truck with fuel for s kilometres must travel T kilometres. Stations along the way each offer a fixed amount of fuel, taken all at once; one litre drives one kilometre and the tank is unlimited. Find the fewest stops needed, or -1.\n\nInput format\nThe first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\n\nOutput format\nA single integer.\n\nConstraints\n• 0 ≤ n ≤ 1000\n• 1 ≤ T, s ≤ 1000000000\n• 0 < position < T\n• 1 ≤ fuel ≤ 1000000000\n\nExample 1\nInput:\n4 100 10\n10 60\n20 30\n30 30\n60 40\nOutput:\n2\nExplanation: Refuel at 10 and at 60.\n\nExample 2\nInput:\n1 100 1\n10 100\nOutput:\n-1\nExplanation: The first station is out of reach.\n\nExample 3\nInput:\n0 5 5\nOutput:\n0\nExplanation: No stop is needed.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "0 ≤ n ≤ 1000",
+  "1 ≤ T, s ≤ 1000000000",
+  "0 < position < T",
+  "1 ≤ fuel ≤ 1000000000"
+ ],
+ "examples": [
+  {
+   "input": "4 100 10\n10 60\n20 30\n30 30\n60 40",
+   "output": "2",
+   "explanation": "Refuel at 10 and at 60."
+  },
+  {
+   "input": "1 100 1\n10 100",
+   "output": "-1",
+   "explanation": "The first station is out of reach."
+  },
+  {
+   "input": "0 5 5",
+   "output": "0",
+   "explanation": "No stop is needed."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n, T and s. Each of the next n lines contains a station position and its fuel amount.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Drive as far as possible before deciding to stop.",
+  "When stuck, retroactively use the largest station already passed.",
+  "Keep passed stations in a max-heap."
+ ],
+ "editorial": "Sort stations by position. While the current range is short of the next station or the destination, take the largest passed fuel amount; if none remains the trip is impossible. Choosing the largest is optimal by an exchange argument.\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4 100 10\n10 60\n20 30\n30 30\n60 40",
+   "output": "2"
+  },
+  {
+   "input": "1 100 1\n10 100",
+   "output": "-1"
+  },
+  {
+   "input": "0 5 5",
+   "output": "0"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "b200-echo-words",
+ "slug": "echo-words",
+ "title": "Echo Words",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Strings",
+  "Hash Map"
+ ],
+ "description": "A message consists of lowercase words. A word is an echo if it has already appeared earlier in the message. Count the echo words.\n\nInput format\nThe first line contains n. The second line contains n words separated by spaces.\n\nOutput format\nA single integer: the number of echo words.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• each word has 1 to 8 lowercase letters\n\nExample 1\nInput:\n4\nhi yo hi hi\nOutput:\n2\nExplanation: The second and third \"hi\" are echoes.\n\nExample 2\nInput:\n3\na b c\nOutput:\n0\nExplanation: All words are distinct.\n\nExample 3\nInput:\n2\nzz zz\nOutput:\n1\nExplanation: The second word repeats the first.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n words separated by spaces.",
+ "output_format": "A single integer: the number of echo words.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "each word has 1 to 8 lowercase letters"
+ ],
+ "examples": [
+  {
+   "input": "4\nhi yo hi hi",
+   "output": "2",
+   "explanation": "The second and third \"hi\" are echoes."
+  },
+  {
+   "input": "3\na b c",
+   "output": "0",
+   "explanation": "All words are distinct."
+  },
+  {
+   "input": "2\nzz zz",
+   "output": "1",
+   "explanation": "The second word repeats the first."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n words separated by spaces.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n words separated by spaces.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n words separated by spaces.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n words separated by spaces.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n words separated by spaces.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n words separated by spaces.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n words separated by spaces.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n words separated by spaces.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Remember which words you have seen.",
+  "The first occurrence of each word is never an echo.",
+  "The answer is n minus the number of distinct words."
+ ],
+ "editorial": "Every word occurrence except the first of its kind is an echo. So the count equals the total number of words minus the number of distinct words, which a hash set provides in linear time.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\nhi yo hi hi",
+   "output": "2"
+  },
+  {
+   "input": "3\na b c",
+   "output": "0"
+  },
+  {
+   "input": "2\nzz zz",
+   "output": "1"
+  }
+ ]
+}

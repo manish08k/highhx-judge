@@ -1,0 +1,74 @@
+{
+ "id": "b200-repeating-decimal-writer",
+ "slug": "repeating-decimal-writer",
+ "title": "Repeating Decimal Writer",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Math",
+  "Hash Map"
+ ],
+ "description": "Write the fraction p/q as a decimal. If a block of digits repeats forever, enclose the repeating block in parentheses.\n\nInput format\nA single line with p and q.\n\nOutput format\nThe decimal representation.\n\nConstraints\n• 0 ≤ p ≤ 1000000\n• 1 ≤ q ≤ 2000\n\nExample 1\nInput:\n1 3\nOutput:\n0.(3)\nExplanation: One third repeats 3.\n\nExample 2\nInput:\n7 4\nOutput:\n1.75\nExplanation: The expansion terminates.\n\nExample 3\nInput:\n1 6\nOutput:\n0.1(6)\nExplanation: Only the 6 repeats.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line with p and q.",
+ "output_format": "The decimal representation.",
+ "constraints": [
+  "0 ≤ p ≤ 1000000",
+  "1 ≤ q ≤ 2000"
+ ],
+ "examples": [
+  {
+   "input": "1 3",
+   "output": "0.(3)",
+   "explanation": "One third repeats 3."
+  },
+  {
+   "input": "7 4",
+   "output": "1.75",
+   "explanation": "The expansion terminates."
+  },
+  {
+   "input": "1 6",
+   "output": "0.1(6)",
+   "explanation": "Only the 6 repeats."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line with p and q.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line with p and q.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line with p and q.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line with p and q.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line with p and q.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line with p and q.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line with p and q.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line with p and q.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Simulate long division.",
+  "The digits repeat as soon as a remainder repeats.",
+  "Store the output position at which each remainder first appeared."
+ ],
+ "editorial": "After the integer part, repeatedly multiply the remainder by 10 to get the next digit. When a remainder reappears, the digits since its first appearance form the period. A zero remainder means the expansion terminates. There are fewer than q distinct remainders.\n\nComplexity: time O(q), extra space O(q).",
+ "complexity": {
+  "time": "O(q)",
+  "space": "O(q)"
+ },
+ "public_testcases": [
+  {
+   "input": "1 3",
+   "output": "0.(3)"
+  },
+  {
+   "input": "7 4",
+   "output": "1.75"
+  },
+  {
+   "input": "1 6",
+   "output": "0.1(6)"
+  }
+ ]
+}

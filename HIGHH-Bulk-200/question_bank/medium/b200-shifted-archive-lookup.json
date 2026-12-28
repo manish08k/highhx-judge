@@ -1,0 +1,75 @@
+{
+ "id": "b200-shifted-archive-lookup",
+ "slug": "shifted-archive-lookup",
+ "title": "Shifted Archive Lookup",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Binary Search",
+  "Arrays"
+ ],
+ "description": "A sorted list of distinct record numbers was rotated by an unknown amount. Answer queries asking for the 1-indexed position of a record in the rotated list, or -1 if it is absent.\n\nInput format\nThe first line contains n and q. The second line contains the rotated list. The third line contains q queries.\n\nOutput format\nq space-separated positions.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ q ≤ 500\n• 0 ≤ record ≤ 1000000\n\nExample 1\nInput:\n5 2\n30 40 50 10 20\n10 35\nOutput:\n4 -1\nExplanation: 10 sits in the fourth position and 35 is absent.\n\nExample 2\nInput:\n1 1\n7\n7\nOutput:\n1\nExplanation: A single record.\n\nExample 3\nInput:\n3 3\n1 2 3\n3 1 2\nOutput:\n3 1 2\nExplanation: The list was not rotated at all.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and q. The second line contains the rotated list. The third line contains q queries.",
+ "output_format": "q space-separated positions.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ q ≤ 500",
+  "0 ≤ record ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "5 2\n30 40 50 10 20\n10 35",
+   "output": "4 -1",
+   "explanation": "10 sits in the fourth position and 35 is absent."
+  },
+  {
+   "input": "1 1\n7\n7",
+   "output": "1",
+   "explanation": "A single record."
+  },
+  {
+   "input": "3 3\n1 2 3\n3 1 2",
+   "output": "3 1 2",
+   "explanation": "The list was not rotated at all."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and q. The second line contains the rotated list. The third line contains q queries.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "The smallest element marks the rotation point.",
+  "Find it with binary search.",
+  "Then binary search the matching sorted half using an index offset."
+ ],
+ "editorial": "Binary search for the minimum by comparing the middle element with the last one. Knowing the offset s, the list behaves as sorted through index (i + s) mod n, so each query is a standard binary search in O(log n).\n\nComplexity: time O(q log n), extra space O(n).",
+ "complexity": {
+  "time": "O(q log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "5 2\n30 40 50 10 20\n10 35",
+   "output": "4 -1"
+  },
+  {
+   "input": "1 1\n7\n7",
+   "output": "1"
+  },
+  {
+   "input": "3 3\n1 2 3\n3 1 2",
+   "output": "3 1 2"
+  }
+ ]
+}

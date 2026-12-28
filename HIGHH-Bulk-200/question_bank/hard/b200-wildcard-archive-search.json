@@ -1,0 +1,76 @@
+{
+ "id": "b200-wildcard-archive-search",
+ "slug": "wildcard-archive-search",
+ "title": "Wildcard Archive Search",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "description": "A search pattern may contain '?', matching exactly one letter, and '*', matching any sequence including an empty one. For each of q file names decide whether the whole name matches the pattern.\n\nInput format\nThe first line contains the pattern. The second line contains q. The third line contains q names.\n\nOutput format\nA string of q characters, '1' for match and '0' otherwise.\n\nConstraints\n• 1 ≤ |pattern| ≤ 50\n• 1 ≤ q ≤ 50\n• 1 ≤ |name| ≤ 100\n• names use lowercase letters\n\nExample 1\nInput:\na*b?\n3\nabc aabxbz ab\nOutput:\n110\nExplanation: The first two end in b plus one letter.\n\nExample 2\nInput:\n*\n2\nx yz\nOutput:\n11\nExplanation: A star matches everything.\n\nExample 3\nInput:\n??\n3\na ab abc\nOutput:\n010\nExplanation: Exactly two letters.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains the pattern. The second line contains q. The third line contains q names.",
+ "output_format": "A string of q characters, '1' for match and '0' otherwise.",
+ "constraints": [
+  "1 ≤ |pattern| ≤ 50",
+  "1 ≤ q ≤ 50",
+  "1 ≤ |name| ≤ 100",
+  "names use lowercase letters"
+ ],
+ "examples": [
+  {
+   "input": "a*b?\n3\nabc aabxbz ab",
+   "output": "110",
+   "explanation": "The first two end in b plus one letter."
+  },
+  {
+   "input": "*\n2\nx yz",
+   "output": "11",
+   "explanation": "A star matches everything."
+  },
+  {
+   "input": "??\n3\na ab abc",
+   "output": "010",
+   "explanation": "Exactly two letters."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains the pattern. The second line contains q. The third line contains q names.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains the pattern. The second line contains q. The third line contains q names.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Define states over pattern positions and name positions.",
+  "'*' may consume nothing or one more letter.",
+  "Keep the set of reachable name positions while reading the pattern."
+ ],
+ "editorial": "Maintain a boolean row where entry j says the pattern read so far matches the first j letters. For '*' take the running OR of the previous row; for '?' or a letter shift by one when it matches. Each name costs O(|pattern|·|name|).\n\nComplexity: time O(nm), extra space O(n).",
+ "complexity": {
+  "time": "O(nm)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "a*b?\n3\nabc aabxbz ab",
+   "output": "110"
+  },
+  {
+   "input": "*\n2\nx yz",
+   "output": "11"
+  },
+  {
+   "input": "??\n3\na ab abc",
+   "output": "010"
+  }
+ ]
+}

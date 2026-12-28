@@ -1,0 +1,74 @@
+{
+ "id": "b200-telegraph-decodings",
+ "slug": "telegraph-decodings",
+ "title": "Telegraph Decodings",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "description": "A telegraph encodes letters A to Z as the numbers 1 to 26 and sends the digits with no separators. Count the distinct letter messages that could produce the received digit string, modulo 1000000007.\n\nInput format\nA single line containing the digit string.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ length ≤ 2000\n• digits 0 to 9\n\nExample 1\nInput:\n226\nOutput:\n3\nExplanation: It can be read as 2-2-6, 22-6 or 2-26.\n\nExample 2\nInput:\n10\nOutput:\n1\nExplanation: Only the pair 10 works.\n\nExample 3\nInput:\n301\nOutput:\n0\nExplanation: The 0 cannot be paired with 3.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line containing the digit string.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ length ≤ 2000",
+  "digits 0 to 9"
+ ],
+ "examples": [
+  {
+   "input": "226",
+   "output": "3",
+   "explanation": "It can be read as 2-2-6, 22-6 or 2-26."
+  },
+  {
+   "input": "10",
+   "output": "1",
+   "explanation": "Only the pair 10 works."
+  },
+  {
+   "input": "301",
+   "output": "0",
+   "explanation": "The 0 cannot be paired with 3."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line containing the digit string.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line containing the digit string.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line containing the digit string.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line containing the digit string.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line containing the digit string.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line containing the digit string.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line containing the digit string.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line containing the digit string.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Look at how the last letter was encoded: one digit or two.",
+  "A single '0' is never a letter.",
+  "Keep only the previous two counts."
+ ],
+ "editorial": "ways[i] adds ways[i-1] when digit i is non-zero, and ways[i-2] when the last two digits form a number from 10 to 26. Only two previous values are needed. Invalid sequences naturally produce zero.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "226",
+   "output": "3"
+  },
+  {
+   "input": "10",
+   "output": "1"
+  },
+  {
+   "input": "301",
+   "output": "0"
+  }
+ ]
+}

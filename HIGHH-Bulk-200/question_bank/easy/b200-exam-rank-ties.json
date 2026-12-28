@@ -1,0 +1,74 @@
+{
+ "id": "b200-exam-rank-ties",
+ "slug": "exam-rank-ties",
+ "title": "Exam Rank Ties",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Sorting",
+  "Hash Map"
+ ],
+ "description": "Students are ranked by score using dense ranking: the highest score gets rank 1, equal scores share a rank, and the next distinct score gets the next rank. Print every student's rank in the original order.\n\nInput format\nThe first line contains n. The second line contains n scores.\n\nOutput format\nn space-separated ranks.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ score ≤ 1000000\n\nExample 1\nInput:\n4\n50 90 50 70\nOutput:\n3 1 3 2\nExplanation: 90 is first, 70 second, both 50s third.\n\nExample 2\nInput:\n1\n0\nOutput:\n1\nExplanation: A lone student ranks first.\n\nExample 3\nInput:\n3\n8 8 8\nOutput:\n1 1 1\nExplanation: All tie for first.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n scores.",
+ "output_format": "n space-separated ranks.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ score ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "4\n50 90 50 70",
+   "output": "3 1 3 2",
+   "explanation": "90 is first, 70 second, both 50s third."
+  },
+  {
+   "input": "1\n0",
+   "output": "1",
+   "explanation": "A lone student ranks first."
+  },
+  {
+   "input": "3\n8 8 8",
+   "output": "1 1 1",
+   "explanation": "All tie for first."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n scores.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n scores.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n scores.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n scores.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n scores.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n scores.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n scores.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n scores.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Only the distinct scores matter for numbering.",
+  "Sort the distinct scores in descending order.",
+  "Map each score to its position and look it up."
+ ],
+ "editorial": "Collect the distinct scores, sort them from high to low and assign ranks 1, 2, 3 and so on. A hash map from score to rank then answers each student in constant time.\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n50 90 50 70",
+   "output": "3 1 3 2"
+  },
+  {
+   "input": "1\n0",
+   "output": "1"
+  },
+  {
+   "input": "3\n8 8 8",
+   "output": "1 1 1"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "b200-currency-ratio-desk",
+ "slug": "currency-ratio-desk",
+ "title": "Currency Ratio Desk",
+ "difficulty": "Medium",
+ "rating": 1800,
+ "topics": [
+  "Graphs",
+  "Union Find",
+  "Math"
+ ],
+ "description": "A desk knows m exchange facts \"1 unit of currency a equals w units of currency b\", where w is a power of two written as its exponent. All facts are consistent. For each query (x, y), give the exponent e such that 1 x equals 2^e y, or \"?\" if it cannot be deduced.\n\nInput format\nThe first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\n\nOutput format\nq space-separated answers.\n\nConstraints\n• 1 ≤ n ≤ 500\n• 0 ≤ m ≤ 800\n• 1 ≤ q ≤ 500\n• -30 ≤ e ≤ 30\n\nExample 1\nInput:\n3 2 2\n1 2 3\n2 3 1\n1 3\n3 1\nOutput:\n4 -4\nExplanation: Exponents add along the chain.\n\nExample 2\nInput:\n2 0 1\n1 2\nOutput:\n?\nExplanation: No fact links them.\n\nExample 3\nInput:\n1 0 1\n1 1\nOutput:\n0\nExplanation: A currency converts to itself.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.",
+ "output_format": "q space-separated answers.",
+ "constraints": [
+  "1 ≤ n ≤ 500",
+  "0 ≤ m ≤ 800",
+  "1 ≤ q ≤ 500",
+  "-30 ≤ e ≤ 30"
+ ],
+ "examples": [
+  {
+   "input": "3 2 2\n1 2 3\n2 3 1\n1 3\n3 1",
+   "output": "4 -4",
+   "explanation": "Exponents add along the chain."
+  },
+  {
+   "input": "2 0 1\n1 2",
+   "output": "?",
+   "explanation": "No fact links them."
+  },
+  {
+   "input": "1 0 1\n1 1",
+   "output": "0",
+   "explanation": "A currency converts to itself."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n, m and q. Each of the next m lines contains a, b and e. Each of the next q lines contains x and y.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Exponents add along a chain of conversions.",
+  "Give every currency a potential relative to its component root.",
+  "Weighted union-find or a BFS per component both work."
+ ],
+ "editorial": "Assign each currency a value p such that each fact means p[a] - p[b] = e. A traversal of each component fixes all potentials because the facts are consistent. A query is p[x] - p[y] when both lie in the same component, otherwise unknown.\n\nComplexity: time O((m + q) α(n)), extra space O(n).",
+ "complexity": {
+  "time": "O((m + q) α(n))",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 2 2\n1 2 3\n2 3 1\n1 3\n3 1",
+   "output": "4 -4"
+  },
+  {
+   "input": "2 0 1\n1 2",
+   "output": "?"
+  },
+  {
+   "input": "1 0 1\n1 1",
+   "output": "0"
+  }
+ ]
+}

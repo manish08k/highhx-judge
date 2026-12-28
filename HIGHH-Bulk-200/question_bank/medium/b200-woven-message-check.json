@@ -1,0 +1,75 @@
+{
+ "id": "b200-woven-message-check",
+ "slug": "woven-message-check",
+ "title": "Woven Message Check",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "description": "Two radio messages were recorded on one channel, interleaved character by character while each kept its own order. Given both originals and a recording, decide whether the recording is a valid interleaving of the two.\n\nInput format\nThree lines: message a, message b and the recording.\n\nOutput format\nYES or NO.\n\nConstraints\n• 1 ≤ |a|, |b| ≤ 500\n• 1 ≤ |recording| ≤ 1000\n• lowercase letters only\n\nExample 1\nInput:\nabc\ndef\nadbecf\nOutput:\nYES\nExplanation: Letters alternate between the messages.\n\nExample 2\nInput:\nab\ncd\nacdc\nOutput:\nNO\nExplanation: The letter b never appears.\n\nExample 3\nInput:\naa\nab\naaba\nOutput:\nYES\nExplanation: Take a from the first, then ab from the second, then the last a from the first.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "Three lines: message a, message b and the recording.",
+ "output_format": "YES or NO.",
+ "constraints": [
+  "1 ≤ |a|, |b| ≤ 500",
+  "1 ≤ |recording| ≤ 1000",
+  "lowercase letters only"
+ ],
+ "examples": [
+  {
+   "input": "abc\ndef\nadbecf",
+   "output": "YES",
+   "explanation": "Letters alternate between the messages."
+  },
+  {
+   "input": "ab\ncd\nacdc",
+   "output": "NO",
+   "explanation": "The letter b never appears."
+  },
+  {
+   "input": "aa\nab\naaba",
+   "output": "YES",
+   "explanation": "Take a from the first, then ab from the second, then the last a from the first."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: Three lines: message a, message b and the recording.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: Three lines: message a, message b and the recording.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: Three lines: message a, message b and the recording.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: Three lines: message a, message b and the recording.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: Three lines: message a, message b and the recording.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: Three lines: message a, message b and the recording.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: Three lines: message a, message b and the recording.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: Three lines: message a, message b and the recording.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "The lengths must add up.",
+  "State: how many characters of a and of b have been used.",
+  "The next recording index is the sum of the two."
+ ],
+ "editorial": "Let ok[i][j] mean the first i letters of a and j of b can form the first i+j letters of the recording. It follows from ok[i-1][j] with a matching letter of a, or ok[i][j-1] with one of b. A single row over j suffices.\n\nComplexity: time O(nm), extra space O(m).",
+ "complexity": {
+  "time": "O(nm)",
+  "space": "O(m)"
+ },
+ "public_testcases": [
+  {
+   "input": "abc\ndef\nadbecf",
+   "output": "YES"
+  },
+  {
+   "input": "ab\ncd\nacdc",
+   "output": "NO"
+  },
+  {
+   "input": "aa\nab\naaba",
+   "output": "YES"
+  }
+ ]
+}

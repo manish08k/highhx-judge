@@ -1,0 +1,73 @@
+{
+ "id": "b200-staircase-coin-stacks",
+ "slug": "staircase-coin-stacks",
+ "title": "Staircase Coin Stacks",
+ "difficulty": "Easy",
+ "rating": 800,
+ "topics": [
+  "Math",
+  "Binary Search"
+ ],
+ "description": "You arrange coins into a staircase: the first step uses 1 coin, the second 2 coins, the third 3 coins, and so on. Only complete steps count. Given n coins, report the number of complete steps and the number of coins left over.\n\nInput format\nA single integer n.\n\nOutput format\nTwo space-separated integers: complete steps and leftover coins.\n\nConstraints\n• 0 ≤ n ≤ 1000000000000\n\nExample 1\nInput:\n8\nOutput:\n3 2\nExplanation: Steps of 1, 2 and 3 use 6 coins and 2 remain.\n\nExample 2\nInput:\n10\nOutput:\n4 0\nExplanation: 1+2+3+4 equals exactly 10.\n\nExample 3\nInput:\n0\nOutput:\n0 0\nExplanation: With no coins there are no steps.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single integer n.",
+ "output_format": "Two space-separated integers: complete steps and leftover coins.",
+ "constraints": [
+  "0 ≤ n ≤ 1000000000000"
+ ],
+ "examples": [
+  {
+   "input": "8",
+   "output": "3 2",
+   "explanation": "Steps of 1, 2 and 3 use 6 coins and 2 remain."
+  },
+  {
+   "input": "10",
+   "output": "4 0",
+   "explanation": "1+2+3+4 equals exactly 10."
+  },
+  {
+   "input": "0",
+   "output": "0 0",
+   "explanation": "With no coins there are no steps."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single integer n.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single integer n.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single integer n.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single integer n.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single integer n.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single integer n.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single integer n.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single integer n.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "k complete steps need k(k+1)/2 coins.",
+  "Find the largest k with k(k+1)/2 ≤ n.",
+  "An integer square root of 8n+1 gives k exactly."
+ ],
+ "editorial": "The largest k satisfying k(k+1) ≤ 2n is (isqrt(8n+1) - 1) // 2. Using an integer square root avoids precision loss for large n. The leftover is n minus k(k+1)/2. A binary search over k works equally well.\n\nComplexity: time O(log n), extra space O(1).",
+ "complexity": {
+  "time": "O(log n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "8",
+   "output": "3 2"
+  },
+  {
+   "input": "10",
+   "output": "4 0"
+  },
+  {
+   "input": "0",
+   "output": "0 0"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "b200-highway-convoys",
+ "slug": "highway-convoys",
+ "title": "Highway Convoys",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Stack",
+  "Sorting"
+ ],
+ "description": "n cars drive toward a toll gate at position T on a single lane. Car i starts at position p_i with speed v_i. A car cannot overtake; when it catches a slower car it follows it at that speed. Count the convoys that arrive at the gate (catching up exactly at the gate counts as joining).\n\nInput format\nThe first line contains n and T. Each of the next n lines contains p_i and v_i.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ T ≤ 1000000\n• 0 ≤ p_i < T\n• 1 ≤ v_i ≤ 1000000\n• positions are distinct\n\nExample 1\nInput:\n3 12\n10 2\n8 4\n0 1\nOutput:\n2\nExplanation: The first two arrive together and the last is alone.\n\nExample 2\nInput:\n1 5\n0 1\nOutput:\n1\nExplanation: One car.\n\nExample 3\nInput:\n2 10\n0 5\n5 1\nOutput:\n1\nExplanation: The fast car catches the slow one.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and T. Each of the next n lines contains p_i and v_i.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ T ≤ 1000000",
+  "0 ≤ p_i < T",
+  "1 ≤ v_i ≤ 1000000",
+  "positions are distinct"
+ ],
+ "examples": [
+  {
+   "input": "3 12\n10 2\n8 4\n0 1",
+   "output": "2",
+   "explanation": "The first two arrive together and the last is alone."
+  },
+  {
+   "input": "1 5\n0 1",
+   "output": "1",
+   "explanation": "One car."
+  },
+  {
+   "input": "2 10\n0 5\n5 1",
+   "output": "1",
+   "explanation": "The fast car catches the slow one."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and T. Each of the next n lines contains p_i and v_i.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Process cars from the one closest to the gate.",
+  "Compute each car's unobstructed arrival time.",
+  "A car joins the convoy ahead if its time is not larger."
+ ],
+ "editorial": "Sort by position descending. The time alone is (T - p)/v. If it exceeds the slowest time of the convoy ahead, the car starts a new convoy; otherwise it merges. Compare fractions by cross multiplication to stay exact.\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 12\n10 2\n8 4\n0 1",
+   "output": "2"
+  },
+  {
+   "input": "1 5\n0 1",
+   "output": "1"
+  },
+  {
+   "input": "2 10\n0 5\n5 1",
+   "output": "1"
+  }
+ ]
+}

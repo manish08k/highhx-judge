@@ -1,0 +1,75 @@
+{
+ "id": "b200-phrase-tiling",
+ "slug": "phrase-tiling",
+ "title": "Phrase Tiling",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "description": "You have a dictionary of tiles, each a short lowercase word, usable any number of times. Find the minimum number of tiles that spell the target phrase exactly, or -1 if impossible.\n\nInput format\nThe first line contains m. The second line contains m words. The third line contains the target.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ m ≤ 50\n• 1 ≤ word length ≤ 10\n• 1 ≤ target length ≤ 1000\n\nExample 1\nInput:\n3\nab abc cd\nabcd\nOutput:\n2\nExplanation: Use ab then cd; taking abc first gets stuck.\n\nExample 2\nInput:\n1\na\naaa\nOutput:\n3\nExplanation: Three copies.\n\nExample 3\nInput:\n2\nab ba\naab\nOutput:\n-1\nExplanation: The phrase cannot be tiled.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains m. The second line contains m words. The third line contains the target.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ m ≤ 50",
+  "1 ≤ word length ≤ 10",
+  "1 ≤ target length ≤ 1000"
+ ],
+ "examples": [
+  {
+   "input": "3\nab abc cd\nabcd",
+   "output": "2",
+   "explanation": "Use ab then cd; taking abc first gets stuck."
+  },
+  {
+   "input": "1\na\naaa",
+   "output": "3",
+   "explanation": "Three copies."
+  },
+  {
+   "input": "2\nab ba\naab",
+   "output": "-1",
+   "explanation": "The phrase cannot be tiled."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains m. The second line contains m words. The third line contains the target.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains m. The second line contains m words. The third line contains the target.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Think about the last tile used.",
+  "dp[i] is the fewest tiles for the first i characters.",
+  "Try each word length ending at i and check membership in a set."
+ ],
+ "editorial": "dp[0]=0 and dp[i] = 1 + min(dp[i-L]) over lengths L ≤ 10 for which target[i-L:i] is a dictionary word. Greedy longest-match fails, so every length must be tried.\n\nComplexity: time O(n * L^2), extra space O(n).",
+ "complexity": {
+  "time": "O(n * L^2)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "3\nab abc cd\nabcd",
+   "output": "2"
+  },
+  {
+   "input": "1\na\naaa",
+   "output": "3"
+  },
+  {
+   "input": "2\nab ba\naab",
+   "output": "-1"
+  }
+ ]
+}

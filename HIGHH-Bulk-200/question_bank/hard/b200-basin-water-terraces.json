@@ -1,0 +1,75 @@
+{
+ "id": "b200-basin-water-terraces",
+ "slug": "basin-water-terraces",
+ "title": "Basin Water Terraces",
+ "difficulty": "Hard",
+ "rating": 2200,
+ "topics": [
+  "Heap",
+  "Matrix",
+  "Graphs"
+ ],
+ "description": "A terrain is a grid of column heights. After heavy rain, water stays wherever it cannot drain off the border through edge-adjacent cells. Compute the total volume of trapped water.\n\nInput format\nThe first line contains r and c. Each of the next r lines contains c heights.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ r, c ≤ 40\n• 0 ≤ height ≤ 100000\n\nExample 1\nInput:\n3 3\n5 5 5\n5 1 5\n5 5 5\nOutput:\n4\nExplanation: The centre fills to height 5.\n\nExample 2\nInput:\n3 3\n5 5 5\n5 1 0\n5 5 5\nOutput:\n0\nExplanation: The centre drains through the gap.\n\nExample 3\nInput:\n1 4\n3 0 0 3\nOutput:\n0\nExplanation: A single row is all border.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains r and c. Each of the next r lines contains c heights.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ r, c ≤ 40",
+  "0 ≤ height ≤ 100000"
+ ],
+ "examples": [
+  {
+   "input": "3 3\n5 5 5\n5 1 5\n5 5 5",
+   "output": "4",
+   "explanation": "The centre fills to height 5."
+  },
+  {
+   "input": "3 3\n5 5 5\n5 1 0\n5 5 5",
+   "output": "0",
+   "explanation": "The centre drains through the gap."
+  },
+  {
+   "input": "1 4\n3 0 0 3",
+   "output": "0",
+   "explanation": "A single row is all border."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains r and c. Each of the next r lines contains c heights.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains r and c. Each of the next r lines contains c heights.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Water level is limited by the lowest escape route.",
+  "Start from the border cells.",
+  "Always expand the lowest boundary cell using a priority queue."
+ ],
+ "editorial": "Push all border cells into a min-heap. Pop the lowest, visit its unvisited neighbours, and give each a level max(current level, own height); the difference from its height is trapped water. This is a minimax version of Dijkstra.\n\nComplexity: time O(rc log(rc)), extra space O(rc).",
+ "complexity": {
+  "time": "O(rc log(rc))",
+  "space": "O(rc)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 3\n5 5 5\n5 1 5\n5 5 5",
+   "output": "4"
+  },
+  {
+   "input": "3 3\n5 5 5\n5 1 0\n5 5 5",
+   "output": "0"
+  },
+  {
+   "input": "1 4\n3 0 0 3",
+   "output": "0"
+  }
+ ]
+}

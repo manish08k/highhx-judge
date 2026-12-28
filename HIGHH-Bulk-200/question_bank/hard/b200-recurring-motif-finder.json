@@ -1,0 +1,76 @@
+{
+ "id": "b200-recurring-motif-finder",
+ "slug": "recurring-motif-finder",
+ "title": "Recurring Motif Finder",
+ "difficulty": "Hard",
+ "rating": 2200,
+ "topics": [
+  "Binary Search",
+  "Hashing",
+  "Strings"
+ ],
+ "description": "A motif is a substring that occurs at least k times in a sequence, occurrences being allowed to overlap. Find the length of the longest motif and the alphabetically smallest motif of that length, printing \"0 -\" if none exists.\n\nInput format\nThe first line contains k. The second line contains the sequence.\n\nOutput format\nThe length and the motif.\n\nConstraints\n• 2 ≤ k ≤ 2000\n• 1 ≤ length ≤ 2000\n• lowercase letters only\n\nExample 1\nInput:\n2\nbanana\nOutput:\n3 ana\nExplanation: ana occurs at two overlapping positions.\n\nExample 2\nInput:\n3\nabcabc\nOutput:\n0 -\nExplanation: No letter appears three times.\n\nExample 3\nInput:\n4\naaaaa\nOutput:\n2 aa\nExplanation: aa occurs four times.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains k. The second line contains the sequence.",
+ "output_format": "The length and the motif.",
+ "constraints": [
+  "2 ≤ k ≤ 2000",
+  "1 ≤ length ≤ 2000",
+  "lowercase letters only"
+ ],
+ "examples": [
+  {
+   "input": "2\nbanana",
+   "output": "3 ana",
+   "explanation": "ana occurs at two overlapping positions."
+  },
+  {
+   "input": "3\nabcabc",
+   "output": "0 -",
+   "explanation": "No letter appears three times."
+  },
+  {
+   "input": "4\naaaaa",
+   "output": "2 aa",
+   "explanation": "aa occurs four times."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains k. The second line contains the sequence.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains k. The second line contains the sequence.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains k. The second line contains the sequence.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains k. The second line contains the sequence.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains k. The second line contains the sequence.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains k. The second line contains the sequence.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains k. The second line contains the sequence.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains k. The second line contains the sequence.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "If a motif of length L exists, so does one of every shorter length.",
+  "Binary search on L.",
+  "Count all substrings of length L with a hash map."
+ ],
+ "editorial": "Occurrence of a long substring k times implies its prefixes occur at least as often, so feasibility is monotone in L. For a given L count every window; keep those reaching k and take the smallest. Binary search finds the maximum L. Rolling hashes or a suffix array reduce the cost further.\n\nComplexity: time O(n^2 log n), extra space O(n^2).",
+ "complexity": {
+  "time": "O(n^2 log n)",
+  "space": "O(n^2)"
+ },
+ "public_testcases": [
+  {
+   "input": "2\nbanana",
+   "output": "3 ana"
+  },
+  {
+   "input": "3\nabcabc",
+   "output": "0 -"
+  },
+  {
+   "input": "4\naaaaa",
+   "output": "2 aa"
+  }
+ ]
+}

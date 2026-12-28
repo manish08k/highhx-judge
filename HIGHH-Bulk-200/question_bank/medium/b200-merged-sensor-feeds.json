@@ -1,0 +1,75 @@
+{
+ "id": "b200-merged-sensor-feeds",
+ "slug": "merged-sensor-feeds",
+ "title": "Merged Sensor Feeds",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Heap",
+  "Merge"
+ ],
+ "description": "k sensors each produce a sorted list of timestamps. Merge them into one non-decreasing list and report the length of the narrowest time range that contains at least one timestamp from every sensor.\n\nInput format\nThe first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\n\nOutput format\nTwo lines: the merged list, then the narrowest range length.\n\nConstraints\n• 1 ≤ k ≤ 20\n• 1 ≤ m ≤ 100 per sensor\n• 0 ≤ timestamp ≤ 1000000000\n\nExample 1\nInput:\n2\n2 1 5\n2 4 9\nOutput:\n1 4 5 9\n1\nExplanation: The range 4 to 5 touches both.\n\nExample 2\nInput:\n1\n3 2 4 8\nOutput:\n2 4 8\n0\nExplanation: One sensor needs no width.\n\nExample 3\nInput:\n2\n1 0\n1 10\nOutput:\n0 10\n10\nExplanation: Only one choice each.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.",
+ "output_format": "Two lines: the merged list, then the narrowest range length.",
+ "constraints": [
+  "1 ≤ k ≤ 20",
+  "1 ≤ m ≤ 100 per sensor",
+  "0 ≤ timestamp ≤ 1000000000"
+ ],
+ "examples": [
+  {
+   "input": "2\n2 1 5\n2 4 9",
+   "output": "1 4 5 9\n1",
+   "explanation": "The range 4 to 5 touches both."
+  },
+  {
+   "input": "1\n3 2 4 8",
+   "output": "2 4 8\n0",
+   "explanation": "One sensor needs no width."
+  },
+  {
+   "input": "2\n1 0\n1 10",
+   "output": "0 10\n10",
+   "explanation": "Only one choice each."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains k. Each of the next k lines starts with a count m followed by m sorted timestamps.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "A min-heap of the current head of every list merges them.",
+  "The range spanned by the heads covers every sensor.",
+  "Advance the smallest head and track the current maximum."
+ ],
+ "editorial": "Keep one pointer per list in a min-heap together with the current maximum. The range [heap minimum, maximum] touches all lists; record its length, then advance the list owning the minimum. Stop advancing for the range once any list is exhausted, but finish the merge.\n\nComplexity: time O(N log k), extra space O(N).",
+ "complexity": {
+  "time": "O(N log k)",
+  "space": "O(N)"
+ },
+ "public_testcases": [
+  {
+   "input": "2\n2 1 5\n2 4 9",
+   "output": "1 4 5 9\n1"
+  },
+  {
+   "input": "1\n3 2 4 8",
+   "output": "2 4 8\n0"
+  },
+  {
+   "input": "2\n1 0\n1 10",
+   "output": "0 10\n10"
+  }
+ ]
+}

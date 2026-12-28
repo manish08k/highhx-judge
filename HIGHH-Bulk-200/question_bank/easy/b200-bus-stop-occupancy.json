@@ -1,0 +1,76 @@
+{
+ "id": "b200-bus-stop-occupancy",
+ "slug": "bus-stop-occupancy",
+ "title": "Bus Stop Occupancy",
+ "difficulty": "Easy",
+ "rating": 800,
+ "topics": [
+  "Simulation",
+  "Arrays"
+ ],
+ "description": "A bus starts empty. At stop i, off_i passengers leave and then on_i passengers board. The bus has capacity C; boarding passengers who do not fit are left behind. Report the peak number of passengers on board and the total number left behind.\n\nInput format\nThe first line contains n and C. Each of the next n lines contains off_i and on_i.\n\nOutput format\nTwo space-separated integers: peak occupancy and total left behind.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ C ≤ 100000\n• off_i never exceeds the number on board\n• 0 ≤ on_i ≤ 100000\n\nExample 1\nInput:\n2 5\n0 4\n1 3\nOutput:\n5 1\nExplanation: At the second stop only two of three fit.\n\nExample 2\nInput:\n1 10\n0 0\nOutput:\n0 0\nExplanation: Nobody rides.\n\nExample 3\nInput:\n3 2\n0 2\n2 2\n0 1\nOutput:\n2 1\nExplanation: The last passenger finds a full bus.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and C. Each of the next n lines contains off_i and on_i.",
+ "output_format": "Two space-separated integers: peak occupancy and total left behind.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ C ≤ 100000",
+  "off_i never exceeds the number on board",
+  "0 ≤ on_i ≤ 100000"
+ ],
+ "examples": [
+  {
+   "input": "2 5\n0 4\n1 3",
+   "output": "5 1",
+   "explanation": "At the second stop only two of three fit."
+  },
+  {
+   "input": "1 10\n0 0",
+   "output": "0 0",
+   "explanation": "Nobody rides."
+  },
+  {
+   "input": "3 2\n0 2\n2 2\n0 1",
+   "output": "2 1",
+   "explanation": "The last passenger finds a full bus."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and C. Each of the next n lines contains off_i and on_i.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Simulate stop by stop.",
+  "Subtract those leaving before adding those boarding.",
+  "Anything above C is added to the left-behind counter."
+ ],
+ "editorial": "Keep the current occupancy. At every stop remove off passengers, then board min(on, C - current) and count the rest as left behind. Track the maximum occupancy after boarding.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "2 5\n0 4\n1 3",
+   "output": "5 1"
+  },
+  {
+   "input": "1 10\n0 0",
+   "output": "0 0"
+  },
+  {
+   "input": "3 2\n0 2\n2 2\n0 1",
+   "output": "2 1"
+  }
+ ]
+}

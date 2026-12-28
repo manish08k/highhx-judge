@@ -1,0 +1,75 @@
+{
+ "id": "b200-buildable-word-chain",
+ "slug": "buildable-word-chain",
+ "title": "Buildable Word Chain",
+ "difficulty": "Medium",
+ "rating": 1400,
+ "topics": [
+  "Trie",
+  "Hash Set",
+  "Strings"
+ ],
+ "description": "A word is buildable if it can be grown one letter at a time from a single letter, appending at the end, with every intermediate string also in the list. Find the longest buildable word, choosing the alphabetically smallest among ties.\n\nInput format\nThe first line contains n. The second line contains n words.\n\nOutput format\nThe word, or - if no word is buildable.\n\nConstraints\n• 1 ≤ n ≤ 600\n• each word has 1 to 10 lowercase letters\n\nExample 1\nInput:\n5\na ap app apple appl\nOutput:\napple\nExplanation: Every prefix is listed.\n\nExample 2\nInput:\n2\nbc bcd\nOutput:\n-\nExplanation: The single letter b is missing.\n\nExample 3\nInput:\n4\nb a by ax\nOutput:\nax\nExplanation: ax and by tie and ax is smaller.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n words.",
+ "output_format": "The word, or - if no word is buildable.",
+ "constraints": [
+  "1 ≤ n ≤ 600",
+  "each word has 1 to 10 lowercase letters"
+ ],
+ "examples": [
+  {
+   "input": "5\na ap app apple appl",
+   "output": "apple",
+   "explanation": "Every prefix is listed."
+  },
+  {
+   "input": "2\nbc bcd",
+   "output": "-",
+   "explanation": "The single letter b is missing."
+  },
+  {
+   "input": "4\nb a by ax",
+   "output": "ax",
+   "explanation": "ax and by tie and ax is smaller."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n words.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n words.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n words.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n words.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n words.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n words.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n words.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n words.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "All prefixes of the word must be present.",
+  "Process words from short to long.",
+  "A word is buildable if it has length 1 or its prefix without the last letter is buildable."
+ ],
+ "editorial": "Sort the words by length then alphabetically. Keep a set of buildable words: a word joins it when its length is 1 or the word minus its last letter is already in the set. The first word reaching each new maximum length is the alphabetically smallest.\n\nComplexity: time O(total length^2), extra space O(n).",
+ "complexity": {
+  "time": "O(total length^2)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "5\na ap app apple appl",
+   "output": "apple"
+  },
+  {
+   "input": "2\nbc bcd",
+   "output": "-"
+  },
+  {
+   "input": "4\nb a by ax",
+   "output": "ax"
+  }
+ ]
+}

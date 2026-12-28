@@ -1,0 +1,75 @@
+{
+ "id": "b200-wall-breaker-maze",
+ "slug": "wall-breaker-maze",
+ "title": "Wall Breaker Maze",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Graphs",
+  "BFS"
+ ],
+ "description": "A robot moves through a grid from the top-left to the bottom-right cell, one edge-adjacent step at a time. '#' cells are walls; the robot may break through at most k of them. Find the minimum number of steps, or -1.\n\nInput format\nThe first line contains r, c and k. The next r lines each contain a string of length c.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ r, c ≤ 30\n• 0 ≤ k ≤ 10\n• the start and end cells are '.'\n\nExample 1\nInput:\n3 3 1\n.#.\n.#.\n.#.\nOutput:\n4\nExplanation: Breaking one wall gives a direct route.\n\nExample 2\nInput:\n1 3 0\n.#.\nOutput:\n-1\nExplanation: The wall cannot be broken.\n\nExample 3\nInput:\n1 1 0\n.\nOutput:\n0\nExplanation: The robot starts at the goal.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains r, c and k. The next r lines each contain a string of length c.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ r, c ≤ 30",
+  "0 ≤ k ≤ 10",
+  "the start and end cells are '.'"
+ ],
+ "examples": [
+  {
+   "input": "3 3 1\n.#.\n.#.\n.#.",
+   "output": "4",
+   "explanation": "Breaking one wall gives a direct route."
+  },
+  {
+   "input": "1 3 0\n.#.",
+   "output": "-1",
+   "explanation": "The wall cannot be broken."
+  },
+  {
+   "input": "1 1 0\n.",
+   "output": "0",
+   "explanation": "The robot starts at the goal."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains r, c and k. The next r lines each contain a string of length c.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains r, c and k. The next r lines each contain a string of length c.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Position alone is not enough state.",
+  "Include the number of walls broken so far.",
+  "Skip a state if the same cell was already reached with at least as many breaks left."
+ ],
+ "editorial": "Run BFS over (cell, remaining breaks). For each cell remember the largest remaining budget seen; a new visit is useful only with a strictly larger budget, since BFS order guarantees it is not shorter. The first arrival at the goal is optimal.\n\nComplexity: time O(rck), extra space O(rck).",
+ "complexity": {
+  "time": "O(rck)",
+  "space": "O(rck)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 3 1\n.#.\n.#.\n.#.",
+   "output": "4"
+  },
+  {
+   "input": "1 3 0\n.#.",
+   "output": "-1"
+  },
+  {
+   "input": "1 1 0\n.",
+   "output": "0"
+  }
+ ]
+}

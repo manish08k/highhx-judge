@@ -1,0 +1,75 @@
+{
+ "id": "b200-nested-parcel-chain",
+ "slug": "nested-parcel-chain",
+ "title": "Nested Parcel Chain",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Binary Search",
+  "Sorting"
+ ],
+ "description": "A parcel fits inside another only if both its width and its height are strictly smaller; parcels cannot be rotated. Find the maximum number of parcels that can be nested one inside another.\n\nInput format\nThe first line contains n. Each of the next n lines contains a width and a height.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ width, height ≤ 1000000\n\nExample 1\nInput:\n4\n5 4\n6 4\n6 7\n2 3\nOutput:\n3\nExplanation: (2,3), (5,4), (6,7).\n\nExample 2\nInput:\n3\n1 1\n1 1\n1 1\nOutput:\n1\nExplanation: Equal parcels cannot nest.\n\nExample 3\nInput:\n2\n1 5\n2 4\nOutput:\n1\nExplanation: The heights go the wrong way.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. Each of the next n lines contains a width and a height.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ width, height ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "4\n5 4\n6 4\n6 7\n2 3",
+   "output": "3",
+   "explanation": "(2,3), (5,4), (6,7)."
+  },
+  {
+   "input": "3\n1 1\n1 1\n1 1",
+   "output": "1",
+   "explanation": "Equal parcels cannot nest."
+  },
+  {
+   "input": "2\n1 5\n2 4",
+   "output": "1",
+   "explanation": "The heights go the wrong way."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. Each of the next n lines contains a width and a height.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. Each of the next n lines contains a width and a height.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Sort by width.",
+  "Among equal widths, sort heights in descending order.",
+  "Then find the longest strictly increasing subsequence of heights."
+ ],
+ "editorial": "Sorting equal widths by descending height prevents two of them from both appearing in an increasing sequence. The answer is the LIS of the heights, found with the patience method using bisect_left in O(n log n).\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n5 4\n6 4\n6 7\n2 3",
+   "output": "3"
+  },
+  {
+   "input": "3\n1 1\n1 1\n1 1",
+   "output": "1"
+  },
+  {
+   "input": "2\n1 5\n2 4",
+   "output": "1"
+  }
+ ]
+}

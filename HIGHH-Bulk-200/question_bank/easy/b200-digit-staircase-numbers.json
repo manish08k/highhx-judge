@@ -1,0 +1,74 @@
+{
+ "id": "b200-digit-staircase-numbers",
+ "slug": "digit-staircase-numbers",
+ "title": "Digit Staircase Numbers",
+ "difficulty": "Easy",
+ "rating": 1000,
+ "topics": [
+  "Math",
+  "Simulation"
+ ],
+ "description": "A number is a staircase number if, reading its digits from left to right, each digit differs from the previous one by exactly 1. Single-digit numbers are staircase numbers. Given several numbers, count the staircase ones.\n\nInput format\nThe first line contains q. The second line contains q integers.\n\nOutput format\nA single integer: how many are staircase numbers.\n\nConstraints\n• 1 ≤ q ≤ 300\n• 0 ≤ x ≤ 1000000000000000000\n\nExample 1\nInput:\n3\n123 121 135\nOutput:\n2\nExplanation: 123 and 121 qualify; 135 jumps by 2.\n\nExample 2\nInput:\n2\n7 0\nOutput:\n2\nExplanation: Single digits always qualify.\n\nExample 3\nInput:\n2\n11 100\nOutput:\n0\nExplanation: Equal neighbours differ by 0.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains q. The second line contains q integers.",
+ "output_format": "A single integer: how many are staircase numbers.",
+ "constraints": [
+  "1 ≤ q ≤ 300",
+  "0 ≤ x ≤ 1000000000000000000"
+ ],
+ "examples": [
+  {
+   "input": "3\n123 121 135",
+   "output": "2",
+   "explanation": "123 and 121 qualify; 135 jumps by 2."
+  },
+  {
+   "input": "2\n7 0",
+   "output": "2",
+   "explanation": "Single digits always qualify."
+  },
+  {
+   "input": "2\n11 100",
+   "output": "0",
+   "explanation": "Equal neighbours differ by 0."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains q. The second line contains q integers.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains q. The second line contains q integers.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains q. The second line contains q integers.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains q. The second line contains q integers.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains q. The second line contains q integers.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains q. The second line contains q integers.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains q. The second line contains q integers.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains q. The second line contains q integers.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Treat each number as a string of digits.",
+  "Check every adjacent pair.",
+  "All pairs must differ by exactly one in absolute value."
+ ],
+ "editorial": "Convert each number to text and verify that |s[i] - s[i-1]| = 1 for all i ≥ 1. A single digit passes trivially. The total work is proportional to the total number of digits.\n\nComplexity: time O(d), extra space O(d).",
+ "complexity": {
+  "time": "O(d)",
+  "space": "O(d)"
+ },
+ "public_testcases": [
+  {
+   "input": "3\n123 121 135",
+   "output": "2"
+  },
+  {
+   "input": "2\n7 0",
+   "output": "2"
+  },
+  {
+   "input": "2\n11 100",
+   "output": "0"
+  }
+ ]
+}

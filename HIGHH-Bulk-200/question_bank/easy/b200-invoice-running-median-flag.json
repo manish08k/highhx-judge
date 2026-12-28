@@ -1,0 +1,74 @@
+{
+ "id": "b200-invoice-running-median-flag",
+ "slug": "invoice-running-median-flag",
+ "title": "Invoice Running Median Flag",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Sorting",
+  "Simulation"
+ ],
+ "description": "A fraud filter processes invoices one at a time. An invoice is flagged when its amount is strictly greater than twice the median of all earlier invoices. With an even count of earlier invoices the median is the average of the two middle values. The first invoice is never flagged. Count the flagged invoices.\n\nInput format\nThe first line contains n. The second line contains n amounts.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ amount ≤ 1000000\n\nExample 1\nInput:\n4\n10 25 30 36\nOutput:\n1\nExplanation: Only 25 > 20; 30 and 36 do not exceed twice the running median.\n\nExample 2\nInput:\n1\n5\nOutput:\n0\nExplanation: The first invoice is never flagged.\n\nExample 3\nInput:\n3\n4 8 13\nOutput:\n1\nExplanation: 13 exceeds 4 + 8.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n amounts.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ amount ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "4\n10 25 30 36",
+   "output": "1",
+   "explanation": "Only 25 > 20; 30 and 36 do not exceed twice the running median."
+  },
+  {
+   "input": "1\n5",
+   "output": "0",
+   "explanation": "The first invoice is never flagged."
+  },
+  {
+   "input": "3\n4 8 13",
+   "output": "1",
+   "explanation": "13 exceeds 4 + 8."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n amounts.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n amounts.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n amounts.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n amounts.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n amounts.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n amounts.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n amounts.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n amounts.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Keep the earlier amounts in sorted order.",
+  "Insert with binary search.",
+  "Compare x with lo + hi, the two middle values, which equals twice the median."
+ ],
+ "editorial": "Maintain a sorted list of previous amounts. Twice the median equals s[(k-1)//2] + s[k//2] for k earlier values, so the test is a pure integer comparison. Insert the new amount with binary insertion. With n ≤ 1000 the insertion shifts are cheap; two heaps would give O(n log n).\n\nComplexity: time O(n^2), extra space O(n).",
+ "complexity": {
+  "time": "O(n^2)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n10 25 30 36",
+   "output": "1"
+  },
+  {
+   "input": "1\n5",
+   "output": "0"
+  },
+  {
+   "input": "3\n4 8 13",
+   "output": "1"
+  }
+ ]
+}

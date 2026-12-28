@@ -1,0 +1,76 @@
+{
+ "id": "b200-prime-factor-census",
+ "slug": "prime-factor-census",
+ "title": "Prime Factor Census",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Number Theory",
+  "Sieve",
+  "Prefix Sum"
+ ],
+ "description": "A number is k-rich when it has exactly k distinct prime factors. For each query (l, r, k), count the k-rich numbers in the range [l, r].\n\nInput format\nThe first line contains q. Each of the next q lines contains l, r and k.\n\nOutput format\nq space-separated counts.\n\nConstraints\n• 1 ≤ q ≤ 500\n• 1 ≤ l ≤ r ≤ 100000\n• 0 ≤ k ≤ 6\n\nExample 1\nInput:\n1\n1 10 2\nOutput:\n2\nExplanation: Only 6 and 10 have two distinct primes.\n\nExample 2\nInput:\n2\n1 1 0\n2 7 1\nOutput:\n1 5\nExplanation: 1 has no prime factor; 2, 3, 4, 5 and 7 each have exactly one.\n\nExample 3\nInput:\n1\n30 30 3\nOutput:\n1\nExplanation: 30 = 2·3·5.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains q. Each of the next q lines contains l, r and k.",
+ "output_format": "q space-separated counts.",
+ "constraints": [
+  "1 ≤ q ≤ 500",
+  "1 ≤ l ≤ r ≤ 100000",
+  "0 ≤ k ≤ 6"
+ ],
+ "examples": [
+  {
+   "input": "1\n1 10 2",
+   "output": "2",
+   "explanation": "Only 6 and 10 have two distinct primes."
+  },
+  {
+   "input": "2\n1 1 0\n2 7 1",
+   "output": "1 5",
+   "explanation": "1 has no prime factor; 2, 3, 4, 5 and 7 each have exactly one."
+  },
+  {
+   "input": "1\n30 30 3",
+   "output": "1",
+   "explanation": "30 = 2·3·5."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains q. Each of the next q lines contains l, r and k.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains q. Each of the next q lines contains l, r and k.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Precompute the number of distinct prime factors for every number.",
+  "A sieve can increment all multiples of each prime.",
+  "Build prefix counts for each k."
+ ],
+ "editorial": "Sieve up to the largest r: whenever a number has no recorded factor it is prime, so add one to each of its multiples. Then keep a prefix count per k, answering each query by subtraction. No number up to 100000 has more than 6 distinct primes.\n\nComplexity: time O(N log log N + q), extra space O(N).",
+ "complexity": {
+  "time": "O(N log log N + q)",
+  "space": "O(N)"
+ },
+ "public_testcases": [
+  {
+   "input": "1\n1 10 2",
+   "output": "2"
+  },
+  {
+   "input": "2\n1 1 0\n2 7 1",
+   "output": "1 5"
+  },
+  {
+   "input": "1\n30 30 3",
+   "output": "1"
+  }
+ ]
+}

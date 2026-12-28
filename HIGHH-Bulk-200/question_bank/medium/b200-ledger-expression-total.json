@@ -1,0 +1,74 @@
+{
+ "id": "b200-ledger-expression-total",
+ "slug": "ledger-expression-total",
+ "title": "Ledger Expression Total",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Stack",
+  "Parsing"
+ ],
+ "description": "Evaluate an arithmetic expression consisting of non-negative integers and the operators +, - and *, without parentheses. Multiplication binds tighter than addition and subtraction. Report the value modulo 1000000007 as a number from 0 to 1000000006.\n\nInput format\nA single line containing the expression without spaces.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ length ≤ 2000\n• numbers are at most 1000000 and have no leading zeros\n\nExample 1\nInput:\n2+3*4\nOutput:\n14\nExplanation: The product is computed first.\n\nExample 2\nInput:\n1-5\nOutput:\n1000000003\nExplanation: -4 modulo 1000000007.\n\nExample 3\nInput:\n6*7*0+9\nOutput:\n9\nExplanation: The product term is zero.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line containing the expression without spaces.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ length ≤ 2000",
+  "numbers are at most 1000000 and have no leading zeros"
+ ],
+ "examples": [
+  {
+   "input": "2+3*4",
+   "output": "14",
+   "explanation": "The product is computed first."
+  },
+  {
+   "input": "1-5",
+   "output": "1000000003",
+   "explanation": "-4 modulo 1000000007."
+  },
+  {
+   "input": "6*7*0+9",
+   "output": "9",
+   "explanation": "The product term is zero."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line containing the expression without spaces.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line containing the expression without spaces.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line containing the expression without spaces.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line containing the expression without spaces.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line containing the expression without spaces.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line containing the expression without spaces.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line containing the expression without spaces.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line containing the expression without spaces.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Handle multiplication immediately.",
+  "Keep a running sum of completed terms and the current term.",
+  "On + or -, add the finished term with its sign."
+ ],
+ "editorial": "Parse number by number. A '*' multiplies the current term; '+' or '-' closes the term, adds it to the total with its sign and starts a new one. Reducing modulo the prime at every step keeps values small, and Python's modulo returns a non-negative result.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "2+3*4",
+   "output": "14"
+  },
+  {
+   "input": "1-5",
+   "output": "1000000003"
+  },
+  {
+   "input": "6*7*0+9",
+   "output": "9"
+  }
+ ]
+}

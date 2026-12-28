@@ -1,0 +1,75 @@
+{
+ "id": "b200-second-best-journey",
+ "slug": "second-best-journey",
+ "title": "Second Best Journey",
+ "difficulty": "Hard",
+ "rating": 2100,
+ "topics": [
+  "Graphs",
+  "Dijkstra"
+ ],
+ "description": "A tourist travels from town 1 to town n on two-way roads and wants the second shortest journey: the smallest total length strictly greater than the shortest. Roads and towns may be revisited. Print -1 if no journey exists.\n\nInput format\nThe first line contains n and m. Each of the next m lines contains u, v and w.\n\nOutput format\nA single integer.\n\nConstraints\n• 2 ≤ n ≤ 500\n• 0 ≤ m ≤ 1500\n• 1 ≤ w ≤ 1000000\n\nExample 1\nInput:\n3 3\n1 2 1\n2 3 1\n1 3 5\nOutput:\n4\nExplanation: Going 1-2-1-2-3 takes 4, shorter than the direct 5.\n\nExample 2\nInput:\n2 1\n1 2 3\nOutput:\n9\nExplanation: Traverse the road three times.\n\nExample 3\nInput:\n3 1\n1 2 1\nOutput:\n-1\nExplanation: Town 3 is unreachable.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and m. Each of the next m lines contains u, v and w.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "2 ≤ n ≤ 500",
+  "0 ≤ m ≤ 1500",
+  "1 ≤ w ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "3 3\n1 2 1\n2 3 1\n1 3 5",
+   "output": "4",
+   "explanation": "Going 1-2-1-2-3 takes 4, shorter than the direct 5."
+  },
+  {
+   "input": "2 1\n1 2 3",
+   "output": "9",
+   "explanation": "Traverse the road three times."
+  },
+  {
+   "input": "3 1\n1 2 1",
+   "output": "-1",
+   "explanation": "Town 3 is unreachable."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and m. Each of the next m lines contains u, v and w.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and m. Each of the next m lines contains u, v and w.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Keep two distances per town.",
+  "They must be strictly different.",
+  "Let Dijkstra process both the best and second-best values."
+ ],
+ "editorial": "Maintain best[v] < second[v]. When a popped distance relaxes a neighbour: a value below best shifts best into second; a value strictly between best and second replaces second. Push every improved value. Revisiting is allowed, so bouncing along an edge is handled automatically.\n\nComplexity: time O(m log n), extra space O(n + m).",
+ "complexity": {
+  "time": "O(m log n)",
+  "space": "O(n + m)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 3\n1 2 1\n2 3 1\n1 3 5",
+   "output": "4"
+  },
+  {
+   "input": "2 1\n1 2 3",
+   "output": "9"
+  },
+  {
+   "input": "3 1\n1 2 1",
+   "output": "-1"
+  }
+ ]
+}

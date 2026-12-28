@@ -1,0 +1,75 @@
+{
+ "id": "b200-trending-tags",
+ "slug": "trending-tags",
+ "title": "Trending Tags",
+ "difficulty": "Medium",
+ "rating": 1300,
+ "topics": [
+  "Hash Map",
+  "Sorting"
+ ],
+ "description": "A feed logs n hashtags. Report the k most frequent tags, most frequent first; tags with equal frequency are listed alphabetically.\n\nInput format\nThe first line contains n and k. The second line contains n tags.\n\nOutput format\nk space-separated tags.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• each tag has 1 to 8 lowercase letters\n• 1 ≤ k ≤ number of distinct tags\n\nExample 1\nInput:\n6 2\ngo py go rs py go\nOutput:\ngo py\nExplanation: go appears three times and py twice.\n\nExample 2\nInput:\n3 3\nb a c\nOutput:\na b c\nExplanation: All tie, so alphabetical order.\n\nExample 3\nInput:\n4 1\nz y y z\nOutput:\ny\nExplanation: The tie breaks toward y.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and k. The second line contains n tags.",
+ "output_format": "k space-separated tags.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "each tag has 1 to 8 lowercase letters",
+  "1 ≤ k ≤ number of distinct tags"
+ ],
+ "examples": [
+  {
+   "input": "6 2\ngo py go rs py go",
+   "output": "go py",
+   "explanation": "go appears three times and py twice."
+  },
+  {
+   "input": "3 3\nb a c",
+   "output": "a b c",
+   "explanation": "All tie, so alphabetical order."
+  },
+  {
+   "input": "4 1\nz y y z",
+   "output": "y",
+   "explanation": "The tie breaks toward y."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and k. The second line contains n tags.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and k. The second line contains n tags.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and k. The second line contains n tags.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and k. The second line contains n tags.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and k. The second line contains n tags.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and k. The second line contains n tags.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and k. The second line contains n tags.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and k. The second line contains n tags.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Count each tag.",
+  "Sort the distinct tags by a two-part key.",
+  "The key is (-count, tag)."
+ ],
+ "editorial": "Count occurrences with a hash map, then sort the distinct tags by descending count with the tag itself as tie-breaker and output the first k. A heap of size k is an alternative when there are many distinct tags.\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "6 2\ngo py go rs py go",
+   "output": "go py"
+  },
+  {
+   "input": "3 3\nb a c",
+   "output": "a b c"
+  },
+  {
+   "input": "4 1\nz y y z",
+   "output": "y"
+  }
+ ]
+}

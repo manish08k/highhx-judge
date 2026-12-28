@@ -1,0 +1,74 @@
+{
+ "id": "b200-temperature-wait-days",
+ "slug": "temperature-wait-days",
+ "title": "Temperature Wait Days",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Stack",
+  "Arrays"
+ ],
+ "description": "For each day in a temperature log, find how many days pass until a strictly colder day occurs. Report 0 for days that are never followed by a colder one.\n\nInput format\nThe first line contains n. The second line contains n temperatures.\n\nOutput format\nn space-separated integers.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• -100 ≤ temperature ≤ 100\n\nExample 1\nInput:\n4\n5 6 4 3\nOutput:\n2 1 1 0\nExplanation: Day 1 waits until day 3.\n\nExample 2\nInput:\n3\n1 1 1\nOutput:\n0 0 0\nExplanation: Nothing is strictly colder.\n\nExample 3\nInput:\n3\n3 2 1\nOutput:\n1 1 0\nExplanation: Each next day is colder.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n temperatures.",
+ "output_format": "n space-separated integers.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "-100 ≤ temperature ≤ 100"
+ ],
+ "examples": [
+  {
+   "input": "4\n5 6 4 3",
+   "output": "2 1 1 0",
+   "explanation": "Day 1 waits until day 3."
+  },
+  {
+   "input": "3\n1 1 1",
+   "output": "0 0 0",
+   "explanation": "Nothing is strictly colder."
+  },
+  {
+   "input": "3\n3 2 1",
+   "output": "1 1 0",
+   "explanation": "Each next day is colder."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n temperatures.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n temperatures.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n temperatures.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n temperatures.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n temperatures.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n temperatures.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n temperatures.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n temperatures.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "A brute force search is quadratic.",
+  "Keep the indices still waiting for a colder day.",
+  "A stack with increasing temperatures resolves several days at once."
+ ],
+ "editorial": "Maintain a stack of unresolved indices whose temperatures are non-decreasing from bottom to top. When today is colder than the temperature at the top, pop it and record the distance. Then push today. Each index is pushed and popped at most once, so the total time is linear.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n5 6 4 3",
+   "output": "2 1 1 0"
+  },
+  {
+   "input": "3\n1 1 1",
+   "output": "0 0 0"
+  },
+  {
+   "input": "3\n3 2 1",
+   "output": "1 1 0"
+  }
+ ]
+}

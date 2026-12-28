@@ -1,0 +1,76 @@
+{
+ "id": "b200-toll-free-detours",
+ "slug": "toll-free-detours",
+ "title": "Toll Free Detours",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Graphs",
+  "BFS",
+  "Shortest Path"
+ ],
+ "description": "A city has n junctions and m two-way roads, each either free (0) or tolled (1). Find the minimum number of tolled roads on any route from junction 1 to junction n, or -1 if there is no route.\n\nInput format\nThe first line contains n and m. Each of the next m lines contains u, v and t.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ m ≤ 1500\n• t is 0 or 1\n\nExample 1\nInput:\n4 4\n1 2 1\n2 4 1\n1 3 0\n3 4 1\nOutput:\n1\nExplanation: The route through junction 3 pays once.\n\nExample 2\nInput:\n2 0\nOutput:\n-1\nExplanation: No roads.\n\nExample 3\nInput:\n3 2\n1 2 0\n2 3 0\nOutput:\n0\nExplanation: Entirely free.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and m. Each of the next m lines contains u, v and t.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ m ≤ 1500",
+  "t is 0 or 1"
+ ],
+ "examples": [
+  {
+   "input": "4 4\n1 2 1\n2 4 1\n1 3 0\n3 4 1",
+   "output": "1",
+   "explanation": "The route through junction 3 pays once."
+  },
+  {
+   "input": "2 0",
+   "output": "-1",
+   "explanation": "No roads."
+  },
+  {
+   "input": "3 2\n1 2 0\n2 3 0",
+   "output": "0",
+   "explanation": "Entirely free."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and m. Each of the next m lines contains u, v and t.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and m. Each of the next m lines contains u, v and t.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Edge weights are only 0 or 1.",
+  "A double-ended queue can replace a priority queue.",
+  "Push weight-0 moves to the front and weight-1 moves to the back."
+ ],
+ "editorial": "0-1 BFS keeps the deque ordered by distance: relaxing a free road pushes to the front, a tolled road to the back. Each edge is relaxed a constant number of times, giving linear time.\n\nComplexity: time O(n + m), extra space O(n + m).",
+ "complexity": {
+  "time": "O(n + m)",
+  "space": "O(n + m)"
+ },
+ "public_testcases": [
+  {
+   "input": "4 4\n1 2 1\n2 4 1\n1 3 0\n3 4 1",
+   "output": "1"
+  },
+  {
+   "input": "2 0",
+   "output": "-1"
+  },
+  {
+   "input": "3 2\n1 2 0\n2 3 0",
+   "output": "0"
+  }
+ ]
+}

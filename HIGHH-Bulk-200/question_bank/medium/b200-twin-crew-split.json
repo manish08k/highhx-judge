@@ -1,0 +1,74 @@
+{
+ "id": "b200-twin-crew-split",
+ "slug": "twin-crew-split",
+ "title": "Twin Crew Split",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Dynamic Programming",
+  "Knapsack"
+ ],
+ "description": "n rowers with known weights must be divided into two boats. Every rower is assigned to exactly one boat. Minimise the absolute difference between the boats' total weights.\n\nInput format\nThe first line contains n. The second line contains n weights.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 200\n• 1 ≤ weight ≤ 500\n\nExample 1\nInput:\n4\n1 5 11 5\nOutput:\n0\nExplanation: 11 equals 1+5+5.\n\nExample 2\nInput:\n3\n2 3 10\nOutput:\n5\nExplanation: Put 10 alone.\n\nExample 3\nInput:\n1\n7\nOutput:\n7\nExplanation: One boat stays empty.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n weights.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 200",
+  "1 ≤ weight ≤ 500"
+ ],
+ "examples": [
+  {
+   "input": "4\n1 5 11 5",
+   "output": "0",
+   "explanation": "11 equals 1+5+5."
+  },
+  {
+   "input": "3\n2 3 10",
+   "output": "5",
+   "explanation": "Put 10 alone."
+  },
+  {
+   "input": "1\n7",
+   "output": "7",
+   "explanation": "One boat stays empty."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n weights.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n weights.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n weights.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n weights.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n weights.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n weights.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n weights.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n weights.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "If one boat weighs x the difference is total - 2x.",
+  "Which sums x are achievable?",
+  "Use a subset-sum bitset."
+ ],
+ "editorial": "Compute every achievable subset sum; a Python integer works as a bitset with bits |= bits << w. Then find the achievable sum closest to half the total. The answer is total - 2x for the largest achievable x not above total/2.\n\nComplexity: time O(n * S), extra space O(S).",
+ "complexity": {
+  "time": "O(n * S)",
+  "space": "O(S)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n1 5 11 5",
+   "output": "0"
+  },
+  {
+   "input": "3\n2 3 10",
+   "output": "5"
+  },
+  {
+   "input": "1\n7",
+   "output": "7"
+  }
+ ]
+}

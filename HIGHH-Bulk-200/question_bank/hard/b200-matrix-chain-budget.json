@@ -1,0 +1,74 @@
+{
+ "id": "b200-matrix-chain-budget",
+ "slug": "matrix-chain-budget",
+ "title": "Matrix Chain Budget",
+ "difficulty": "Hard",
+ "rating": 1900,
+ "topics": [
+  "Interval DP",
+  "Dynamic Programming"
+ ],
+ "description": "A rendering pipeline multiplies n matrices in a fixed order, matrix i having size d_{i-1} × d_i. Multiplying a p × q by a q × r matrix costs p·q·r operations. Find the cheapest parenthesisation and report the cost and the position of the final multiplication: the smallest number of matrices in its left operand among optimal choices.\n\nInput format\nThe first line contains n. The second line contains n+1 dimensions.\n\nOutput format\nTwo space-separated integers (0 0 if n is 1).\n\nConstraints\n• 1 ≤ n ≤ 80\n• 1 ≤ d_i ≤ 500\n\nExample 1\nInput:\n3\n10 30 5 60\nOutput:\n4500 2\nExplanation: Multiply the first two, then the third.\n\nExample 2\nInput:\n1\n4 5\nOutput:\n0 0\nExplanation: Nothing to multiply.\n\nExample 3\nInput:\n3\n2 2 2 2\nOutput:\n16 1\nExplanation: Both splits tie.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. The second line contains n+1 dimensions.",
+ "output_format": "Two space-separated integers (0 0 if n is 1).",
+ "constraints": [
+  "1 ≤ n ≤ 80",
+  "1 ≤ d_i ≤ 500"
+ ],
+ "examples": [
+  {
+   "input": "3\n10 30 5 60",
+   "output": "4500 2",
+   "explanation": "Multiply the first two, then the third."
+  },
+  {
+   "input": "1\n4 5",
+   "output": "0 0",
+   "explanation": "Nothing to multiply."
+  },
+  {
+   "input": "3\n2 2 2 2",
+   "output": "16 1",
+   "explanation": "Both splits tie."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. The second line contains n+1 dimensions.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. The second line contains n+1 dimensions.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. The second line contains n+1 dimensions.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. The second line contains n+1 dimensions.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. The second line contains n+1 dimensions.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. The second line contains n+1 dimensions.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. The second line contains n+1 dimensions.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. The second line contains n+1 dimensions.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "The last multiplication splits the chain into two parts.",
+  "Each part must itself be optimal.",
+  "Try every split for every interval."
+ ],
+ "editorial": "cost[i][j] = min over k of cost[i][k] + cost[k+1][j] + d[i-1]·d[k]·d[j]. Solve by increasing chain length, then for the full chain pick the smallest k attaining the minimum.\n\nComplexity: time O(n^3), extra space O(n^2).",
+ "complexity": {
+  "time": "O(n^3)",
+  "space": "O(n^2)"
+ },
+ "public_testcases": [
+  {
+   "input": "3\n10 30 5 60",
+   "output": "4500 2"
+  },
+  {
+   "input": "1\n4 5",
+   "output": "0 0"
+  },
+  {
+   "input": "3\n2 2 2 2",
+   "output": "16 1"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "b200-patchwork-fence-repair",
+ "slug": "patchwork-fence-repair",
+ "title": "Patchwork Fence Repair",
+ "difficulty": "Medium",
+ "rating": 1300,
+ "topics": [
+  "Sliding Window",
+  "Strings"
+ ],
+ "description": "A fence is a row of planks, each painted a colour given by a lowercase letter. You may repaint at most k planks. Find the longest contiguous section that can be made a single colour.\n\nInput format\nThe first line contains k. The second line contains the fence string.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ length ≤ 2000\n• 0 ≤ k ≤ 2000\n\nExample 1\nInput:\n1\naabab\nOutput:\n4\nExplanation: Repaint the third plank to get aaaa.\n\nExample 2\nInput:\n0\nabbbc\nOutput:\n3\nExplanation: The existing run of b.\n\nExample 3\nInput:\n5\nxyz\nOutput:\n3\nExplanation: Everything can be repainted.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains k. The second line contains the fence string.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ length ≤ 2000",
+  "0 ≤ k ≤ 2000"
+ ],
+ "examples": [
+  {
+   "input": "1\naabab",
+   "output": "4",
+   "explanation": "Repaint the third plank to get aaaa."
+  },
+  {
+   "input": "0\nabbbc",
+   "output": "3",
+   "explanation": "The existing run of b."
+  },
+  {
+   "input": "5\nxyz",
+   "output": "3",
+   "explanation": "Everything can be repainted."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains k. The second line contains the fence string.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains k. The second line contains the fence string.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains k. The second line contains the fence string.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains k. The second line contains the fence string.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains k. The second line contains the fence string.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains k. The second line contains the fence string.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains k. The second line contains the fence string.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains k. The second line contains the fence string.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "For a window, the cheapest target colour is its most frequent letter.",
+  "The window is feasible when length minus that frequency is at most k.",
+  "The best window size never needs to shrink."
+ ],
+ "editorial": "Slide a window while counting letters and remembering the highest frequency seen. If window length minus that frequency exceeds k, move the left end by one. The window length only grows when a better frequency appears, so its final size is the answer.\n\nComplexity: time O(26n), extra space O(26).",
+ "complexity": {
+  "time": "O(26n)",
+  "space": "O(26)"
+ },
+ "public_testcases": [
+  {
+   "input": "1\naabab",
+   "output": "4"
+  },
+  {
+   "input": "0\nabbbc",
+   "output": "3"
+  },
+  {
+   "input": "5\nxyz",
+   "output": "3"
+  }
+ ]
+}

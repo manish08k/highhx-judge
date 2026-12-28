@@ -1,0 +1,75 @@
+{
+ "id": "b200-staggered-shift-bonus",
+ "slug": "staggered-shift-bonus",
+ "title": "Staggered Shift Bonus",
+ "difficulty": "Medium",
+ "rating": 1400,
+ "topics": [
+  "Dynamic Programming",
+  "Arrays"
+ ],
+ "description": "A courier is offered a bonus on each of n consecutive days. Accepting a day's bonus requires resting for the next g days, so two accepted days must differ by more than g. Find the maximum total bonus.\n\nInput format\nThe first line contains n and g. The second line contains n bonuses.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ g ≤ 1000\n• 0 ≤ bonus ≤ 1000000\n\nExample 1\nInput:\n5 1\n4 9 3 1 5\nOutput:\n14\nExplanation: Take days 2 and 5.\n\nExample 2\nInput:\n3 0\n1 2 3\nOutput:\n6\nExplanation: No rest is required.\n\nExample 3\nInput:\n4 10\n5 8 2 7\nOutput:\n8\nExplanation: Only one day can be taken.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and g. The second line contains n bonuses.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ g ≤ 1000",
+  "0 ≤ bonus ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "5 1\n4 9 3 1 5",
+   "output": "14",
+   "explanation": "Take days 2 and 5."
+  },
+  {
+   "input": "3 0\n1 2 3",
+   "output": "6",
+   "explanation": "No rest is required."
+  },
+  {
+   "input": "4 10\n5 8 2 7",
+   "output": "8",
+   "explanation": "Only one day can be taken."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and g. The second line contains n bonuses.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and g. The second line contains n bonuses.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and g. The second line contains n bonuses.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and g. The second line contains n bonuses.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and g. The second line contains n bonuses.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and g. The second line contains n bonuses.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and g. The second line contains n bonuses.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and g. The second line contains n bonuses.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "For each day either skip it or take it.",
+  "Taking day i allows the best result up to day i-g-1.",
+  "best[i] = max(best[i-1], b_i + best[i-g-1])."
+ ],
+ "editorial": "Let best[i] be the maximum over the first i days. Skipping day i keeps best[i-1]; taking it adds the bonus to best[i-g-1], or to zero if that index is negative. The last entry is the answer. A circular buffer can reduce memory further.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "5 1\n4 9 3 1 5",
+   "output": "14"
+  },
+  {
+   "input": "3 0\n1 2 3",
+   "output": "6"
+  },
+  {
+   "input": "4 10\n5 8 2 7",
+   "output": "8"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+import_journal/
+__pycache__/
+*.bak-*

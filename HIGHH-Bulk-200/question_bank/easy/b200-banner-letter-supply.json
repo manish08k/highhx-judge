@@ -1,0 +1,75 @@
+{
+ "id": "b200-banner-letter-supply",
+ "slug": "banner-letter-supply",
+ "title": "Banner Letter Supply",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Hash Map",
+  "Strings"
+ ],
+ "description": "You want to print a slogan as many times as possible by cutting letters out of a stock of old banner letters. Each stock letter can be used once. How many complete copies of the slogan can you make?\n\nInput format\nThe first line contains the slogan. The second line contains the stock.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ |slogan| ≤ 100\n• 1 ≤ |stock| ≤ 2000\n• lowercase letters only\n\nExample 1\nInput:\nab\naabbb\nOutput:\n2\nExplanation: Two a's limit the copies to 2.\n\nExample 2\nInput:\nzoo\nzoo\nOutput:\n1\nExplanation: Exactly one copy.\n\nExample 3\nInput:\ncat\ndog\nOutput:\n0\nExplanation: The letters are missing.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains the slogan. The second line contains the stock.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ |slogan| ≤ 100",
+  "1 ≤ |stock| ≤ 2000",
+  "lowercase letters only"
+ ],
+ "examples": [
+  {
+   "input": "ab\naabbb",
+   "output": "2",
+   "explanation": "Two a's limit the copies to 2."
+  },
+  {
+   "input": "zoo\nzoo",
+   "output": "1",
+   "explanation": "Exactly one copy."
+  },
+  {
+   "input": "cat\ndog",
+   "output": "0",
+   "explanation": "The letters are missing."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains the slogan. The second line contains the stock.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains the slogan. The second line contains the stock.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains the slogan. The second line contains the stock.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains the slogan. The second line contains the stock.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains the slogan. The second line contains the stock.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains the slogan. The second line contains the stock.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains the slogan. The second line contains the stock.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains the slogan. The second line contains the stock.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Count letters in both strings.",
+  "Each letter limits the copies to stock count divided by slogan count.",
+  "Take the minimum over letters in the slogan."
+ ],
+ "editorial": "For every letter c that appears need[c] times in the slogan and have[c] times in the stock, at most have[c] // need[c] copies are possible. The answer is the minimum across the slogan's letters.\n\nComplexity: time O(n + m), extra space O(1).",
+ "complexity": {
+  "time": "O(n + m)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "ab\naabbb",
+   "output": "2"
+  },
+  {
+   "input": "zoo\nzoo",
+   "output": "1"
+  },
+  {
+   "input": "cat\ndog",
+   "output": "0"
+  }
+ ]
+}

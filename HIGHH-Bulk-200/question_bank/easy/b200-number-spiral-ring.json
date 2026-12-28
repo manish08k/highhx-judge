@@ -1,0 +1,73 @@
+{
+ "id": "b200-number-spiral-ring",
+ "slug": "number-spiral-ring",
+ "title": "Number Spiral Ring",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Math"
+ ],
+ "description": "Integers starting at 1 are written on a grid in square rings: 1 is at the centre (ring 0), ring 1 contains 2 to 9, ring 2 contains 10 to 25, and so on, ring r holding all numbers up to (2r+1)^2. For each queried number, report its ring.\n\nInput format\nThe first line contains q. The second line contains q integers.\n\nOutput format\nq space-separated ring numbers.\n\nConstraints\n• 1 ≤ q ≤ 500\n• 1 ≤ x ≤ 1000000000000000000\n\nExample 1\nInput:\n3\n1 2 9\nOutput:\n0 1 1\nExplanation: 1 is the centre and 2 to 9 form ring 1.\n\nExample 2\nInput:\n2\n10 25\nOutput:\n2 2\nExplanation: Both ends of ring 2.\n\nExample 3\nInput:\n1\n26\nOutput:\n3\nExplanation: Ring 3 begins at 26.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains q. The second line contains q integers.",
+ "output_format": "q space-separated ring numbers.",
+ "constraints": [
+  "1 ≤ q ≤ 500",
+  "1 ≤ x ≤ 1000000000000000000"
+ ],
+ "examples": [
+  {
+   "input": "3\n1 2 9",
+   "output": "0 1 1",
+   "explanation": "1 is the centre and 2 to 9 form ring 1."
+  },
+  {
+   "input": "2\n10 25",
+   "output": "2 2",
+   "explanation": "Both ends of ring 2."
+  },
+  {
+   "input": "1\n26",
+   "output": "3",
+   "explanation": "Ring 3 begins at 26."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains q. The second line contains q integers.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains q. The second line contains q integers.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains q. The second line contains q integers.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains q. The second line contains q integers.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains q. The second line contains q integers.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains q. The second line contains q integers.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains q. The second line contains q integers.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains q. The second line contains q integers.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Ring r ends at the odd square (2r+1)^2.",
+  "Find the smallest r whose square reaches x.",
+  "Use an integer square root."
+ ],
+ "editorial": "We need the smallest r with (2r+1)^2 ≥ x. Let s = isqrt(x - 1), the largest integer with s^2 < x. The required odd side length exceeds s, so r = (s + 1) // 2. Integer arithmetic keeps the result exact near 10^18.\n\nComplexity: time O(q), extra space O(1).",
+ "complexity": {
+  "time": "O(q)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "3\n1 2 9",
+   "output": "0 1 1"
+  },
+  {
+   "input": "2\n10 25",
+   "output": "2 2"
+  },
+  {
+   "input": "1\n26",
+   "output": "3"
+  }
+ ]
+}

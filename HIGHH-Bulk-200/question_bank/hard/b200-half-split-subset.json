@@ -1,0 +1,75 @@
+{
+ "id": "b200-half-split-subset",
+ "slug": "half-split-subset",
+ "title": "Half Split Subset",
+ "difficulty": "Hard",
+ "rating": 2300,
+ "topics": [
+  "Meet in the Middle",
+  "Binary Search"
+ ],
+ "description": "From n ledger entries, choose any subset (possibly empty) whose sum is as close as possible to a goal G. Report the smallest absolute difference and the number of subsets achieving it.\n\nInput format\nThe first line contains n and G. The second line contains n integers.\n\nOutput format\nTwo space-separated integers.\n\nConstraints\n• 1 ≤ n ≤ 28\n• -10000000 ≤ value ≤ 10000000\n• -1000000000 ≤ G ≤ 1000000000\n\nExample 1\nInput:\n4 4\n5 -7 3 5\nOutput:\n1 4\nExplanation: No subset makes 4; two subsets give 3 and two give 5.\n\nExample 2\nInput:\n3 0\n1 2 3\nOutput:\n0 1\nExplanation: Only the empty subset.\n\nExample 3\nInput:\n2 10\n5 5\nOutput:\n0 1\nExplanation: Both entries together.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and G. The second line contains n integers.",
+ "output_format": "Two space-separated integers.",
+ "constraints": [
+  "1 ≤ n ≤ 28",
+  "-10000000 ≤ value ≤ 10000000",
+  "-1000000000 ≤ G ≤ 1000000000"
+ ],
+ "examples": [
+  {
+   "input": "4 4\n5 -7 3 5",
+   "output": "1 4",
+   "explanation": "No subset makes 4; two subsets give 3 and two give 5."
+  },
+  {
+   "input": "3 0\n1 2 3",
+   "output": "0 1",
+   "explanation": "Only the empty subset."
+  },
+  {
+   "input": "2 10\n5 5",
+   "output": "0 1",
+   "explanation": "Both entries together."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and G. The second line contains n integers.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and G. The second line contains n integers.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and G. The second line contains n integers.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and G. The second line contains n integers.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and G. The second line contains n integers.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and G. The second line contains n integers.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and G. The second line contains n integers.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and G. The second line contains n integers.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "2^28 subsets are too many, but 2^14 are not.",
+  "Enumerate subset sums of each half.",
+  "For each left sum, search the sorted right sums near G minus it."
+ ],
+ "editorial": "Split the entries into halves and list all subset sums of each. Sort one list, collapsing equal sums with counts. For each sum x of the other, only the values just below and at or above G - x can be closest. Track the best difference and add the matching counts.\n\nComplexity: time O(2^(n/2) * n), extra space O(2^(n/2)).",
+ "complexity": {
+  "time": "O(2^(n/2) * n)",
+  "space": "O(2^(n/2))"
+ },
+ "public_testcases": [
+  {
+   "input": "4 4\n5 -7 3 5",
+   "output": "1 4"
+  },
+  {
+   "input": "3 0\n1 2 3",
+   "output": "0 1"
+  },
+  {
+   "input": "2 10\n5 5",
+   "output": "0 1"
+  }
+ ]
+}

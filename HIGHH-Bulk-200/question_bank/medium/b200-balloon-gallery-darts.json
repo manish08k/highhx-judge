@@ -1,0 +1,74 @@
+{
+ "id": "b200-balloon-gallery-darts",
+ "slug": "balloon-gallery-darts",
+ "title": "Balloon Gallery Darts",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Greedy",
+  "Intervals"
+ ],
+ "description": "Balloons are pinned to a wall, each covering a horizontal interval [l, r]. A dart thrown vertically at coordinate x pops every balloon whose interval contains x, endpoints included. Find the fewest darts that pop all balloons.\n\nInput format\nThe first line contains n. Each of the next n lines contains l and r.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ l ≤ r ≤ 1000000000\n\nExample 1\nInput:\n4\n1 4\n2 6\n5 8\n7 9\nOutput:\n2\nExplanation: Darts at 4 and 8 pop everything.\n\nExample 2\nInput:\n2\n0 1\n2 3\nOutput:\n2\nExplanation: The balloons are disjoint.\n\nExample 3\nInput:\n3\n1 5\n5 9\n5 5\nOutput:\n1\nExplanation: A dart at 5 touches all three.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. Each of the next n lines contains l and r.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ l ≤ r ≤ 1000000000"
+ ],
+ "examples": [
+  {
+   "input": "4\n1 4\n2 6\n5 8\n7 9",
+   "output": "2",
+   "explanation": "Darts at 4 and 8 pop everything."
+  },
+  {
+   "input": "2\n0 1\n2 3",
+   "output": "2",
+   "explanation": "The balloons are disjoint."
+  },
+  {
+   "input": "3\n1 5\n5 9\n5 5",
+   "output": "1",
+   "explanation": "A dart at 5 touches all three."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. Each of the next n lines contains l and r.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. Each of the next n lines contains l and r.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. Each of the next n lines contains l and r.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. Each of the next n lines contains l and r.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. Each of the next n lines contains l and r.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. Each of the next n lines contains l and r.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. Each of the next n lines contains l and r.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. Each of the next n lines contains l and r.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Sort by right endpoint.",
+  "Throw a dart at the earliest right endpoint.",
+  "Skip every balloon it already covers."
+ ],
+ "editorial": "Process balloons by increasing right end. If the current balloon starts after the last dart, it needs a new dart, placed at its right end to reach as many later balloons as possible. An exchange argument shows this greedy choice is optimal.\n\nComplexity: time O(n log n), extra space O(n).",
+ "complexity": {
+  "time": "O(n log n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "4\n1 4\n2 6\n5 8\n7 9",
+   "output": "2"
+  },
+  {
+   "input": "2\n0 1\n2 3",
+   "output": "2"
+  },
+  {
+   "input": "3\n1 5\n5 9\n5 5",
+   "output": "1"
+  }
+ ]
+}

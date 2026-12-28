@@ -1,0 +1,74 @@
+{
+ "id": "b200-profit-rectangle",
+ "slug": "profit-rectangle",
+ "title": "Profit Rectangle",
+ "difficulty": "Medium",
+ "rating": 1800,
+ "topics": [
+  "Matrix",
+  "Dynamic Programming"
+ ],
+ "description": "A farm is a grid of plots with profits that may be negative. Choose a non-empty rectangular block of plots with the largest total profit and report that total.\n\nInput format\nThe first line contains r and c. Each of the next r lines contains c integers.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ r, c ≤ 30\n• -10000 ≤ value ≤ 10000\n\nExample 1\nInput:\n2 3\n1 -2 3\n4 -5 6\nOutput:\n9\nExplanation: The right column sums to 9.\n\nExample 2\nInput:\n1 1\n-7\nOutput:\n-7\nExplanation: The block must be non-empty.\n\nExample 3\nInput:\n2 2\n1 1\n1 1\nOutput:\n4\nExplanation: Take everything.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains r and c. Each of the next r lines contains c integers.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ r, c ≤ 30",
+  "-10000 ≤ value ≤ 10000"
+ ],
+ "examples": [
+  {
+   "input": "2 3\n1 -2 3\n4 -5 6",
+   "output": "9",
+   "explanation": "The right column sums to 9."
+  },
+  {
+   "input": "1 1\n-7",
+   "output": "-7",
+   "explanation": "The block must be non-empty."
+  },
+  {
+   "input": "2 2\n1 1\n1 1",
+   "output": "4",
+   "explanation": "Take everything."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains r and c. Each of the next r lines contains c integers.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains r and c. Each of the next r lines contains c integers.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Fix the top and bottom rows.",
+  "Collapse the columns between them into one array of column sums.",
+  "Apply Kadane's algorithm to that array."
+ ],
+ "editorial": "For each top row, extend the bottom row downward while accumulating column sums. The best rectangle with those rows is the maximum subarray of the sums, found in linear time. The total is O(r² c).\n\nComplexity: time O(r^2 c), extra space O(c).",
+ "complexity": {
+  "time": "O(r^2 c)",
+  "space": "O(c)"
+ },
+ "public_testcases": [
+  {
+   "input": "2 3\n1 -2 3\n4 -5 6",
+   "output": "9"
+  },
+  {
+   "input": "1 1\n-7",
+   "output": "-7"
+  },
+  {
+   "input": "2 2\n1 1\n1 1",
+   "output": "4"
+  }
+ ]
+}

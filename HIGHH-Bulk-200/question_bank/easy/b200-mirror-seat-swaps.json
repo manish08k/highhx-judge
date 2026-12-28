@@ -1,0 +1,74 @@
+{
+ "id": "b200-mirror-seat-swaps",
+ "slug": "mirror-seat-swaps",
+ "title": "Mirror Seat Swaps",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Two Pointers",
+  "Strings"
+ ],
+ "description": "A theatre row is described by a string where 'B' marks a child wearing blue and 'R' a child wearing red. The photographer wants the row to read the same from both ends. In one repaint you may change the colour of one child's shirt. Find the minimum number of repaints.\n\nInput format\nA single line containing the string s.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ |s| ≤ 2000\n• s contains only B and R\n\nExample 1\nInput:\nBRRB\nOutput:\n0\nExplanation: The row already reads the same both ways.\n\nExample 2\nInput:\nBBRR\nOutput:\n2\nExplanation: Both mirrored pairs differ.\n\nExample 3\nInput:\nRBB\nOutput:\n1\nExplanation: Only the outer pair differs.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line containing the string s.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ |s| ≤ 2000",
+  "s contains only B and R"
+ ],
+ "examples": [
+  {
+   "input": "BRRB",
+   "output": "0",
+   "explanation": "The row already reads the same both ways."
+  },
+  {
+   "input": "BBRR",
+   "output": "2",
+   "explanation": "Both mirrored pairs differ."
+  },
+  {
+   "input": "RBB",
+   "output": "1",
+   "explanation": "Only the outer pair differs."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line containing the string s.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line containing the string s.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line containing the string s.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line containing the string s.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line containing the string s.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line containing the string s.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line containing the string s.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line containing the string s.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Which positions must match each other?",
+  "Position i pairs with position n-1-i.",
+  "Count the pairs whose two characters differ."
+ ],
+ "editorial": "A palindrome requires s[i] = s[n-1-i] for every i. The pairs are independent: each mismatched pair needs exactly one repaint and each matched pair needs none. Walk two pointers inward from both ends and count mismatches. A middle character in an odd-length row never matters.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "BRRB",
+   "output": "0"
+  },
+  {
+   "input": "BBRR",
+   "output": "2"
+  },
+  {
+   "input": "RBB",
+   "output": "1"
+  }
+ ]
+}

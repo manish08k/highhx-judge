@@ -1,0 +1,73 @@
+{
+ "id": "b200-loom-pattern-completion",
+ "slug": "loom-pattern-completion",
+ "title": "Loom Pattern Completion",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Strings",
+  "KMP"
+ ],
+ "description": "A loom weaves a fabric described by a string. The pattern is finished when the whole string consists of at least two complete copies of some block. Find the minimum number of characters to append to make it finished.\n\nInput format\nA single line of lowercase letters.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ length ≤ 2000\n\nExample 1\nInput:\nabcab\nOutput:\n1\nExplanation: Appending c gives abcabc.\n\nExample 2\nInput:\nabab\nOutput:\n0\nExplanation: Already two copies of ab.\n\nExample 3\nInput:\nabc\nOutput:\n3\nExplanation: The whole string must be repeated.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line of lowercase letters.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ length ≤ 2000"
+ ],
+ "examples": [
+  {
+   "input": "abcab",
+   "output": "1",
+   "explanation": "Appending c gives abcabc."
+  },
+  {
+   "input": "abab",
+   "output": "0",
+   "explanation": "Already two copies of ab."
+  },
+  {
+   "input": "abc",
+   "output": "3",
+   "explanation": "The whole string must be repeated."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line of lowercase letters.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line of lowercase letters.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line of lowercase letters.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line of lowercase letters.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line of lowercase letters.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line of lowercase letters.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line of lowercase letters.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line of lowercase letters.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "The shortest period of a string comes from its longest proper border.",
+  "The period is p = n - border.",
+  "If p divides n and p < n nothing is needed; otherwise complete the next multiple, and at least two copies."
+ ],
+ "editorial": "Compute the prefix function; p = n - pi[n-1] is the smallest period. Appending characters keeps the existing text as a prefix, so the final length is the smallest multiple of a period of the text that is at least n and at least 2p. The smallest period gives the smallest such length: p * max(2, ceil(n/p)) - n.\n\nComplexity: time O(n), extra space O(n).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(n)"
+ },
+ "public_testcases": [
+  {
+   "input": "abcab",
+   "output": "1"
+  },
+  {
+   "input": "abab",
+   "output": "0"
+  },
+  {
+   "input": "abc",
+   "output": "3"
+  }
+ ]
+}

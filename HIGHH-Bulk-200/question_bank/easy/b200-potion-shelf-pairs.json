@@ -1,0 +1,75 @@
+{
+ "id": "b200-potion-shelf-pairs",
+ "slug": "potion-shelf-pairs",
+ "title": "Potion Shelf Pairs",
+ "difficulty": "Easy",
+ "rating": 1000,
+ "topics": [
+  "Hash Map",
+  "Math"
+ ],
+ "description": "Each potion has a strength. Two potions can be shelved together when the sum of their strengths is divisible by k. Count the unordered pairs of potions that can be shelved together.\n\nInput format\nThe first line contains n and k. The second line contains n strengths.\n\nOutput format\nA single integer: the number of valid pairs.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 1 ≤ k ≤ 1000\n• 0 ≤ strength ≤ 1000000000\n\nExample 1\nInput:\n4 3\n1 2 3 6\nOutput:\n2\nExplanation: (1,2) and (3,6) have sums divisible by 3.\n\nExample 2\nInput:\n3 2\n1 3 5\nOutput:\n3\nExplanation: All three pairs have even sums.\n\nExample 3\nInput:\n2 5\n1 1\nOutput:\n0\nExplanation: The sum 2 is not divisible by 5.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and k. The second line contains n strengths.",
+ "output_format": "A single integer: the number of valid pairs.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "1 ≤ k ≤ 1000",
+  "0 ≤ strength ≤ 1000000000"
+ ],
+ "examples": [
+  {
+   "input": "4 3\n1 2 3 6",
+   "output": "2",
+   "explanation": "(1,2) and (3,6) have sums divisible by 3."
+  },
+  {
+   "input": "3 2\n1 3 5",
+   "output": "3",
+   "explanation": "All three pairs have even sums."
+  },
+  {
+   "input": "2 5\n1 1",
+   "output": "0",
+   "explanation": "The sum 2 is not divisible by 5."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and k. The second line contains n strengths.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and k. The second line contains n strengths.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and k. The second line contains n strengths.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and k. The second line contains n strengths.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and k. The second line contains n strengths.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and k. The second line contains n strengths.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and k. The second line contains n strengths.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and k. The second line contains n strengths.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Only remainders modulo k matter.",
+  "A potion with remainder r needs a partner with remainder (k - r) mod k.",
+  "Count partners seen so far while scanning."
+ ],
+ "editorial": "Scan the potions while keeping counts of remainders already seen. For a potion with remainder r, add the number of earlier potions with remainder (-r) mod k, then record r. Each pair is counted exactly once, including remainders 0 and k/2 which pair with themselves.\n\nComplexity: time O(n + k), extra space O(k).",
+ "complexity": {
+  "time": "O(n + k)",
+  "space": "O(k)"
+ },
+ "public_testcases": [
+  {
+   "input": "4 3\n1 2 3 6",
+   "output": "2"
+  },
+  {
+   "input": "3 2\n1 3 5",
+   "output": "3"
+  },
+  {
+   "input": "2 5\n1 1",
+   "output": "0"
+  }
+ ]
+}

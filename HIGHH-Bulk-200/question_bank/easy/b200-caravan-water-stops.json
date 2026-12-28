@@ -1,0 +1,75 @@
+{
+ "id": "b200-caravan-water-stops",
+ "slug": "caravan-water-stops",
+ "title": "Caravan Water Stops",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Arrays",
+  "Prefix Sum"
+ ],
+ "description": "A caravan starts with W units of water and walks a route of n legs. Leg i consumes c_i units, and at the oasis at the end of leg i it collects g_i units (there is no capacity limit). The caravan can finish a leg only if it has at least c_i units when starting it. Report how many legs it completes.\n\nInput format\nThe first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\n\nOutput format\nThe number of legs completed before the caravan gets stuck (n if it finishes).\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ W ≤ 1000000\n• 0 ≤ c_i, g_i ≤ 1000000\n\nExample 1\nInput:\n3 5\n3 4 2\n2 0 1\nOutput:\n2\nExplanation: After two legs the water is 0, which cannot cover the third leg.\n\nExample 2\nInput:\n2 0\n0 1\n0 0\nOutput:\n1\nExplanation: The free first leg works, the second cannot start.\n\nExample 3\nInput:\n1 10\n10\n0\nOutput:\n1\nExplanation: Exactly enough water for the only leg.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.",
+ "output_format": "The number of legs completed before the caravan gets stuck (n if it finishes).",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ W ≤ 1000000",
+  "0 ≤ c_i, g_i ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "3 5\n3 4 2\n2 0 1",
+   "output": "2",
+   "explanation": "After two legs the water is 0, which cannot cover the third leg."
+  },
+  {
+   "input": "2 0\n0 1\n0 0",
+   "output": "1",
+   "explanation": "The free first leg works, the second cannot start."
+  },
+  {
+   "input": "1 10\n10\n0",
+   "output": "1",
+   "explanation": "Exactly enough water for the only leg."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and W. The second line contains c_1..c_n. The third line contains g_1..g_n.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Keep a running water total.",
+  "Check before each leg, not after.",
+  "Break as soon as water is less than the next cost."
+ ],
+ "editorial": "Maintain the current amount of water. For each leg in order, stop if water < c_i; otherwise subtract c_i and then add g_i. The count of successful iterations is the answer. Each leg is processed once.\n\nComplexity: time O(n), extra space O(1).",
+ "complexity": {
+  "time": "O(n)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 5\n3 4 2\n2 0 1",
+   "output": "2"
+  },
+  {
+   "input": "2 0\n0 1\n0 0",
+   "output": "1"
+  },
+  {
+   "input": "1 10\n10\n0",
+   "output": "1"
+  }
+ ]
+}

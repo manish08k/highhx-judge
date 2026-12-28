@@ -1,0 +1,74 @@
+{
+ "id": "b200-convoy-load-splitting",
+ "slug": "convoy-load-splitting",
+ "title": "Convoy Load Splitting",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Binary Search",
+  "Greedy"
+ ],
+ "description": "Crates on a dock must be loaded in their given order onto at most d trucks, each taking a contiguous group. All trucks have the same capacity. Find the smallest capacity that makes this possible.\n\nInput format\nThe first line contains n and d. The second line contains n crate weights.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ d ≤ n ≤ 1000\n• 1 ≤ weight ≤ 1000000\n\nExample 1\nInput:\n5 2\n1 2 3 4 5\nOutput:\n9\nExplanation: Groups (1,2,3) and (4,5).\n\nExample 2\nInput:\n3 3\n7 2 9\nOutput:\n9\nExplanation: Each crate gets its own truck.\n\nExample 3\nInput:\n4 1\n2 2 2 2\nOutput:\n8\nExplanation: One truck carries everything.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and d. The second line contains n crate weights.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ d ≤ n ≤ 1000",
+  "1 ≤ weight ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "5 2\n1 2 3 4 5",
+   "output": "9",
+   "explanation": "Groups (1,2,3) and (4,5)."
+  },
+  {
+   "input": "3 3\n7 2 9",
+   "output": "9",
+   "explanation": "Each crate gets its own truck."
+  },
+  {
+   "input": "4 1\n2 2 2 2",
+   "output": "8",
+   "explanation": "One truck carries everything."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and d. The second line contains n crate weights.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and d. The second line contains n crate weights.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and d. The second line contains n crate weights.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and d. The second line contains n crate weights.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and d. The second line contains n crate weights.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and d. The second line contains n crate weights.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and d. The second line contains n crate weights.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and d. The second line contains n crate weights.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "If capacity C works, any larger capacity works.",
+  "For a fixed C, fill trucks greedily in order.",
+  "Binary search C between the heaviest crate and the total weight."
+ ],
+ "editorial": "Feasibility is monotone in capacity. To test C, keep adding crates to the current truck and open a new one when the next crate would overflow; C is feasible if at most d trucks are used. Binary search the smallest feasible value in [max weight, sum].\n\nComplexity: time O(n log S), extra space O(1).",
+ "complexity": {
+  "time": "O(n log S)",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "5 2\n1 2 3 4 5",
+   "output": "9"
+  },
+  {
+   "input": "3 3\n7 2 9",
+   "output": "9"
+  },
+  {
+   "input": "4 1\n2 2 2 2",
+   "output": "8"
+  }
+ ]
+}

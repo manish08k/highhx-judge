@@ -1,0 +1,74 @@
+{
+ "id": "b200-signed-ledger-targets",
+ "slug": "signed-ledger-targets",
+ "title": "Signed Ledger Targets",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Dynamic Programming"
+ ],
+ "description": "Each of n amounts must be written into a ledger either as a credit (+) or as a debit (-). Count the sign assignments whose total equals T, modulo 1000000007.\n\nInput format\nThe first line contains n and T. The second line contains n amounts.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ n ≤ 100\n• -10000 ≤ T ≤ 10000\n• 0 ≤ amount ≤ 100\n\nExample 1\nInput:\n5 3\n1 1 1 1 1\nOutput:\n5\nExplanation: Exactly one of the five is a debit.\n\nExample 2\nInput:\n2 0\n0 0\nOutput:\n4\nExplanation: Both signs of each zero are distinct.\n\nExample 3\nInput:\n1 2\n1\nOutput:\n0\nExplanation: The total cannot reach 2.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and T. The second line contains n amounts.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ n ≤ 100",
+  "-10000 ≤ T ≤ 10000",
+  "0 ≤ amount ≤ 100"
+ ],
+ "examples": [
+  {
+   "input": "5 3\n1 1 1 1 1",
+   "output": "5",
+   "explanation": "Exactly one of the five is a debit."
+  },
+  {
+   "input": "2 0\n0 0",
+   "output": "4",
+   "explanation": "Both signs of each zero are distinct."
+  },
+  {
+   "input": "1 2\n1",
+   "output": "0",
+   "explanation": "The total cannot reach 2."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and T. The second line contains n amounts.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and T. The second line contains n amounts.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and T. The second line contains n amounts.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and T. The second line contains n amounts.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and T. The second line contains n amounts.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and T. The second line contains n amounts.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and T. The second line contains n amounts.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and T. The second line contains n amounts.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Let P be the sum of the credited amounts.",
+  "Then P - (S - P) = T.",
+  "Count subsets with sum (S + T) / 2."
+ ],
+ "editorial": "With total S, the credited set must sum to (S+T)/2, which requires S+T even and |T| ≤ S. Count such subsets with a 0/1 knapsack, iterating sums downward. Zero amounts correctly double the count because both signs differ as assignments.\n\nComplexity: time O(n * S), extra space O(S).",
+ "complexity": {
+  "time": "O(n * S)",
+  "space": "O(S)"
+ },
+ "public_testcases": [
+  {
+   "input": "5 3\n1 1 1 1 1",
+   "output": "5"
+  },
+  {
+   "input": "2 0\n0 0",
+   "output": "4"
+  },
+  {
+   "input": "1 2\n1",
+   "output": "0"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "b200-lab-task-matching",
+ "slug": "lab-task-matching",
+ "title": "Lab Task Matching",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Bitmask",
+  "Dynamic Programming"
+ ],
+ "description": "A lab has n researchers and n experiments. Researcher i needs t[i][j] hours for experiment j. Each researcher takes exactly one experiment. Minimise the total hours and count the assignments achieving that minimum.\n\nInput format\nThe first line contains n. Each of the next n lines contains n integers.\n\nOutput format\nTwo space-separated integers: minimum total and number of optimal assignments.\n\nConstraints\n• 1 ≤ n ≤ 12\n• 1 ≤ t[i][j] ≤ 1000000\n\nExample 1\nInput:\n2\n1 2\n2 1\nOutput:\n2 1\nExplanation: Only the diagonal assignment.\n\nExample 2\nInput:\n2\n5 5\n5 5\nOutput:\n10 2\nExplanation: Both assignments tie.\n\nExample 3\nInput:\n1\n9\nOutput:\n9 1\nExplanation: A single pairing.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n. Each of the next n lines contains n integers.",
+ "output_format": "Two space-separated integers: minimum total and number of optimal assignments.",
+ "constraints": [
+  "1 ≤ n ≤ 12",
+  "1 ≤ t[i][j] ≤ 1000000"
+ ],
+ "examples": [
+  {
+   "input": "2\n1 2\n2 1",
+   "output": "2 1",
+   "explanation": "Only the diagonal assignment."
+  },
+  {
+   "input": "2\n5 5\n5 5",
+   "output": "10 2",
+   "explanation": "Both assignments tie."
+  },
+  {
+   "input": "1\n9",
+   "output": "9 1",
+   "explanation": "A single pairing."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n. Each of the next n lines contains n integers.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n. Each of the next n lines contains n integers.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n. Each of the next n lines contains n integers.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n. Each of the next n lines contains n integers.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n. Each of the next n lines contains n integers.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n. Each of the next n lines contains n integers.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n. Each of the next n lines contains n integers.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n. Each of the next n lines contains n integers.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Assign researchers one at a time in order.",
+  "The state is the set of experiments already taken.",
+  "Store both the best cost and the number of ways."
+ ],
+ "editorial": "dp[mask] covers the first popcount(mask) researchers using the experiments in mask. Extend with each free experiment, keeping the minimum cost and adding counts on ties. The full mask holds both answers.\n\nComplexity: time O(2^n n), extra space O(2^n).",
+ "complexity": {
+  "time": "O(2^n n)",
+  "space": "O(2^n)"
+ },
+ "public_testcases": [
+  {
+   "input": "2\n1 2\n2 1",
+   "output": "2 1"
+  },
+  {
+   "input": "2\n5 5\n5 5",
+   "output": "10 2"
+  },
+  {
+   "input": "1\n9",
+   "output": "9 1"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "b200-fragile-links-report",
+ "slug": "fragile-links-report",
+ "title": "Fragile Links Report",
+ "difficulty": "Hard",
+ "rating": 2100,
+ "topics": [
+  "Graphs",
+  "Bridges",
+  "Depth First Search"
+ ],
+ "description": "A network has n servers and m cables. A cable is critical if cutting it separates some pair of servers that were connected. A server is critical if removing it does the same to two other servers. Report the number of critical cables and critical servers.\n\nInput format\nThe first line contains n and m. Each of the next m lines contains u and v.\n\nOutput format\nTwo space-separated integers.\n\nConstraints\n• 1 ≤ n ≤ 1000\n• 0 ≤ m ≤ 1500\n• no duplicate cables or self-loops\n\nExample 1\nInput:\n4 4\n1 2\n2 3\n3 1\n3 4\nOutput:\n1 1\nExplanation: Cable 3-4 and server 3 are critical.\n\nExample 2\nInput:\n3 2\n1 2\n2 3\nOutput:\n2 1\nExplanation: Both cables and the middle server.\n\nExample 3\nInput:\n3 3\n1 2\n2 3\n3 1\nOutput:\n0 0\nExplanation: A ring survives any single failure.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "The first line contains n and m. Each of the next m lines contains u and v.",
+ "output_format": "Two space-separated integers.",
+ "constraints": [
+  "1 ≤ n ≤ 1000",
+  "0 ≤ m ≤ 1500",
+  "no duplicate cables or self-loops"
+ ],
+ "examples": [
+  {
+   "input": "4 4\n1 2\n2 3\n3 1\n3 4",
+   "output": "1 1",
+   "explanation": "Cable 3-4 and server 3 are critical."
+  },
+  {
+   "input": "3 2\n1 2\n2 3",
+   "output": "2 1",
+   "explanation": "Both cables and the middle server."
+  },
+  {
+   "input": "3 3\n1 2\n2 3\n3 1",
+   "output": "0 0",
+   "explanation": "A ring survives any single failure."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: The first line contains n and m. Each of the next m lines contains u and v.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: The first line contains n and m. Each of the next m lines contains u and v.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Use a depth-first search and record discovery times.",
+  "low[v] is the earliest time reachable from v's subtree with one back edge.",
+  "Compare low[child] with the parent's discovery time."
+ ],
+ "editorial": "Tarjan's low-link method: tree edge (p, c) is a bridge when low[c] > disc[p]. A non-root p is an articulation point if some child has low[c] ≥ disc[p]; a root is one if it has at least two DFS children. An iterative DFS avoids recursion limits.\n\nComplexity: time O(n + m), extra space O(n + m).",
+ "complexity": {
+  "time": "O(n + m)",
+  "space": "O(n + m)"
+ },
+ "public_testcases": [
+  {
+   "input": "4 4\n1 2\n2 3\n3 1\n3 4",
+   "output": "1 1"
+  },
+  {
+   "input": "3 2\n1 2\n2 3",
+   "output": "2 1"
+  },
+  {
+   "input": "3 3\n1 2\n2 3\n3 1",
+   "output": "0 0"
+  }
+ ]
+}

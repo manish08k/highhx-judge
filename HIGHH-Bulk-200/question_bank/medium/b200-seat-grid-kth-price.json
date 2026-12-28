@@ -1,0 +1,74 @@
+{
+ "id": "b200-seat-grid-kth-price",
+ "slug": "seat-grid-kth-price",
+ "title": "Seat Grid Kth Price",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Binary Search",
+  "Math"
+ ],
+ "description": "In a stadium section with r rows and c seats per row, the ticket in row i and seat j costs i × j (1-indexed). Find the k-th smallest ticket price, counting duplicates.\n\nInput format\nA single line with r, c and k.\n\nOutput format\nA single integer.\n\nConstraints\n• 1 ≤ r, c ≤ 3000\n• 1 ≤ k ≤ r × c\n\nExample 1\nInput:\n3 3 5\nOutput:\n3\nExplanation: The prices are 1,2,2,3,3,4,6,6,9.\n\nExample 2\nInput:\n2 3 6\nOutput:\n6\nExplanation: The largest price.\n\nExample 3\nInput:\n1 5 1\nOutput:\n1\nExplanation: The cheapest seat.\n\nTime limit: 2 s (4 s for Python, Java, JavaScript, TypeScript). Memory limit: 256 MB.",
+ "input_format": "A single line with r, c and k.",
+ "output_format": "A single integer.",
+ "constraints": [
+  "1 ≤ r, c ≤ 3000",
+  "1 ≤ k ≤ r × c"
+ ],
+ "examples": [
+  {
+   "input": "3 3 5",
+   "output": "3",
+   "explanation": "The prices are 1,2,2,3,3,4,6,6,9."
+  },
+  {
+   "input": "2 3 6",
+   "output": "6",
+   "explanation": "The largest price."
+  },
+  {
+   "input": "1 5 1",
+   "output": "1",
+   "explanation": "The cheapest seat."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 256,
+ "mode": "stdin",
+ "checker": "exact",
+ "published": true,
+ "starter": {
+  "python": "# Input: A single line with r, c and k.\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    # Write your solution here and print the answer\n\nsolve()\n",
+  "javascript": "// Input: A single line with r, c and k.\nconst data = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "typescript": "// Input: A single line with r, c and k.\nconst data: string[] = require(\"fs\").readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean);\n// Write your solution here and console.log the answer\n",
+  "c": "// Input: A single line with r, c and k.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    // Read tokens with scanf, then print the answer\n    return 0;\n}\n",
+  "cpp": "// Input: A single line with r, c and k.\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read with cin, then print the answer with cout\n    return 0;\n}\n",
+  "java": "// Input: A single line with r, c and k.\nimport java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Scanner in = new Scanner(new BufferedInputStream(System.in));\n        // Read with in.next() or in.nextLong(), then print the answer\n    }\n}\n",
+  "rust": "// Input: A single line with r, c and k.\nuse std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let _data = s.split_ascii_whitespace();\n    // Write your solution here and println! the answer\n}\n",
+  "go": "// Input: A single line with r, c and k.\npackage main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    var first string\n    fmt.Fscan(in, &first) // read further tokens the same way\n    // Write your solution here and print the answer\n}\n"
+ },
+ "hints": [
+  "Do not generate all prices.",
+  "Count how many prices are at most x.",
+  "Row i contributes min(c, x // i); binary search x."
+ ],
+ "editorial": "The number of seats priced at most x is the sum over rows of min(c, floor(x/i)). Binary search the smallest x whose count is at least k. That x is necessarily an actual price, because the count increases only at existing prices.\n\nComplexity: time O(r log(rc)), extra space O(1).",
+ "complexity": {
+  "time": "O(r log(rc))",
+  "space": "O(1)"
+ },
+ "public_testcases": [
+  {
+   "input": "3 3 5",
+   "output": "3"
+  },
+  {
+   "input": "2 3 6",
+   "output": "6"
+  },
+  {
+   "input": "1 5 1",
+   "output": "1"
+  }
+ ]
+}
