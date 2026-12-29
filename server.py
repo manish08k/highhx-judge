@@ -201,6 +201,9 @@ class Handler(BaseHTTPRequestHandler):
                             if r['id'] in embargo:
                                 for field in ('editorial','hints','solution','solutions'):r.pop(field,None)
                     return self.reply(rows)
+                if path==['admin','snapshot'] and method=='POST':
+                    if os.getenv('HIGHHX_DATABASE_URL') or not cloud_records.enabled(): return self.reply({'error':'SQLite cloud snapshots not enabled'},409)
+                    return self.reply({'snapshot':snapshot.save(DB),'verified':True})
                 if path==['admin','problems'] and method=='POST':
                     assert p['title'].strip() and 0<len(p['cases'])<=1000
                     assert all(isinstance(x['input'],str) and isinstance(x['output'],str) and isinstance(x['hidden'],bool) for x in p['cases'])
