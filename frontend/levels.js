@@ -1,5 +1,25 @@
+import { node, number, session, xpGet, hero, celebration, emblem, rankingRow } from './xp-ui.js';
 const $=id=>document.getElementById(id);
-let session;try{session=JSON.parse(localStorage.getItem('v5-session'))}catch{}
-async function get(path){const r=await fetch('/api/xp/'+path,{headers:{Authorization:'Bearer '+session.token},cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to load XP');return d}
-async function refresh(){if(!session?.token){$('xp-status').textContent='Sign in from the HIGHH homepage to view your level.';return}try{const p=await get('me');$('xp-hero').hidden=false;$('xp-level').textContent=p.level;$('xp-title').textContent=p.title;$('xp-total').textContent=p.total_xp.toLocaleString()+' lifetime XP';$('xp-bar').max=p.next_xp;$('xp-bar').value=p.xp;$('xp-next').textContent=`${p.xp.toLocaleString()} / ${p.next_xp.toLocaleString()} XP · Level ${p.level+1} next`;const key='highh-level-seen:'+session.name;let old;try{old=Number(localStorage.getItem(key));localStorage.setItem(key,String(p.level))}catch{}$('xp-status').textContent=old&&p.level>old?`Level up! You reached Level ${p.level}.`:'';if(old&&p.level>old)$('xp-level').classList.add('xp-up');$('xp-metrics').replaceChildren(...Object.entries(p.metrics).map(([name,m])=>{const a=document.createElement('article'),h=document.createElement('h3'),v=document.createElement('p');h.textContent=name;v.textContent=`${m.xp} XP · ${m.completed} rewards`;a.append(h,v);return a}));const ranks=await get('leaderboard');$('xp-ranking').replaceChildren(...ranks.map(r=>{const li=document.createElement('li');li.textContent=`${r.name} — Level ${r.level} · ${r.total_xp} XP`;return li}))}catch(e){$('xp-status').textContent=e.message}}
-refresh();
+async function refresh(){
+ if(session()?.token){
+   try{
+     const p=await xpGet('me'); const card=hero(p);const up=celebration(p);
+     $('xp-status').textContent=up?'Level up! You reached level '+p.level+'.':'';
+     if(up)card.classList.add('hx-celebrate');
+     $('xp-hero').replaceChildren(card);
+     $('xp-metrics').replaceChildren(...Object.entries(p.metrics).map(([name,m])=>{
+       const a=node('article',null,'hx-metric');
+       const head=node('div',null,'hx-between');head.append(node('span',name));
+       a.append(head,node('strong',number(m.xp)+' XP'),node('small',number(m.completed)+' earned rewards'));
+       return a
+     }));
+     $('xp-milestones').replaceChildren(...(p.milestones||[]).map(m=>{
+       const a=node('article',null,'hx-milestone'+(m.unlocked?' unlocked':''));
+       a.append(emblem(m.level,true),node('strong',m.reward),node('small',m.unlocked?'Unlocked':'Level '+m.level));return a
+     }));
+   }catch(e){$('xp-status').textContent=e.message;if(e.status===401){const a=node('a',' Sign in');a.href='/account.html?mode=login';$('xp-status').append(a)}}
+ }else{ $('xp-status').textContent='Sign in to see your personal level.';const a=node('a',' Sign in');a.href='/account.html?mode=login';$('xp-status').append(a) }
+ try{const ranks=await xpGet('leaderboard');$('xp-ranking').replaceChildren(...ranks.map(rankingRow));if(!ranks.length)$('xp-ranking').append(node('p','No XP earned yet.','hx-footnote'))}
+ catch(e){$('xp-ranking').textContent=e.message}
+}
+refresh();let running=false;setInterval(async()=>{if(document.hidden||running)return;running=true;try{await refresh()}finally{running=false}},30000);

@@ -101,6 +101,10 @@ def handle(c,h,path,p):
         except Exception:verdict='error'
         c.execute('BEGIN IMMEDIATE');now=time.time();sweep(c,now)
         c.execute('UPDATE battle_match SET verdict_'+side+'=? WHERE id=?',(verdict,m['id']))
-        if verdict=='accepted' and now<m['deadline']:finish(c,m,n)
+        if verdict=='accepted' and now<m['deadline']:
+            finish(c,m,n)
+            if m['ranked'] and c.execute("select 1 from battle_match where id=? and state='finished' and winner=?",(m['id'],n)).fetchone():
+                import progression
+                progression.award(c,n,'Battles',m['b'] if n==m['a'] else m['a'],100)
         return h.reply({'verdict':verdict})
     return h.reply({'error':'Unknown route'},404)

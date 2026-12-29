@@ -38,6 +38,8 @@ def finalize(c,contest):
    x=(a['solved'],-a['penalty']);y=(b['solved'],-b['penalty']);actual=1 if x>y else .5 if x==y else 0
    delta+=actual-1/(1+10**((ratings[m]-ratings[n])/400))
   c.execute('insert into ratings18 values (?,?,?,?)',(n,contest,max(0,round(ratings[n]+32*delta/max(1,len(scores)-1))),int(time.time())))
+  import progression
+  progression.award(c,n,'Contests',contest,100)
  return len(scores)
 
 def handle(c,h,path,p):

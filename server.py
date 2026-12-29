@@ -102,6 +102,7 @@ def job(id,token,lang,code,cases,owner=None):
             except Exception:
                 result={'status':'error','error':'Permanent submission storage unavailable; please retry','results':[],'passed':0,'total':len(results)}
         c.execute('update jobs set data=? where id=?',(json.dumps(result),id))
+        if row: progression.problem_reward(c,row[1],row[2],result)
 with db() as c:
     import contest_storage
     contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); user_profiles.restore(c); engagement.init(c)
@@ -285,6 +286,16 @@ class Handler(BaseHTTPRequestHandler):
         if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
         data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
+def xp_backfill():
+    import logging
+    try:
+        with db() as c: owners=[n for n, in c.execute('select name from users')]
+        for owner in owners:
+            try:
+                with db() as c: progression.sync(c,owner)
+            except Exception: logging.exception('XP history synchronization failed')
+    except Exception: logging.exception('XP backfill failed')
+
 def engagement_loop():
     import logging
     while True:
@@ -295,6 +306,7 @@ def engagement_loop():
 
 if __name__=='__main__':
     threading.Thread(target=engagement_loop,daemon=True).start()
+    threading.Thread(target=xp_backfill,daemon=True).start()
     if scale_queue.enabled():
         threading.Thread(target=durable_jobs.drain,args=(db,job,POOL,SLOTS),kwargs={'ready':lambda: not remote_runner.docker_backend() or judge_health.status()['workers']>0},daemon=True).start()
     if not os.getenv("HIGHHX_DATABASE_URL"): snapshot.start(DB)

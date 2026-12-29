@@ -17,5 +17,8 @@ def handle(c,h,path,p):
   assert name,'Sign in first'
   if h.command=='POST':
    assert c.execute('select 1 from lessons where id=?',(p['id'],)).fetchone();c.execute('insert or ignore into learning values (?,?)',(name,p['id']))
+  if h.command=='POST':
+   import progression
+   progression.award(c,name,'Learn',p['id'],40)
   return h.reply([x[0] for x in c.execute('select lesson from learning where owner=?',(name,))])
  return h.reply({},404)

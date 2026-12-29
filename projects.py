@@ -74,5 +74,8 @@ def handle(c,h,path,p):
             status,out,_=remote_runner.execute(lang,files[name],stdin);return h.reply(dict(status=status,output=out[:8000]))
         result=evaluate(key,files) if action=='test' else {}
         c.execute('INSERT INTO engineering_progress VALUES(?,?,?,?,?) ON CONFLICT(owner,project) DO UPDATE SET files=excluded.files,result=CASE WHEN engineering_progress.files=excluded.files AND excluded.result=\'{}\' THEN engineering_progress.result ELSE excluded.result END,updated=excluded.updated',(me,key,json.dumps(files,sort_keys=True),json.dumps(result),time.time()))
+        if result.get('total',0)>0 and result.get('completed')==result['total']:
+            import progression
+            progression.award(c,me,'Engineering',key,200)
         return h.reply(result or {'saved':True})
     return h.reply({'error':'Unknown engineering route'},404)

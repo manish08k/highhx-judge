@@ -75,6 +75,9 @@ def handle(c,h,path,p,execute):
         key=p['challenge']; files=p['files']; result=evaluate(key,files,execute)
         if action=='submit':
             i=uuid.uuid4().hex; c.execute('insert into lld_submissions values(?,?,?,?,?,?,0)',(i,me,key,json.dumps(files),json.dumps(result),time.time())); result['id']=i
+            if result.get('accepted') is True:
+                import progression
+                progression.award(c,me,'LLD',key,150)
         return h.reply(result)
     if h.command=='POST' and action=='publish':
         row=c.execute('select result from lld_submissions where id=? and owner=?',(p['id'],me)).fetchone()
