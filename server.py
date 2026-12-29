@@ -24,6 +24,7 @@ import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, thr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from judge import compare, wrap
 import platform_api, extras, v7, v8, v9, upgrade
+import progression
 import sys, arena, v18, v20, v21, integrity, contest23
 from concurrent.futures import ThreadPoolExecutor
 # With a queue these threads only wait for workers; everything else stays in the database.
@@ -105,6 +106,8 @@ with db() as c:
     import contest_storage
     contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); user_profiles.restore(c); engagement.init(c)
 
+with db() as c: progression.init(c)
+
 class Server(ThreadingHTTPServer):
     request_queue_size=1024  # the default of 5 drops connections when hundreds submit together
     daemon_threads=True
@@ -153,6 +156,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
                     return self.reply(user_profiles.public(c,name,True) if name else {'error':'Sign in required'},200 if name else 401)
+                if path[0]=="xp":return progression.handle(c,self,path[1:])
                 if path[0]=="billing":return billing.handle(c,self,path[1:],p,lambda: None if os.getenv("HIGHHX_DATABASE_URL") else snapshot.save(DB))
                 if path[0]=="lld":return lld.handle(c,self,path[1:],p,execute)
                 if path[0]=="projects":return projects.handle(c,self,path[1:],p)

@@ -24,3 +24,9 @@ if (key && /^[A-Za-z0-9-]{8,128}$/.test(key)) {
     const {writeFile} = await import('node:fs/promises');
     await writeFile(`public-build/${key}.txt`, key);
 }
+
+// Bundle the SDK: browsers cannot resolve bare npm imports.
+try {
+    const {build} = await import('vite');
+    await build({configFile:false,build:{outDir:'public-build/analytics-dist',lib:{entry:'analytics.js',formats:['es'],fileName:()=> 'analytics.js'}}});
+} catch (error) { console.warn('Optional analytics build failed', error); }

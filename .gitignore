@@ -24,3 +24,5 @@ HIGHH-Bulk-200/reference_solutions/
 *.db
 .env
 .env.*
+.vercel
+.env*
