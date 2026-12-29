@@ -1,0 +1,274 @@
+{
+ "id": "hhb-sign-assignments",
+ "slug": "sign-assignments",
+ "title": "Signs That Reach The Balance",
+ "difficulty": "Medium",
+ "rating": 1550,
+ "topics": [
+  "Dynamic Programming",
+  "Knapsack"
+ ],
+ "category": "Algorithms",
+ "description": "Put a plus or minus sign in front of every element of amounts so that the signed total equals balance. Return the number of sign assignments that work, modulo 1,000,000,007. Assignments differ if any position has a different sign, even for zeros.\n\nInput format\nA JSON array of the arguments, in this order: amounts (array of integers); balance (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of amounts ≤ 100; 0 ≤ amounts[i] ≤ 100\n• -10^4 ≤ balance ≤ 10^4\n\nExamples\nInput: [[1,1,1,1,1],3]\nOutput: 5\nExplanation: Exactly one element is negative.\n\nInput: [[0],0]\nOutput: 2\nExplanation: +0 and −0.\n\nInput: [[2],1]\nOutput: 0\nExplanation: Parity makes it impossible.",
+ "input_format": "A JSON array of the arguments, in this order: amounts (array of integers); balance (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of amounts ≤ 100; 0 ≤ amounts[i] ≤ 100",
+  "-10^4 ≤ balance ≤ 10^4"
+ ],
+ "examples": [
+  {
+   "input": "[[1,1,1,1,1],3]",
+   "output": "5",
+   "explanation": "Exactly one element is negative."
+  },
+  {
+   "input": "[[0],0]",
+   "output": "2",
+   "explanation": "+0 and −0."
+  },
+  {
+   "input": "[[2],1]",
+   "output": "0",
+   "explanation": "Parity makes it impossible."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "signAssignments",
+ "parameters": [
+  {
+   "name": "amounts",
+   "type": "int[]"
+  },
+  {
+   "name": "balance",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def signAssignments(self, amounts, balance):\n        pass",
+  "javascript": "class Solution {\n  signAssignments(amounts, balance) {\n  }\n}",
+  "typescript": "class Solution {\n  signAssignments(amounts: number[], balance: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long signAssignments(const long long *amounts, int amounts_size, long long balance) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;long long*a0=rd_a(&a0n);long long a1=rd_i();\n    long long r=signAssignments(a0,a0n,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long signAssignments(const vector<long long>& amounts, long long balance) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<long long> a0;rd(a0);long long a1=0;rd(a1);\n    wr(signAssignments(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long signAssignments(long[] amounts, long balance) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[] a0=ra();long a1=ri();\n        System.out.println(js(signAssignments(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn signAssignments(amounts: Vec<i64>, balance: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::int);let a1=p.int();\n    println!(\"{}\",signAssignments(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc signAssignments(amounts []int, balance int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := signAssignments(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Track how many ways each running total can occur.",
+  "Alternatively the positive group must sum to (total + balance) / 2.",
+  "Count subsets with that sum."
+ ],
+ "editorial": "If P is the set with plus signs, sum(P) = (total + balance)/2. When that is not an integer or is out of range the answer is 0; otherwise count subsets with that sum using a 1D knapsack iterated downward, which also counts zeros twice as required.\n\nTime complexity: O(n · total)\nSpace complexity: O(total)",
+ "time_complexity": "O(n · total)",
+ "space_complexity": "O(total)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[1,1,1,1,1],3]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[[0],0]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[[2],1]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[[100],100]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[0,0,0,4,7,1,3,2,0,6,8,6,6,8,4,4,2,6,2,2,5,2,8,8,1,5,4,8,2,5,5,3,6,8,0,4,4,0,2,2,1,2,5,1,0,2,2,8,7,0,7,1,5,1,8,8,0,7,1,5,4,5,8,7,1,1,0,8,1,5,7,1,5,2,1,2,8,5,6,7,0,3,3,1,2,1,1,1,6,4,4,3,6,8,7,4,3,2,8,4],105]",
+   "output": "617913806",
+   "hidden": true
+  },
+  {
+   "input": "[[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],2000]",
+   "output": "213157642",
+   "hidden": true
+  },
+  {
+   "input": "[[100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,0],-69]",
+   "output": "759726277",
+   "hidden": true
+  },
+  {
+   "input": "[[8,2],-10]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[1,8],9]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[1,6,7,4,8],-6]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[6,5,5],6]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[1,4,3,7,1],0]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[4,3,0],1]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[0,7,2,2,6,7,3],13]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[0,5,8,0,7,8,5],-13]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[4,8,8,7],-3]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[3,2,1,2,7],-7]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[1,4,5,4,8,8],4]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[7,6,8],7]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[47],47]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[2,8,2,8],16]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[4,3,6,2,4,1,5],9]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[3,1,7,0,2],11]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[29,10,34,67,43,13,100,24,44,75,41,75,98,81,50,71,49,51,90,62,28,99,64,6,51,3,42,35,73,77,95,92,99,79,88,31,33,50,97,64,17,39,34,71,66,78,7,72,50,28,8,50,84,79,92,34,71,77,56,91,65,58,58,40,43,40,80,84,6,76,19,6,66,55,34,45,87,59,69,61,69,89,56,5,77],-50]",
+   "output": "631188109",
+   "hidden": true
+  },
+  {
+   "input": "[[2,33,6,32,17,23,24,33,49,42,7,11,49,25,41,39,18,30,12,1,16,13,22,6,23,24,46,7,11,17,37,41,19,8,1,18,32],421]",
+   "output": "21568220",
+   "hidden": true
+  },
+  {
+   "input": "[[16,1,29,49,29,36,23,16,21,36,9,11,23,44,0,24,50,20,47,20,41,26,2,3,25,35,33,14,21,18,15,25,32,48,22,14,50,33,3,31,27,5,1,26,22,17,26,30,39,34,19,16,18,36,47,42,11,2],-6089]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[5,6,2,5,7,7,0,2,2,3,2,8,7,0,8,5,1,8,0,4,0,5,6,1,2,8,3,6,4,3,3,7,5,8,8,8,0,2],27]",
+   "output": "853070916",
+   "hidden": true
+  },
+  {
+   "input": "[[3,8,7,7,7,0,7,3,6,1,4,7,7,7,5,2,0,5,6,7,0,0,1,0,5,7,4,0,1,3,2,2,0,6,8,1,0,5,5,3,8,3,6,8,8,7,6,8,6,8,3,6,7,8,3,5,5,3,5,2,5],60]",
+   "output": "552522582",
+   "hidden": true
+  },
+  {
+   "input": "[[1,8,1,8,7,7,4,3,0,1,8,3,4,7,1,0,5,5,3,8,2,7,6,6,7,7],23]",
+   "output": "1382440",
+   "hidden": true
+  },
+  {
+   "input": "[[47,92,40,4,65,1,78,79,84,70,15,13,64,19,20,9,62,26,31,0,100,95,59,24,17,67,2,35,25,69,93,8,75,38,65,3,42,42,46,3,4,62,40,67,45,74,74,47,57,95,14,96,62,56,81,16,60,6,87,56,47,7,88],438]",
+   "output": "211602700",
+   "hidden": true
+  },
+  {
+   "input": "[[58,84,64,23,71,55,35,68,55,83,40,50,12,94,97,96,0,12,5,92,55,90,16,3,0,39,89,84,64,13,44,49,99,31,95],1239]",
+   "output": "186424",
+   "hidden": true
+  },
+  {
+   "input": "[[37,24,1,21,33,0,19,31,42,36,39,1,20,31,50,45,46,45,19,22,37],-145]",
+   "output": "7038",
+   "hidden": true
+  },
+  {
+   "input": "[[18,34,50,16,31,22,31,13,47,29,30,46,49,31,19,11,26,43,14,38,24,11,41,3,29,38,43,18,46,42,15,19,5,48,3,28,5,36,35,26,8,37,12,21,6,26,29,10,36,6,27,32,29,32,6,19,41,19,9,20,3,44,25,31,49,34,20,39,11,50,18,29,17,39,28,13,33,11,31,0,48,41],220]",
+   "output": "297606678",
+   "hidden": true
+  },
+  {
+   "input": "[[1,3,3,8,8,2,8,2,8,1,3,4,6,2,6,2,1,4,8,3,0,1,0,4,0,8,5,8,2,8,5,8,4,3,6,4,6,8,3,7,0,1,8,1],35]",
+   "output": "804608724",
+   "hidden": true
+  },
+  {
+   "input": "[[59,55,16,11,39,19,13,64,41,25,0,42,52,21,20,7,17,50,55,47,81,24,18,96,10,37,36,64,84,25,27,93],406]",
+   "output": "4108502",
+   "hidden": true
+  },
+  {
+   "input": "[[0,1,7,7,1,2,4,0,3,1,4,2,1,5,3,4,2,6,3,4,3,7,6,2,3,5,8,1,5,0,1,8,7,5,0,3,0,0,8,4,3,5,2],-32]",
+   "output": "492703019",
+   "hidden": true
+  },
+  {
+   "input": "[[67,100,36,57,9,37,27,41,63,72,86,46,1,2,73,44,86,4,17,10,9,100,8,97,94,12,35,86,93,55,99,73,76,15,91,75,55,16],-9890]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[90,100,19,99,92,69,70,13,84,94,100,9,42,44,47,93,99,98,48,17,2,96,51,3,80,38,60,100,65,2,61,71,46,58,1,99,0,60,41,66,1,87,81,52,56,35,58,14,47,75,57,42,38,17,100,3,67,2,94,100,52,90,16,84,91,55,96,99,25],569]",
+   "output": "616900742",
+   "hidden": true
+  },
+  {
+   "input": "[[79,92,66,4,86,58,49,5,66,17,22,77,22,57,93,35,33,23,66,34,93,22,7,99,14,39,26,89,95,24,37,84,65,12,5,32,15,75,40,52,97,51,80,85,74,25,66,88,34,80,92,96,23,65,50,12,51,89,13,38,41,75,33,7,37,91,20,69,14,56,70,65,28,43,77,100,4,84,84,90,44,13,98,65,0,67,16],1457]",
+   "output": "419875992",
+   "hidden": true
+  },
+  {
+   "input": "[[2,3,2,7,4,5,6,8,5,1,3,3,4,8,4,4,5,2,7,0,6,0,8,6,4,6,1,8,6,0,4,6,0,6,4,5,7,2,6,5,0,2,5],8]",
+   "output": "868723540",
+   "hidden": true
+  }
+ ]
+}

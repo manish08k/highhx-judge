@@ -1,0 +1,274 @@
+{
+ "id": "hhb-relay-baton",
+ "slug": "relay-baton",
+ "title": "Back And Forth Baton",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Math",
+  "Simulation"
+ ],
+ "category": "Algorithms",
+ "description": "runners athletes stand in a line numbered 1 to runners. Runner 1 holds a baton. Every second it is passed to the next runner in the current direction; on reaching an end of the line the direction reverses. Return the number of the runner holding the baton after seconds seconds.\n\nInput format\nA JSON array of the arguments, in this order: runners (integer); seconds (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 2 ≤ runners ≤ 10^5\n• 0 ≤ seconds ≤ 10^9\n\nExamples\nInput: [4,5]\nOutput: 2\nExplanation: Holders: 1,2,3,4,3,2.\n\nInput: [2,3]\nOutput: 2\nExplanation: It alternates between the two.\n\nInput: [5,0]\nOutput: 1\nExplanation: No passes yet.",
+ "input_format": "A JSON array of the arguments, in this order: runners (integer); seconds (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "2 ≤ runners ≤ 10^5",
+  "0 ≤ seconds ≤ 10^9"
+ ],
+ "examples": [
+  {
+   "input": "[4,5]",
+   "output": "2",
+   "explanation": "Holders: 1,2,3,4,3,2."
+  },
+  {
+   "input": "[2,3]",
+   "output": "2",
+   "explanation": "It alternates between the two."
+  },
+  {
+   "input": "[5,0]",
+   "output": "1",
+   "explanation": "No passes yet."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "relayBaton",
+ "parameters": [
+  {
+   "name": "runners",
+   "type": "int"
+  },
+  {
+   "name": "seconds",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def relayBaton(self, runners, seconds):\n        pass",
+  "javascript": "class Solution {\n  relayBaton(runners, seconds) {\n  }\n}",
+  "typescript": "class Solution {\n  relayBaton(runners: number, seconds: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long relayBaton(long long runners, long long seconds) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();\n    long long r=relayBaton(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long relayBaton(long long runners, long long seconds) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);\n    wr(relayBaton(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long relayBaton(long runners, long seconds) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();\n        System.out.println(js(relayBaton(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn relayBaton(runners: i64, seconds: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();\n    println!(\"{}\",relayBaton(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc relayBaton(runners int, seconds int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := relayBaton(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "The motion is periodic.",
+  "A round trip takes 2·(runners − 1) seconds.",
+  "Reduce seconds modulo the period and mirror if past the far end."
+ ],
+ "editorial": "The position repeats every 2(runners − 1) seconds. Let t be seconds modulo that period. If t < runners the holder is 1 + t; otherwise the baton is on the way back and the holder is 1 + period − t.\n\nTime complexity: O(1)\nSpace complexity: O(1)",
+ "time_complexity": "O(1)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[4,5]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[2,3]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[5,0]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[2,0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[100000,1000000000]",
+   "output": "10001",
+   "hidden": true
+  },
+  {
+   "input": "[81729,843585614]",
+   "output": "10803",
+   "hidden": true
+  },
+  {
+   "input": "[3,1]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[9,2]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[95239,3]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[7,0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[97685,1]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[28156,8]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[11,815444388]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[7,3]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[8,1]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[7,8]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[21130,2]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[11,7]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[5,886588702]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[53977,0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[32034,8]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[56354,382984805]",
+   "output": "9818",
+   "hidden": true
+  },
+  {
+   "input": "[10,3]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[38799,97300725]",
+   "output": "4660",
+   "hidden": true
+  },
+  {
+   "input": "[69172,355980136]",
+   "output": "26171",
+   "hidden": true
+  },
+  {
+   "input": "[62639,215920740]",
+   "output": "55085",
+   "hidden": true
+  },
+  {
+   "input": "[25096,35]",
+   "output": "36",
+   "hidden": true
+  },
+  {
+   "input": "[76134,148]",
+   "output": "149",
+   "hidden": true
+  },
+  {
+   "input": "[29570,207]",
+   "output": "208",
+   "hidden": true
+  },
+  {
+   "input": "[63005,1197729]",
+   "output": "62352",
+   "hidden": true
+  },
+  {
+   "input": "[16856,10761071]",
+   "output": "7582",
+   "hidden": true
+  },
+  {
+   "input": "[34366,169185]",
+   "output": "31726",
+   "hidden": true
+  },
+  {
+   "input": "[37,156999]",
+   "output": "34",
+   "hidden": true
+  },
+  {
+   "input": "[56720,7713]",
+   "output": "7714",
+   "hidden": true
+  },
+  {
+   "input": "[13,56887608]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[8935,17]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[22820,285349705]",
+   "output": "20930",
+   "hidden": true
+  },
+  {
+   "input": "[72,910784394]",
+   "output": "57",
+   "hidden": true
+  },
+  {
+   "input": "[461,96]",
+   "output": "97",
+   "hidden": true
+  },
+  {
+   "input": "[822,30685]",
+   "output": "514",
+   "hidden": true
+  }
+ ]
+}

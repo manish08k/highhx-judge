@@ -1,0 +1,275 @@
+{
+ "id": "hhb-nth-ordering",
+ "slug": "nth-ordering",
+ "title": "The K-th Arrangement In Order",
+ "difficulty": "Medium",
+ "rating": 1750,
+ "topics": [
+  "Math",
+  "Combinatorics"
+ ],
+ "category": "Algorithms",
+ "description": "List all arrangements of the first n uppercase letters in dictionary order. Return the k-th arrangement (1-indexed).\n\nInput format\nA JSON array of the arguments, in this order: n (integer); k (integer).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• 1 ≤ n ≤ 12\n• 1 ≤ k ≤ 479001600\n• k ≤ n!\n\nExamples\nInput: [3,3]\nOutput: \"BAC\"\nExplanation: ABC, ACB, BAC, …\n\nInput: [4,9]\nOutput: \"BCAD\"\nExplanation: Two full blocks of six precede B...\n\nInput: [1,1]\nOutput: \"A\"\nExplanation: Only one arrangement.",
+ "input_format": "A JSON array of the arguments, in this order: n (integer); k (integer).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "1 ≤ n ≤ 12",
+  "1 ≤ k ≤ 479001600",
+  "k ≤ n!"
+ ],
+ "examples": [
+  {
+   "input": "[3,3]",
+   "output": "\"BAC\"",
+   "explanation": "ABC, ACB, BAC, …"
+  },
+  {
+   "input": "[4,9]",
+   "output": "\"BCAD\"",
+   "explanation": "Two full blocks of six precede B..."
+  },
+  {
+   "input": "[1,1]",
+   "output": "\"A\"",
+   "explanation": "Only one arrangement."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "nthOrdering",
+ "parameters": [
+  {
+   "name": "n",
+   "type": "int"
+  },
+  {
+   "name": "k",
+   "type": "int"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def nthOrdering(self, n, k):\n        pass",
+  "javascript": "class Solution {\n  nthOrdering(n, k) {\n  }\n}",
+  "typescript": "class Solution {\n  nthOrdering(n: number, k: number): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nconst char *nthOrdering(long long n, long long k) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();\n    const char *r=nthOrdering(a0,a1);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring nthOrdering(long long n, long long k) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);\n    wr(nthOrdering(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String nthOrdering(long n, long k) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();\n        System.out.println(js(nthOrdering(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn nthOrdering(n: i64, k: i64) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();\n    println!(\"{}\",nthOrdering(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc nthOrdering(n int, k int) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := nthOrdering(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Each choice of first letter covers (n−1)! arrangements.",
+  "Divide k − 1 by (n−1)! to choose the letter.",
+  "Repeat with the remainder and remaining letters."
+ ],
+ "editorial": "Write k − 1 in the factorial number system. Each digit selects the next letter from those still unused. This needs n steps rather than generating the arrangements.\n\nTime complexity: O(n²)\nSpace complexity: O(n)",
+ "time_complexity": "O(n²)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[3,3]",
+   "output": "\"BAC\"",
+   "hidden": false
+  },
+  {
+   "input": "[4,9]",
+   "output": "\"BCAD\"",
+   "hidden": false
+  },
+  {
+   "input": "[1,1]",
+   "output": "\"A\"",
+   "hidden": false
+  },
+  {
+   "input": "[12,479001600]",
+   "output": "\"LKJIHGFEDCBA\"",
+   "hidden": true
+  },
+  {
+   "input": "[10,3063486]",
+   "output": "\"IDJGHABFEC\"",
+   "hidden": true
+  },
+  {
+   "input": "[2,2]",
+   "output": "\"BA\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,5]",
+   "output": "\"ADBC\"",
+   "hidden": true
+  },
+  {
+   "input": "[7,8]",
+   "output": "\"ABCEDGF\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,424]",
+   "output": "\"DCEBFA\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,186]",
+   "output": "\"BDEFCA\"",
+   "hidden": true
+  },
+  {
+   "input": "[9,3]",
+   "output": "\"ABCDEFHGI\"",
+   "hidden": true
+  },
+  {
+   "input": "[3,1]",
+   "output": "\"ABC\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,9]",
+   "output": "\"ABDECF\"",
+   "hidden": true
+  },
+  {
+   "input": "[2,1]",
+   "output": "\"AB\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,10]",
+   "output": "\"BCDA\"",
+   "hidden": true
+  },
+  {
+   "input": "[10,7]",
+   "output": "\"ABCDEFHGIJ\"",
+   "hidden": true
+  },
+  {
+   "input": "[8,7393]",
+   "output": "\"BECGADFH\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,4]",
+   "output": "\"ABCEFD\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,1]",
+   "output": "\"ABCDEF\"",
+   "hidden": true
+  },
+  {
+   "input": "[3,6]",
+   "output": "\"CBA\"",
+   "hidden": true
+  },
+  {
+   "input": "[12,2]",
+   "output": "\"ABCDEFGHIJLK\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,615]",
+   "output": "\"FADCBE\"",
+   "hidden": true
+  },
+  {
+   "input": "[3,2]",
+   "output": "\"ACB\"",
+   "hidden": true
+  },
+  {
+   "input": "[11,13371036]",
+   "output": "\"DHJFKIBCGEA\"",
+   "hidden": true
+  },
+  {
+   "input": "[10,3258399]",
+   "output": "\"IJGDEBFCAH\"",
+   "hidden": true
+  },
+  {
+   "input": "[12,458340313]",
+   "output": "\"LFDAHGJIBCEK\"",
+   "hidden": true
+  },
+  {
+   "input": "[8,27239]",
+   "output": "\"FCGHEDAB\"",
+   "hidden": true
+  },
+  {
+   "input": "[6,699]",
+   "output": "\"FEACBD\"",
+   "hidden": true
+  },
+  {
+   "input": "[7,1190]",
+   "output": "\"BEGDAFC\"",
+   "hidden": true
+  },
+  {
+   "input": "[3,4]",
+   "output": "\"BCA\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,23]",
+   "output": "\"DCAB\"",
+   "hidden": true
+  },
+  {
+   "input": "[10,63404]",
+   "output": "\"ACGHBEJDIF\"",
+   "hidden": true
+  },
+  {
+   "input": "[5,111]",
+   "output": "\"ECBAD\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,19]",
+   "output": "\"DABC\"",
+   "hidden": true
+  },
+  {
+   "input": "[5,3]",
+   "output": "\"ABDCE\"",
+   "hidden": true
+  },
+  {
+   "input": "[11,1480]",
+   "output": "\"ABCDGEHJIKF\"",
+   "hidden": true
+  },
+  {
+   "input": "[3,5]",
+   "output": "\"CAB\"",
+   "hidden": true
+  },
+  {
+   "input": "[8,38632]",
+   "output": "\"HEDGCBFA\"",
+   "hidden": true
+  },
+  {
+   "input": "[11,113]",
+   "output": "\"ABCDEFKIJGH\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,2]",
+   "output": "\"ABDC\"",
+   "hidden": true
+  }
+ ]
+}

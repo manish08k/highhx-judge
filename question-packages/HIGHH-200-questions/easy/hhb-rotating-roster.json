@@ -1,0 +1,278 @@
+{
+ "id": "hhb-rotating-roster",
+ "slug": "rotating-roster",
+ "title": "Night Shift Roster",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "A night shift rotates among staff workers numbered 0 to staff − 1, one per working night, in order. After the last worker finishes, there are rest nights with nobody on duty before worker 0 starts again. Days are numbered from 1 and worker 0 works on day 1. Return the worker on duty on the given day, or −1 for a rest night.\n\nInput format\nA JSON array of the arguments, in this order: staff (integer); rest (integer); day (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ staff ≤ 1000\n• 0 ≤ rest ≤ 1000\n• 1 ≤ day ≤ 10^9\n\nExamples\nInput: [3,1,3]\nOutput: 2\nExplanation: Days 1–3 are workers 0, 1, 2.\n\nInput: [3,1,4]\nOutput: -1\nExplanation: Day 4 is the rest night.\n\nInput: [3,1,5]\nOutput: 0\nExplanation: The cycle restarts.",
+ "input_format": "A JSON array of the arguments, in this order: staff (integer); rest (integer); day (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ staff ≤ 1000",
+  "0 ≤ rest ≤ 1000",
+  "1 ≤ day ≤ 10^9"
+ ],
+ "examples": [
+  {
+   "input": "[3,1,3]",
+   "output": "2",
+   "explanation": "Days 1–3 are workers 0, 1, 2."
+  },
+  {
+   "input": "[3,1,4]",
+   "output": "-1",
+   "explanation": "Day 4 is the rest night."
+  },
+  {
+   "input": "[3,1,5]",
+   "output": "0",
+   "explanation": "The cycle restarts."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "rotatingRoster",
+ "parameters": [
+  {
+   "name": "staff",
+   "type": "int"
+  },
+  {
+   "name": "rest",
+   "type": "int"
+  },
+  {
+   "name": "day",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def rotatingRoster(self, staff, rest, day):\n        pass",
+  "javascript": "class Solution {\n  rotatingRoster(staff, rest, day) {\n  }\n}",
+  "typescript": "class Solution {\n  rotatingRoster(staff: number, rest: number, day: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long rotatingRoster(long long staff, long long rest, long long day) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();long long a2=rd_i();\n    long long r=rotatingRoster(a0,a1,a2);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long rotatingRoster(long long staff, long long rest, long long day) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);long long a2=0;rd(a2);\n    wr(rotatingRoster(a0,a1,a2));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long rotatingRoster(long staff, long rest, long day) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();long a2=ri();\n        System.out.println(js(rotatingRoster(a0,a1,a2)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn rotatingRoster(staff: i64, rest: i64, day: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();let a2=p.int();\n    println!(\"{}\",rotatingRoster(a0,a1,a2).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc rotatingRoster(staff int, rest int, day int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    var a2 int\n    json.Unmarshal(in[2], &a2)\n    r := rotatingRoster(a0, a1, a2)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "The schedule repeats every staff + rest days.",
+  "Convert to a 0-based offset in the cycle.",
+  "offset = (day − 1) % (staff + rest); it is a rest night if offset ≥ staff."
+ ],
+ "editorial": "The cycle length is staff + rest. Within a cycle the first staff days are assigned to workers 0, 1, … and the remainder are free.\n\nTime complexity: O(1)\nSpace complexity: O(1)",
+ "time_complexity": "O(1)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[3,1,3]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[3,1,4]",
+   "output": "-1",
+   "hidden": false
+  },
+  {
+   "input": "[3,1,5]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[1,0,1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[1000,1000,1000000000]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[942,665,699494998]",
+   "output": "37",
+   "hidden": true
+  },
+  {
+   "input": "[2,1,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[10,4,128378479]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[2,3,1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[4,3,1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[3,5,9]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[9,2,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[3,6,5]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[8,605,6]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[6,3,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[1,6,365964947]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[4,4,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[435,8,182030306]",
+   "output": "276",
+   "hidden": true
+  },
+  {
+   "input": "[6,1,965411292]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[8,0,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[10,3,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[6,8,49191214]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[1,4,544601002]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[202,11,127720057]",
+   "output": "144",
+   "hidden": true
+  },
+  {
+   "input": "[886,692,600149050]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[680,268,16264683]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[513,368,569223830]",
+   "output": "38",
+   "hidden": true
+  },
+  {
+   "input": "[699,289,238]",
+   "output": "237",
+   "hidden": true
+  },
+  {
+   "input": "[678,88,685128055]",
+   "output": "36",
+   "hidden": true
+  },
+  {
+   "input": "[256,281,575879733]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[988,604,165420585]",
+   "output": "640",
+   "hidden": true
+  },
+  {
+   "input": "[202,282,209232238]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[586,785,70534452]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[506,561,667962]",
+   "output": "19",
+   "hidden": true
+  },
+  {
+   "input": "[263,359,728233181]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[753,827,1207627]",
+   "output": "506",
+   "hidden": true
+  },
+  {
+   "input": "[454,131,2405]",
+   "output": "64",
+   "hidden": true
+  },
+  {
+   "input": "[474,51,112]",
+   "output": "111",
+   "hidden": true
+  },
+  {
+   "input": "[553,423,947796356]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[666,222,30292621]",
+   "output": "276",
+   "hidden": true
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "id": "hhb-half-degree-clock",
+ "slug": "half-degree-clock",
+ "title": "Angle Between Clock Hands",
+ "difficulty": "Easy",
+ "rating": 1000,
+ "topics": [
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "An analog clock shows the time that is minute minutes after 00:00 (the value may span many days). Both hands move continuously. Return the smaller angle between the hour and minute hands, measured in half-degrees (so a right angle is 180).\n\nInput format\nA JSON array of the arguments, in this order: minute (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 0 ≤ minute ≤ 10^5\n\nExamples\nInput: [180]\nOutput: 180\nExplanation: At 3:00 the angle is 90 degrees.\n\nInput: [30]\nOutput: 330\nExplanation: At 0:30 the angle is 165 degrees.\n\nInput: [1440]\nOutput: 0\nExplanation: After one day both hands are back at 12.",
+ "input_format": "A JSON array of the arguments, in this order: minute (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "0 ≤ minute ≤ 10^5"
+ ],
+ "examples": [
+  {
+   "input": "[180]",
+   "output": "180",
+   "explanation": "At 3:00 the angle is 90 degrees."
+  },
+  {
+   "input": "[30]",
+   "output": "330",
+   "explanation": "At 0:30 the angle is 165 degrees."
+  },
+  {
+   "input": "[1440]",
+   "output": "0",
+   "explanation": "After one day both hands are back at 12."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "halfDegreeClock",
+ "parameters": [
+  {
+   "name": "minute",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def halfDegreeClock(self, minute):\n        pass",
+  "javascript": "class Solution {\n  halfDegreeClock(minute) {\n  }\n}",
+  "typescript": "class Solution {\n  halfDegreeClock(minute: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long halfDegreeClock(long long minute) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();\n    long long r=halfDegreeClock(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long halfDegreeClock(long long minute) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);\n    wr(halfDegreeClock(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long halfDegreeClock(long minute) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();\n        System.out.println(js(halfDegreeClock(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn halfDegreeClock(minute: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();\n    println!(\"{}\",halfDegreeClock(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc halfDegreeClock(minute int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    r := halfDegreeClock(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Work in half-degrees so everything stays an integer.",
+  "The hour hand moves 1 half-degree per minute; the minute hand 12.",
+  "Take d = |12m − m| mod 720 and return min(d, 720 − d)."
+ ],
+ "editorial": "Per minute the minute hand advances 6 degrees (12 half-degrees) and the hour hand 0.5 degrees (1 half-degree). After m minutes the difference is 11·m half-degrees modulo a full turn of 720. The smaller angle is min(d, 720 − d).\n\nTime complexity: O(1)\nSpace complexity: O(1)",
+ "time_complexity": "O(1)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[180]",
+   "output": "180",
+   "hidden": false
+  },
+  {
+   "input": "[30]",
+   "output": "330",
+   "hidden": false
+  },
+  {
+   "input": "[1440]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[0]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[100000]",
+   "output": "160",
+   "hidden": true
+  },
+  {
+   "input": "[61602]",
+   "output": "102",
+   "hidden": true
+  },
+  {
+   "input": "[1]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[91945]",
+   "output": "205",
+   "hidden": true
+  },
+  {
+   "input": "[8]",
+   "output": "88",
+   "hidden": true
+  },
+  {
+   "input": "[7]",
+   "output": "77",
+   "hidden": true
+  },
+  {
+   "input": "[3]",
+   "output": "33",
+   "hidden": true
+  },
+  {
+   "input": "[5]",
+   "output": "55",
+   "hidden": true
+  },
+  {
+   "input": "[6]",
+   "output": "66",
+   "hidden": true
+  },
+  {
+   "input": "[2]",
+   "output": "22",
+   "hidden": true
+  },
+  {
+   "input": "[44838]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[37803]",
+   "output": "327",
+   "hidden": true
+  },
+  {
+   "input": "[33168]",
+   "output": "192",
+   "hidden": true
+  },
+  {
+   "input": "[4]",
+   "output": "44",
+   "hidden": true
+  },
+  {
+   "input": "[8997]",
+   "output": "327",
+   "hidden": true
+  },
+  {
+   "input": "[35349]",
+   "output": "39",
+   "hidden": true
+  },
+  {
+   "input": "[98601]",
+   "output": "291",
+   "hidden": true
+  },
+  {
+   "input": "[18146]",
+   "output": "166",
+   "hidden": true
+  },
+  {
+   "input": "[22691]",
+   "output": "239",
+   "hidden": true
+  },
+  {
+   "input": "[46536]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[87788]",
+   "output": "148",
+   "hidden": true
+  },
+  {
+   "input": "[38893]",
+   "output": "143",
+   "hidden": true
+  },
+  {
+   "input": "[84581]",
+   "output": "151",
+   "hidden": true
+  },
+  {
+   "input": "[54792]",
+   "output": "72",
+   "hidden": true
+  },
+  {
+   "input": "[48931]",
+   "output": "319",
+   "hidden": true
+  },
+  {
+   "input": "[85156]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[34026]",
+   "output": "114",
+   "hidden": true
+  },
+  {
+   "input": "[83707]",
+   "output": "103",
+   "hidden": true
+  },
+  {
+   "input": "[16313]",
+   "output": "163",
+   "hidden": true
+  },
+  {
+   "input": "[3093]",
+   "output": "183",
+   "hidden": true
+  },
+  {
+   "input": "[16]",
+   "output": "176",
+   "hidden": true
+  },
+  {
+   "input": "[172]",
+   "output": "268",
+   "hidden": true
+  },
+  {
+   "input": "[29339]",
+   "output": "169",
+   "hidden": true
+  },
+  {
+   "input": "[29843]",
+   "output": "47",
+   "hidden": true
+  },
+  {
+   "input": "[22]",
+   "output": "242",
+   "hidden": true
+  },
+  {
+   "input": "[7958]",
+   "output": "302",
+   "hidden": true
+  }
+ ]
+}

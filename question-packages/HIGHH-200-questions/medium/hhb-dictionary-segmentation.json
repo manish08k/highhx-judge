@@ -1,0 +1,274 @@
+{
+ "id": "hhb-dictionary-segmentation",
+ "slug": "dictionary-segmentation",
+ "title": "Count Label Segmentations",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Return the number of ways to cut label into consecutive pieces that all occur in parts (each may be used any number of times), modulo 1,000,000,007. Duplicate entries in parts do not create extra ways.\n\nInput format\nA JSON array of the arguments, in this order: label (string); parts (array of strings).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of label ≤ 3000; label consists of characters from \"abc\"\n• 1 ≤ number of strings in parts ≤ 200; each has length 1 to 8 and uses characters from \"abc\"\n\nExamples\nInput: [\"abab\",[\"a\",\"b\",\"ab\"]]\nOutput: 4\nExplanation: Each 'ab' can be one piece or two.\n\nInput: [\"abc\",[\"ab\",\"bc\"]]\nOutput: 0\nExplanation: Neither split covers the string.\n\nInput: [\"aaa\",[\"a\",\"aa\",\"a\"]]\nOutput: 3\nExplanation: a|a|a, a|aa, aa|a.",
+ "input_format": "A JSON array of the arguments, in this order: label (string); parts (array of strings).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of label ≤ 3000; label consists of characters from \"abc\"",
+  "1 ≤ number of strings in parts ≤ 200; each has length 1 to 8 and uses characters from \"abc\""
+ ],
+ "examples": [
+  {
+   "input": "[\"abab\",[\"a\",\"b\",\"ab\"]]",
+   "output": "4",
+   "explanation": "Each 'ab' can be one piece or two."
+  },
+  {
+   "input": "[\"abc\",[\"ab\",\"bc\"]]",
+   "output": "0",
+   "explanation": "Neither split covers the string."
+  },
+  {
+   "input": "[\"aaa\",[\"a\",\"aa\",\"a\"]]",
+   "output": "3",
+   "explanation": "a|a|a, a|aa, aa|a."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "dictionarySegmentation",
+ "parameters": [
+  {
+   "name": "label",
+   "type": "str"
+  },
+  {
+   "name": "parts",
+   "type": "str[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def dictionarySegmentation(self, label, parts):\n        pass",
+  "javascript": "class Solution {\n  dictionarySegmentation(label, parts) {\n  }\n}",
+  "typescript": "class Solution {\n  dictionarySegmentation(label: string, parts: string[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\nstatic char**rd_w(int*n){int c=16,k=0;char**a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_s();}P++;*n=k;return a;}\n\nlong long dictionarySegmentation(const char *label, char **parts, int parts_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();int a1n;char**a1=rd_w(&a1n);\n    long long r=dictionarySegmentation(a0,a1,a1n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long dictionarySegmentation(const string& label, const vector<string>& parts) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);vector<string> a1;rd(a1);\n    wr(dictionarySegmentation(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long dictionarySegmentation(String label, String[] parts) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String[] rw(){nx();p++;ArrayList<String> a=new ArrayList<>();while(nx()!=']')a.add(rs());p++;return a.toArray(new String[0]);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String[] a1=rw();\n        System.out.println(js(dictionarySegmentation(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn dictionarySegmentation(label: String, parts: Vec<String>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.list(P::text);\n    println!(\"{}\",dictionarySegmentation(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc dictionarySegmentation(label string, parts []string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 []string\n    json.Unmarshal(in[1], &a1)\n    r := dictionarySegmentation(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Put the words in a set.",
+  "ways[i] counts segmentations of the first i characters.",
+  "Only look back as far as the longest word."
+ ],
+ "editorial": "ways[0] = 1 and ways[i] is the sum of ways[i − L] over lengths L for which the substring ending at i is in the set. Since words have at most 8 characters this is fast.\n\nTime complexity: O(n · L²)\nSpace complexity: O(n + dictionary)",
+ "time_complexity": "O(n · L²)",
+ "space_complexity": "O(n + dictionary)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"abab\",[\"a\",\"b\",\"ab\"]]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[\"abc\",[\"ab\",\"bc\"]]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"aaa\",[\"a\",\"aa\",\"a\"]]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\",[\"a\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"c\",[\"cccccccc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccbbcbcbbbcbccaaaacbabaabcaaaacbbaccaabbccaabbbbbccaacbcbcaaccacaccbcccbbcaaccbcbccccbacccbaabccaaababaaabaaccbbcaacbabbbbabbcbabcccacacaccacaabbcbccababcabcaacbaabababbbacbcababcccaaabbbcaacbcaaacaaccacabcacabcbcaabababbbcbcbbcbacacbbaccabaccbcbcaabcbaacabcbcacbaabaaabccabcbbcbaaccbcabcbabcbacbccbaacacbacaacbabacbabcaaaabbacacbbaacacbbabccabaacaabcccbcbaaccbacacabcaacbacbbbcbcabbcabaccbccaabcacaabccaacacaacbbcccaacbbabababbabcacbababbcbcccaaacacccbbbbbabcbbbbbcbabbcbbcbaccccbabcacbbbcbaabcbbccaccbacaacbbccbcacccbbbccbbbaabacbacaaaabbcabacbbcbccaacbcbaaaabcacccabcabbbacacbaacbabbbabaacccbcbbcbcabacbaabacccabcabcccaabcaacacbbaaacbcbcbbbbacacabaccbcbbbbbacabacaccabcbbcccaacabcababbacbbcbaabacbacacaaaccabbbabbcbcaccaccccccbacccabbbaaaabbcbabbcbbcbbcccbcbccaaaabacaabcabccaacbccacabcaccabaaabaccbbaabbbbaccaacbbbababaabacbbabababcbbccaacbaccaaabaccaaacabbbbbacaacabbaabbaccaabbcbbaaaaabbacbbabcbabacaaacccabcccaacbaccbabcbacbabccaacbbcabcccbcbcaacbaacaaacacbbcbbcbbbacaaaccbcaccbaaacbbbbacaacababccacaaabbcaaabccacbbccaacbccbbcaabaccbcbbabaacbacbbbcbbabaccaabbbcaacbbbcccaabacbcbaaaaacccabacbaacccbaabaabccabcaabaababcbbbabcbbaccbbacccbacbaccabaababcacbacbaababbbabacbaccaacbacacaacaabccbcacccbbacaabbbcaccbbabccabbbcacbbbcbbbacbccbbbacbaaccacbbabbcabbbacacacbbcacccababcabccbabbbabbaaacabaabbaacbacaccaacbaabacabcacabbbccbbbbccbcaaacaabaccacaacbcbbbbbbaccaaaccbaccbbaccbcbaacbbacbcbaccccabbabbbaaacacabcbcbaaccbcbcccabacbacbacaaacbccacbbabcccaacccabbbcacccacbcabbabbaaabbabbbbbaaccbcabbabbbbbcbbccabcbbacabababbccaabcbabacaacbccbcabcccbacabccaaaccccacbccabbcbcaaacbabacbcbacaabbcbbcbabbacacccaccabcbabaaccacbaccccaacbbccacabcbacabcabbaaaacbabcaaacabcacbababbbbababaccaccabbaccababbacbacacaababbccbabbabccaabaaccbbcabbbcacbccaaacaacbcccacbcbaacacbccaabbcabbccbabcaacbbaccabbaaacaaccbbccbbcacabcabacbbabccaacbacaaccbccabaaccbbabbbcbccbcbbcaccbaabbabaaccaaacaabbacacbaacccabbcacccacabaaacbaacabaababbabcaccbaacbbcccbcbcccbabbabacaaaccbcaabcaaccacaabbccbacbababbccaababaababcbbbcbcaccbbbbacbcacaabaccabbbbaaababacaccabcccbaaacaccbccccaccabaacabababacbcacaccbacabcabcbbabccbacbcbcccacbcacabbbccbbaaabaaabcbbacaabbccaccabbcabacbcbbaacaabcabcccbbbacbbaaabbcacbcabbbaabaaabacbccbabccaccccccbbaccbccaacabbbcabccbbcaacbaccabaabacaaabcccbabbabcaaaccacaccaabcabaacbabbccbaccccaacccacbccbacbbcbcbabbabbaaccccabccaacaccabcbcabcccccbbcbaaaacbbbcbaccabbbacbaacacaaaabbacaaaaaacbccbbacbcbbcbbaaaacaabaaacaabcbabbbaaabcacbabbcbcabbcabbbcacaacbabcbccbbbababcacbaaabccccacbccbcabcccbaaacbcbbbacaaccaacbbcbbcbcbcbcbabacbcbcaabcbabbaaacaccbbcccbabaaaacabcccabaccbcababcbabccbacaaacbaccacbcacbbbabcccacaababbbcbbcacbaaaaabcaababcbbcbccbbbacccccccbcaaacbbacbcbcacabaaacbaaaccaabaaccbcbbbbacbcccbbaacabacacbaaacbccbcaaccbbccacbcbbcbaaacaabbbbaabbcabcbabcbbcbccccbcbccabbbccacccaaaaaacaacbabbacccbababccbbacacbabaacbacbabcacacacacbabaaacbcbabacaabaabcabacbbcababbbbbcbbbbacaccabcabbbbbbcacbabbacbaccbaaabbcbaabacbbcbaaccaabcbaaaacbaaaaacbbbcacccbabaabcbbaaaaccbcbaccccbbbcbaccabcbccbccbaabaccaaabaaabbccaaccbbbccaacaacb\",[\"cccbac\",\"acba\",\"acbbc\",\"a\",\"cc\",\"cb\",\"acbbabac\",\"bcbac\",\"b\",\"abaabcab\",\"bbb\",\"bcacccb\",\"baaa\",\"acbbacc\",\"ca\",\"b\",\"c\",\"bbcabc\",\"c\",\"ab\",\"a\",\"b\",\"cacb\",\"bccbabbc\",\"bbb\",\"bc\",\"acbbca\",\"abcbbbbb\",\"caca\",\"aabac\",\"bcbb\",\"aabacac\",\"aaa\",\"abcabac\",\"cababccc\",\"bcaabb\",\"acab\",\"caabb\",\"cacc\",\"cbaac\",\"c\",\"bcc\",\"baab\",\"ab\",\"cb\",\"c\",\"cba\",\"aaca\",\"b\",\"acabcaac\",\"abc\",\"bba\",\"a\",\"bcaabacc\",\"aababc\",\"c\",\"abbbacab\",\"ab\",\"b\",\"bbc\",\"b\",\"aaaaac\",\"bca\",\"acaacb\",\"cabcacc\",\"aabab\",\"aaccbbab\",\"baacccac\",\"bc\",\"bac\",\"abbabb\",\"aacacbc\",\"abcacb\",\"aca\",\"baaacac\",\"b\",\"bcababb\",\"cba\",\"b\",\"abbbbac\",\"caa\",\"ca\",\"ccaabb\",\"cba\",\"caabaab\",\"abcaaaa\",\"aabbbc\",\"aaaca\",\"cccb\",\"bbcaccba\",\"acaa\",\"c\",\"bcbacc\",\"cbbb\",\"baccacb\",\"ba\",\"cacabba\",\"bacabcab\",\"ca\",\"aab\",\"bbaba\",\"bababaca\",\"aa\",\"cbca\",\"ccac\",\"aab\",\"bbbabaab\",\"cba\",\"b\",\"cbcbc\",\"aaaaccc\",\"abaac\",\"bbaac\",\"aca\",\"a\",\"aabcaaa\",\"aabcb\",\"aacabba\",\"abbccbaa\",\"bac\",\"cabaacb\",\"bcaaaaac\",\"c\",\"accbaa\",\"c\",\"bcca\",\"a\",\"aba\",\"bccab\",\"acccc\",\"c\",\"bbbaaaaa\",\"bbbaaac\",\"a\",\"acbaba\",\"ca\",\"cccccc\",\"cbaacca\",\"ccaac\",\"ac\",\"cb\",\"cc\",\"aba\",\"bccbab\",\"aca\",\"bc\",\"baa\",\"bba\",\"b\",\"a\",\"bbbacbab\",\"bb\",\"bc\",\"cbaaaaa\",\"caabaccb\",\"acbccab\",\"abbbaccc\",\"cbbcb\",\"a\",\"cabacabb\",\"bbcbcacb\",\"c\",\"bc\",\"aac\",\"bcaaa\",\"acbaa\",\"ba\",\"bcbb\",\"caccaab\",\"aacb\",\"bbaa\",\"aa\",\"acbabb\",\"abaaaac\",\"caaabb\",\"acaac\",\"cbabba\",\"ba\",\"abccc\",\"caa\",\"b\",\"cb\",\"abca\",\"baaa\",\"b\",\"bbcb\",\"ca\",\"bbbccba\",\"abacaa\",\"a\",\"bacbabb\",\"accac\",\"cabacc\",\"aabcbbb\",\"abaabcca\",\"bbcac\",\"b\",\"bbc\",\"aaaa\",\"cccbb\"]]",
+   "output": "985943129",
+   "hidden": true
+  },
+  {
+   "input": "[\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",[\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\",\"cccccccc\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",[\"ccccccac\",\"ccccbb\",\"cccbb\",\"cccbabcc\",\"cccab\",\"cccaa\",\"ccbcbc\",\"ccbbcbcc\",\"ccbab\",\"ccb\",\"ccaccc\",\"ccabcaaa\",\"ccaaa\",\"ccaaa\",\"cc\",\"cc\",\"cc\",\"cbcccacc\",\"cbcbca\",\"cbcb\",\"cbca\",\"cbca\",\"cbbcbcba\",\"cbbbbb\",\"cbbb\",\"cbbacbc\",\"cbbabac\",\"cbb\",\"cbacb\",\"cbabbbc\",\"cbaababa\",\"cbaaaab\",\"cb\",\"cb\",\"cb\",\"cacccbab\",\"cacbaa\",\"cacb\",\"cacb\",\"cacb\",\"cacabbb\",\"cacaabcc\",\"cacaaba\",\"cacaaacb\",\"cacaa\",\"cac\",\"cac\",\"cabccba\",\"cabcba\",\"cabbcb\",\"cabbba\",\"cabacbab\",\"cabaacbc\",\"cab\",\"caabaabb\",\"caaacacb\",\"caa\",\"ca\",\"ca\",\"ca\",\"ca\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"bcccba\",\"bccacb\",\"bccab\",\"bcc\",\"bcbcacb\",\"bcbcac\",\"bcbbc\",\"bcbbbaa\",\"bcbabba\",\"bcbab\",\"bcbaaaaa\",\"bcacabcc\",\"bcacaab\",\"bcabab\",\"bcaba\",\"bcaa\",\"bca\",\"bca\",\"bc\",\"bc\",\"bbcccca\",\"bbcbbacc\",\"bbcba\",\"bbcb\",\"bbcabcba\",\"bbcaac\",\"bbc\",\"bbc\",\"bbbcccab\",\"bbbcbbc\",\"bbbcbbbc\",\"bbbc\",\"bbbabbb\",\"bbba\",\"bbaaca\",\"bbaac\",\"bb\",\"bb\",\"baccbac\",\"bacca\",\"bacc\",\"bac\",\"babbb\",\"babbac\",\"babaccac\",\"babaa\",\"bab\",\"baaabbb\",\"baaab\",\"baaaac\",\"ba\",\"ba\",\"ba\",\"ba\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"accccb\",\"acccb\",\"acccb\",\"accbcb\",\"accbabc\",\"accabab\",\"acca\",\"acbccaac\",\"acbca\",\"acbc\",\"acbbcbb\",\"acbbaaac\",\"acbb\",\"acaccc\",\"acac\",\"acabcaba\",\"acaaa\",\"ac\",\"ac\",\"abccb\",\"abcc\",\"abcbcb\",\"abcb\",\"abcb\",\"abcabbbb\",\"abc\",\"abbc\",\"abbacbb\",\"abacbc\",\"abacab\",\"abac\",\"ababaa\",\"abaac\",\"abaaaca\",\"aaccab\",\"aaccaaba\",\"aaccaab\",\"aacc\",\"aacaa\",\"aaca\",\"aac\",\"aabc\",\"aabacca\",\"aababcb\",\"aababb\",\"aababacb\",\"aaba\",\"aaacaab\",\"aaac\",\"aaac\",\"aaabcaa\",\"aaabb\",\"aaaab\",\"aaaaacc\",\"aaaa\",\"aa\",\"aa\",\"aa\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]]",
+   "output": "313090789",
+   "hidden": true
+  },
+  {
+   "input": "[\"aa\",[\"abcc\",\"cbca\",\"acaa\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"a\",[\"cc\",\"ca\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccc\",[\"cbba\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cc\",[\"baac\",\"b\",\"aca\",\"b\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"abc\",[\"a\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabbaa\",[\"ab\",\"b\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bccbab\",[\"aaab\",\"aca\",\"cba\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aacccab\",[\"b\",\"aaa\",\"bb\",\"aac\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bb\",[\"bbac\",\"bc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aac\",[\"aba\",\"ab\",\"c\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"abb\",[\"ca\",\"ca\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cc\",[\"bab\",\"abb\",\"cbc\",\"b\",\"ca\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabbb\",[\"cccc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bc\",[\"caaa\",\"bcb\",\"a\",\"cabc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"baabaca\",[\"aa\",\"accc\",\"b\",\"aaa\",\"bcc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"a\",[\"ccbc\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbaaccbcbaa\",[\"aaabca\",\"bbabcbca\",\"cbbb\",\"ccbcba\",\"bccc\",\"abbbab\",\"babacac\",\"b\",\"abac\",\"ca\",\"caa\",\"abcbacbb\",\"acbbb\",\"bcac\",\"acbbaac\",\"b\",\"bcaaacaa\",\"bca\",\"aca\",\"acaa\",\"baca\",\"caabaca\",\"ccbbbbc\",\"bacaacba\",\"cc\",\"abbaaaba\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbcbaacaacbaaacabcbbcabbabcbabbaababaaccbbccbbccaccbcbacacaabbcbaacbcbccaaabbaaabbbbbccc\",[\"aaac\",\"cbabccaa\",\"aba\",\"a\",\"cccaa\",\"acacabab\",\"aabbac\",\"bbaa\",\"bbc\",\"cccbc\",\"aa\",\"acca\",\"cc\",\"bbacc\",\"ccaabcc\",\"ac\",\"a\",\"b\",\"babbb\",\"acbbbcca\",\"aa\",\"c\",\"a\",\"cbaa\",\"c\",\"acbbca\",\"bcbabb\",\"abc\",\"cabcaa\",\"c\",\"aa\",\"babbcc\",\"abc\",\"bacaccc\",\"a\",\"cbacbaba\",\"abbb\",\"bbabcccb\",\"ccabca\",\"bccbbaba\",\"caaab\",\"cbba\",\"ca\",\"bcaabc\",\"bac\",\"ba\",\"bcbaccc\",\"aabcaa\",\"bbabbcbb\",\"baca\",\"baab\",\"bacacc\",\"ca\",\"abaa\",\"cc\",\"bb\",\"caccc\",\"bcaaba\",\"cac\",\"acc\",\"a\",\"ac\",\"c\",\"cbbb\",\"cbcc\",\"bb\",\"b\",\"cbc\",\"ba\",\"babcbac\",\"aaabcca\",\"ccb\",\"a\"]]",
+   "output": "968762417",
+   "hidden": true
+  },
+  {
+   "input": "[\"acacccbbbbbacccbbbcacbbbbbbbcabbabbcabababbcbaccbcabbccbbbcbbabbbccbcacac\",[\"ccbbbaac\",\"cbabb\",\"cbaacaba\",\"bbac\",\"c\",\"cbcacca\",\"baccbc\",\"acccab\",\"acba\",\"c\",\"abaacc\",\"acb\",\"bba\",\"ccabcab\",\"bca\",\"ac\",\"abaa\",\"abbba\",\"bcb\",\"cbc\",\"c\",\"c\",\"caacbcbc\",\"ac\",\"aac\",\"b\",\"abab\",\"ccc\",\"bacaacc\",\"aacbbc\",\"bb\",\"cb\",\"bccabc\",\"ba\",\"cbbbb\",\"bc\",\"c\",\"cca\",\"acccbbc\",\"bbbc\",\"c\",\"aaaabac\",\"aacb\",\"bacbaac\",\"a\",\"babcbba\",\"c\",\"bbabbb\",\"c\",\"c\",\"cc\",\"bccaaba\",\"bbababc\",\"bcaaa\",\"cabcaa\",\"bcbca\",\"abbbbacb\",\"cbbac\",\"ab\",\"bbcaab\",\"abacbcbc\",\"a\",\"aacaac\",\"c\",\"a\",\"acacab\",\"aacabaaa\",\"cb\",\"cccbbacb\",\"bbab\",\"acaaa\",\"cbcbb\",\"cabab\",\"cbaabbaa\",\"ccbca\",\"aa\",\"aac\",\"baacbaaa\",\"abccbbc\",\"c\"]]",
+   "output": "235390867",
+   "hidden": true
+  },
+  {
+   "input": "[\"babababaccccacbaaaaaccabbcbaacbcabacca\",[\"cacacac\",\"baca\",\"aaaaa\",\"abb\",\"baaccbb\",\"bbc\",\"abb\",\"b\",\"b\",\"bcbcabac\",\"abc\",\"cbaacb\",\"babbb\",\"ababccc\",\"babab\",\"ccbbba\",\"bbaaa\",\"baabcab\",\"abbbac\",\"ccaaac\",\"bcaacba\",\"ccbcbccb\",\"bacb\",\"cbaa\",\"acbc\",\"baa\",\"ccbbab\",\"cbacabb\",\"baaaabca\",\"c\",\"bc\",\"bc\",\"acabbab\",\"ababbacb\",\"bbaa\",\"ba\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbbcbbbcbcabcabaabbbbaccabbcabcacaaabaabcbacabaccbbacaababcaaabb\",[\"b\",\"baaa\",\"baabbac\",\"bbcaa\",\"caaccbb\",\"a\",\"abc\",\"bcbcbba\",\"acba\",\"caacb\",\"a\",\"abac\",\"babcaa\",\"acacaba\",\"aab\",\"ac\",\"cacacc\",\"caabbc\",\"aba\",\"aabaabb\",\"ccabbabc\",\"ccccbac\",\"acbacaca\",\"a\",\"bcbaa\",\"aaccc\",\"cb\",\"cb\",\"caccab\",\"cc\",\"abbaba\",\"aabaccbb\",\"caacabb\",\"caabcb\",\"baaaaaa\",\"b\",\"bbaccaa\",\"bbcaccbb\",\"c\",\"cacbaccb\",\"aabccbc\",\"a\",\"cacbbb\",\"cacbb\",\"acaacbca\",\"cacbcb\",\"a\",\"bcaa\",\"ac\",\"cbbbccbc\",\"aa\",\"cabba\",\"a\",\"cababac\",\"ccbb\",\"c\",\"acabbbbb\",\"bbaab\",\"c\",\"bcbbcc\",\"bbbac\",\"b\"]]",
+   "output": "56819712",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbacbbcbbbccabaccbccabcbcbbbaaccaccaacabcbbbcabcacbacbccabbabc\",[\"a\",\"abbcaaab\",\"a\",\"cb\",\"c\",\"cbca\",\"b\",\"bcbba\",\"acaa\",\"ca\",\"cca\",\"bcb\",\"b\",\"bbab\",\"ca\",\"caaba\",\"cbbacc\",\"ccb\"]]",
+   "output": "11757312",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccababaccaaacccbbbbbbcabbccacccaabbc\",[\"c\",\"c\",\"bba\",\"cabab\",\"bcaaa\",\"ccbccbcb\",\"b\",\"aacbbcc\",\"abba\",\"bbbbcac\",\"ba\",\"abaccaac\",\"babb\",\"baacc\",\"bb\",\"bba\",\"abbac\",\"bcb\",\"ccabacc\",\"a\",\"abccbbc\",\"abcbcccc\",\"aaaabc\",\"bacca\",\"b\",\"bbabbac\",\"aabbcbb\",\"acb\",\"bbbb\",\"cbcbc\",\"bcbb\",\"babcbbac\"]]",
+   "output": "504",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbccabbbbccccaacbaacbcabcabacaabbc\",[\"cbacba\",\"bbba\",\"cbbcba\",\"abb\",\"aa\",\"acc\",\"ba\",\"bcb\",\"bcabaa\",\"bb\",\"cbb\",\"acab\",\"caacca\",\"caaa\",\"cab\",\"bbcbacb\",\"ccccab\",\"c\",\"accc\",\"aabbcaab\",\"cbcc\",\"baacbbbb\",\"aaaaa\",\"bcac\",\"ab\",\"cbc\",\"caaac\",\"c\",\"b\",\"cccbabbb\",\"baab\",\"abbc\",\"babacb\",\"bccaca\",\"bbab\",\"bbcbaabc\",\"c\",\"aaccb\",\"ccbaacca\",\"aa\",\"ccabacbb\",\"abbcb\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cababbacbcaaaaacacbaabbaacbcbcbabccc\",[\"babc\",\"abb\",\"abb\",\"accaba\",\"aba\",\"a\",\"ccbaacc\",\"abcc\",\"cbaabac\",\"acaccba\",\"cccabb\",\"bbbcc\",\"bcab\",\"acb\",\"acc\",\"bbcabbba\",\"aac\",\"bcbbbca\",\"b\",\"baabacc\",\"abcc\",\"acaa\",\"a\",\"c\",\"cac\",\"cbaabc\",\"cccccb\",\"cbab\",\"baaabb\",\"aabbbc\",\"ccababc\",\"acbca\",\"a\",\"ba\",\"cabcccba\",\"cba\",\"abcccba\",\"acbbcac\",\"aaccab\"]]",
+   "output": "7200",
+   "hidden": true
+  },
+  {
+   "input": "[\"babbabaacbbbaccaabcbbabbabcabaaaaacbaacbbababbcb\",[\"cabc\",\"cac\",\"baa\",\"cbbcbab\",\"bbabcb\",\"bcaccbbb\",\"abaacbba\",\"aabab\",\"aa\",\"cabcbcb\",\"abcccac\",\"bc\",\"bc\",\"caaabab\",\"cbbacbbc\",\"bcbb\",\"bcaccbbb\",\"c\",\"ab\",\"acbacaa\",\"aab\",\"c\",\"bbc\",\"cc\",\"caaa\",\"aacbb\",\"caccbacc\",\"abccbbca\",\"bcccb\",\"c\",\"bca\",\"cabcba\",\"bbba\",\"bbcbbc\",\"b\",\"bbaaa\",\"ccbb\",\"abaaaabb\",\"aa\",\"cccbc\",\"baab\",\"c\",\"caccabc\",\"caba\",\"abbbcac\",\"acbbbacb\",\"bcaaac\",\"bcbc\",\"ba\",\"aabbbbc\",\"bc\",\"cbcbca\",\"cabca\",\"cac\",\"bbc\",\"c\",\"acbc\",\"cac\",\"abccbaa\",\"acbbcca\",\"a\",\"aacbca\",\"ba\",\"cac\",\"ac\",\"aaabb\",\"abc\",\"ab\",\"accacacb\",\"aa\",\"cccc\",\"ab\",\"aca\",\"bcbaac\",\"ccccacbc\",\"cca\",\"cbb\",\"abbcbbb\"]]",
+   "output": "223515433",
+   "hidden": true
+  },
+  {
+   "input": "[\"baaaabbbccacabbcbcaccccbccabccabaaacbbccbcacabaacccacbb\",[\"cba\",\"cab\",\"a\",\"cab\",\"caccbbcb\",\"cbc\",\"acabaca\",\"acbbc\",\"c\",\"abab\",\"cbcabbb\",\"ccbcbca\",\"bcccc\",\"baa\",\"aaaac\",\"acbaca\",\"bbcab\",\"b\",\"a\",\"c\",\"b\",\"b\",\"accbb\",\"cccabcb\",\"aba\",\"bca\",\"baa\",\"c\",\"cbaac\",\"ccbbcba\",\"abcbaac\",\"caccaaca\",\"bcaabaab\",\"ccbb\",\"ccaaacbb\",\"aabb\",\"b\",\"bbbba\",\"acaac\",\"accacaba\"]]",
+   "output": "9216",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcabbaacaaabacbcabacbccabcabcbcbcbccbbbbaaabaacbbaacacabccbacbbcb\",[\"ca\",\"a\",\"c\",\"cbb\",\"acabbbcb\",\"accba\",\"c\",\"cc\",\"cccabaab\",\"caac\",\"ccabba\",\"aabaa\",\"babbba\",\"c\",\"abccc\",\"bb\",\"acba\",\"c\",\"bcaccaca\",\"abc\",\"bbcaa\",\"cbc\",\"babc\",\"ccabc\",\"ac\",\"bbaacb\",\"cc\",\"bb\",\"cacab\",\"cb\",\"bc\",\"abccacb\",\"c\",\"bacacc\",\"bababcb\",\"ccb\",\"acaccac\",\"acaaaac\",\"c\",\"c\",\"aaccbca\",\"bcbba\",\"abbbb\",\"bbaaaacc\",\"bcbacbac\",\"cbbaabba\",\"cab\",\"aab\",\"acbcbbb\",\"babc\",\"b\",\"caa\",\"cbbac\",\"ba\",\"aab\",\"bbc\",\"b\",\"c\",\"cbaccb\",\"ccacac\"]]",
+   "output": "739459507",
+   "hidden": true
+  },
+  {
+   "input": "[\"abcccaccbabccbcbababcccbaaacaaaabbbaccaabccbaacbaccaccacbcbaaabbcbaaa\",[\"bcbacaa\",\"cabcbc\",\"ccaaa\",\"a\",\"c\",\"ccc\",\"abbbb\",\"cab\",\"acacaab\",\"ab\",\"cccacba\",\"ac\",\"abaab\",\"ca\",\"bbcbcabc\",\"cccbb\",\"caacabb\",\"aacaba\",\"bcbbbaa\",\"ccacbccb\",\"c\",\"a\",\"bcaabcab\",\"acbacc\",\"c\",\"a\",\"cbc\",\"aaccac\",\"bacbccbb\",\"ab\",\"ccababa\",\"babbcb\",\"aca\",\"bbcbcbaa\",\"bbbc\",\"bbbbcaaa\",\"ba\",\"cc\",\"c\",\"c\",\"acbb\",\"c\",\"acbbcab\",\"ab\",\"cbab\",\"baba\",\"b\",\"bcabcc\",\"cabc\",\"abb\",\"bababb\",\"caaa\",\"bbbca\",\"bccaac\",\"baa\",\"acaaa\",\"babbb\",\"cacc\",\"bcacaba\",\"cc\",\"acc\",\"cbba\",\"acbcbb\",\"aaa\",\"abbbccba\",\"b\",\"ba\",\"ccccbcab\",\"ababa\",\"baabaacb\",\"cbcaabca\",\"b\",\"b\",\"bbaabb\",\"ccaaac\",\"caaaa\",\"bbb\",\"cbacaabb\",\"ccab\",\"cbccbcb\",\"cb\",\"bbabccaa\",\"abcacbbb\",\"baca\",\"aab\",\"cbbc\"]]",
+   "output": "906464909",
+   "hidden": true
+  },
+  {
+   "input": "[\"acabccccacabbbcbbcaaabacaacaacccbabbcbaacbcc\",[\"babca\",\"bbc\",\"aaab\",\"cbcbba\",\"ca\",\"a\",\"aab\",\"a\",\"caa\",\"ac\",\"abcb\",\"cbccac\",\"ccbaabcc\",\"a\",\"bbbcaca\",\"bccabccc\",\"cb\",\"cbbb\",\"cc\",\"bbccba\",\"bbaccaab\",\"caabacb\",\"bccba\",\"b\",\"aacaa\",\"ca\",\"accba\",\"ac\",\"a\",\"aaaa\",\"cacabacc\",\"ccba\",\"ccbcb\",\"ba\",\"aabbcab\",\"baabb\",\"acb\",\"ccacb\",\"bb\",\"bb\",\"ccbbaac\",\"cabacb\",\"accbbcc\",\"aaaacba\"]]",
+   "output": "28128",
+   "hidden": true
+  },
+  {
+   "input": "[\"abcacccbaabbcca\",[\"baaacca\",\"bbbbcabc\",\"cba\",\"bbb\",\"bcaacaa\",\"c\",\"baccaab\",\"b\",\"bcaabc\",\"c\",\"caabaa\",\"cba\",\"aaabab\",\"abcaaab\",\"caacbc\",\"acba\",\"bbbaba\"]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaabacbbbaacaccacbcbcabacabcccaacacabccbccc\",[\"ccbcbcb\",\"abbaba\",\"babb\",\"bcabcac\",\"cc\",\"b\",\"abcba\",\"bbbcacaa\",\"bcbac\",\"baa\",\"ba\",\"aaacc\",\"cbbcaaa\",\"bcbacba\",\"aaccacca\",\"bcbbac\",\"ccc\",\"bcac\",\"accbbc\",\"ab\",\"abacbcac\",\"accabb\",\"baabacbc\",\"cbb\",\"ccabbb\",\"ba\",\"babbaa\",\"a\",\"aabbb\",\"cabc\",\"b\",\"abaccbbc\",\"abbc\",\"accb\",\"abbbc\",\"c\"]]",
+   "output": "21600",
+   "hidden": true
+  }
+ ]
+}

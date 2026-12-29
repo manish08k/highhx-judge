@@ -1,0 +1,270 @@
+{
+ "id": "hhb-nested-badge-score",
+ "slug": "nested-badge-score",
+ "title": "Score Of Nested Badges",
+ "difficulty": "Medium",
+ "rating": 1350,
+ "topics": [
+  "Stack",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "shape is a balanced parentheses string. The pair () is worth 1. Writing one balanced string after another adds their values, and wrapping a balanced string in parentheses doubles its value. Return the value of shape. Its nesting depth is at most 30.\n\nInput format\nA JSON array of the arguments, in this order: shape (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 2 ≤ length of shape ≤ 60; shape consists of parentheses\n• shape is balanced with nesting depth at most 30\n\nExamples\nInput: [\"()\"]\nOutput: 1\nExplanation: The basic pair.\n\nInput: [\"(())\"]\nOutput: 2\nExplanation: One pair doubled.\n\nInput: [\"()(())\"]\nOutput: 3\nExplanation: 1 + 2.",
+ "input_format": "A JSON array of the arguments, in this order: shape (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "2 ≤ length of shape ≤ 60; shape consists of parentheses",
+  "shape is balanced with nesting depth at most 30"
+ ],
+ "examples": [
+  {
+   "input": "[\"()\"]",
+   "output": "1",
+   "explanation": "The basic pair."
+  },
+  {
+   "input": "[\"(())\"]",
+   "output": "2",
+   "explanation": "One pair doubled."
+  },
+  {
+   "input": "[\"()(())\"]",
+   "output": "3",
+   "explanation": "1 + 2."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "nestedBadgeScore",
+ "parameters": [
+  {
+   "name": "shape",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def nestedBadgeScore(self, shape):\n        pass",
+  "javascript": "class Solution {\n  nestedBadgeScore(shape) {\n  }\n}",
+  "typescript": "class Solution {\n  nestedBadgeScore(shape: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long nestedBadgeScore(const char *shape) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=nestedBadgeScore(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long nestedBadgeScore(const string& shape) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(nestedBadgeScore(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long nestedBadgeScore(String shape) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(nestedBadgeScore(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn nestedBadgeScore(shape: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",nestedBadgeScore(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc nestedBadgeScore(shape string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := nestedBadgeScore(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Each () contributes on its own.",
+  "Its contribution is 2 to the power of its depth.",
+  "Scan and add 2^depth at every adjacent ()."
+ ],
+ "editorial": "Expanding the doubling rule shows that every innermost pair () contributes 2^d, where d is the number of pairs enclosing it. Track the depth while scanning and add that power whenever a ')' immediately follows a '('.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"()\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"(())\"]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[\"()(())\"]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[\"()(((((())))))()()\"]",
+   "output": "35",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(((((()()())()))))()(((()(())()((())()))))\"]",
+   "output": "194",
+   "hidden": true
+  },
+  {
+   "input": "[\"((())()())()()()()()()\"]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((())(()(())())))\"]",
+   "output": "40",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(((())(())))\"]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((((((((((((((((((((((((((((())))))))))))))))))))))))))))))\"]",
+   "output": "536870912",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()\"]",
+   "output": "30",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((((((((((((((()()()()()()()()()()()()()()())))))))))))))))\"]",
+   "output": "491520",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())(())(())(())(())(())(())(())(())(())(())(())(())(())(())\"]",
+   "output": "30",
+   "hidden": true
+  },
+  {
+   "input": "[\"((()))()\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()()()\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()()\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"((()))\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"(()())()\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(())()\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(((())))\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())(())\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())()()\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"((())(()))\"]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())(()())\"]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[\"(()()(()))\"]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()()(())\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())((())()(())())\"]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[\"((())(()(()())(((()((((()))))(()))))((()()()()))())())\"]",
+   "output": "702",
+   "hidden": true
+  },
+  {
+   "input": "[\"(())(((()()()((()(()((())((()())))))))()(((())))))\"]",
+   "output": "1438",
+   "hidden": true
+  },
+  {
+   "input": "[\"()((()(())))\"]",
+   "output": "13",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((())(()))((((()())))(()())((((())(()()(()))()(()(())))))))\"]",
+   "output": "640",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(())(()(((((((()()(())))()))((((())(()))))))))\"]",
+   "output": "1605",
+   "hidden": true
+  },
+  {
+   "input": "[\"()((((())(()()()))))\"]",
+   "output": "65",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((((())))))\"]",
+   "output": "32",
+   "hidden": true
+  },
+  {
+   "input": "[\"()()()(()((()()(())(((((())())))))))\"]",
+   "output": "421",
+   "hidden": true
+  },
+  {
+   "input": "[\"()((()))((()(((()()()(()()))))())())(()(()))()\"]",
+   "output": "246",
+   "hidden": true
+  },
+  {
+   "input": "[\"()(((((((()(())((((()((())(())))))))))))))\"]",
+   "output": "18817",
+   "hidden": true
+  },
+  {
+   "input": "[\"(((()()((()((())()))))))\"]",
+   "output": "240",
+   "hidden": true
+  },
+  {
+   "input": "[\"()((((((())((((()())((()))()(()((()())()))))))))))\"]",
+   "output": "8001",
+   "hidden": true
+  },
+  {
+   "input": "[\"(()(()()((()))()(())())(()(((()()(((()(())()()))))))))\"]",
+   "output": "1390",
+   "hidden": true
+  }
+ ]
+}

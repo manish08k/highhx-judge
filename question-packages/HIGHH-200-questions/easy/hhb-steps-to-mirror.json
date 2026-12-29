@@ -1,0 +1,269 @@
+{
+ "id": "hhb-steps-to-mirror",
+ "slug": "steps-to-mirror",
+ "title": "Reverse And Add Until Palindrome",
+ "difficulty": "Easy",
+ "rating": 1050,
+ "topics": [
+  "Math",
+  "Simulation"
+ ],
+ "category": "Algorithms",
+ "description": "Repeatedly apply this step to a non-negative integer: if it is not a decimal palindrome, add to it the number formed by reversing its digits. Return the number of steps needed to reach a palindrome, or −1 if it has not become a palindrome after 20 steps.\n\nInput format\nA JSON array of the arguments, in this order: n (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 0 ≤ n ≤ 10^5\n\nExamples\nInput: [56]\nOutput: 1\nExplanation: 56 + 65 = 121.\n\nInput: [7]\nOutput: 0\nExplanation: Single digits are already palindromes.\n\nInput: [59]\nOutput: 3\nExplanation: 59 → 154 → 605 → 1111.",
+ "input_format": "A JSON array of the arguments, in this order: n (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "0 ≤ n ≤ 10^5"
+ ],
+ "examples": [
+  {
+   "input": "[56]",
+   "output": "1",
+   "explanation": "56 + 65 = 121."
+  },
+  {
+   "input": "[7]",
+   "output": "0",
+   "explanation": "Single digits are already palindromes."
+  },
+  {
+   "input": "[59]",
+   "output": "3",
+   "explanation": "59 → 154 → 605 → 1111."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "stepsToMirror",
+ "parameters": [
+  {
+   "name": "n",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def stepsToMirror(self, n):\n        pass",
+  "javascript": "class Solution {\n  stepsToMirror(n) {\n  }\n}",
+  "typescript": "class Solution {\n  stepsToMirror(n: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long stepsToMirror(long long n) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();\n    long long r=stepsToMirror(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long stepsToMirror(long long n) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);\n    wr(stepsToMirror(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long stepsToMirror(long n) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();\n        System.out.println(js(stepsToMirror(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn stepsToMirror(n: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();\n    println!(\"{}\",stepsToMirror(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc stepsToMirror(n int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    r := stepsToMirror(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Convert to a string to test and reverse.",
+  "Stop after 20 additions.",
+  "Loop i from 0 to 20; return i as soon as the string equals its reverse."
+ ],
+ "editorial": "Simulate at most 20 steps. The number gains at most one digit per step, so it stays small (at most about 26 digits); use arbitrary precision or note that 64-bit integers can overflow in the worst case, where string addition is the safe choice.\n\nTime complexity: O(20 · digits)\nSpace complexity: O(digits)",
+ "time_complexity": "O(20 · digits)",
+ "space_complexity": "O(digits)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[56]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[7]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[59]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[0]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[100000]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[52959]",
+   "output": "13",
+   "hidden": true
+  },
+  {
+   "input": "[1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[8]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[45419]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[2]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[5]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[4]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[6]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[96460]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[66503]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[4602]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[85062]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[49644]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[7161]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[59253]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[3]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[13851]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[7486]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[851]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[93501]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[80690]",
+   "output": "-1",
+   "hidden": true
+  },
+  {
+   "input": "[988]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[43]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[740]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[38]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[29326]",
+   "output": "19",
+   "hidden": true
+  },
+  {
+   "input": "[15]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[13174]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[86886]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[34354]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[217]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[2256]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[14752]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[74359]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[1018]",
+   "output": "1",
+   "hidden": true
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "id": "hhb-kth-skipping-multiples",
+ "slug": "kth-skipping-multiples",
+ "title": "Counting Past The Skipped Numbers",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "List the positive integers in increasing order, leaving out every multiple of d. Return the k-th number in that list (1-indexed).\n\nInput format\nA JSON array of the arguments, in this order: d (integer); k (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 2 ≤ d ≤ 10^5\n• 1 ≤ k ≤ 10^9\n\nExamples\nInput: [3,4]\nOutput: 5\nExplanation: The list is 1, 2, 4, 5, …\n\nInput: [2,3]\nOutput: 5\nExplanation: The list is the odd numbers 1, 3, 5.\n\nInput: [10,9]\nOutput: 9\nExplanation: No multiple of 10 is skipped before 9.",
+ "input_format": "A JSON array of the arguments, in this order: d (integer); k (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "2 ≤ d ≤ 10^5",
+  "1 ≤ k ≤ 10^9"
+ ],
+ "examples": [
+  {
+   "input": "[3,4]",
+   "output": "5",
+   "explanation": "The list is 1, 2, 4, 5, …"
+  },
+  {
+   "input": "[2,3]",
+   "output": "5",
+   "explanation": "The list is the odd numbers 1, 3, 5."
+  },
+  {
+   "input": "[10,9]",
+   "output": "9",
+   "explanation": "No multiple of 10 is skipped before 9."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "kthSkippingMultiples",
+ "parameters": [
+  {
+   "name": "d",
+   "type": "int"
+  },
+  {
+   "name": "k",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def kthSkippingMultiples(self, d, k):\n        pass",
+  "javascript": "class Solution {\n  kthSkippingMultiples(d, k) {\n  }\n}",
+  "typescript": "class Solution {\n  kthSkippingMultiples(d: number, k: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long kthSkippingMultiples(long long d, long long k) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();\n    long long r=kthSkippingMultiples(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long kthSkippingMultiples(long long d, long long k) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);\n    wr(kthSkippingMultiples(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long kthSkippingMultiples(long d, long k) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();\n        System.out.println(js(kthSkippingMultiples(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn kthSkippingMultiples(d: i64, k: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();\n    println!(\"{}\",kthSkippingMultiples(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc kthSkippingMultiples(d int, k int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := kthSkippingMultiples(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Numbers come in blocks of length d.",
+  "Each block contributes d − 1 survivors.",
+  "answer = k + (k − 1) // (d − 1)."
+ ],
+ "editorial": "Every block of d consecutive integers contains exactly d − 1 numbers that are not multiples of d. Before reaching the k-th survivor we have passed (k − 1) // (d − 1) full blocks, each of which skipped one number, so the answer is k plus that quotient.\n\nTime complexity: O(1)\nSpace complexity: O(1)",
+ "time_complexity": "O(1)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[3,4]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[2,3]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[10,9]",
+   "output": "9",
+   "hidden": false
+  },
+  {
+   "input": "[2,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[100000,1000000000]",
+   "output": "1000010000",
+   "hidden": true
+  },
+  {
+   "input": "[85092,902376151]",
+   "output": "902386755",
+   "hidden": true
+  },
+  {
+   "input": "[3,2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[11,10]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[8,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[5,6]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[46317,797278680]",
+   "output": "797295893",
+   "hidden": true
+  },
+  {
+   "input": "[2,821727291]",
+   "output": "1643454581",
+   "hidden": true
+  },
+  {
+   "input": "[3,395366266]",
+   "output": "593049398",
+   "hidden": true
+  },
+  {
+   "input": "[4,8]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[13991,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[3,9]",
+   "output": "13",
+   "hidden": true
+  },
+  {
+   "input": "[9,6]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[49674,10]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[8,245516716]",
+   "output": "280590532",
+   "hidden": true
+  },
+  {
+   "input": "[41551,8]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[3,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[8,10]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[57093,260334959]",
+   "output": "260339518",
+   "hidden": true
+  },
+  {
+   "input": "[11597,33003]",
+   "output": "33005",
+   "hidden": true
+  },
+  {
+   "input": "[26,856377310]",
+   "output": "890632402",
+   "hidden": true
+  },
+  {
+   "input": "[70826,461857]",
+   "output": "461863",
+   "hidden": true
+  },
+  {
+   "input": "[1464,12038]",
+   "output": "12046",
+   "hidden": true
+  },
+  {
+   "input": "[2125,782671171]",
+   "output": "783039660",
+   "hidden": true
+  },
+  {
+   "input": "[329,830]",
+   "output": "832",
+   "hidden": true
+  },
+  {
+   "input": "[476,34668745]",
+   "output": "34741731",
+   "hidden": true
+  },
+  {
+   "input": "[8,899501149]",
+   "output": "1028001313",
+   "hidden": true
+  },
+  {
+   "input": "[45940,521103905]",
+   "output": "521115248",
+   "hidden": true
+  },
+  {
+   "input": "[12029,645638773]",
+   "output": "645692450",
+   "hidden": true
+  },
+  {
+   "input": "[130,98897736]",
+   "output": "99664385",
+   "hidden": true
+  },
+  {
+   "input": "[77105,25720711]",
+   "output": "25721044",
+   "hidden": true
+  },
+  {
+   "input": "[272,247636716]",
+   "output": "248550504",
+   "hidden": true
+  },
+  {
+   "input": "[5,74]",
+   "output": "92",
+   "hidden": true
+  },
+  {
+   "input": "[342,6]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[80341,160]",
+   "output": "160",
+   "hidden": true
+  },
+  {
+   "input": "[72267,957999757]",
+   "output": "958013013",
+   "hidden": true
+  }
+ ]
+}

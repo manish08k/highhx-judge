@@ -1,0 +1,279 @@
+{
+ "id": "hhb-interleave-check",
+ "slug": "interleave-check",
+ "title": "Two Tapes, One Record",
+ "difficulty": "Medium",
+ "rating": 1700,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Can record be formed by interleaving all characters of first and second while keeping the original order within each? Return true or false.\n\nInput format\nA JSON array of the arguments, in this order: first (string); second (string); record (string).\n\nOutput format\nOne JSON value: boolean (true or false).\n\nConstraints\n• 0 ≤ length of first ≤ 900; first consists of characters from \"ab\"\n• 0 ≤ length of second ≤ 900; second consists of characters from \"ab\"\n• 0 ≤ length of record ≤ 1800; record consists of characters from \"ab\"\n\nExamples\nInput: [\"aab\",\"ab\",\"aaabb\"]\nOutput: true\nExplanation: Characters can be taken alternately.\n\nInput: [\"ab\",\"b\",\"bbb\"]\nOutput: false\nExplanation: The letter a is missing.\n\nInput: [\"\",\"\",\"\"]\nOutput: true\nExplanation: Nothing to interleave.",
+ "input_format": "A JSON array of the arguments, in this order: first (string); second (string); record (string).",
+ "output_format": "One JSON value: boolean (true or false).",
+ "constraints": [
+  "0 ≤ length of first ≤ 900; first consists of characters from \"ab\"",
+  "0 ≤ length of second ≤ 900; second consists of characters from \"ab\"",
+  "0 ≤ length of record ≤ 1800; record consists of characters from \"ab\""
+ ],
+ "examples": [
+  {
+   "input": "[\"aab\",\"ab\",\"aaabb\"]",
+   "output": "true",
+   "explanation": "Characters can be taken alternately."
+  },
+  {
+   "input": "[\"ab\",\"b\",\"bbb\"]",
+   "output": "false",
+   "explanation": "The letter a is missing."
+  },
+  {
+   "input": "[\"\",\"\",\"\"]",
+   "output": "true",
+   "explanation": "Nothing to interleave."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "interleaveCheck",
+ "parameters": [
+  {
+   "name": "first",
+   "type": "str"
+  },
+  {
+   "name": "second",
+   "type": "str"
+  },
+  {
+   "name": "record",
+   "type": "str"
+  }
+ ],
+ "return_type": "bool",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def interleaveCheck(self, first, second, record):\n        pass",
+  "javascript": "class Solution {\n  interleaveCheck(first, second, record) {\n  }\n}",
+  "typescript": "class Solution {\n  interleaveCheck(first: string, second: string, record: string): boolean {\n    return false;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nbool interleaveCheck(const char *first, const char *second, const char *record) {\n    /* Write your solution here */\n    return false;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();char*a2=rd_s();\n    bool r=interleaveCheck(a0,a1,a2);\n    puts(r?\"true\":\"false\");\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nbool interleaveCheck(const string& first, const string& second, const string& record) {\n    // Write your solution here\n    return false;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);string a2;rd(a2);\n    wr(interleaveCheck(a0,a1,a2));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static boolean interleaveCheck(String first, String second, String record) {\n        // Write your solution here\n        return false;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();String a2=rs();\n        System.out.println(js(interleaveCheck(a0,a1,a2)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn interleaveCheck(first: String, second: String, record: String) -> bool {\n    // Write your solution here\n    false\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();let a2=p.text();\n    println!(\"{}\",interleaveCheck(a0,a1,a2).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc interleaveCheck(first string, second string, record string) bool {\n    // Write your solution here\n    return false\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    var a2 string\n    json.Unmarshal(in[2], &a2)\n    r := interleaveCheck(a0, a1, a2)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "The lengths must add up.",
+  "State: how many characters of each source are used.",
+  "reach[i][j] depends on reach[i−1][j] and reach[i][j−1]."
+ ],
+ "editorial": "Let reach(i, j) say whether the first i + j characters of record can be formed from the first i of one source and the first j of the other. It follows from a match on either side. One row (or a bit set) of states suffices.\n\nTime complexity: O(n · m)\nSpace complexity: O(m)",
+ "time_complexity": "O(n · m)",
+ "space_complexity": "O(m)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"aab\",\"ab\",\"aaabb\"]",
+   "output": "true",
+   "hidden": false
+  },
+  {
+   "input": "[\"ab\",\"b\",\"bbb\"]",
+   "output": "false",
+   "hidden": false
+  },
+  {
+   "input": "[\"\",\"\",\"\"]",
+   "output": "true",
+   "hidden": false
+  },
+  {
+   "input": "[\"bbabaaabbabbbbbaaababaabbabbabbaabaaabbbbabaaabbababaaababbbbbbabbbabbbbaaaabaabababbbaaaaaaaaaaabbbaababaabababbbabbbbaaabbbbbbbaabbbbabaaaaabababaabaaabbaababbabaaabbaabaababbbaaabbabaababbbaaabbaababbbbbbabbabaabababaababbbbbbbaaaaaaabbaaaabaabaaababbbabaaaaabbaaababaaaaabaaabbbabbabbbbabbabaaaabbbabababbaabbabaabbbbabbbbaabaabaabbbbbaababbabaaabbbababababbbbbbaabaabbbabbbbabbabbabbbaaabbbbabaaaaaabababbabbaaaaabaaaabbabaababbbababbbaabaaabbaabbabaabbabbbbbaabaabbababbbbabaaaababbaabbbbaabbbbbbaabbbbabbbaaaabaabbabbaabbaaaaabaaabbaabaabbbbbbaaaabbbabbbaabbaabaabaababaababbaaaababababaaabaaaababbaaabbbbbbabbbaababbabbaabbaaababbababaaabaaaabbabbbbaaabbaaaabaababaabbbabbaabaababbbababababbbbbbbaabababaabaabbaaaabababababbabababbbaabaaaabbaababbababbabababaabaaababbbababaaababaababbabbbbababaabbaaaabaaabbbbabaaabbaabbbaababbbbabbaabbabbbbbabbbaaabbabaaababaabbbabbabaabbabbbbbbaabaabbbbab\",\"abbabbaabaaabaabbbbbaabbbbbaaaaabbaaaabaabbaabababbaaabbaabbababaabaabaaaaabaaaaaaaaaabaabaababaabaabbbbabbbaababaaabbbbbbbbbabaaabbaabbaabbababaaaaaabaabababaaabaabbbbbaababaabaababbbabababaabbaaaababaaaabbaaaabbbbbbbbaaaaaabbbbbbabbbaabaabbbbaabbbbaaaabaaaaaabbbabbabaaabaaababaabaabaabbbaabbaabbbbababbabaabbbaaaabbaaababbbbbbaaabbabbbbbbababbbbbaabbaaaabbaabababaabaaababaaaaabababbbabaaabaabbbbabbbbaaabbaaaabaaaaabaababbbabbaaaabbbabbbabbababbabbbbaabbbaaaabbbbbbaaabbbbabaaaabbaaaaaababbaabbbbbaabaabbaabbbbbaabbbbaabbbabbaabababbaababbbbbabbabbbbaababbabaaababbbaaaababbbaaaabaabbabbaababaaaabbabbbabbbbaaaaababbbaaaaaabaaabbabbaaaabbaaaabaababbabbbaababaaaaababbbababbabbbbbabbababbbbaabbabbbbbabbbbbabbbabbbaabbbbbabbbbbbbbbbbbbaaaababbbaaaaaaaaaababababaabaabaaaaabababaababbaabaabaaababaaaabbbaaabbabbababababbabbabababaaaaabaabbbaaaababbbabbabaabbbababbaaaabbbbaaaaaabbababaaaaaabbabbaaa\",\"bbaabbbaaaabbababbabaababbaabbbbaabababbbaaaabbbbbbbaaababababaababbaaaaaaabbbbbaabaaaabbbbababaaaabababaabbbbbbabaabbabbbbaaabbbbbbaabaaaabaabbaaaabbaabaaabbbaaaaabaaaaaaaaaaaaaaaaabaaabbababbaaababaababaaababbbabbbbbaabbbbbaabbabaaabaababbbbbbbbbbbbbaabbbabbaaabbbaabababaabaabbabaaabbaaabaaaabaaabbaaaabababaaabbabaaaabbabbbbababbaaaabbbabaaababaaaababbbabbbbabaaababbaabbaaaabbabbbbaaaaaaabbbaabaaabaaabbbbbbbababbaaaabbaabbbbbabbbbaaaabaaaababbabbbbbbbbbabbbbaabaaabaaabaaabbbbabaaaaabbaabbbaaabaaababaaababbaaaabbbababbaaabaaaaabbbaaaababaaaaabaaababaaaabbaabbbaababbbbaabababbabbbabbbabbbaaaabababbabbbabaabababbbbaaaababaabababbabbabababbabbbbbbabbaabaabaaaabbbbbbbaabababbbababaabbbbabbabababbaabbbbbbbbbababbbaaaabaabbaaaabbbabbbbabbaabbaabbaabaabbaabbbaaaabaaaabababbbbbbabbabaaaaaaabaaaabbbbbaabbbabbbbaababaaabaaabaaaababaaaaaaaabbbaabaaababbabbbbababbbaabbbaaabaabbbaaabbbaabbbbaaababbbabbbbabaabaabbbbaaabaabbbbbbbbabbbaaaabbaabbbbabbaabbbbabbaaaaaaaababbbaabaaaabaabbaabbbababbabbbbbbbbabaabbabbaabbababbababbbbabaaababbbabaaabbbabbbbaaabbababaaaabaababaaabbbababaabaaabbbbbbbbabbbabbbaaabbbaabbababbabbbbaaabbbaaaaababbbbaaaaaababbabbaaaababaabaaabbabbaabaaabbbababaaabaaabababaaabaabaaababbbbbaaabbabbbabbbaaaababbabbbbbbaaaaaaababaaabbababaabbbbaaabababaaabbaaabaabbaababaabbaaabbabbbaabaabaaaaaaaababbbabbbbabbbaabaabbabbbabbbabbaaabaabaabbabababbbbbaaabbabbaabbbbbaabbababbbbbbbabbabbababababbbbbaabbbbbbbbbaaabbabbabbabbabbbaabbbbbaabbbaaaabaabaababbabbabbababaaabaaabaabbaaabaababaabbaabaabaaaaaabbaaaabaabbbaababbabbabaabaabbababaababaaababaabbbababaaaabaaababaaabaaabbbbaaaabbabbbabbabbbabbaababbabbaababbbaabaabaababaaaabaababababaabbbbaaaaaaabbabbbaababbbbabbaaabababbbbabbabbabaaabbbaaabbabbbababbbbaaabbaaaaabababbabbaaaabbaaabaaaaaabbabbbababaabbabaabbabbbbbbaabaabbbbab\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaababaabaabbaaabbaaabbbabaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"b\",\"baaa\",\"bbaaa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ab\",\"aa\",\"aabb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"\",\"abbabb\",\"abbabb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bb\",\"a\",\"bbbbb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bba\",\"bbbaa\",\"bbabbbaa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ab\",\"baa\",\"bbbaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"baaaa\",\"ab\",\"abaaaab\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ababbb\",\"aaaba\",\"aaaababaabb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"abbbba\",\"bbaa\",\"babbababba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"\",\"b\",\"b\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bb\",\"\",\"bb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ba\",\"bbbaa\",\"bbabbaa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaa\",\"aaabab\",\"aaaaaaaabaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"baabba\",\"baabb\",\"bbaaaabbbab\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"\",\"aa\",\"bbb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbba\",\"ab\",\"babbba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"a\",\"babaaa\",\"\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaabaabbabbaabbababbbabaabbbbbbbbaaababbabbbabbaabaaaaaababababaababbabaabba\",\"bbaaabbbaabbabababbbbbbaabbbaabbbbbbbaabbaaababaaab\",\"babaaaabababbaaaabbabababbbbbbbababbaabbbaababbabbbbbbabbbababaaabbbbbabbaabbabbbaaaabaababbabbbabbaabaaaaaababababaababbabaabba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbaabaabbbaabbbababbabbbbabbbaaaaabaabbabbabbaababbabaabaabaaabbbbaaabbbbaaaabbabb\",\"bbbbabbaabaabbbaaaaaaababbabababaabbaabbabaaabbbbababbbababbbaabaaaaaaabaaab\",\"bbbbbbababababaaabbbaababbbabbbaaaaaabaabbaababbbbabbababbabbaabaaababaabaababbababbabaaabbabbabbabbbaabbaaababababbaaabbabbbbbabaaababbbaaaaaabaabaaaaaabbbabb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaaaabaaaaabbabbbaaaaaaabbabbbbabbbaaabbababbaaaabbbbbbbbbbbabbbbabbbbbbbaabbabbbbbbaa\",\"baaabbbaaaabbbababbbbbbaabbaabbaba\",\"aaabaaaaaaabbbbabaaaaaaabbbbabbababbbbabbabbaaaabaaabbbaaabbbbbbaabbabbaaabbababbaaaabbbbbbbbbbbabbbbabbbbbbbaabbabbbbbbaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbbabbbabb\",\"aaabaabbbaaaabbaaaaaabababbabbbbbbabbaaabbbbaaaaabaabaaaaaabbbbaa\",\"aabbabbaabbbbbaabbbaaabbabbaaabaabababbabbbbbbabbaaabbbbaaaaabaabaaaaaabbbbaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"abbabbbbaaaabaababaabbbbabaabbbaabaabbbbbaabbbabbabbabbabaaaaababbaabbbaababbaabaababbbaab\",\"bbbabbaababaaaabbbbbaababbbaaabaaabbabbababbb\",\"baaabbbbbbba\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbaabaaaaaabbbbaaaa\",\"babbaaaaaabaaaaabaaaababbbabbababbaabbababbaabbaabbaabababbbbaababaaabaabab\",\"bbbaabaaabbaaaaaaaaabaaaabababbabaaaaaaababbbabbababbaabbababbaabbaabbaabababbbbaababaaabaabab\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbaaaababaabaaaabbbbbbbbababbbaabbababbabaabababbabbaabbaabbb\",\"bbaaaaabaaaabb\",\"bbbabaaaaabaaaabaabaaaaabbbaaaabbbbbbbbababbbaabbababbabaabababbabbaabbaabbb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"baaaabbbaaabbbbbbabbbabba\",\"bbaaaabbbabbabbbabbbbabbbabaa\",\"bbabaaaaaaabbbbbabbabbabbaabbbababbbbbbabbaabbabbbabba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbabbbaabbbbbbbbbbaaaaabaaabaababaaaababbbabaabbbabbaab\",\"ababababbbbbabbbbbabbbaaaaabbbbbbbbbbababbabaaaaaaabbbbaabbbbaabaaaa\",\"abbabbabbaabbbbbbaabbbabbbbbbbbbbbbabbbbaaabaaaaaaabaabbababaabbbbabbbabaaaabbabbbabaabbbaabbbaababbaaaaaaabbbbaabbbbaabaaaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"babbabbaaabababababbaaaa\",\"bbbbbabaababaaaababbbbabbabbaaaabaaaaaaabaabbbabbbbaaaabba\",\"bbabbbbabbbbaaabaabaababbaababaabbaaaaaababbbbabbabbbaaabaaaaaaabaabbbabbbbaaaabba\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaabbbabaabbababbabbbabababb\",\"abbbaaabaaabbbbbbabaabaabbaaaaaaaaabababbaaabaabbaaabbabaabbbbbbbaaba\",\"aababababbbaababaaaaabbbbbbabbbabaaabbabbaabbbbaaaaaaabaaaabbababbabbaaabaabbaaabbabaabbbbbbbaaba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbabaaaaabbbabbaabaabaabbaabaaababaabaabbaaabbaaaabbbbbaaaaaaaabbabaaabbbbaabbbb\",\"baabaabbaabbbabbbbbabbbabba\",\"bbbaabaaaaaabbbaabbabbbaaababbabbbbababbaaabbbbbaaaabbaaaababaabaabbaaabbaaaabbbbbaaaaaaaabbabaaabbbbaabbbb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbaaabbbaabbbbbabbaabaabbaaabbabaabbbabbabbaaabaaaaaababaabaabbabaa\",\"bbbabbbbbabababaabbbaabaaabaaabbbaabbbbabbbaaababaaaabaabbbabba\",\"bbbbbbbabbabbbbabababaa\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbaaababaaababaaabbbbaaabaabbbbaaaabbbababbbaaaabaabbaabbbabaaabbbbbbbbababbbbaaa\",\"aababaabaabbabababaaaabaabbabbaaabbbaa\",\"abbaabaababaaabaababaabaabababbababbbaaaabababababaabbaaaabaabbabbaabbaababbbbbbaaaaaabaabbaabbbabaaabbbbbbbbababbbbaaa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"abbbbbaabbbbababaabbabaaaabbbbbaaabbaababa\",\"aaaabbbaaabbbbabbbbababbbba\",\"aaaababbbbbababaababbbbbbabbabbabbbaaababbbbabbaaabaabbbbbaaabbaababa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbabbbbbaabbabbabbaaaabb\",\"aaaaabbbbabbbaabbbbabbbaaaaabbaaaabbbbabababbabbabbbabbaaaaaabbbbbaabaaaaaa\",\"aababbaabbabbbbbabbbbbaabbaababbbbababbbbbaaaaaaabababbaaaabbbbabababbabbabbbabbaaaaaabbbbbaabaaaaaa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbaabbaaabaabbbabbababaabbaaaababbaabaaa\",\"abbbababbbbabbbababbbaabaaaaaaaaabaaabbbbbbaababbaabaabaabbabaaaababaaaababba\",\"bbaaabbbbbaababbbabaabbbbaababbbaabbbbaabbaaaaaaaabaaabbaaabbababbbabbaaaababbaaabaababababbaababbaaaaaaababaaaababba\"]",
+   "output": "true",
+   "hidden": true
+  }
+ ]
+}

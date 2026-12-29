@@ -1,0 +1,274 @@
+{
+ "id": "hhb-hidden-word-count",
+ "slug": "hidden-word-count",
+ "title": "Count Hidden Spellings",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Return the number of ways to delete characters from page so that exactly word remains, modulo 1,000,000,007. Two ways differ if they keep different positions.\n\nInput format\nA JSON array of the arguments, in this order: page (string); word (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of page ≤ 2000; page consists of lowercase English letters\n• 1 ≤ length of word ≤ 30; word consists of lowercase English letters\n\nExamples\nInput: [\"rabbbit\",\"rabbit\"]\nOutput: 3\nExplanation: Any two of the three b's.\n\nInput: [\"abc\",\"abcd\"]\nOutput: 0\nExplanation: word is longer.\n\nInput: [\"babgbag\",\"bag\"]\nOutput: 5\nExplanation: Five choices of positions.",
+ "input_format": "A JSON array of the arguments, in this order: page (string); word (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of page ≤ 2000; page consists of lowercase English letters",
+  "1 ≤ length of word ≤ 30; word consists of lowercase English letters"
+ ],
+ "examples": [
+  {
+   "input": "[\"rabbbit\",\"rabbit\"]",
+   "output": "3",
+   "explanation": "Any two of the three b's."
+  },
+  {
+   "input": "[\"abc\",\"abcd\"]",
+   "output": "0",
+   "explanation": "word is longer."
+  },
+  {
+   "input": "[\"babgbag\",\"bag\"]",
+   "output": "5",
+   "explanation": "Five choices of positions."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "hiddenWordCount",
+ "parameters": [
+  {
+   "name": "page",
+   "type": "str"
+  },
+  {
+   "name": "word",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def hiddenWordCount(self, page, word):\n        pass",
+  "javascript": "class Solution {\n  hiddenWordCount(page, word) {\n  }\n}",
+  "typescript": "class Solution {\n  hiddenWordCount(page: string, word: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long hiddenWordCount(const char *page, const char *word) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();\n    long long r=hiddenWordCount(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long hiddenWordCount(const string& page, const string& word) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);\n    wr(hiddenWordCount(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long hiddenWordCount(String page, String word) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();\n        System.out.println(js(hiddenWordCount(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn hiddenWordCount(page: String, word: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();\n    println!(\"{}\",hiddenWordCount(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc hiddenWordCount(page string, word string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    r := hiddenWordCount(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Count subsequences equal to word.",
+  "ways[j] = number of ways to form the first j letters.",
+  "Iterate j downwards for each page character."
+ ],
+ "editorial": "Scan the page. When a character equals word[j], every way of forming the first j letters extends to j + 1 letters. Updating j from high to low prevents using the same page position twice.\n\nTime complexity: O(|page| · |word|)\nSpace complexity: O(|word|)",
+ "time_complexity": "O(|page| · |word|)",
+ "space_complexity": "O(|word|)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"rabbbit\",\"rabbit\"]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[\"abc\",\"abcd\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"babgbag\",\"bag\"]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\",\"a\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"z\",\"z\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"clmyyfoocekujhotvrwrsnwtoicaxmndyenkhdclgnqmvfngioxcrvgqdvmjzvwjowolatanvoblwhzzgmfkirislgrnghqwqetdomgothfisywjvktrmvgfcynqepovqawevhadjxadhucfpvxjhbjgzbagtauodeishveredxtrjpbqpylonyeddhocyzzlwxeukeseodhsirogeprrnfcqojuyoyqskvlsdjicaphpqsvalacwwaivimyyktrbqvdgwfvvbkeocbwyhdppbwxcpfgeqimljqdsejukqtpybldwvrtitaurrmvrrbynogataqsurmschsudpwpxixljxxqyqmwmiufqmvexgujtqjgkvhpjednxzghjqdoevwycjmeofgfvpipmxwbsxtuzgniwdhokmlisodygwftfmairizyrrnnszhzbvbaveujbbnxeysehdgcnvradsjvneywkxapuntcfzgnfxsqhyvlrpcxjefdfqcswwfwhcdmewqoqoxftiiewgknnrauaflpkjkhhqivxugzozrasyzbnyhalbtrrvquehqplmbslxrgmlwrpxyifnbgdrkdpgtuvvuvzncslutkkxugckvwanbzytjbiajqlrjqpbkpjyrrgnwnhqutzvrltvecikkgkhhymwchohgnfzihoherpkkngnmdeuihzylfjdkvrjdxegtmepesttjygnfjkzmtpzfdmuarjemggtfacjqvlgyiuddbaclffmbhhdejqgettbrmgufecfclyxhzwmyijtnayizphfsuseuumnzscodyyohqaszmbomfeyiosujmrddrrybxeixyjxgnqkigozvmjmdwvcexmlsvglixfwblxamvsfnvkqxrtowsmujapbucakuztyhevkydnkbtkknujaujggpdgcnufquapjqfxyscjzvpiewuyecgxwuvuwjiiqoxhpgxtgatitlhqrypmjzugeodvmlxtmmekyugsluueynuecfsumwiqzilfktfrlhodqupuijqqqoempyzfucrbvjrnwscmdxvzemacionpduyobfqzudossoklupdklficmdtmibwrviavjilmidbpsdxshjmmkktzbawghqgftmtewbaehqricdkzaunoruvbgqmwcnrzlcagohjreotudmonxeqbvpakuxikrbdhvaswejuwkikwhvyzsrqkolllgjbgnygpegnfycjbzmgartoheprakpfaawvbmmncnlhhteosjblstcqptukyyjzlaijmawhqqrspkftobvqqsnrtysmdwwvychkudqtewdkeemuaueugcbpiqsiaxxxbpghzitlhswxypecotpeklkltfjrlkowvyvztvufiwwuthsxmszoamxfkttxwaiiatimvvkpjicvhthnkhexzsabrhscoqzrlvxfhtfnamvzchgmxdvlslbtbfonwzjrypaeaaigxpfccxfoovjqzxxgpyvcrsjlcgvbalxfmpplkcewimuhoqtbkzllgamhqukciysztsfjspbxxrsxiqvgjlxakrojqhimpzklmczezncudwykjrlrhkobezfafwniirojfpulxvlnnuediespgyphbdtvcfqzhlagbeouakjfmsfcpkvvvshyrfqxqadqsmgmubquaukhojkirgvzqejcrlpqcokzimiaxbhptpazayltdijxlnjmlaveujwllimnilamkyhykesqaaaayixthxnnyajopbqoigrofoapwgkrzwavsafwquoyzntttthgpbksbfbiozjusbbffqyfhbonwtgjquqfxemxsfzqvfehfyusxygcriymawenxjonhhtascyqoopkwkuvcektxxoriqbqsrwtdkmoqovgviwxfvxiuaolngdlbypoleldilmpovvgkwppnrlzytfcnvmmrjgufmpoqcvzsmbysstadlvbpxrvybqt\",\"onahiwmcoydtjyhdcyeejwqsldavtw\"]",
+   "output": "525606853",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]",
+   "output": "408551278",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"zzyxwvuttsrqponmmlkjihggfedcba\"]",
+   "output": "899016092",
+   "hidden": true
+  },
+  {
+   "input": "[\"rrwr\",\"o\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaa\",\"ssss\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"jscj\",\"zl\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"qqjik\",\"ce\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"lsssdd\",\"r\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"qyswqmh\",\"s\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"xtgggx\",\"h\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"iiui\",\"thhx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"exfen\",\"aaeu\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"hap\",\"s\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"mj\",\"eoe\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"llttttx\",\"mhgt\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"eqeu\",\"kk\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"sssese\",\"vvi\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"qro\",\"jj\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"jrjf\",\"gu\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"tjpfvfbcemmdgwqxyvyluntqexvjygdkjneddwibamfbwqnuftl\",\"iqxm\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"vdsloudazlvmagzkiaqbgexcsedklwphbunjdrbhhyteqgrxsoxpcyyuqqcogtzpedqdbdcxycuprlieufx\",\"oxn\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"vaesgnkoswtrv\",\"xmiq\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cyumhkiyiluulkezjqhqeggtmogkwinwisbsipisqtcgnwqdjboyotexucywmflorhjfdalubdrlflkdj\",\"f\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"mawpnnumpkqlvmwbijnblsnwrqhmzehbmxursfpkwrggdyrbhdautdrdetxuxcghvxlw\",\"a\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"qqgtkiuqisfzojujpxefronosikyfvpqoxqczglznqnyrxnikgafdootxahkmakaeomuuoxeeoisetjye\",\"crrg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"sqwsrfnccmcmnbpdrbn\",\"vcym\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ozjifcyczasbphowccgwucuoclupmbxybuujyzvugutrd\",\"b\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"vzmhxefqmdfwvkprwgqjkkzvwinctzduxhntuovikieabrfumyomfibnzigsmovzpdzmtnnykmcxdpypasmswix\",\"hn\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"lbredkfhhyfrbfwljcipvwzwhqxlkl\",\"evg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"pzlrkcjswckklgvrbtdfdrwmpprwsdmvpgajbmfzsmjtvhfsakgakxayhnmjahkbqixngkpvidzlhlehxchtjajoe\",\"u\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"nvpitwtypwqaskgiprqrheydmxhndd\",\"to\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"bjchdddqcwzbddhzfueqvdmi\",\"t\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"upfjenemhfwpuslugqkrekwheiypdr\",\"n\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"fzblualaipsmojwb\",\"hh\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"xvtisqjikwemkymlyhodafczabmtzyfkguncdgunjbqpmpxuccetboqbdqkuewbihavj\",\"tdl\"]",
+   "output": "0",
+   "hidden": true
+  }
+ ]
+}

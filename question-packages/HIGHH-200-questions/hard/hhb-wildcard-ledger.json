@@ -1,0 +1,275 @@
+{
+ "id": "hhb-wildcard-ledger",
+ "slug": "wildcard-ledger",
+ "title": "Pattern With Star And Dot",
+ "difficulty": "Hard",
+ "rating": 2100,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Decide whether pattern matches the whole of text. In the pattern, '.' matches any one letter and 'x*' matches zero or more copies of the element x immediately before the star (x is a letter or '.'). Every star in pattern follows a letter or '.'.\n\nInput format\nA JSON array of the arguments, in this order: text (string); pattern (string).\n\nOutput format\nOne JSON value: boolean (true or false).\n\nConstraints\n• 0 ≤ length of text ≤ 1000; text consists of lowercase English letters\n• 0 ≤ length of pattern ≤ 30; pattern consists of characters from \"abcdefghijklmnopqrstuvwxyz.*\"\n• Every '*' in pattern is preceded by a letter or '.'\n\nExamples\nInput: [\"aa\",\"a*\"]\nOutput: true\nExplanation: a repeated twice.\n\nInput: [\"mississippi\",\"mis*is*p*.\"]\nOutput: false\nExplanation: The pattern cannot produce the whole word.\n\nInput: [\"ab\",\".*\"]\nOutput: true\nExplanation: .* matches anything.",
+ "input_format": "A JSON array of the arguments, in this order: text (string); pattern (string).",
+ "output_format": "One JSON value: boolean (true or false).",
+ "constraints": [
+  "0 ≤ length of text ≤ 1000; text consists of lowercase English letters",
+  "0 ≤ length of pattern ≤ 30; pattern consists of characters from \"abcdefghijklmnopqrstuvwxyz.*\"",
+  "Every '*' in pattern is preceded by a letter or '.'"
+ ],
+ "examples": [
+  {
+   "input": "[\"aa\",\"a*\"]",
+   "output": "true",
+   "explanation": "a repeated twice."
+  },
+  {
+   "input": "[\"mississippi\",\"mis*is*p*.\"]",
+   "output": "false",
+   "explanation": "The pattern cannot produce the whole word."
+  },
+  {
+   "input": "[\"ab\",\".*\"]",
+   "output": "true",
+   "explanation": ".* matches anything."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "wildcardLedger",
+ "parameters": [
+  {
+   "name": "text",
+   "type": "str"
+  },
+  {
+   "name": "pattern",
+   "type": "str"
+  }
+ ],
+ "return_type": "bool",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def wildcardLedger(self, text, pattern):\n        pass",
+  "javascript": "class Solution {\n  wildcardLedger(text, pattern) {\n  }\n}",
+  "typescript": "class Solution {\n  wildcardLedger(text: string, pattern: string): boolean {\n    return false;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nbool wildcardLedger(const char *text, const char *pattern) {\n    /* Write your solution here */\n    return false;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();\n    bool r=wildcardLedger(a0,a1);\n    puts(r?\"true\":\"false\");\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nbool wildcardLedger(const string& text, const string& pattern) {\n    // Write your solution here\n    return false;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);\n    wr(wildcardLedger(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static boolean wildcardLedger(String text, String pattern) {\n        // Write your solution here\n        return false;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();\n        System.out.println(js(wildcardLedger(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn wildcardLedger(text: String, pattern: String) -> bool {\n    // Write your solution here\n    false\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();\n    println!(\"{}\",wildcardLedger(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc wildcardLedger(text string, pattern string) bool {\n    // Write your solution here\n    return false\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    r := wildcardLedger(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "State: positions in text and pattern.",
+  "For x*, either skip it or consume one matching character and stay.",
+  "Fill a table backwards from the ends."
+ ],
+ "editorial": "Let m(i, j) say whether text from i matches pattern from j. If the next pattern element is starred, either drop the pair (m(i, j+2)) or, if the current character matches, consume it (m(i+1, j)). Otherwise match one character and advance both.\n\nTime complexity: O(|text| · |pattern|)\nSpace complexity: O(|text| · |pattern|)",
+ "time_complexity": "O(|text| · |pattern|)",
+ "space_complexity": "O(|text| · |pattern|)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"aa\",\"a*\"]",
+   "output": "true",
+   "hidden": false
+  },
+  {
+   "input": "[\"mississippi\",\"mis*is*p*.\"]",
+   "output": "false",
+   "hidden": false
+  },
+  {
+   "input": "[\"ab\",\".*\"]",
+   "output": "true",
+   "hidden": false
+  },
+  {
+   "input": "[\"bccccccccccbcb\",\"b*c.cc*bc*b\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcccccccccaa\",\"bc*aa\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"acaabccccccccccccccaabbc\",\"a.*a.c*.*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaabbaccbbcaaaabcaabcbbcaaccaccababcbabcbbcbabacaaacacabacacbccbbccbacbbaabababbcacabbbbcacabaabcbccccacabbacbabcccaaabbbacaacacaabaacbabaccacbacbbaaacbacbbaccaccacaacbacacccaccbccabaaccbaacbbcabcbbbcccbcbbccabcccbbccaabbcbcacaaacbbbcbacbacbbaacaacbbccacaaccbbccbbccabccabababcccbaacaabacbcbcccbacbcccaccabababbabaaccbaabbaacabacaacbccccbbcbcbbbcbbabaccabacacabcbcaacbbcabcabbcbaaabccabbbcaacbabbaccbbbcbcbababacbcbaccbbbaabccccbbbccbaccbababbbbcbcbcbcbababcabbcbbcaccacbcaccacbcccbbcbaaabbbaabaacccbbcccbbabcabacbaaccbbacbaacacbaacababbcabccbcaacccbabcaaabcacaaacbccacccbcbbabcabaccacaacbaaacabaccbccaaccbcaccbcbaaccbccacbcabcaacaab\",\".*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppppppppppppppppppppppoooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddddddddddddddddddddddddddddcccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\".zyxwvutsrqponnmlkjihgfedcba\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"abbbbb\",\"ab*bb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccbbc\",\".*.*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"c\",\"c\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ab\",\".b\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"accc\",\".c*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcc\",\"b*.*.*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"nnnvvv\",\"y\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"zkzkkr\",\"d\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"aoiz\",\"qqr\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcb\",\".cb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbab\",\"bcb*\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"v\",\"rqqrrq\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"c\",\".\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbacc\",\"c.*\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"av\",\"p\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"ab\",\"..\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"fnfyclnlvgodv\",\"ydlp.mlnufhgelcgkdrtuj\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"xjfyjithisfmbwhalzikntdzvvzyijrfb\",\"abbqpasugmbnc*a\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcaaaaaaaaaaaaaaaaaaaaaaaa\",\"bca*a*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ba\",\"ba\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbbbbbbbbbbbbbbbbbbbbbbbac\",\"b*.c\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbcacacbbccabacbbccccbcc\",\".*cb..\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaccccccccccccccaaaaaaaaaaaaaaaaaaaabb\",\"a.c*a*bb\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccccaccccccccbccbbbbbbbb\",\"c*ac*b*\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"cccccccccccaaaaaaaaaaaabbcabba\",\"c*a*bb.*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"abbbbbbbbbbbbbbbbcccbcabcb\",\"ab*b.*\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"ayhizsfjywgejhqdsnmgrcyzgzvqqkmyhusrwixibqkosnqsfh\",\"mq*k.jrh.grne.hh\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbcabbbbbab\",\"c.*.b*b*a*.*b\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"hujcvccuvmcjeivzkybmwckkhnqbg\",\"jtwumfk*yndtcukrnztvoakb\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbbabc\",\"bbc*b*.*.a*c\"]",
+   "output": "true",
+   "hidden": true
+  },
+  {
+   "input": "[\"gexulhehgfkdefcujafdxfnikcqcbjgpwvsachbhkfyupttjbmbdckzggpsreruy\",\"flycukwlmha*aqjdivyokciwm*dlvd\"]",
+   "output": "false",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbaaaaaaaaaaababc\",\".*a*a*.a*b.\"]",
+   "output": "true",
+   "hidden": true
+  }
+ ]
+}

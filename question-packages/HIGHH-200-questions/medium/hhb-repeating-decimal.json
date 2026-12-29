@@ -1,0 +1,274 @@
+{
+ "id": "hhb-repeating-decimal",
+ "slug": "repeating-decimal",
+ "title": "Write The Exact Decimal",
+ "difficulty": "Medium",
+ "rating": 1650,
+ "topics": [
+  "Math",
+  "Hash Map"
+ ],
+ "category": "Algorithms",
+ "description": "Return numerator / denominator written exactly in decimal. If the fractional part repeats forever, enclose the repeating block in parentheses. Omit a decimal point for whole numbers. denominator is not zero.\n\nInput format\nA JSON array of the arguments, in this order: numerator (integer); denominator (integer).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• -10^5 ≤ numerator ≤ 10^5\n• -5000 ≤ denominator ≤ 5000\n\nExamples\nInput: [1,3]\nOutput: \"0.(3)\"\nExplanation: 3 repeats.\n\nInput: [-7,4]\nOutput: \"-1.75\"\nExplanation: The expansion terminates.\n\nInput: [1,6]\nOutput: \"0.1(6)\"\nExplanation: Only the 6 repeats.",
+ "input_format": "A JSON array of the arguments, in this order: numerator (integer); denominator (integer).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "-10^5 ≤ numerator ≤ 10^5",
+  "-5000 ≤ denominator ≤ 5000"
+ ],
+ "examples": [
+  {
+   "input": "[1,3]",
+   "output": "\"0.(3)\"",
+   "explanation": "3 repeats."
+  },
+  {
+   "input": "[-7,4]",
+   "output": "\"-1.75\"",
+   "explanation": "The expansion terminates."
+  },
+  {
+   "input": "[1,6]",
+   "output": "\"0.1(6)\"",
+   "explanation": "Only the 6 repeats."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "repeatingDecimal",
+ "parameters": [
+  {
+   "name": "numerator",
+   "type": "int"
+  },
+  {
+   "name": "denominator",
+   "type": "int"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def repeatingDecimal(self, numerator, denominator):\n        pass",
+  "javascript": "class Solution {\n  repeatingDecimal(numerator, denominator) {\n  }\n}",
+  "typescript": "class Solution {\n  repeatingDecimal(numerator: number, denominator: number): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nconst char *repeatingDecimal(long long numerator, long long denominator) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();\n    const char *r=repeatingDecimal(a0,a1);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring repeatingDecimal(long long numerator, long long denominator) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);\n    wr(repeatingDecimal(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String repeatingDecimal(long numerator, long denominator) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();\n        System.out.println(js(repeatingDecimal(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn repeatingDecimal(numerator: i64, denominator: i64) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();\n    println!(\"{}\",repeatingDecimal(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc repeatingDecimal(numerator int, denominator int) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := repeatingDecimal(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Handle the sign first, then work with absolute values.",
+  "Long division produces one digit per remainder.",
+  "A repeated remainder marks the start of the cycle."
+ ],
+ "editorial": "Emit the integer part, then perform long division on the remainder, remembering the output position at which each remainder first occurred. When a remainder reappears, wrap the digits from that position in parentheses. A zero numerator must not produce a minus sign.\n\nTime complexity: O(denominator)\nSpace complexity: O(denominator)",
+ "time_complexity": "O(denominator)",
+ "space_complexity": "O(denominator)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[1,3]",
+   "output": "\"0.(3)\"",
+   "hidden": false
+  },
+  {
+   "input": "[-7,4]",
+   "output": "\"-1.75\"",
+   "hidden": false
+  },
+  {
+   "input": "[1,6]",
+   "output": "\"0.1(6)\"",
+   "hidden": false
+  },
+  {
+   "input": "[-100000,-5000]",
+   "output": "\"20\"",
+   "hidden": true
+  },
+  {
+   "input": "[100000,5000]",
+   "output": "\"20\"",
+   "hidden": true
+  },
+  {
+   "input": "[55447,4066]",
+   "output": "\"13.6(367437284800787014264633546483030004918839153959665518937530742744712247909493359567142154451549434333497294638465322183964584358091490408263649778652238071815051647811116576487948844072798819478603049680275454992621741269060501721593703885882931628135759960649286768322675848499754058042302016724053123462862764387604525332021642892277422528283325135268076733890801770782095425479586817511067388096409247417609444171175602557796360059026069847515986227250368912936546974913920314805705853418593212001967535661583866207575012297097884899163797343826856861780619773733398917855386128873585833743236596163305459911460895228726020659124446630595179537629119527791441219872110181997048696507624200688637481554353172651254303984259714707329070339399901623216920806689621249385145105755041810132808657156910969011313330054107230693556320708312838170191834727004426955238563698967043777668470241023118544023610427939006394490900147565174618789965568125922282341)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99999,-4999]",
+   "output": "\"20.(003800760152030406081216243248649729945989197839567913582716543308661732346469293858771754350870174034806961392278455691138227645529105821164232846569313862772554510902180436087217443488697739547909581916383276655331066213242648529705941188237647529505901180236047209441888377675535107021404280856171234246849369873974794958991798359671934386877375475095019)\"",
+   "hidden": true
+  },
+  {
+   "input": "[2,7]",
+   "output": "\"0.(285714)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-2,2]",
+   "output": "\"-1\"",
+   "hidden": true
+  },
+  {
+   "input": "[0,5]",
+   "output": "\"0\"",
+   "hidden": true
+  },
+  {
+   "input": "[-2,-4709]",
+   "output": "\"0.(000424718623911658526226375026544913994478657889148439159057124654916118071777447441070290932257379486090465066893183266086217880654066680823954130388617540879167551497133149288596304947971968570821830537269059248248035676364408579316203015502229772775536207262688468889360798471012953918029305585049904438309619876831599065619027394351242301974941601189212146952643873433850074325759184540242089615629645359949033765130600976852834996814610320662561053302187300913145041410065831386706307071565088129114461669144191972818008069653854321511998301125504353365895094499893820344022085368443406243363771501380335527712890210235718836270970482055638139732427266935655128477383733276704183478445529836483329794011467402845614780208112125716712677850923763007007857294542365682735187937991080908897855170949246124442556806115948184327882777659800382246761520492673603737523890422595030792100233595243151412189424506264599702696963261839031641537481418560203864939477596092588660012741558717349755786791250796347419834359736674453174771713739647483542153323423232108727967721384582713952006795497982586536419622)\"",
+   "hidden": true
+  },
+  {
+   "input": "[1,-2]",
+   "output": "\"-0.5\"",
+   "hidden": true
+  },
+  {
+   "input": "[-5,-3]",
+   "output": "\"1.(6)\"",
+   "hidden": true
+  },
+  {
+   "input": "[1,7]",
+   "output": "\"0.(142857)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-3,2]",
+   "output": "\"-1.5\"",
+   "hidden": true
+  },
+  {
+   "input": "[9882,4]",
+   "output": "\"2470.5\"",
+   "hidden": true
+  },
+  {
+   "input": "[4,7]",
+   "output": "\"0.(571428)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-3,3]",
+   "output": "\"-1\"",
+   "hidden": true
+  },
+  {
+   "input": "[-2,-5]",
+   "output": "\"0.4\"",
+   "hidden": true
+  },
+  {
+   "input": "[49791,-3]",
+   "output": "\"-16597\"",
+   "hidden": true
+  },
+  {
+   "input": "[-4,7]",
+   "output": "\"-0.(571428)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-1,-2]",
+   "output": "\"0.5\"",
+   "hidden": true
+  },
+  {
+   "input": "[5,-4]",
+   "output": "\"-1.25\"",
+   "hidden": true
+  },
+  {
+   "input": "[-32582,-4947]",
+   "output": "\"6.(586213866990095007074994946432181119870628663836668688093794218718415201131999191429148979179300)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99999,-4804]",
+   "output": "\"20.81(57785179017485428809325562031640299750208159866777685262281432139883430474604496253122398001665278934221482098251457119067443796835970024979184013322231473771856786011656952539550374687760199833472106)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-97280,-4998]",
+   "output": "\"19.(463785514205682272909163665466186474589835934373749499799919967987194877951180472188875550220088035214085634253701480592236894757903161264505802320928371348539415766306522609043617446978791516606642657062825130052020808323329331732693077230892356942777110844337735094037615046018407362945178071228491396558623449379751900760304121648659)\"",
+   "hidden": true
+  },
+  {
+   "input": "[33222,-4958]",
+   "output": "\"-6.(700685760387252924566357402178297)\"",
+   "hidden": true
+  },
+  {
+   "input": "[39044,-3129]",
+   "output": "\"-12.(478108021732182806008309364014062000639181847235538510706295941195270054330457015020773410035155001597954618088846276765739852988175135826142537551933525087887503994886545222115691914349632470437839565356343879833812719718759987216363055289229785874081176094598913390859699584531799296899968040907638223074464685202940236497283477149248961329498242249920102269095557686161713007350591243208692873122403323745605624800255672738894215404282518376)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99957,-1437]",
+   "output": "\"69.(55949895615866388308977035490605427974947807933194154488517745302713987473903966597077244258872651356993736951983298538622129436325678496868475991649269311064718162839248434237995824634655532359081419624217118997912317327766179540709812108)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99906,-4996]",
+   "output": "\"19.9(9719775820656525220176140912730184147317854283426741393114491593274619695756605284227381905524419535628502802241793434747798238590872698158526821457165732586068855084067253803042433947157726180944755804643714)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-96952,-1351]",
+   "output": "\"71.(763138415988156920799407846039970392301998519615099925980754996299037749814951887490747594374537379718726868985936343449296817172464840858623242042931162102146558105107327905255366395262768319)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-98320,-4999]",
+   "output": "\"19.(667933586717343468693738747749549909981996399279855971194238847769553910782156431286257251450290058011602320464092818563712742548509701940388077615523104620924184836967393478695739147829565913182636527305461092218443688737747549509901980396079215843168633726745349069813962792558511702340468093618723744748949789957991598319663932786557311462292458491698339)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99992,-4011]",
+   "output": "\"24.(929444028920468711044627274993767140363999002742458239840438793318374470206930939915233108950386437297432061829967589129892794814260782847170281725255547245076040887559212166542009473946646721515831463475442533034156070805285464971328845674395412615307903266018449264522562951882323610072301171777611568187484417850909997506856145599601096983295936175517327349788082772375966093243580154574918972824731987035651957117925704313138868112690102218898030416355023684866616803789578658688606332585390177013213662428322114185988531538269758165046123161306407379705809025180752)\"",
+   "hidden": true
+  },
+  {
+   "input": "[49000,-4508]",
+   "output": "\"-10.(8695652173913043478260)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99872,3801]",
+   "output": "\"-26.(275190739279137069192317811102341489081820573533280715601157590107866350960273612207313864772428308339910549855301236516706129965798474085766903446461457511181268087345435411733754)\"",
+   "hidden": true
+  },
+  {
+   "input": "[73154,-143]",
+   "output": "\"-511.(566433)\"",
+   "hidden": true
+  },
+  {
+   "input": "[81342,-4910]",
+   "output": "\"-16.5(6659877800407331975560081466395112016293279022403258655804480651731160896130346232179226069246435845213849287169042769857433808553971486761710794297352342158859470468431771894093686354378818737270875763747454175152749490835030549898167006109979633401221995926680244399185336048879837067209775967413441955193482688391038696537678207739307535641547861507128309572301425661914460285132382892057026476578411405295315682281059063136456211812627291242362525458248472505091649694501018329938900203)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-99991,-4949]",
+   "output": "\"20.(204283693675489997979389775712265104061426550818347140836532632855122246918569407961)\"",
+   "hidden": true
+  },
+  {
+   "input": "[22659,-945]",
+   "output": "\"-23.9(7)\"",
+   "hidden": true
+  },
+  {
+   "input": "[-92971,-4399]",
+   "output": "\"21.(13457604000909297567629006592407365310297794953398499659013412139122527847238008638326892475562627869970447829052057285746760627415321664014548761082064105478517844964764719254375994544214594225960445555808138213230279609002045919527165264832916571948170038645146624232780177313025687656285519436235508070015912707433507615367128892930211411684473744032734712434644237326665151170720618322345987724482837008411002500568310979768129120254603318936121845874062286883382586951579904523755398954307797226642418731529893157535803591725392)\"",
+   "hidden": true
+  }
+ ]
+}

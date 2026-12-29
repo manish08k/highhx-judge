@@ -1,0 +1,269 @@
+{
+ "id": "hhb-semiprime-census",
+ "slug": "semiprime-census",
+ "title": "Count Products Of Two Primes",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Number Theory",
+  "Sieve"
+ ],
+ "category": "Algorithms",
+ "description": "A semiprime is a product of exactly two primes, which may be equal. Count the semiprimes that are at most limit.\n\nInput format\nA JSON array of the arguments, in this order: limit (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ limit ≤ 2·10^5\n\nExamples\nInput: [10]\nOutput: 4\nExplanation: 4, 6, 9, 10.\n\nInput: [3]\nOutput: 0\nExplanation: None are that small.\n\nInput: [26]\nOutput: 10\nExplanation: 4,6,9,10,14,15,21,22,25,26.",
+ "input_format": "A JSON array of the arguments, in this order: limit (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ limit ≤ 2·10^5"
+ ],
+ "examples": [
+  {
+   "input": "[10]",
+   "output": "4",
+   "explanation": "4, 6, 9, 10."
+  },
+  {
+   "input": "[3]",
+   "output": "0",
+   "explanation": "None are that small."
+  },
+  {
+   "input": "[26]",
+   "output": "10",
+   "explanation": "4,6,9,10,14,15,21,22,25,26."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "semiprimeCensus",
+ "parameters": [
+  {
+   "name": "limit",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def semiprimeCensus(self, limit):\n        pass",
+  "javascript": "class Solution {\n  semiprimeCensus(limit) {\n  }\n}",
+  "typescript": "class Solution {\n  semiprimeCensus(limit: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long semiprimeCensus(long long limit) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();\n    long long r=semiprimeCensus(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long semiprimeCensus(long long limit) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);\n    wr(semiprimeCensus(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long semiprimeCensus(long limit) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();\n        System.out.println(js(semiprimeCensus(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn semiprimeCensus(limit: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();\n    println!(\"{}\",semiprimeCensus(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc semiprimeCensus(limit int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    r := semiprimeCensus(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Sieve the primes up to limit / 2.",
+  "Pair each prime p with primes q ≥ p such that p·q ≤ limit.",
+  "Use binary search or a moving pointer over the prime list."
+ ],
+ "editorial": "Generate primes up to limit/2 with a sieve. For every prime p with p² ≤ limit count primes q in [p, limit // p] by binary search; choosing q ≥ p counts each semiprime once.\n\nTime complexity: O(n log log n)\nSpace complexity: O(n)",
+ "time_complexity": "O(n log log n)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[10]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[3]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[26]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[200000]",
+   "output": "45230",
+   "hidden": true
+  },
+  {
+   "input": "[177478]",
+   "output": "40385",
+   "hidden": true
+  },
+  {
+   "input": "[2]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[4]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[5]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[199999]",
+   "output": "45230",
+   "hidden": true
+  },
+  {
+   "input": "[10000]",
+   "output": "2625",
+   "hidden": true
+  },
+  {
+   "input": "[49]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[9]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[183750]",
+   "output": "41734",
+   "hidden": true
+  },
+  {
+   "input": "[18120]",
+   "output": "4619",
+   "hidden": true
+  },
+  {
+   "input": "[117065]",
+   "output": "27189",
+   "hidden": true
+  },
+  {
+   "input": "[6]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[38368]",
+   "output": "9407",
+   "hidden": true
+  },
+  {
+   "input": "[7]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[164355]",
+   "output": "37524",
+   "hidden": true
+  },
+  {
+   "input": "[69078]",
+   "output": "16472",
+   "hidden": true
+  },
+  {
+   "input": "[8]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[197867]",
+   "output": "44772",
+   "hidden": true
+  },
+  {
+   "input": "[143777]",
+   "output": "33029",
+   "hidden": true
+  },
+  {
+   "input": "[20419]",
+   "output": "5182",
+   "hidden": true
+  },
+  {
+   "input": "[166135]",
+   "output": "37921",
+   "hidden": true
+  },
+  {
+   "input": "[138]",
+   "output": "45",
+   "hidden": true
+  },
+  {
+   "input": "[1390]",
+   "output": "411",
+   "hidden": true
+  },
+  {
+   "input": "[27]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[42071]",
+   "output": "10266",
+   "hidden": true
+  },
+  {
+   "input": "[3900]",
+   "output": "1077",
+   "hidden": true
+  },
+  {
+   "input": "[70]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[37054]",
+   "output": "9102",
+   "hidden": true
+  },
+  {
+   "input": "[257]",
+   "output": "82",
+   "hidden": true
+  },
+  {
+   "input": "[138737]",
+   "output": "31905",
+   "hidden": true
+  },
+  {
+   "input": "[40184]",
+   "output": "9829",
+   "hidden": true
+  },
+  {
+   "input": "[116]",
+   "output": "37",
+   "hidden": true
+  },
+  {
+   "input": "[41556]",
+   "output": "10158",
+   "hidden": true
+  },
+  {
+   "input": "[12079]",
+   "output": "3154",
+   "hidden": true
+  },
+  {
+   "input": "[193944]",
+   "output": "43917",
+   "hidden": true
+  }
+ ]
+}

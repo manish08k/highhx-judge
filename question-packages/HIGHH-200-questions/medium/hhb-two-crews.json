@@ -1,0 +1,270 @@
+{
+ "id": "hhb-two-crews",
+ "slug": "two-crews",
+ "title": "Split Crates Between Two Trucks",
+ "difficulty": "Medium",
+ "rating": 1550,
+ "topics": [
+  "Dynamic Programming",
+  "Knapsack",
+  "Bit Manipulation"
+ ],
+ "category": "Algorithms",
+ "description": "Every crate goes on one of two trucks. Return the smallest possible absolute difference between the total weights of the two trucks.\n\nInput format\nA JSON array of the arguments, in this order: crates (array of integers).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of crates ≤ 200; 1 ≤ crates[i] ≤ 500\n\nExamples\nInput: [[1,6,11,5]]\nOutput: 1\nExplanation: {1,5,6} = 12 against {11}.\n\nInput: [[8]]\nOutput: 8\nExplanation: One truck stays empty.\n\nInput: [[3,3]]\nOutput: 0\nExplanation: One each.",
+ "input_format": "A JSON array of the arguments, in this order: crates (array of integers).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of crates ≤ 200; 1 ≤ crates[i] ≤ 500"
+ ],
+ "examples": [
+  {
+   "input": "[[1,6,11,5]]",
+   "output": "1",
+   "explanation": "{1,5,6} = 12 against {11}."
+  },
+  {
+   "input": "[[8]]",
+   "output": "8",
+   "explanation": "One truck stays empty."
+  },
+  {
+   "input": "[[3,3]]",
+   "output": "0",
+   "explanation": "One each."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "twoCrews",
+ "parameters": [
+  {
+   "name": "crates",
+   "type": "int[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def twoCrews(self, crates):\n        pass",
+  "javascript": "class Solution {\n  twoCrews(crates) {\n  }\n}",
+  "typescript": "class Solution {\n  twoCrews(crates: number[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long twoCrews(const long long *crates, int crates_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;long long*a0=rd_a(&a0n);\n    long long r=twoCrews(a0,a0n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long twoCrews(const vector<long long>& crates) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<long long> a0;rd(a0);\n    wr(twoCrews(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long twoCrews(long[] crates) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[] a0=ra();\n        System.out.println(js(twoCrews(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn twoCrews(crates: Vec<i64>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::int);\n    println!(\"{}\",twoCrews(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc twoCrews(crates []int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []int\n    json.Unmarshal(in[0], &a0)\n    r := twoCrews(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Choosing one truck's crates determines the other.",
+  "Which subset sums are reachable?",
+  "Find the reachable sum closest to half of the total."
+ ],
+ "editorial": "Compute all reachable subset sums (a boolean knapsack, conveniently stored as bits of one large integer). For each reachable s the difference is total − 2s; take the smallest s that is at most half.\n\nTime complexity: O(n · total)\nSpace complexity: O(total)",
+ "time_complexity": "O(n · total)",
+ "space_complexity": "O(total)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[1,6,11,5]]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[[8]]",
+   "output": "8",
+   "hidden": false
+  },
+  {
+   "input": "[[3,3]]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[[1]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[500]]",
+   "output": "500",
+   "hidden": true
+  },
+  {
+   "input": "[[1,7,6,4,8,4,6,9,4,2,9,10,1,3,2,6,4,9,5,10,4,4,4,8,6,6,9,5,5,5,5,9,7,6,7,6,2,10,8,5,5,8,4,4,5,1,4,3,2,9,1,3,7,4,10,3,4,8,10,2,7,8,1,2,9,3,1,9,2,10,9,1,1,5,2,3,2,4,8,7,9,7,7,5,5,1,7,3,5,1,6,4,2,7,10,9,8,2,5,1,1,1,10,8,5,1,3,6,7,6,5,10,7,9,5,3,8,10,6,8,7,4,9,3,9,10,9,10,4,3,6,5,4,7,10,9,1,1,2,10,8,7,5,8,5,5,5,6,3,8,4,7,4,10,5,10,2,7,7,7,7,1,4,4,9,3,9,8,8,1,6,7,2,10,2,5,6,5,4,8,10,10,7,4,9,5,9,6,10,4,3,2,8,5,9,2,7,6,2,3]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[500,498,495,493,490,488,485,483,480,478,475,473,470,468,465,463,460,458,455,453,450,448,445,443,440,438,435,433,430,428,425,423,420,418,415,413,410,408,405,403,400,398,395,393,390,388,385,383,380,378,375,373,370,368,365,363,360,358,355,353,350,348,345,343,340,338,335,332,330,327,325,322,320,317,315,312,310,307,305,302,300,297,295,292,290,287,285,282,280,277,275,272,270,267,265,262,260,257,255,252,250,247,245,242,240,237,235,232,230,227,225,222,220,217,215,212,210,207,205,202,200,197,195,192,190,187,185,182,180,177,175,172,170,167,164,162,159,157,154,152,149,147,144,142,139,137,134,132,129,127,124,122,119,117,114,112,109,107,104,102,99,97,94,92,89,87,84,82,79,77,74,72,69,67,64,62,59,57,54,52,49,47,44,42,39,37,34,32,29,27,24,22,19,17,14,12,9,7,4,1]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[4,7]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[4,9]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[2]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[10,5,9]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[6,2,10,9,4]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[13,352,337,430,147,371,25]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[3,7]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[72,476,40,49,140,480,420]]",
+   "output": "115",
+   "hidden": true
+  },
+  {
+   "input": "[[274]]",
+   "output": "274",
+   "hidden": true
+  },
+  {
+   "input": "[[483,244,221]]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[[89,500,276,188]]",
+   "output": "53",
+   "hidden": true
+  },
+  {
+   "input": "[[6,6,2,5]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[6]]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[3,1,2,9,5,2,6]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[4]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[2,7,6,9,1,5]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[8,1,4,5,10,6,5,3,2,10,9,6,4,7,4,2,9,2,1,8,7,7,6,3,1,7,5,8,6,4]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[44,41,1,21,15,44,28,45,8,11,31,23,50,48,29,1,5,29,22,40,6,1,4,26,3,34,37,48,20,51,47,38,24,30,44,13,44,18,33,14,9,27,32,37,22,1,6,50,16,45,36,44,30,6,49,3,47,47,36]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[190,139,286,84,319,296,53,59,306,203,125,338,17,174,244,118,210,114,333,213,129,431,447,499,342,326,330,394,400,286,485,167,104,422,315,350,290,299,64,443,30,46,377,365,287,98,11,495,468,491,193,401,206,250,411,116,57,270,137,228,473,92,75,439,346,298,261,230,386,366,369,86,45,352,398,170,64,305,34,482,291,455,291,375,167,211,309,26,39,74]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[498,336,25,447,83,424,422,250,198,407,495,234,136,17,154,298,253,96,187,456,337,11,62,267]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[369,103,406,41,160,396,209,431,64,117,388,112,143,150,48,136,115,325]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[259,443,227,41,299,105,492,403,265,92,239,36,356]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[355,188,113,33,204,28,369,62,133,236,35,192,204,141,184,408,310,69,413,406,345,390,345,353,188,469,235,87,74,258,245,461,129,371,80,357,463,8,364,451,378,453,293,101,85,231,353,329,126,31,357,52,430,22,16,14,421,259,121,120]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[14,4,30,33,46,34,26,20,2,22,44,9,30,4,12]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[374,439,114,414,114,427,289,254,490,489,466,333]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[55,484,219,339,176,198,348,104,24,458,56,26,97,346,489,228,383,51,424,374,218,138,10,33,304,486,68,63,206,413,190,471,335,273,206,130,464,62,10,489,448,462,179,159,13,190,179,216,144,461,325,338,306,200,166,448,145,49,262,145]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[31,23,23,42,20,51,49,46,49,49,7,16,36,16,49,1,11,9,2,49,23,33,17,42,50,33,14,1,4,48,42,12,30,43,3,47,40,13,11,42,5,15,25,39,35,29,50,10,11,41,38,42]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[272,153,107,17,163,88,402,482,459,239,398,148,437,270,27,234,235,31,298,306,469,379,227,338,101,32,171,77,355,128,391,234,151,469,131,253,271,415,460,383,200,101,496,247,97,56,443,443,157,121,441,337,158,407,418,251,279,469,292,429,228,438,454,316,215,182,473,59,402,376,417,39,99,415,299,49,3,170,88]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[3,3,5,8,3,2,7,7,6,3,3,3,6,1,6,5,8,4,5,10,6,3,8,7,6,8,3,6,8,4,8,2,3,10,7,10,1,3,9,10,10,4,2,10,5,5,7,4,3,3,6,3,1,5,5,10,1,2,1,2,6,9,4,9,9,8,5,4,1,8,2,4,6,5,7,9]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[375,261,73,193,108,63,480,92,34,205,176,165,227,248,486,291,372,389,235,73,93,12,116,286,105,83,247,306,174,176,61,193,261,91,261,384,146]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[63,387,66,61,405,468,362,447,178,245,331,39,74,199,383,44,299]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[27,43,5,12,22,29,26,35,28,41,29,2,26,30,28,46,24,34,32,14,27,40,40,28,14,43,26,22,14,48,33,50,27,26]]",
+   "output": "1",
+   "hidden": true
+  }
+ ]
+}

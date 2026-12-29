@@ -1,0 +1,269 @@
+{
+ "id": "hhb-balloon-chain",
+ "slug": "balloon-chain",
+ "title": "Popping The Lantern Chain",
+ "difficulty": "Hard",
+ "rating": 2300,
+ "topics": [
+  "Dynamic Programming",
+  "Interval DP"
+ ],
+ "category": "Algorithms",
+ "description": "Lanterns hang in a chain, each with a brightness. When you pop a lantern you earn (brightness of its current left neighbour) × (its own) × (current right neighbour), where a missing neighbour counts as 1; the chain then closes up. Return the maximum total you can earn by popping all lanterns.\n\nInput format\nA JSON array of the arguments, in this order: lanterns (array of integers).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of lanterns ≤ 100; 0 ≤ lanterns[i] ≤ 100\n\nExamples\nInput: [[3,1,5,8]]\nOutput: 167\nExplanation: Pop 1, 5, 3, 8.\n\nInput: [[1,5]]\nOutput: 10\nExplanation: Pop 1 first, then 5.\n\nInput: [[0]]\nOutput: 0\nExplanation: A dark lantern earns nothing.",
+ "input_format": "A JSON array of the arguments, in this order: lanterns (array of integers).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of lanterns ≤ 100; 0 ≤ lanterns[i] ≤ 100"
+ ],
+ "examples": [
+  {
+   "input": "[[3,1,5,8]]",
+   "output": "167",
+   "explanation": "Pop 1, 5, 3, 8."
+  },
+  {
+   "input": "[[1,5]]",
+   "output": "10",
+   "explanation": "Pop 1 first, then 5."
+  },
+  {
+   "input": "[[0]]",
+   "output": "0",
+   "explanation": "A dark lantern earns nothing."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "balloonChain",
+ "parameters": [
+  {
+   "name": "lanterns",
+   "type": "int[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def balloonChain(self, lanterns):\n        pass",
+  "javascript": "class Solution {\n  balloonChain(lanterns) {\n  }\n}",
+  "typescript": "class Solution {\n  balloonChain(lanterns: number[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long balloonChain(const long long *lanterns, int lanterns_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;long long*a0=rd_a(&a0n);\n    long long r=balloonChain(a0,a0n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long balloonChain(const vector<long long>& lanterns) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<long long> a0;rd(a0);\n    wr(balloonChain(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long balloonChain(long[] lanterns) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[] a0=ra();\n        System.out.println(js(balloonChain(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn balloonChain(lanterns: Vec<i64>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::int);\n    println!(\"{}\",balloonChain(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc balloonChain(lanterns []int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []int\n    json.Unmarshal(in[0], &a0)\n    r := balloonChain(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Think about which lantern is popped last.",
+  "The last pop in an interval splits it into independent halves.",
+  "dp[i][j] = max over k of dp[i][k] + v[i]·v[k]·v[j] + dp[k][j]."
+ ],
+ "editorial": "Pad the chain with 1 at both ends. Let dp(i, j) be the best earnings from popping everything strictly between i and j while i and j remain. If k is popped last there, its neighbours are exactly i and j, and the two sides are independent.\n\nTime complexity: O(n³)\nSpace complexity: O(n²)",
+ "time_complexity": "O(n³)",
+ "space_complexity": "O(n²)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[3,1,5,8]]",
+   "output": "167",
+   "hidden": false
+  },
+  {
+   "input": "[[1,5]]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[[0]]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[[100]]",
+   "output": "100",
+   "hidden": true
+  },
+  {
+   "input": "[[0,2,3,3,8,6,8,8,0,7,1,8,7,3,4,8,8,6,8,3,2,7,1,2,0,6,0,3,5,5,8,8,0,0,3,3,7,0,0,5,4,2,8,3,0,5,1,2,2,8,4,0,2,3,3,2,3,4,6,4,0,1,3,3,3,4,1,0,3,6,1,4,0,5,0,2,1,7,1,8,3,0,7,3,2,0,4,5,6,5,4,5,2,6,0,2,0,5,4,6]]",
+   "output": "16394",
+   "hidden": true
+  },
+  {
+   "input": "[[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]]",
+   "output": "98010100",
+   "hidden": true
+  },
+  {
+   "input": "[[100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,0]]",
+   "output": "32340100",
+   "hidden": true
+  },
+  {
+   "input": "[[5,4,1]]",
+   "output": "30",
+   "hidden": true
+  },
+  {
+   "input": "[[2,3,3,2]]",
+   "output": "36",
+   "hidden": true
+  },
+  {
+   "input": "[[5]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[1,5,2]]",
+   "output": "20",
+   "hidden": true
+  },
+  {
+   "input": "[[6,1,6,7,1,5]]",
+   "output": "569",
+   "hidden": true
+  },
+  {
+   "input": "[[7,0]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[78,33]]",
+   "output": "2652",
+   "hidden": true
+  },
+  {
+   "input": "[[16,52,63,36]]",
+   "output": "148500",
+   "hidden": true
+  },
+  {
+   "input": "[[1,7,7,1,0]]",
+   "output": "70",
+   "hidden": true
+  },
+  {
+   "input": "[[49]]",
+   "output": "49",
+   "hidden": true
+  },
+  {
+   "input": "[[67]]",
+   "output": "67",
+   "hidden": true
+  },
+  {
+   "input": "[[4,67,91,16,35,67,41]]",
+   "output": "868096",
+   "hidden": true
+  },
+  {
+   "input": "[[4,0,7,6,7,6]]",
+   "output": "786",
+   "hidden": true
+  },
+  {
+   "input": "[[1,0]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[6,0,2,2,4,1,3]]",
+   "output": "180",
+   "hidden": true
+  },
+  {
+   "input": "[[54]]",
+   "output": "54",
+   "hidden": true
+  },
+  {
+   "input": "[[55,0,92,86,34,10,92,13,73,65,15,21,80,61,41,20,90,99,95,53,65,21,83,92,97,25,9,61,78,71,43,25,35,49,37,28,0,37,42,60,5,7,75,62,25,71,95]]",
+   "output": "15638328",
+   "hidden": true
+  },
+  {
+   "input": "[[54,75,14,37,57,28,21,81,56,76,17,0,33,26,94,36,10,13,73,63,39,77,67,89,83,69,76,94,52,15,14,70]]",
+   "output": "9460474",
+   "hidden": true
+  },
+  {
+   "input": "[[75,62,72,34,36,100,7,50,40,42,66,34,33,6,82,3,74,41,72,30,86,39,87,32,15,45,95,33,73,0,67,3,20,7,80,32,25,51,46,95,82,93,100,45,46,56,0,3,12,28,99,62,9,2,93,59,12,6,99,7,58,41,86,39,68,74,31,77,25]]",
+   "output": "23345924",
+   "hidden": true
+  },
+  {
+   "input": "[[43,41,99,41,78,51,41,92,99,51,46,96,74,44,95,74,96,47,15,65,71,63,32,41,80,67,24,68,85,100,16,34,49,8,23,48,86,54,2,39,38,79,67,62,12,6,74,49,54,35,88,75,46,82,100,4]]",
+   "output": "22187143",
+   "hidden": true
+  },
+  {
+   "input": "[[5,1,3,8,7,7,7,5,8,7,1,7,4,8]]",
+   "output": "3640",
+   "hidden": true
+  },
+  {
+   "input": "[[8,4,6,4,0,2,5,7,1,1,5,5,8,4,4,4,3,1,2,2,6,2,7,3,6,7,0,1,0,2,6,3,0,1,1,2,8,4,4,8,7,8,2,0,5,3,7,2,1,6,8,7,4,0,3,7,5,3,6,8,6,8,3,3,0,6,1,0,8,2,2,6,1,4,7,4,5,3,2,2,7,3,4,3]]",
+   "output": "15810",
+   "hidden": true
+  },
+  {
+   "input": "[[5,49,34,36,17,28,50,38,8,10,27,44,31,8,32,20,31,21,16,11,35,44,14,33,38,25,48,40]]",
+   "output": "1254513",
+   "hidden": true
+  },
+  {
+   "input": "[[4,48,6,2,10,1,38,6,12,47,12,19,40,49,16,33,8,13,28,46,11]]",
+   "output": "673465",
+   "hidden": true
+  },
+  {
+   "input": "[[6,1,2,0,6,0,4,2,1,1,2,3,6,3,3,1,8,1,7,0,3,8,0,8,7,6,3,3,5,3,1,3,6,8,3,3,8,6,1,6,6,5,3,6,4,3,3,2,1,4,7,2,3,8,8,1,5,6,3,1,1,5,2,4,2,8,5,5,4]]",
+   "output": "11590",
+   "hidden": true
+  },
+  {
+   "input": "[[29,40,29,26,14,11,3,41,42,27,20,27,20,40,22,24,3,24,10,4,29,37,27,31,29,1,26,19,22,10,11,39,44,14,16,25,11,34,11,23,13,50,12,44,26,49,12,23,4,9,50,4,22]]",
+   "output": "1837060",
+   "hidden": true
+  },
+  {
+   "input": "[[4,49,10,29,42,8,45,9,46,24,33,29,12,39,36,8,27,14,30,0,7,20,35,20,33,26,10,8,7,21,33,41,41,9,25,15,23,26,10,39,6,11,0,31,13,35,0,29,19,43,24,34,0,29,35,41,36,34,37,37,24,6]]",
+   "output": "2194789",
+   "hidden": true
+  },
+  {
+   "input": "[[32,3,50,16,24,3,18,23,2,20,9,4,50,0,22,24,32,44,2,50,21,50,44,39,29,38,44,48,40,30,21,29,34,4,26,19,33,21,19,15,36]]",
+   "output": "1768442",
+   "hidden": true
+  },
+  {
+   "input": "[[43,72,23,10,4,95,58,96,21,89,36,20,21,75,72,50,10,18,89,61,14,6,99,77,81,63,93,71,34,9,47,34,39,100,80,39,57,4,61,88,21,4,56,17,100,88,51,50,78,69,14,9,40,52,42,51,75,92,100,20,24,49,83,39,89,18,69,99,97,36,44,91,87,59,7,63,43]]",
+   "output": "29813832",
+   "hidden": true
+  },
+  {
+   "input": "[[62,75,73,46,49,18,29,9,68,88,24,59,5,93,54,94,21,17,76,23,57,50,5,85]]",
+   "output": "6523104",
+   "hidden": true
+  },
+  {
+   "input": "[[4,1,3,7,5,7,0,0,1,0,1,2,8,6,2,6,3,8,4,6,1,0,8,3,0,3,1,0,3,2,5,7,7,2,6,5,0,4,3,0,1,7,8,6,2,4,8,6,7,0,8,2,8,6,0,1,1,0,1]]",
+   "output": "10122",
+   "hidden": true
+  },
+  {
+   "input": "[[4,38,24,28,32,20,30,15,29,32,9,1,33,26,43,46,44,27,30,35,14,35,11,42,31,14,16,49,18,44,29,1,41,11,43,40,46,7,30,9,24]]",
+   "output": "1721259",
+   "hidden": true
+  },
+  {
+   "input": "[[12,5,84,74,49,75,19,52,95,47,96,40,65,12,76,81,2,5,6,57,41,63,27,53,19,8,11,64,12,16,68,63,5,24,94,8,71,52,92,75,75,53,88,56,98,18,13,63,89,23,46,93,78,64,87,16,38,2,15,15,63,24,78,84,100,80,42,5,88,57,36,73,12,88,10,85,82,45,92,79,36,77,44,21,18,57,76,53,69,56]]",
+   "output": "32316839",
+   "hidden": true
+  }
+ ]
+}

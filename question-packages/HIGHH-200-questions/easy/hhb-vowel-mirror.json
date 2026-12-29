@@ -1,0 +1,269 @@
+{
+ "id": "hhb-vowel-mirror",
+ "slug": "vowel-mirror",
+ "title": "Mirror The Vowels",
+ "difficulty": "Easy",
+ "rating": 850,
+ "topics": [
+  "Strings",
+  "Two Pointers"
+ ],
+ "category": "Algorithms",
+ "description": "Reverse the order of the vowels (a, e, i, o, u in either case) in text while every other character stays where it is. Return the resulting string.\n\nInput format\nA JSON array of the arguments, in this order: text (string).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• 0 ≤ length of text ≤ 4000; text consists of English letters and spaces\n\nExamples\nInput: [\"planet\"]\nOutput: \"plenat\"\nExplanation: The vowels a, e become e, a.\n\nInput: [\"xyz\"]\nOutput: \"xyz\"\nExplanation: There are no vowels.\n\nInput: [\"Ab I\"]\nOutput: \"Ib A\"\nExplanation: The vowels A and I swap, keeping their own case.",
+ "input_format": "A JSON array of the arguments, in this order: text (string).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "0 ≤ length of text ≤ 4000; text consists of English letters and spaces"
+ ],
+ "examples": [
+  {
+   "input": "[\"planet\"]",
+   "output": "\"plenat\"",
+   "explanation": "The vowels a, e become e, a."
+  },
+  {
+   "input": "[\"xyz\"]",
+   "output": "\"xyz\"",
+   "explanation": "There are no vowels."
+  },
+  {
+   "input": "[\"Ab I\"]",
+   "output": "\"Ib A\"",
+   "explanation": "The vowels A and I swap, keeping their own case."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "vowelMirror",
+ "parameters": [
+  {
+   "name": "text",
+   "type": "str"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def vowelMirror(self, text):\n        pass",
+  "javascript": "class Solution {\n  vowelMirror(text) {\n  }\n}",
+  "typescript": "class Solution {\n  vowelMirror(text: string): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nconst char *vowelMirror(const char *text) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    const char *r=vowelMirror(a0);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring vowelMirror(const string& text) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(vowelMirror(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String vowelMirror(String text) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(vowelMirror(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn vowelMirror(text: String) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",vowelMirror(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc vowelMirror(text string) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := vowelMirror(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Extract the vowels in order.",
+  "Put them back in reverse order.",
+  "Two pointers from both ends also work."
+ ],
+ "editorial": "Collect the vowels, then rebuild the string: each time the current character is a vowel, take the last unused vowel from the collected list. Every non-vowel is copied unchanged.\n\nTime complexity: O(n)\nSpace complexity: O(n)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"planet\"]",
+   "output": "\"plenat\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"xyz\"]",
+   "output": "\"xyz\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"Ab I\"]",
+   "output": "\"Ib A\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"xRufhrQb RTABfwHlsfCxEnThA nfJVKiWGcGpOmYDJlfLKuTjjzXPbDJyZ vhnfIXqfDwMWtWSmDuZeLnklpnABILArTyvWqRGWJsVUYTKspOdPOglCaPFtVCglHuoXVAQlfYZDNcjZVsuzwzupjikyeWZXkhzrkhNsyESaAvkWnEWbAoJgDuxQjIioyQgwwKRfRlffzIoFpzcfdotzMoejffSAcvEi XaKqLclQvKJnKdqqmVTkeTRKQonjaRMrlFzIMdTnfgvMOjNeTkmJAGIvosyvsMnqJOxtqbaEQDVksXfTrhDSHd INMpKHHkouueoXRGqfHRgzKfGxUfiXZoMzeEIUGtzoyHEIUEVKewimUxzBQuAafTXPMcSVUMOQnoBXMIIfjM BZDSOCaGhAbwWkyFVRKtKOjuT ccHNhNPFzDEsppyTimCkD megQtSlpOcdwSA sIdw FHRnWQfvbXIqzUNZHLKjJIDOIAKbyzVOiaMKcDnbGenOImoNBLFC mAgoBOdR lnswkeFIEZfYRHknwPuHElTBuiCCzTYcqyoSOgjRsMNySnDHkvfvnDMxXVCVFPyLUZTmFeeQgDDlbIIYXoNumvwfWuGrusIViwFmdXhJEKFOsTrkiSONIqisGUOjPjUuDVytumXxoirbejdHtgCEXtccpqC hMNvIcOKOdICFvJTc yntOer CqiTXRgJHEJerrbCbNTfBASZkMaNcUSkzzGisojFluNRW tHpgOlzQEiXCNTWdozYTxIBYFAxeYiTeQVIsLrrnrbmpEPIGvYFofCEkvYtsEFwsfonAJJKXFFePzPylKgTRbvjIQKjPUXUUghhXSZnzkLtcljRbywXljkQycXJhIUBjiavpVdVnyJmJNrOVNJWDzIWJMOjShQzuzjyXunOreGfluXRKrpjNDNLkKnmLwj ftlJRrMFeFGzYSIIuzrrSxQEkIiJWNVuoRxJcMNJdPlLLasOKXxaxqcTw YkBEtkmldVCYahbMLEXAB vJFYBPXzMf gOhqxPvNVmKaNttvVOSCxptOaLdDOkPZmXLLaWBjOBmisqGql BnCspVadfgTqOo mYUJilJjoybvQKkNVlU hOMHYkOUGDgambptMNhIUmlzGRrvMtosArxodXAdKlFmWMBaOzvgUQfXbmEuWsjHaMShWSKbQuhbBxkZzFlycbOBDPcNtojzBGxmHfQPMclZdAEMrEDILLewtyzCaQiFIEJDXyOSxl bKLp AqiYQTajwFbHnhWfFyWRSEbyrrGkjmjmlmcIsIvxLWydUjAgHcBIyaEprhQIlXJPeGofZjNCxnMrcofwpBkmbmPqWQDqNxjSuleZiyevAQYYrTTqTqZJLdqJxXDOERSujfmVNNSkfIAbZXRaYUQmbWZvPFyERwDYqeQaiQMRPEKtnjBCDRimOjR LzjATHxKYGwkNGEHMEBVSxPlRSCsVdxatjzsnYjHxSdQOtDjkdXngPsimAafwSBvEbBCogWonpnMGPIK HLnACmFJMiiRJkXejpdIqoxsbRYVcxsizAxBedI xBhKynpvUPndjmhbZOrZBmHNleIaVKTbHWqaQCvudUEfVwSZfcCsgxccZrvtvsBoajzcKSHCxNQSf ClkFfFSZQouFRpgTsqoZVntfdkhAxJnXJonUSltMWeWHP kegRRgrVtdqOWJiNSBYkwuikmSouqWaklBq wyibdRuISTckIsVOGIfIipMdhBTVOFPzgOqOGNgv FlHQdmmzEXgMlspWZvzzsGMilBjXOphwHsdVjpIMPFKxVxENTtMnnotXPRKQFlxPypEBWKdycOFjPYjvAfDaTHlebuhUytBA  BlAeuBEymTjxBqbdWHVyQrfSJLtwcKpjRjVhYMJiyvAuLWZNInxProlMqNJBMeInnapGcPxUEnkuoQGtUMIuarYFAovafpJG EPFaxyMtWxHCnUdZenAePjmnvrxMFokvYFSzJuATdenhIWMTeiGgCmbGOMEIIGLwddLvKWxkDgrLZETTjXnPjLcNrmzjMWeRQ zvbcSwLdeZBlAEOvIPXunHnzvNctmSwUZSvqmMZgQoasShzePgqbcfrSfjpfqNWTKlArqBXhyqznTWnHkCeeZEzoMOJTubPOxGpMcsqDHyPfYqeRxVoqzuYVajKJuWmtxcPTeUTgEptPWvoFivxvUqbjebBUChYGisnZhgXEkDKaXAUCsGeCECMlFJSVmRNzapBUGqFefDYcugcvqtgAmTuwutoZKITGOswrgQ NPUcWkhnJrAplGOOsIeQSFxhROwrbPSbvCNhElKscDNucCdfLjSWPEzngqESFCIaoXADohqrFTAwQNPCBnhkYZ AKCUrYlHMqUhLajrFUrbUbgwZbJ KgVItMgxrRRagFZjLeLGPQTumMMjXtEwxbPWjptWUUtZozICiuXnIEMzodiBV zUJyZLEGTGyrlyjKYlISTXtTMPFkUBsdRNQvcGOI cvc OOof xhOVLkKJilwD HMulQEOFeEaYFOwtZHdfjGDnEHMBNkUfTWH YfCRhGuvRkZoYpzImVziPPUpFlgGHSaNSLBSscTNlFsrBZlCgSxxfDemtJJdfEqZgasKgRtiHYhsHGyVsPueKBLfU KjqVkzWGDWn FtcetMWjl nCsnJiUKTOwtCIRIqfsGpbJ VMPRXJdKGGKcvTnlpUvYJMoqxtuLqBdEoJMRzESkuDxZSTvKFJWWHhLpiN vQQ OmoEwIUXNWDUhNVwXwhzuntkwXbRkhrFJrHOPAcefRsjBobOsvacwJVybFuxUwdrlwtoMkZlXRTwVISRNFXfmsUHroJQNGnonskZDQoqfOAONNniVYkDjYJsPFwDEkRBn ZQtMKWWyos mjyKMGlzckMcYfpVVVhqvwtOXwiXySHRzkLAWxtoJNmcpTFZdqsZpakEwxDxqmkhMbfwOfLgOvWtFsNJgRcYwBzRessjvQykhkvLTPRkpeSyuTgElfBkyHydHqn zaWjseHesAuUUzbIat GCjoxHsJqeehHPWtxzYrTnBhRUHIkukOTEmdlekYOqpKQZiyyRlOxpPEiQbmvoEcuJNzAzLUTIzwAZBUyrYHcZtBgzSJHXuCwbOYSWGfdtOtudfYPbJeFJYbvfONEXaUzYQXIrHOxsYhRVXNDavYdgYwHEBVOOBABdZWZyJrHSxOkhnVkkwiDzzKKSYRGUycpKKPRjmzrAKKAyfBYQfBvTlU XXtrUPGjZNIqdxRHXNoVoPKIrOZyPQlOaedkqpcFn P AlmdipDrKmtGHcCNVmLTJBvkYHtfmFJbupRfc kQeJGislfBTwbSACCmSDhLZbF RKkQfmuawYkPEPFkKvugItfrmdlKAhmCjTAhdDGsrHMfUWCHlhrhJWNdrldboJGFLeHFApDBGhlJKYhMEfEWVIEZiszVvbmsCELoyTjaFzPWnPZJJbldQLMtKVJMrPJEWcMNmZhjCGiWvlHzcpGynpgHEZcysmJyICxZsZaOe OqFUvogqhzhJZQ NomnhJKdoy ZRgeqwJmEDZZSgBonJNP bNEhuCqzrnKFdFdxKLliAkwDJjmMxXbYVkyDsXEDSSqZvCfWiucGxtO FHHmXoXNcmbLEKwmcvayJHtKPtDMMykElYzYQWClCgTgnsLahmaSvcvxIZqCLnQMjnFelEfZkYjCULXLNIoXbFrDvKTfQjYXiRyFIEykNWtligVEMIbgQuXCULlSkChJJhqOdtqVoRVEHEw VnEhgPzBdFkcvULIMdwHq GaAysRrlCwziAdVdDRSdAErJeTzPNqkRiDZtZovPSfqUwFrLkjFrgDQigBSzlnsQpyZLifZYxjkNGMWsKKEydbGiSfGPAoLfQG LRJfZKH njTBTvOGScPRShPJTJzTDRPxVjUfRjESjmMOwgRymeqBLIHQanzzJKTZIEEDmJGNcoRbuSXN Dl\"]",
+   "output": "\"xRufhrQb RToBfwHlsfCxEnThE nfJVKIWGcGpamYDJlfLKITjjzXPbDJyZ vhnfeXqfDwMWtWSmDOZELnklpnUBOLorTyvWqRGWJsVAYTKspidPEglCiPFtVCglHiUXVoQlfYZDNcjZVsizwzepjEkyAWZXkhzrkhNsyASiAvkWnaWbIUJgDExQjEEoyQgwwKRfRlffzOUFpzcfdutzMIEjffSicvEI XiKqLclQvKJnKdqqmVTkoTRKQInjURMrlFzEMdTnfgvMejNITkmJaGavEsyvsMnqJaxtqbEoQDVksXfTrhDSHd ONMpKHHkuiEAiXRGqfHRgzKfGxufEXZoMzEeooGtzoyHUOeOVKawImExzBQiEafTXPMcSVoMEQniBXMEIfjM BZDSECEGhAbwWkyFVRKtKejoT ccHNhNPFzDUsppyTAmCkD mAgQtSlpIcdwSu sEdw FHRnWQfvbXaqzuNZHLKjJADieuKbyzViAeMKcDnbGanOOmINBLFC mogoBIdR lnswkUFUAZfYRHknwPAHUlTBiOCCzTYcqyASOgjRsMNySnDHkvfvnDMxXVCVFPyLOZTmFEaQgDDlbOIYXUNamvwfWEGrOseVuwFmdXhJOKFOsTrkuSUNAqIsGUAjPjuEDVytomXxiErbOjdHtgCiXtccpqC hMNvOceKEdOCFvJTc yntuIr CqUTXRgJHeJerrbCbNTfBoSZkMaNcISkzzGUsUjFluNRW tHpgAlzQeeXCNTWdazYTxEBYFuxeYeTOQVOsLrrnrbmpEPaGvYFofCAkvYtsiFwsfOnoJJKXFFEPzPylKgTRbvjiQKjPOXAOghhXSZnzkLtcljRbywXljkQycXJhooBjoUvpVdVnyJmJNrIVNJWDzoWJMUjShQzuzjyXanOroGfleXRKrpjNDNLkKnmLwj ftlJRrMFAFGzYSOuUzrrSxQUkIEJWNVoORxJcMNJdPlLLisuKXxExqcTw YkBotkmldVCYEhbMLuXoB vJFYBPXzMf gUhqxPvNVmKINttvVISCxptOULdDikPZmXLLeWBjUBmesqGql BnCspVudfgTqia mYEJelJjaybvQKkNVlU hiMHYkIoGDgumbptMNhUEmlzGRrvMtOsarxEdXedKlFmWMBOEzvguQfXbmiOWsjHoMShWSKbQOhbBxkZzFlycbOBDPcNtIjzBGxmHfQPMclZdOUMrIDELLUwtyzCiQoFEIJDXyuSxl bKLp iqIYQTojwFbHnhWfFyWRSUbyrrGkjmjmlmcUsEvxLWydujegHcBayIUprhQUlXJPaGUfZjNCxnMrcUfwpBkmbmPqWQDqNxjSAlAZoyAvoQYYrTTqTqZJLdqJxXDaIRSEjfmVNNSkfEubZXREYOQmbWZvPFyeRwDYqIQOOQMRPAKtnjBCDRUmOjR LzjITHxKYGwkNGoHMuBVSxPlRSCsVdxutjzsnYjHxSdQAtDjkdXngPsumeUfwSBvabBCEgWenpnMGPUK HLnACmFJMaERJkXijpdUqexsbRYVcxsUzixBodE xBhKynpvUPndjmhbZerZBmHNluauVKTbHWqoQCvedOufVwSZfcCsgxccZrvtvsBOojzcKSHCxNQSf ClkFfFSZQEeFRpgTsqeZVntfdkhAxJnXJenaSltMWoWHP kUgRRgrVtdquWJINSBYkwOEkmSAeqWeklBq wyEbdRIISTckEsVOGifeIpMdhBTVeFPzgAquGNgv FlHQdmmzoXgMlspWZvzzsGMelBjXAphwHsdVjpeMPFKxVxUNTtMnnatXPRKQFlxPypEBWKdycaFjPYjvofDATHlabuhIytBU  BlouEBUymTjxBqbdWHVyQrfSJLtwcKpjRjVhYMJayvIeLWZNonxPrIlMqNJBMuAnnipGcPxEunkeAQGtAMUuerYFaAvOfpJG EPFoxyMtWxHCnEdZInOiPjmnvrxMFEkvYFSzJOOTdOnhiWMTIIGgCmbGOMIIuGLwddLvKWxkDgrLZiTTjXnPjLcNrmzjMWaRQ zvbcSwLduZBloiuviPXOnHnzvNctmSweZSvqmMZgQeUsShzoPgqbcfrSfjpfqNWTKlArqBXhyqznTWnHkCouZozaMoJTEbPUxGpMcsqDHyPfYquRxVaqzaYVIjKJeWmtxcPTOUTgIptPWveFAvxviqbjobBIChYGesnZhgXikDKiXAICsGoCoCMlFJSVmRNzEpBaGqFAfDYcigcvqtgOmTawEtEZKATGOswrgQ NPicWkhnJrEplGiaseEQSFxhRUwrbPSbvCNhalKscDNAcCdfLjSWPIzngquSFCEOAXeDihqrFTewQNPCBnhkYZ uKCorYlHMqohLejrFIrbEbgwZbJ KgVatMgxrRRIgFZjLALGPQTUmMMjXtIwxbPWjptWIEtZaziCAOXnEIMzidaBV zeJyZLIGTGyrlyjKYlESTXtTMPFkEBsdRNQvcGAo cvc Ouaf xhuVLkKJElwD HMUlQOaFAoAYFowtZHdfjGDnUHMBNkIfTWH YfCRhGavRkZUYpzOmVzOPPUpFlgGHSoNSLBSscTNlFsrBZlCgSxxfDimtJJdfUqZgosKgRtOHYhsHGyVsPaiKBLfO KjqVkzWGDWn FtcatMWjl nCsnJOaKTOwtCORaqfsGpbJ VMPRXJdKGGKcvTnlpOvYJMAqxtELqBdaEJMRzaSkODxZSTvKFJWWHhLpaN vQQ omuiwIEXNWDuhNVwXwhzIntkwXbRkhrFJrHIPecufRsjBebOsvucwJVybFuxOwdrlwtIMkZlXRTwVOSRNFXfmsaHriJQNGnUnskZDQIqfUUUNNnIVYkDjYJsPFwDekRBn ZQtMKWWyAs mjyKMGlzckMcYfpVVVhqvwtoXwEXySHRzkLEWxtoJNmcpTFZdqsZpIkEwxDxqmkhMbfwIfLgevWtFsNJgRcYwBzRissjvQykhkvLTPRkpeSyATgIlfBkyHydHqn zoWjsiHEsOuoizbUat GCjAxHsJqeEhHPWtxzYrTnBhRiHekOkITOmdlOkYIqpKQZEyyRlexpPioQbmvuucUJNzOzLUTizwIZBOyrYHcZtBgzSJHXiCwbOYSWGfdtEtidfYPbJIFJYbvfuNuXuozYQXIrHIxsYhRVXNDevYdgYwHeBVUOBoBdZWZyJrHSxikhnVkkwuDzzKKSYRGEycpKKPRjmzruKKEyfBYQfBvTlI XXtrePGjZNOqdxRHXNoVAPKorIZyPQlOeadkqpcFn P ilmdOpDrKmtGHcCNVmLTJBvkYHtfmFJbApRfc kQIJGOslfBTwbSICCmSDhLZbF RKkQfmUIwYkPIPFkKvAgOtfrmdlKehmCjTihdDGsrHMfEWCHlhrhJWNdrldbuJGFLOHFApDBGhlJKYhMafOWVIIZoszVvbmsCOLUyTjaFzPWnPZJJbldQLMtKVJMrPJAWcMNmZhjCGuWvlHzcpGynpgHUZcysmJyiCxZsZeEU IqFEvogqhzhJZQ NUmnhJKdIy ZRgEqwJmeDZZSgBonJNP bNihUCqzrnKFdFdxKLloekwDJjmMxXbYVkyDsXuDSSqZvCfWuocGxtI FHHmXEXNcmbLaKwmcvOyJHtKPtDMMykolYzYQWClCgTgnsLIhmASvcvxeZqCLnQMjnFOlIfZkYjCaLXLNoeXbFrDvKTfQjYXaRyFiEykNWtlAgVeMobgQoXCoLlSkChJJhqIdtqVoRViHIw VnuhgPzBdFkcvoLAMdwHq GEAysRrlCwzaEdVdDRSdeirJuTzPNqkRuDZtZAvPSfqowFrLkjFrgDQugBSzlnsQpyZLafZYxjkNGMWsKKOydbGOSfGPUALfQG LRJfZKH njTBTvIGScPRShPJTJzTDRPxVjAfRjeSjmMuwgRymIqBLuHQOnzzJKTZiAEDmJGNcARbuSXN Dl\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \"]",
+   "output": "\"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \"",
+   "hidden": true
+  },
+  {
+   "input": "[\"                                                                            ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "\"                                                                            ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeiNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppAEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIOhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOUdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"Hw\"]",
+   "output": "\"Hw\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"Zvavvv\"]",
+   "output": "\"Zvavvv\"",
+   "hidden": true
+  },
+  {
+   "input": "[\" GG\"]",
+   "output": "\" GG\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"dO\"]",
+   "output": "\"dO\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"alla\"]",
+   "output": "\"alla\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"y\"]",
+   "output": "\"y\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"jxx\"]",
+   "output": "\"jxx\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"kvvL\"]",
+   "output": "\"kvvL\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"QQGvvQ\"]",
+   "output": "\"QQGvvQ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"TTTk\"]",
+   "output": "\"TTTk\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"QQ\"]",
+   "output": "\"QQ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"zJ\"]",
+   "output": "\"zJ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"JEpE\"]",
+   "output": "\"JEpE\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"YYY\"]",
+   "output": "\"YYY\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"Oe\"]",
+   "output": "\"eO\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"hgCYG\"]",
+   "output": "\"hgCYG\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"LRMQVRlRTBVVTwEcOxiwB JOjLeEEnDEVzcQiJjgTPNitnqYJ\"]",
+   "output": "\"LRMQVRlRTBVVTwicixEwB JEjLEeOnDiVzcQOJjgTPNEtnqYJ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"yezFT cSPpBfvYGoLyeQhvjnKm CaimlOW\"]",
+   "output": "\"yOzFT cSPpBfvYGiLyaQhvjnKm CeomleW\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"hfgCgnlvszHsFbdnWrcSMPcCzNZyfciBg \"]",
+   "output": "\"hfgCgnlvszHsFbdnWrcSMPcCzNZyfciBg \"",
+   "hidden": true
+  },
+  {
+   "input": "[\"lXXTiAUZTbUXWolSOeAukEyhtozrIavmnghodVU ZASubFLBCvSfrIVtoPgHASpDlMy ldmvUKqTy\"]",
+   "output": "\"lXXTUAoZTbIXWulSAUoakIyhtozrEuvmnghAdVe ZOSobFLBCvSfrUVtUPgHASpDlMy ldmviKqTy\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"FEgsiNgjaPUGdfWVkQsuABpz DjIUXRMIUTUcVVnqwKDj bsZlNObVzJUuWNJMPIWT qPkZkFPRfXppTIemBfb\"]",
+   "output": "\"FegsINgjIPuGdfWVkQsUOBpz DjUUXRMIUTIcVVnqwKDj bsZlNAbVzJuUWNJMPaWT qPkZkFPRfXppTiEmBfb\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"LwmLoBXGgJfBdjgjdAaQwQ\"]",
+   "output": "\"LwmLaBXGgJfBdjgjdAoQwQ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"mULcIpWQOnFTDgAYjQFLOJiJYgTmYomPhSAIlAjccEjVFgptogmkPiYxgtWGhOkLhOmoEaqMUlgitcElBXOYRc\"]",
+   "output": "\"mOLcEpWQinFTDgUYjQFLaJEJYgTmYomPhSOOlijccojVFgptEgmkPAYxgtWGhIkLhAmoiOqMAlgOtcIlBXUYRc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"LoUlP uMUToAeUDOvKlpXuqeXIxIDWNUecXUmgJrEadCCUzvIPjkquOipcnpltpQOHO\"]",
+   "output": "\"LOOlP iMOTuIUaDEvKlpXUqeXUxIDWNIecXumgJrOUdCCezvAPjkqoUupcnpltpQUHo\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"vHJgZgXjyGqZueVxkEpivAHJlWCwHRWDijiFMVJIfYLL  ssBjqgEmLYlPPmkcEYSYQMzvQaPk\"]",
+   "output": "\"vHJgZgXjyGqZaEVxkEpIviHJlWCwHRWDijAFMVJifYLL  ssBjqgEmLYlPPmkceYSYQMzvQuPk\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"hxHHQBQGiBLgaoU\"]",
+   "output": "\"hxHHQBQGUBLgoai\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"uelXtYBsgmFNlhTGWVRsQmhxgFgJIjQckYUoVaqhVwcYtEdmAykNLIghlYG\"]",
+   "output": "\"IAlXtYBsgmFNlhTGWVRsQmhxgFgJEjQckYaoVUqhVwcYtIdmeykNLughlYG\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"mjcQYyT JsebyfnekNlrYoBSMgBsRPjTc ORBYskXEqmFXheRKUftMrOSQUbDyHdYAkgieDznhQf\"]",
+   "output": "\"mjcQYyT JsebyfnikNlrYABSMgBsRPjTc URBYskXOqmFXhURKeftMrESQObDyHdYokgeeDznhQf\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"CBMWTXOrupRtBriouvQwcCbHQZaGdhSKOnIFHqKvLDUVXsX vAnTTjvHAxKKFseEvhLlzLQTvYqAZglPYMyWMhQd\"]",
+   "output": "\"CBMWTXArEpRtBreAAvQwcCbHQZUGdhSKInOFHqKvLDaVXsX vunTTjvHoxKKFsiuvhLlzLQTvYqOZglPYMyWMhQd\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"eAZkhFeUJdGmTlFXCrQoxKThTXxQazHZWFULauDCXfVdnDjxiJSMjFvpMXASOjWtPPeTnX IEwvWWrIOaHNS\"]",
+   "output": "\"aOZkhFIEJdGmTlFXCrQIxKThTXxQezHZWFOLAiDCXfVdnDjxuJSMjFvpMXaSUjWtPPaTnX oUwvWWreAeHNS\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ygjO sJu IKuOLGSRlzZisSKdSpBjwNsviFTVegVlBxBVPxEQQLYQK TUUuo fRfX QyqhgSWDQ\"]",
+   "output": "\"ygjo sJu UKUELGSRlzZesSKdSpBjwNsviFTVigVlBxBVPxOQQLYQK TuIuO fRfX QyqhgSWDQ\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"sAmYFxsjUrzbwJkwiaIGrhYGtqwMYIkZRIiyAiunVUFs\"]",
+   "output": "\"sUmYFxsjurzbwJkwiAiGrhYGtqwMYIkZRIIyaiUnVAFs\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"SztuHvqRAaGZdlHBoCLXPIGOkIwQzFxOPSXaFXLagjGZPzhzG  gfB nywALgr H\"]",
+   "output": "\"SztAHvqRaaGZdlHBOCLXPIGOkIwQzFxoPSXaFXLAgjGZPzhzG  gfB nywuLgr H\"",
+   "hidden": true
+  }
+ ]
+}

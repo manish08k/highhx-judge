@@ -1,0 +1,276 @@
+{
+ "id": "hhb-repeat-free-numbers",
+ "slug": "repeat-free-numbers",
+ "title": "Numbers Without Twin Digits",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Digit DP",
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "Count the integers x with low ≤ x ≤ high whose decimal form never has two equal digits next to each other.\n\nInput format\nA JSON array of the arguments, in this order: low (integer); high (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 0 ≤ low ≤ 10^15\n• 0 ≤ high ≤ 10^15\n• low ≤ high\n\nExamples\nInput: [1,11]\nOutput: 10\nExplanation: Only 11 is excluded.\n\nInput: [0,0]\nOutput: 1\nExplanation: Zero qualifies.\n\nInput: [98,102]\nOutput: 3\nExplanation: 99 and 100 are excluded.",
+ "input_format": "A JSON array of the arguments, in this order: low (integer); high (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "0 ≤ low ≤ 10^15",
+  "0 ≤ high ≤ 10^15",
+  "low ≤ high"
+ ],
+ "examples": [
+  {
+   "input": "[1,11]",
+   "output": "10",
+   "explanation": "Only 11 is excluded."
+  },
+  {
+   "input": "[0,0]",
+   "output": "1",
+   "explanation": "Zero qualifies."
+  },
+  {
+   "input": "[98,102]",
+   "output": "3",
+   "explanation": "99 and 100 are excluded."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "repeatFreeNumbers",
+ "parameters": [
+  {
+   "name": "low",
+   "type": "int"
+  },
+  {
+   "name": "high",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def repeatFreeNumbers(self, low, high):\n        pass",
+  "javascript": "class Solution {\n  repeatFreeNumbers(low, high) {\n  }\n}",
+  "typescript": "class Solution {\n  repeatFreeNumbers(low: number, high: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long repeatFreeNumbers(long long low, long long high) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();\n    long long r=repeatFreeNumbers(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long repeatFreeNumbers(long long low, long long high) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);\n    wr(repeatFreeNumbers(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long repeatFreeNumbers(long low, long high) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();\n        System.out.println(js(repeatFreeNumbers(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn repeatFreeNumbers(low: i64, high: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();\n    println!(\"{}\",repeatFreeNumbers(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc repeatFreeNumbers(low int, high int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := repeatFreeNumbers(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "count(low..high) = count(≤ high) − count(≤ low − 1).",
+  "Numbers with fewer digits than the bound: 9 · 9^(len−1).",
+  "Walk the digits of the bound, counting smaller choices that differ from the previous digit."
+ ],
+ "editorial": "Count all qualifying numbers shorter than the bound (9^L for length L ≥ 1, plus zero). Then walk the bound's digits: at each position, every smaller digit different from the previous one (and non-zero at the start) can be completed in 9^(remaining) ways. Stop if the bound itself repeats a digit.\n\nTime complexity: O(digits · 10)\nSpace complexity: O(digits)",
+ "time_complexity": "O(digits · 10)",
+ "space_complexity": "O(digits)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[1,11]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[0,0]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[98,102]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[1000000000000000,1000000000000000]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[865224939495354,917320425880646]",
+   "output": "10481415207102",
+   "hidden": true
+  },
+  {
+   "input": "[1,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[0,1000000000000000]",
+   "output": "231627523606480",
+   "hidden": true
+  },
+  {
+   "input": "[1,999999999999999]",
+   "output": "231627523606479",
+   "hidden": true
+  },
+  {
+   "input": "[111111,111111]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[121212121212121,121212121212121]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[99,100]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[1000000,9999999]",
+   "output": "4782969",
+   "hidden": true
+  },
+  {
+   "input": "[1,3]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[2,8]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[4,7]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[4,8]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[2,7]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[4,5]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[2,6]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[0,5]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[0,7]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[5,6]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[0,8]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[1,4]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[7,8]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[8,8]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[23818,25799548182017]",
+   "output": "6750850432403",
+   "hidden": true
+  },
+  {
+   "input": "[450727327627,265455110672347]",
+   "output": "62732404030773",
+   "hidden": true
+  },
+  {
+   "input": "[556,349036155981396]",
+   "output": "81383985705177",
+   "hidden": true
+  },
+  {
+   "input": "[339916125881535,804847034367874]",
+   "output": "107841603852284",
+   "hidden": true
+  },
+  {
+   "input": "[276268590643060,814064746576007]",
+   "output": "123640239185307",
+   "hidden": true
+  },
+  {
+   "input": "[3521,713052530654397]",
+   "output": "166118779985929",
+   "hidden": true
+  },
+  {
+   "input": "[1614,861038845404380]",
+   "output": "201417593087769",
+   "hidden": true
+  },
+  {
+   "input": "[95199,2710555343]",
+   "output": "1086537159",
+   "hidden": true
+  },
+  {
+   "input": "[380153550431135,832400378645825]",
+   "output": "104860195712478",
+   "hidden": true
+  },
+  {
+   "input": "[612667,724200588388532]",
+   "output": "168990928257492",
+   "hidden": true
+  },
+  {
+   "input": "[54420223224807,433908692761373]",
+   "output": "88557350216598",
+   "hidden": true
+  },
+  {
+   "input": "[402744082860,965968231833906]",
+   "output": "225558737727291",
+   "hidden": true
+  },
+  {
+   "input": "[16425,850453462471696]",
+   "output": "198692674740345",
+   "hidden": true
+  },
+  {
+   "input": "[52633565476800,118637236555887]",
+   "output": "14517807984297",
+   "hidden": true
+  }
+ ]
+}

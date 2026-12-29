@@ -1,0 +1,276 @@
+{
+ "id": "hhb-most-requested-songs",
+ "slug": "most-requested-songs",
+ "title": "Most Requested Songs",
+ "difficulty": "Medium",
+ "rating": 1300,
+ "topics": [
+  "Hash Map",
+  "Sorting",
+  "Heap"
+ ],
+ "category": "Algorithms",
+ "description": "Given the titles requested at a radio station, return the k most frequently requested distinct titles, most frequent first. Titles with equal counts are ordered alphabetically. k never exceeds the number of distinct titles.\n\nInput format\nA JSON array of the arguments, in this order: requests (array of strings); k (integer).\n\nOutput format\nOne JSON value: array of strings.\n\nConstraints\n• 1 ≤ number of strings in requests ≤ 444; each has length 1 to 6 and uses lowercase English letters\n• 1 ≤ k ≤ 2000\n• k ≤ number of distinct titles\n\nExamples\nInput: [[\"b\",\"a\",\"b\",\"c\",\"a\",\"b\"],2]\nOutput: [\"b\",\"a\"]\nExplanation: b is requested three times, a twice.\n\nInput: [[\"z\",\"y\"],2]\nOutput: [\"y\",\"z\"]\nExplanation: Equal counts: alphabetical.\n\nInput: [[\"solo\"],1]\nOutput: [\"solo\"]\nExplanation: One title.",
+ "input_format": "A JSON array of the arguments, in this order: requests (array of strings); k (integer).",
+ "output_format": "One JSON value: array of strings.",
+ "constraints": [
+  "1 ≤ number of strings in requests ≤ 444; each has length 1 to 6 and uses lowercase English letters",
+  "1 ≤ k ≤ 2000",
+  "k ≤ number of distinct titles"
+ ],
+ "examples": [
+  {
+   "input": "[[\"b\",\"a\",\"b\",\"c\",\"a\",\"b\"],2]",
+   "output": "[\"b\",\"a\"]",
+   "explanation": "b is requested three times, a twice."
+  },
+  {
+   "input": "[[\"z\",\"y\"],2]",
+   "output": "[\"y\",\"z\"]",
+   "explanation": "Equal counts: alphabetical."
+  },
+  {
+   "input": "[[\"solo\"],1]",
+   "output": "[\"solo\"]",
+   "explanation": "One title."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "mostRequestedSongs",
+ "parameters": [
+  {
+   "name": "requests",
+   "type": "str[]"
+  },
+  {
+   "name": "k",
+   "type": "int"
+  }
+ ],
+ "return_type": "str[]",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def mostRequestedSongs(self, requests, k):\n        pass",
+  "javascript": "class Solution {\n  mostRequestedSongs(requests, k) {\n  }\n}",
+  "typescript": "class Solution {\n  mostRequestedSongs(requests: string[], k: number): string[] {\n    return [];\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\nstatic char**rd_w(int*n){int c=16,k=0;char**a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_s();}P++;*n=k;return a;}\n\n/* Return a malloc'd array and set *return_size. */\nchar **mostRequestedSongs(char **requests, int requests_size, long long k, int *return_size) {\n    /* Write your solution here */\n    *return_size = 0;\n    return NULL;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;char**a0=rd_w(&a0n);long long a1=rd_i();\n    int rn=0;char **r=mostRequestedSongs(a0,a0n,a1,&rn);\n    putchar('[');for(int i=0;i<rn;i++)printf(i?\",\\\"%s\\\"\":\"\\\"%s\\\"\",r[i]);puts(\"]\");\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nvector<string> mostRequestedSongs(const vector<string>& requests, long long k) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<string> a0;rd(a0);long long a1=0;rd(a1);\n    wr(mostRequestedSongs(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String[] mostRequestedSongs(String[] requests, long k) {\n        // Write your solution here\n        return new String[0];\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String[] rw(){nx();p++;ArrayList<String> a=new ArrayList<>();while(nx()!=']')a.add(rs());p++;return a.toArray(new String[0]);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String[] a0=rw();long a1=ri();\n        System.out.println(js(mostRequestedSongs(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn mostRequestedSongs(requests: Vec<String>, k: i64) -> Vec<String> {\n    // Write your solution here\n    Vec::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::text);let a1=p.int();\n    println!(\"{}\",mostRequestedSongs(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc mostRequestedSongs(requests []string, k int) []string {\n    // Write your solution here\n    return []string{}\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []string\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := mostRequestedSongs(a0, a1)\n    if r == nil {\n        r = []string{}\n    }\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Count each title.",
+  "Sort by (−count, title).",
+  "Take the first k titles."
+ ],
+ "editorial": "Build a frequency map, then order the distinct titles by descending count with alphabetical tie-breaking. A heap of size k is an alternative when k is small.\n\nTime complexity: O(n + d log d)\nSpace complexity: O(d)",
+ "time_complexity": "O(n + d log d)",
+ "space_complexity": "O(d)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[\"b\",\"a\",\"b\",\"c\",\"a\",\"b\"],2]",
+   "output": "[\"b\",\"a\"]",
+   "hidden": false
+  },
+  {
+   "input": "[[\"z\",\"y\"],2]",
+   "output": "[\"y\",\"z\"]",
+   "hidden": false
+  },
+  {
+   "input": "[[\"solo\"],1]",
+   "output": "[\"solo\"]",
+   "hidden": false
+  },
+  {
+   "input": "[[\"a\"],1]",
+   "output": "[\"a\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzzzzz\"],1]",
+   "output": "[\"zzzzzz\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ndpvdy\",\"g\",\"ici\",\"wbot\",\"igjve\",\"afxhcf\",\"s\",\"az\",\"bam\",\"z\",\"v\",\"hfgptu\",\"js\",\"jw\",\"tsfpmh\",\"c\",\"rg\",\"cbe\",\"tai\",\"jv\",\"yvu\",\"qs\",\"bau\",\"q\",\"pdpf\",\"ehyq\",\"ughpm\",\"uvrur\",\"zdh\",\"lrdem\",\"uhsbf\",\"uyp\",\"luwu\",\"gtngzy\",\"odrwxv\",\"lvoxn\",\"qw\",\"fdds\",\"yeopl\",\"msgz\",\"l\",\"xfsn\",\"kuvdxs\",\"qativ\",\"qjyus\",\"ud\",\"ztf\",\"pcac\",\"zdj\",\"o\",\"d\",\"ettq\",\"u\",\"cxsjfe\",\"d\",\"wxtpg\",\"kshgw\",\"esor\",\"okh\",\"taepys\",\"byr\",\"qhv\",\"lliffe\",\"c\",\"rre\",\"wge\",\"mpgg\",\"qcauo\",\"zqu\",\"wxv\",\"n\",\"paikof\",\"rpciub\",\"ej\",\"q\",\"lbnp\",\"bzgj\",\"ugxsv\",\"v\",\"djiloa\",\"gqkbpg\",\"vimpnu\",\"ooc\",\"oosdv\",\"gkwtm\",\"aaoc\",\"lqi\",\"o\",\"owu\",\"zbx\",\"dkals\",\"bugar\",\"k\",\"iqe\",\"gej\",\"xct\",\"xqb\",\"y\",\"g\",\"jl\",\"fzfklb\",\"bpldw\",\"zi\",\"chde\",\"xjej\",\"lnfwdv\",\"lij\",\"kfaqx\",\"zjx\",\"lmjpy\",\"unrxr\",\"aboz\",\"cp\",\"isgv\",\"gizvs\",\"n\",\"qkvhtn\",\"nju\",\"lnv\",\"ecfdjy\",\"iyae\",\"qtuj\",\"omdf\",\"aeh\",\"rxbck\",\"gk\",\"vxy\",\"oj\",\"cqvehh\",\"cbhlq\",\"bagfkt\",\"ltdq\",\"btk\",\"b\",\"qjfip\",\"drru\",\"bhg\",\"c\",\"hpoe\",\"rcja\",\"et\",\"rokk\",\"f\",\"oitne\",\"vxdum\",\"iuknk\",\"g\",\"xot\",\"kyju\",\"cnkdba\",\"qzumgk\",\"n\",\"rebvmb\",\"ofve\",\"gqqrp\",\"b\",\"xcyhr\",\"vun\",\"ngmmm\",\"mxx\",\"nm\",\"xvps\",\"dzewz\",\"yvmqxo\",\"xevyjp\",\"hvu\",\"vlb\",\"myqknq\",\"aurx\",\"pieupx\",\"lr\",\"ffrsu\",\"lytcec\",\"mvu\",\"gdjh\",\"pujegf\",\"pnolvl\",\"fl\",\"xymij\",\"z\",\"y\",\"kmsk\",\"rfh\",\"relxxy\",\"mc\",\"on\",\"gs\",\"va\",\"gd\",\"icaq\",\"o\",\"duecph\",\"of\",\"wm\",\"pc\",\"mz\",\"qms\",\"tic\",\"mcxy\",\"xzn\",\"e\",\"snah\",\"zah\",\"qz\",\"i\",\"zz\",\"m\",\"xkoei\",\"r\",\"tipdww\",\"tiuyl\",\"wj\",\"w\",\"ihsl\",\"w\",\"cgskqz\",\"u\",\"f\",\"k\",\"qtdk\",\"iveyi\",\"v\",\"we\",\"oowayc\",\"pfmy\",\"juuhts\",\"oa\",\"rhcht\",\"ts\",\"eqkye\",\"cax\",\"wvgcfj\",\"zjb\",\"kpuuyu\",\"iu\",\"rf\",\"ycelb\",\"dqidy\",\"ujsuu\",\"w\",\"y\",\"rb\",\"o\",\"pr\",\"t\",\"hhv\",\"f\",\"nplhwl\",\"bd\",\"ekygdn\",\"phyxuh\",\"pa\",\"fghyta\",\"vlehl\",\"q\",\"ag\",\"vydpxy\",\"breo\",\"ulqcl\",\"ffrog\",\"ucqtw\",\"f\",\"c\",\"hnlm\",\"hxk\",\"vz\",\"ee\",\"mxui\",\"vju\",\"fy\",\"ewcurp\",\"fi\",\"qgbo\",\"kgyb\",\"ovi\",\"sue\",\"su\",\"vsn\",\"afiehe\",\"rmjkx\",\"qmaooa\",\"zwhua\",\"srdr\",\"c\",\"kdax\",\"ekfoj\",\"h\",\"mwk\",\"vh\",\"ignmar\",\"tkw\",\"qdvd\",\"fqe\",\"elxkz\",\"nnxqvl\",\"ax\",\"a\",\"a\",\"o\",\"vzqv\",\"q\",\"sv\",\"zv\",\"owqpz\",\"f\",\"jvxsb\",\"eq\",\"jm\",\"ext\",\"qsqsss\",\"hqar\",\"vab\",\"tf\",\"vmnsy\",\"rrzma\",\"uzmd\",\"wchr\",\"itausy\",\"ga\",\"y\",\"o\",\"ksgln\",\"tt\",\"m\",\"axsqfe\",\"yxjfcb\",\"no\",\"sqvso\",\"taisz\",\"qvri\",\"c\",\"qutugj\",\"s\",\"cai\",\"od\",\"bzm\",\"tnyyvq\",\"nruqg\",\"i\",\"ad\",\"zvr\",\"ncmd\",\"ulezhm\",\"ggpna\",\"ialckt\",\"nmain\",\"wgnr\",\"doa\",\"ddvt\",\"fpcby\",\"znf\",\"ussc\",\"ikas\",\"jy\",\"qpg\",\"mhi\",\"slyhm\",\"vaclo\",\"cergyy\",\"xov\",\"nhya\",\"xzksna\",\"arojp\",\"blm\",\"f\",\"sll\",\"wavgrw\",\"rpw\",\"vecdqz\",\"qp\",\"pms\",\"kloxxe\",\"bihmd\",\"hmm\",\"fu\",\"rbi\",\"tanupm\",\"sicd\",\"tsvmla\",\"o\",\"c\",\"dbflw\",\"vey\",\"rwyu\",\"gyrs\",\"klgds\",\"sdvz\",\"it\",\"vr\",\"rvvj\",\"wsiklt\",\"j\",\"mag\",\"pndt\",\"dryj\",\"kdlgz\",\"alvno\",\"uaiy\",\"tk\",\"rimg\",\"qkfz\",\"ahcsw\",\"ibsrie\",\"ffjg\",\"fx\",\"d\",\"ukifgn\",\"bie\",\"cxxm\",\"uorrcf\",\"v\",\"pl\",\"vx\",\"uj\",\"ega\",\"op\",\"zng\",\"kpc\",\"suwcet\",\"g\",\"kjdjc\",\"y\",\"adg\",\"yqxlv\",\"vqcio\",\"ca\",\"u\",\"egux\",\"ki\",\"gvsh\",\"buiq\",\"hyfgq\",\"gnzoz\",\"tsfg\",\"ogfe\",\"pqdvd\",\"kiv\",\"mty\",\"z\",\"lzqp\",\"qrqb\",\"hayy\",\"yx\",\"z\"],215]",
+   "output": "[\"c\",\"o\",\"f\",\"y\",\"g\",\"q\",\"v\",\"z\",\"d\",\"n\",\"u\",\"w\",\"a\",\"b\",\"i\",\"k\",\"m\",\"s\",\"aaoc\",\"aboz\",\"ad\",\"adg\",\"aeh\",\"afiehe\",\"afxhcf\",\"ag\",\"ahcsw\",\"alvno\",\"arojp\",\"aurx\",\"ax\",\"axsqfe\",\"az\",\"bagfkt\",\"bam\",\"bau\",\"bd\",\"bhg\",\"bie\",\"bihmd\",\"blm\",\"bpldw\",\"breo\",\"btk\",\"bugar\",\"buiq\",\"byr\",\"bzgj\",\"bzm\",\"ca\",\"cai\",\"cax\",\"cbe\",\"cbhlq\",\"cergyy\",\"cgskqz\",\"chde\",\"cnkdba\",\"cp\",\"cqvehh\",\"cxsjfe\",\"cxxm\",\"dbflw\",\"ddvt\",\"djiloa\",\"dkals\",\"doa\",\"dqidy\",\"drru\",\"dryj\",\"duecph\",\"dzewz\",\"e\",\"ecfdjy\",\"ee\",\"ega\",\"egux\",\"ehyq\",\"ej\",\"ekfoj\",\"ekygdn\",\"elxkz\",\"eq\",\"eqkye\",\"esor\",\"et\",\"ettq\",\"ewcurp\",\"ext\",\"fdds\",\"ffjg\",\"ffrog\",\"ffrsu\",\"fghyta\",\"fi\",\"fl\",\"fpcby\",\"fqe\",\"fu\",\"fx\",\"fy\",\"fzfklb\",\"ga\",\"gd\",\"gdjh\",\"gej\",\"ggpna\",\"gizvs\",\"gk\",\"gkwtm\",\"gnzoz\",\"gqkbpg\",\"gqqrp\",\"gs\",\"gtngzy\",\"gvsh\",\"gyrs\",\"h\",\"hayy\",\"hfgptu\",\"hhv\",\"hmm\",\"hnlm\",\"hpoe\",\"hqar\",\"hvu\",\"hxk\",\"hyfgq\",\"ialckt\",\"ibsrie\",\"icaq\",\"ici\",\"igjve\",\"ignmar\",\"ihsl\",\"ikas\",\"iqe\",\"isgv\",\"it\",\"itausy\",\"iu\",\"iuknk\",\"iveyi\",\"iyae\",\"j\",\"jl\",\"jm\",\"js\",\"juuhts\",\"jv\",\"jvxsb\",\"jw\",\"jy\",\"kdax\",\"kdlgz\",\"kfaqx\",\"kgyb\",\"ki\",\"kiv\",\"kjdjc\",\"klgds\",\"kloxxe\",\"kmsk\",\"kpc\",\"kpuuyu\",\"ksgln\",\"kshgw\",\"kuvdxs\",\"kyju\",\"l\",\"lbnp\",\"lij\",\"lliffe\",\"lmjpy\",\"lnfwdv\",\"lnv\",\"lqi\",\"lr\",\"lrdem\",\"ltdq\",\"luwu\",\"lvoxn\",\"lytcec\",\"lzqp\",\"mag\",\"mc\",\"mcxy\",\"mhi\",\"mpgg\",\"msgz\",\"mty\",\"mvu\",\"mwk\",\"mxui\",\"mxx\",\"myqknq\",\"mz\",\"ncmd\",\"ndpvdy\",\"ngmmm\",\"nhya\",\"nju\",\"nm\",\"nmain\",\"nnxqvl\",\"no\",\"nplhwl\",\"nruqg\",\"oa\",\"od\",\"odrwxv\",\"of\",\"ofve\",\"ogfe\",\"oitne\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\",\"zzzzzz\"],1]",
+   "output": "[\"zzzzzz\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zxhnu\",\"zvb\",\"zsumjs\",\"zs\",\"zqal\",\"zmiwwz\",\"zjwdrz\",\"zdt\",\"zdlx\",\"z\",\"yzol\",\"yzlyh\",\"yy\",\"yxl\",\"yx\",\"yvkqi\",\"yu\",\"ytd\",\"yprnpc\",\"ypkzb\",\"yp\",\"yn\",\"ymvo\",\"ylpha\",\"ykk\",\"yiee\",\"yf\",\"yeixx\",\"yc\",\"xztp\",\"xyjvaz\",\"xwsyi\",\"xvpb\",\"xv\",\"xtcver\",\"xsu\",\"xsed\",\"xodsrj\",\"xnt\",\"xjcq\",\"xiola\",\"xibia\",\"xggy\",\"xg\",\"xfuo\",\"xcx\",\"xaoz\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"wzwaho\",\"wzsob\",\"wzj\",\"wujmr\",\"wsnzxr\",\"wsaj\",\"wrkp\",\"wpkw\",\"woynq\",\"wo\",\"wms\",\"wi\",\"wd\",\"wcbim\",\"wbepuy\",\"wapb\",\"vxu\",\"vx\",\"vx\",\"vwnjh\",\"vmhmri\",\"vivwma\",\"vijnqm\",\"vb\",\"v\",\"v\",\"v\",\"uyi\",\"uyfla\",\"uyabvk\",\"ux\",\"uwsh\",\"uuu\",\"utap\",\"usx\",\"usju\",\"urofaz\",\"upnt\",\"uneh\",\"umn\",\"ujeb\",\"ujazl\",\"ugwl\",\"ufm\",\"uefstk\",\"u\",\"tzgqy\",\"twqh\",\"tubwhp\",\"tqraxu\",\"towkq\",\"toewfv\",\"tnye\",\"tnnzpk\",\"tmv\",\"tkfsce\",\"tfvl\",\"tefze\",\"tcy\",\"tci\",\"tbuki\",\"t\",\"szf\",\"svbj\",\"sttom\",\"stov\",\"sofd\",\"smuzou\",\"smn\",\"sl\",\"sivbt\",\"sibxn\",\"sgnqca\",\"s\",\"rzwu\",\"rywyp\",\"rxzywd\",\"rxxmyk\",\"rscuvd\",\"rs\",\"rrmjw\",\"rrhjuo\",\"ro\",\"rntk\",\"rml\",\"rl\",\"rimue\",\"rhy\",\"rfj\",\"rbb\",\"rb\",\"r\",\"r\",\"r\",\"r\",\"r\",\"qz\",\"quwec\",\"quicos\",\"qtyp\",\"qrcau\",\"qpjy\",\"qm\",\"qm\",\"qlvq\",\"qlsdka\",\"ql\",\"qks\",\"qjvyg\",\"qff\",\"qerpec\",\"qak\",\"q\",\"q\",\"py\",\"pv\",\"puxzlb\",\"puldld\",\"puaeu\",\"pswaf\",\"pnxqp\",\"pnxj\",\"pnad\",\"pkyq\",\"pkrgtb\",\"pkpo\",\"pewocz\",\"pd\",\"pcnmvs\",\"pc\",\"pa\",\"owl\",\"ovtid\",\"ovgdne\",\"otwc\",\"osyll\",\"oozl\",\"om\",\"olyati\",\"olabgm\",\"oeyvks\",\"obye\",\"obfiea\",\"oazh\",\"o\",\"o\",\"nytdsc\",\"nyogzu\",\"nyj\",\"nvr\",\"ntg\",\"nstr\",\"nqwnf\",\"nqrt\",\"nplm\",\"nplfw\",\"nm\",\"nloq\",\"nja\",\"nj\",\"niynh\",\"ngiyfg\",\"ng\",\"nfnuo\",\"n\",\"n\",\"n\",\"n\",\"n\",\"n\",\"n\",\"n\",\"mxpshn\",\"mx\",\"mwqbyt\",\"mwc\",\"mvq\",\"mvnk\",\"mvai\",\"mtv\",\"mt\",\"mq\",\"mptb\",\"mpal\",\"mnym\",\"mm\",\"mi\",\"mi\",\"mfgsb\",\"mehm\",\"m\",\"m\",\"m\",\"lzfgj\",\"lz\",\"lxq\",\"lx\",\"lw\",\"luqx\",\"ltilr\",\"lqnbb\",\"lpoj\",\"lo\",\"llxgcx\",\"ljqmch\",\"lj\",\"lie\",\"lb\",\"l\",\"l\",\"l\",\"l\",\"kygva\",\"kxrf\",\"kwrs\",\"kv\",\"kudgr\",\"krysa\",\"knbr\",\"klxpee\",\"kkbdfn\",\"kgni\",\"kfdol\",\"kd\",\"kblv\",\"k\",\"k\",\"jz\",\"jtojr\",\"jshae\",\"jr\",\"jqm\",\"joqh\",\"jooekq\",\"jol\",\"jn\",\"jlzujd\",\"jkqw\",\"je\",\"jdziya\",\"jbtw\",\"j\",\"j\",\"j\",\"j\",\"izot\",\"iv\",\"iquakl\",\"ilp\",\"ihrng\",\"igejp\",\"iecqda\",\"ia\",\"i\",\"i\",\"i\",\"i\",\"hz\",\"hynfqm\",\"hxcsw\",\"hute\",\"hu\",\"hsxx\",\"hdwme\",\"hdqdw\",\"hai\",\"ha\",\"ha\",\"h\",\"gys\",\"gun\",\"gtp\",\"gsv\",\"gscoan\",\"grbo\",\"gr\",\"gqsqlk\",\"gqje\",\"gprxnt\",\"gnhh\",\"gngev\",\"gkusq\",\"gkfhp\",\"ghq\",\"ggdyi\",\"gewcql\",\"gcxt\",\"gc\",\"g\",\"g\",\"g\",\"g\",\"fysg\",\"fyb\",\"fxh\",\"fwi\",\"fts\",\"ft\",\"frn\",\"frcj\",\"fr\",\"fp\",\"fo\",\"fnyham\",\"fnf\",\"fkmqq\",\"fkaaha\",\"fjapn\",\"fb\",\"fa\",\"f\",\"ezzp\",\"ezbwo\",\"ez\",\"eytjlp\",\"eyc\",\"evu\",\"esqu\",\"embzze\",\"elcpa\",\"eht\",\"eghwq\",\"ee\",\"e\",\"e\",\"e\",\"dywez\",\"dvvuye\",\"duaij\",\"dtstj\",\"dsqd\",\"dsetea\",\"drhtcj\",\"dqzm\",\"dqw\",\"dqd\",\"dpwtj\",\"dmmxl\",\"dm\",\"di\",\"dgrse\",\"desv\",\"deaia\",\"dcaxgn\",\"d\",\"czhw\",\"cygw\",\"cshoet\",\"cmdchx\",\"ck\",\"cjdo\",\"cis\",\"cio\",\"chv\",\"chn\",\"cdclcx\",\"cck\",\"ccdsz\",\"cbkuo\",\"cb\",\"bzrtyw\",\"bt\",\"bsr\",\"bqtd\",\"bqme\",\"bqet\",\"bndiuq\",\"bn\",\"bghg\",\"bekyc\",\"bcfs\",\"b\",\"azs\",\"ayckjs\",\"aya\",\"axxrw\",\"avolm\",\"aulrjz\",\"atkjje\",\"arcne\",\"app\",\"ao\",\"angte\",\"alsjj\",\"akbjo\",\"aiyyl\",\"afz\",\"aexln\",\"aeddmg\",\"a\",\"a\"],2]",
+   "output": "[\"n\",\"x\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"iqi\",\"b\",\"c\",\"k\",\"omeo\"],3]",
+   "output": "[\"b\",\"c\",\"iqi\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"bklm\",\"ku\",\"za\",\"suss\",\"bzy\",\"p\",\"lr\"],2]",
+   "output": "[\"bklm\",\"bzy\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"wc\"],1]",
+   "output": "[\"wc\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ddnj\",\"ui\",\"coc\",\"uuku\",\"owu\",\"btll\",\"apyy\"],5]",
+   "output": "[\"apyy\",\"btll\",\"coc\",\"ddnj\",\"owu\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"yp\"],1]",
+   "output": "[\"yp\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"kfcc\",\"xldc\",\"r\"],3]",
+   "output": "[\"kfcc\",\"r\",\"xldc\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"z\"],1]",
+   "output": "[\"z\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"vt\",\"hhf\",\"aap\",\"xxf\"],3]",
+   "output": "[\"aap\",\"hhf\",\"vt\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"aoo\",\"ggqq\"],2]",
+   "output": "[\"aoo\",\"ggqq\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"jjyj\",\"r\",\"jdjk\",\"fa\",\"owow\",\"iz\"],2]",
+   "output": "[\"fa\",\"iz\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ikua\",\"xn\",\"aaj\",\"dbfv\",\"gxe\",\"mpl\"],6]",
+   "output": "[\"aaj\",\"dbfv\",\"gxe\",\"ikua\",\"mpl\",\"xn\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"dofd\",\"ffc\"],2]",
+   "output": "[\"dofd\",\"ffc\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"w\",\"kk\",\"inn\",\"ab\",\"elt\"],5]",
+   "output": "[\"ab\",\"elt\",\"inn\",\"kk\",\"w\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"p\",\"yw\",\"nn\",\"jff\",\"gsx\",\"rx\",\"eg\"],2]",
+   "output": "[\"eg\",\"gsx\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzk\"],1]",
+   "output": "[\"zzk\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"n\",\"v\",\"rrf\",\"h\",\"lvvl\",\"h\"],3]",
+   "output": "[\"h\",\"lvvl\",\"n\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"e\",\"e\",\"jgrjyh\",\"yuyvxx\",\"sg\",\"recfo\",\"hxf\",\"xtl\",\"vbuhp\",\"gdq\",\"ncmi\",\"noff\",\"ppzik\",\"o\",\"w\",\"mvwmnk\"],4]",
+   "output": "[\"e\",\"gdq\",\"hxf\",\"jgrjyh\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"q\",\"nyou\",\"cphda\",\"axwyxb\",\"xlkw\",\"emq\",\"rfase\",\"o\",\"scdn\",\"py\",\"hznip\",\"hmx\",\"ayq\",\"atb\",\"z\",\"mw\",\"jl\",\"tc\",\"gpi\",\"za\",\"sgz\",\"shqpk\",\"ja\",\"rt\",\"ofc\",\"zbxb\",\"h\",\"f\",\"fau\",\"c\",\"zbocl\",\"dkvs\",\"tg\",\"dyk\",\"axjaqp\",\"h\",\"lbmpow\",\"qicuq\",\"ywuawu\",\"ofj\",\"m\",\"cemgsq\",\"xxj\",\"jm\",\"smywrj\",\"s\",\"iy\",\"ty\",\"o\",\"wuglow\",\"nrnk\",\"ygto\",\"q\",\"nnwru\",\"g\",\"ys\",\"axqqwo\",\"te\",\"yl\",\"jz\",\"w\",\"zcj\",\"kj\",\"l\",\"e\",\"fywerx\",\"tgv\",\"tlrj\",\"mkqqm\",\"vktx\",\"gn\",\"m\",\"t\"],43]",
+   "output": "[\"h\",\"m\",\"o\",\"q\",\"atb\",\"axjaqp\",\"axqqwo\",\"axwyxb\",\"ayq\",\"c\",\"cemgsq\",\"cphda\",\"dkvs\",\"dyk\",\"e\",\"emq\",\"f\",\"fau\",\"fywerx\",\"g\",\"gn\",\"gpi\",\"hmx\",\"hznip\",\"iy\",\"ja\",\"jl\",\"jm\",\"jz\",\"kj\",\"l\",\"lbmpow\",\"mkqqm\",\"mw\",\"nnwru\",\"nrnk\",\"nyou\",\"ofc\",\"ofj\",\"py\",\"qicuq\",\"rfase\",\"rt\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"qu\",\"mbu\",\"lacg\",\"p\",\"grzbq\",\"aqudi\",\"pucy\",\"mi\",\"yodj\",\"njjc\",\"mg\",\"sz\",\"iv\",\"mvk\",\"ssdy\",\"oqvodg\",\"pr\",\"feu\",\"fnwf\",\"hfctun\",\"vc\",\"wvfkh\",\"bra\",\"ywzouv\",\"hircop\",\"sy\",\"rwwdz\",\"boaitb\",\"xy\",\"lsweas\",\"tb\",\"l\",\"u\",\"icx\",\"kezm\",\"z\",\"yoneqy\",\"o\",\"tcl\",\"dbxi\",\"omhbom\",\"mwpbre\",\"cepxv\",\"mwftt\",\"mlhg\",\"ipmh\",\"nbc\",\"oent\",\"tw\",\"hfmw\",\"oct\",\"u\",\"clr\",\"qfcclu\",\"o\",\"ut\",\"pri\",\"stbl\",\"kxe\",\"ft\",\"vktduq\",\"tymwei\",\"vzry\",\"bkt\",\"mnan\",\"wlpur\",\"nv\",\"x\",\"kvcg\",\"uwcnj\",\"vgfm\",\"hmhur\",\"nkf\",\"t\",\"f\",\"yxuf\",\"zsulh\",\"ocyzw\",\"nn\",\"iisq\",\"unyfw\",\"hi\",\"wuqxp\",\"vpv\",\"n\",\"wxjn\",\"bj\"],22]",
+   "output": "[\"o\",\"u\",\"aqudi\",\"bj\",\"bkt\",\"boaitb\",\"bra\",\"cepxv\",\"clr\",\"dbxi\",\"f\",\"feu\",\"fnwf\",\"ft\",\"grzbq\",\"hfctun\",\"hfmw\",\"hi\",\"hircop\",\"hmhur\",\"icx\",\"iisq\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ua\",\"wcaqh\",\"qqns\",\"b\",\"gdgns\",\"iugtcz\",\"wskp\",\"dwxdy\",\"rglsu\",\"qefcqa\",\"vxsnz\",\"lytsaf\",\"h\",\"vnrjw\",\"kjruzx\",\"gu\"],2]",
+   "output": "[\"b\",\"dwxdy\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"oct\",\"cu\",\"kykbus\",\"trfmiw\",\"hlt\",\"pk\",\"jnlk\",\"ekd\",\"gdzh\",\"urszcb\",\"ckcggn\",\"pht\",\"i\",\"zx\",\"nsv\",\"g\",\"mhjqje\",\"mrtaro\",\"fh\",\"mgnaga\",\"ixdeug\",\"dyjlhb\",\"nss\",\"xctt\",\"w\",\"bvmi\",\"dceam\",\"bxa\",\"mzfmy\",\"xlnziz\",\"bsrwu\",\"hgises\",\"jfhxg\",\"kfyzk\",\"axj\",\"errt\",\"t\",\"vwsels\",\"etp\",\"djl\",\"p\",\"txyejy\",\"gh\",\"nxd\",\"vmju\",\"guj\",\"ujyhcz\",\"ae\",\"e\",\"czabx\",\"rptt\",\"fdqm\",\"uozbj\",\"j\",\"dv\",\"k\",\"l\",\"jxij\",\"r\",\"da\",\"lxzr\",\"c\",\"uqr\",\"tg\",\"yqttbr\",\"kfsm\",\"svadke\",\"fymvm\",\"m\",\"df\",\"f\",\"e\",\"kdsvyj\",\"vazpw\"],47]",
+   "output": "[\"e\",\"ae\",\"axj\",\"bsrwu\",\"bvmi\",\"bxa\",\"c\",\"ckcggn\",\"cu\",\"czabx\",\"da\",\"dceam\",\"df\",\"djl\",\"dv\",\"dyjlhb\",\"ekd\",\"errt\",\"etp\",\"f\",\"fdqm\",\"fh\",\"fymvm\",\"g\",\"gdzh\",\"gh\",\"guj\",\"hgises\",\"hlt\",\"i\",\"ixdeug\",\"j\",\"jfhxg\",\"jnlk\",\"jxij\",\"k\",\"kdsvyj\",\"kfsm\",\"kfyzk\",\"kykbus\",\"l\",\"lxzr\",\"m\",\"mgnaga\",\"mhjqje\",\"mrtaro\",\"mzfmy\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ncf\",\"qfa\",\"wnc\",\"rfo\",\"yrj\",\"y\",\"eyyl\",\"wdnwun\",\"wjyzr\",\"dtikit\",\"zthxa\",\"fmvq\",\"i\",\"nnnymz\",\"rworar\",\"wh\",\"cwaotf\",\"vn\",\"fjhxv\",\"eo\",\"gyhaf\",\"v\",\"ptsmoq\"],6]",
+   "output": "[\"cwaotf\",\"dtikit\",\"eo\",\"eyyl\",\"fjhxv\",\"fmvq\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"sqgeh\",\"pacu\",\"cgr\",\"y\",\"ope\",\"fwumt\",\"kmg\",\"y\",\"k\",\"dkv\",\"nj\",\"buyx\",\"botoa\",\"hhbzcc\",\"sb\",\"hk\",\"adep\",\"d\",\"fnm\",\"jo\",\"paiepp\",\"clh\",\"j\",\"nmtl\",\"uihvjg\",\"ayxe\",\"vuzgi\",\"y\",\"kwfloz\",\"zy\",\"h\",\"ksu\",\"l\",\"bxi\",\"cklph\",\"h\",\"xcjli\",\"b\",\"dk\",\"ifzdy\",\"c\",\"cat\",\"lpzs\",\"uvrgip\",\"oioshc\",\"v\",\"purkl\",\"kkgo\",\"ueczwu\",\"u\",\"pabzzs\",\"dy\",\"ozdbcz\",\"h\",\"zzakmz\",\"vjl\",\"d\",\"guq\",\"xwqxw\",\"ozvmxf\",\"vo\",\"nddn\",\"ghzqn\",\"sqqolb\",\"gq\",\"u\",\"qjz\",\"r\",\"zbvc\",\"txotb\",\"mjnsns\",\"xdb\",\"x\",\"q\"],12]",
+   "output": "[\"h\",\"y\",\"d\",\"u\",\"adep\",\"ayxe\",\"b\",\"botoa\",\"buyx\",\"bxi\",\"c\",\"cat\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"s\",\"kzzb\",\"kjiead\",\"wtt\",\"owix\",\"okgd\",\"fqgawr\",\"g\",\"layf\",\"m\",\"h\",\"knf\",\"ugmt\",\"ascjyx\",\"jknp\",\"ls\",\"ravk\",\"wjl\",\"dizg\",\"rthibo\",\"hrcxz\",\"d\",\"mzm\",\"atu\",\"swi\",\"iwpsve\",\"wlbck\",\"va\",\"qh\",\"frf\",\"jcyrlx\",\"sswif\",\"cllty\",\"ktozt\",\"djp\",\"jp\",\"j\",\"iuqzv\",\"d\",\"eea\",\"s\",\"jrrwdi\",\"pwkvo\",\"wpzhzr\",\"hrogm\",\"jred\",\"q\",\"dztpk\",\"to\",\"jjpv\",\"irrdu\",\"amrnzc\",\"npiucw\",\"vwecu\",\"hrz\",\"vupq\",\"q\",\"mxkk\",\"mkxhxf\",\"domhi\",\"dmkr\",\"v\",\"xpkc\",\"ixp\",\"xrzz\",\"j\",\"jzt\",\"qrxyt\",\"xq\",\"mjs\",\"j\",\"mi\"],41]",
+   "output": "[\"j\",\"d\",\"q\",\"s\",\"amrnzc\",\"ascjyx\",\"atu\",\"cllty\",\"dizg\",\"djp\",\"dmkr\",\"domhi\",\"dztpk\",\"eea\",\"fqgawr\",\"frf\",\"g\",\"h\",\"hrcxz\",\"hrogm\",\"hrz\",\"irrdu\",\"iuqzv\",\"iwpsve\",\"ixp\",\"jcyrlx\",\"jjpv\",\"jknp\",\"jp\",\"jred\",\"jrrwdi\",\"jzt\",\"kjiead\",\"knf\",\"ktozt\",\"kzzb\",\"layf\",\"ls\",\"m\",\"mi\",\"mjs\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ijsh\",\"nv\",\"vzejs\",\"ueze\",\"xzhgrh\",\"gr\",\"m\",\"kdttjq\",\"k\",\"b\",\"yl\",\"hmn\",\"tfwse\",\"a\",\"slf\",\"tjeieh\",\"kqm\",\"vyl\",\"lwwvso\",\"vpkynl\",\"spyhho\",\"bxarez\",\"b\",\"mbv\",\"vuwx\",\"ag\",\"exva\",\"cex\",\"m\",\"qn\",\"cs\",\"mbz\",\"kuzdh\",\"il\",\"bjz\",\"n\",\"lmysu\",\"acvhfg\",\"qfp\",\"zu\",\"oq\",\"mq\",\"ovzg\",\"tkrr\",\"aeabda\",\"ly\",\"mbx\",\"vnra\",\"e\",\"px\",\"wi\",\"hwnvd\",\"tspql\",\"vy\",\"o\",\"gzmrm\",\"w\"],14]",
+   "output": "[\"b\",\"m\",\"a\",\"acvhfg\",\"aeabda\",\"ag\",\"bjz\",\"bxarez\",\"cex\",\"cs\",\"e\",\"exva\",\"gr\",\"gzmrm\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"tbkhz\",\"he\",\"midomf\",\"k\",\"on\",\"wuyjmh\",\"rnedv\",\"lkpgm\",\"vvzvgl\",\"ewj\",\"vsdulx\",\"to\",\"fkpjy\",\"ikktc\",\"fvdjcu\",\"wdb\",\"jyrn\",\"u\",\"jxajyu\",\"lw\",\"a\",\"b\",\"z\",\"zeskq\",\"ejqdw\",\"nyyvt\",\"mtww\",\"w\",\"swgu\",\"a\",\"vj\",\"adjcjd\",\"sd\",\"ev\",\"p\",\"ftpu\",\"vwdqu\",\"yfe\",\"fsy\",\"tcwq\",\"s\",\"eh\",\"jjoj\",\"mz\",\"wfvvq\",\"laatf\",\"ktsg\",\"etlzrt\",\"jgokmp\",\"j\",\"eie\",\"rz\",\"xd\",\"klz\",\"jxikgp\",\"r\",\"drhr\",\"gktlpp\",\"whqtj\",\"s\",\"g\",\"x\",\"uqta\",\"magyd\",\"tuk\",\"wtuhtq\",\"dze\",\"mmugk\",\"b\",\"hdcyep\",\"nrz\",\"en\",\"wnt\",\"hzwsv\",\"l\",\"evunx\",\"w\",\"hvyv\",\"aa\",\"zvd\",\"zgac\",\"grnf\",\"ilhkp\",\"n\",\"nfk\"],2]",
+   "output": "[\"a\",\"b\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"r\",\"ca\",\"j\",\"dqsx\",\"a\",\"mbjeib\",\"vm\",\"qokew\",\"jhfwl\",\"bmqefp\",\"zabvk\",\"enhgk\",\"jh\",\"eh\",\"lpglp\",\"la\",\"t\",\"xxk\",\"yxa\",\"jlpmu\",\"qycckd\",\"ge\",\"tpyf\",\"bbxk\",\"pkxaty\",\"dblasc\",\"u\",\"dhjp\",\"yp\",\"saytcw\",\"i\",\"mjzxgg\",\"an\",\"btsbrr\",\"u\",\"rrqrn\",\"n\",\"zymbjr\",\"dj\",\"ldpfgt\",\"i\",\"ab\",\"nnmaly\",\"yd\",\"elej\",\"vexf\",\"ssd\",\"g\",\"qlb\",\"wv\",\"szoqf\",\"nafgyx\",\"eh\",\"x\",\"hb\",\"sdi\",\"ehnf\",\"dcichb\",\"rogqqj\",\"vmach\",\"sbuti\",\"bvqf\",\"hbvq\",\"rewnc\",\"sbe\",\"vmn\",\"ggb\",\"vw\",\"aubfzk\",\"fnkzw\",\"a\",\"s\",\"j\"],2]",
+   "output": "[\"a\",\"eh\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"du\",\"eue\",\"hanlz\",\"ibb\",\"dwu\",\"nr\",\"tycs\",\"m\",\"iils\",\"whtn\",\"lscx\",\"fmi\",\"v\",\"qid\",\"g\",\"cfmc\",\"oevyem\",\"srudeq\",\"tlj\",\"jcc\",\"fzl\"],15]",
+   "output": "[\"cfmc\",\"du\",\"dwu\",\"eue\",\"fmi\",\"fzl\",\"g\",\"hanlz\",\"ibb\",\"iils\",\"jcc\",\"lscx\",\"m\",\"nr\",\"oevyem\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"rqmxvl\",\"tqeqr\",\"t\",\"lebhu\",\"ut\",\"kurz\",\"da\",\"dqrwj\",\"pnbtmb\",\"nmm\",\"pfcx\",\"m\",\"yzth\"],9]",
+   "output": "[\"da\",\"dqrwj\",\"kurz\",\"lebhu\",\"m\",\"nmm\",\"pfcx\",\"pnbtmb\",\"rqmxvl\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"wwni\",\"s\",\"qojkv\",\"umcwt\",\"ncaoo\",\"muc\",\"xgslzf\",\"prbe\",\"pskl\",\"zygkt\",\"uoumfa\",\"p\",\"akt\",\"wxmu\",\"zlkssc\",\"a\",\"pldy\",\"cwnx\",\"ypllgx\",\"cpqfuy\",\"xle\",\"fvqxae\",\"q\",\"gat\",\"yzyo\",\"hhqn\",\"xntawy\",\"taf\",\"vbyvvg\",\"s\",\"lz\",\"c\",\"cl\",\"mmoqze\",\"cn\",\"y\",\"kt\",\"zr\",\"umkkmw\",\"lvb\",\"ujasw\",\"eufc\",\"dowg\",\"kxye\",\"tawha\",\"saucn\",\"na\",\"ijbzo\",\"ulyyi\",\"q\",\"hc\",\"dnthb\",\"damaa\",\"qnt\",\"dhwuj\",\"qsczhr\",\"iwj\",\"prm\",\"jkfh\",\"gg\",\"wo\",\"rtybub\",\"dxk\",\"pcua\",\"cioi\",\"lhic\",\"ohmrwm\",\"fkfkwq\",\"sg\",\"an\",\"vgi\",\"ifh\",\"yihzf\",\"owhabj\",\"c\",\"co\",\"tb\",\"d\",\"v\",\"pzcgln\",\"nwwulh\",\"rqh\",\"l\"],71]",
+   "output": "[\"c\",\"q\",\"s\",\"a\",\"akt\",\"an\",\"cioi\",\"cl\",\"cn\",\"co\",\"cpqfuy\",\"cwnx\",\"d\",\"damaa\",\"dhwuj\",\"dnthb\",\"dowg\",\"dxk\",\"eufc\",\"fkfkwq\",\"fvqxae\",\"gat\",\"gg\",\"hc\",\"hhqn\",\"ifh\",\"ijbzo\",\"iwj\",\"jkfh\",\"kt\",\"kxye\",\"l\",\"lhic\",\"lvb\",\"lz\",\"mmoqze\",\"muc\",\"na\",\"ncaoo\",\"nwwulh\",\"ohmrwm\",\"owhabj\",\"p\",\"pcua\",\"pldy\",\"prbe\",\"prm\",\"pskl\",\"pzcgln\",\"qnt\",\"qojkv\",\"qsczhr\",\"rqh\",\"rtybub\",\"saucn\",\"sg\",\"taf\",\"tawha\",\"tb\",\"ujasw\",\"ulyyi\",\"umcwt\",\"umkkmw\",\"uoumfa\",\"v\",\"vbyvvg\",\"vgi\",\"wo\",\"wwni\",\"wxmu\",\"xgslzf\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ifm\",\"keknx\",\"b\",\"kk\",\"tv\",\"jetap\",\"qz\",\"tdk\",\"kaa\",\"g\",\"uugv\",\"f\",\"qsip\",\"yj\",\"hzflre\",\"wzzc\",\"neig\",\"t\",\"tfpsp\",\"rmcyd\",\"crxcx\",\"bzazjl\",\"nbwtxm\",\"u\"],11]",
+   "output": "[\"b\",\"bzazjl\",\"crxcx\",\"f\",\"g\",\"hzflre\",\"ifm\",\"jetap\",\"kaa\",\"keknx\",\"kk\"]",
+   "hidden": true
+  },
+  {
+   "input": "[[\"e\",\"nawl\",\"nunuo\",\"xaao\",\"qj\",\"vujtsj\",\"whb\",\"w\",\"sevfu\",\"qtstdq\",\"w\",\"t\",\"lit\",\"fe\",\"k\",\"yixcej\",\"l\",\"vzecp\",\"g\"],15]",
+   "output": "[\"w\",\"e\",\"fe\",\"g\",\"k\",\"l\",\"lit\",\"nawl\",\"nunuo\",\"qj\",\"qtstdq\",\"sevfu\",\"t\",\"vujtsj\",\"vzecp\"]",
+   "hidden": true
+  }
+ ]
+}

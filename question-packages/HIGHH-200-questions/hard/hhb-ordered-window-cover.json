@@ -1,0 +1,275 @@
+{
+ "id": "hhb-ordered-window-cover",
+ "slug": "ordered-window-cover",
+ "title": "Smallest Window Containing In Order",
+ "difficulty": "Hard",
+ "rating": 2100,
+ "topics": [
+  "Dynamic Programming",
+  "Strings",
+  "Two Pointers"
+ ],
+ "category": "Algorithms",
+ "description": "Return the shortest contiguous substring of signal that contains motif as a subsequence. If several have that length, return the leftmost. Return an empty string if there is none.\n\nInput format\nA JSON array of the arguments, in this order: signal (string); motif (string).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• 1 ≤ length of signal ≤ 4000; signal consists of characters from \"abcde\"\n• 1 ≤ length of motif ≤ 50; motif consists of characters from \"abcde\"\n\nExamples\nInput: [\"abcdebdde\",\"bde\"]\nOutput: \"bcde\"\nExplanation: Both bcde and bdde have length 4; bcde comes first.\n\nInput: [\"aaa\",\"b\"]\nOutput: \"\"\nExplanation: b never appears.\n\nInput: [\"cabdc\",\"ac\"]\nOutput: \"abdc\"\nExplanation: It starts at index 1.",
+ "input_format": "A JSON array of the arguments, in this order: signal (string); motif (string).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "1 ≤ length of signal ≤ 4000; signal consists of characters from \"abcde\"",
+  "1 ≤ length of motif ≤ 50; motif consists of characters from \"abcde\""
+ ],
+ "examples": [
+  {
+   "input": "[\"abcdebdde\",\"bde\"]",
+   "output": "\"bcde\"",
+   "explanation": "Both bcde and bdde have length 4; bcde comes first."
+  },
+  {
+   "input": "[\"aaa\",\"b\"]",
+   "output": "\"\"",
+   "explanation": "b never appears."
+  },
+  {
+   "input": "[\"cabdc\",\"ac\"]",
+   "output": "\"abdc\"",
+   "explanation": "It starts at index 1."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "orderedWindowCover",
+ "parameters": [
+  {
+   "name": "signal",
+   "type": "str"
+  },
+  {
+   "name": "motif",
+   "type": "str"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def orderedWindowCover(self, signal, motif):\n        pass",
+  "javascript": "class Solution {\n  orderedWindowCover(signal, motif) {\n  }\n}",
+  "typescript": "class Solution {\n  orderedWindowCover(signal: string, motif: string): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nconst char *orderedWindowCover(const char *signal, const char *motif) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();\n    const char *r=orderedWindowCover(a0,a1);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring orderedWindowCover(const string& signal, const string& motif) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);\n    wr(orderedWindowCover(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String orderedWindowCover(String signal, String motif) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();\n        System.out.println(js(orderedWindowCover(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn orderedWindowCover(signal: String, motif: String) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();\n    println!(\"{}\",orderedWindowCover(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc orderedWindowCover(signal string, motif string) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    r := orderedWindowCover(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "For each end position, what is the latest start that works?",
+  "start[j] = latest start of a window matching motif[0..j].",
+  "Update j from high to low for each character."
+ ],
+ "editorial": "Scan signal while keeping, for every prefix length of motif, the latest starting index of a window ending at or before the current position that contains that prefix in order. A matching character extends the previous prefix. When the full motif is matched, compare the window length.\n\nTime complexity: O(n · m)\nSpace complexity: O(m)",
+ "time_complexity": "O(n · m)",
+ "space_complexity": "O(m)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"abcdebdde\",\"bde\"]",
+   "output": "\"bcde\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"aaa\",\"b\"]",
+   "output": "\"\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"cabdc\",\"ac\"]",
+   "output": "\"abdc\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\",\"a\"]",
+   "output": "\"a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"e\",\"e\"]",
+   "output": "\"e\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ebdddddcbdbeabdceddceadbcdbeaddbcebbdcaccdebaeadbeeccbcbaaeadcdaeaaadcecdcaadbbddebceddccdeacbbedaccebcbbaaababdcccaaaceaaeadacdaabcaabeedbcacbdececcdeecacebdadbebcaacccbddaaceddeaeababaebddaabedeabbcbbabdcbaedcccdbbeadececaebbeaaadeedabecaabdebdbadbeabaeddedbdbcdacbadededcaebbebacaedbaabdcedabdddcceddaddeddcbeeacdcecdacabebbabbeeeeeeebabbabbdbbecbdaceceedaeacbabbabaecdeceecbabbdcddaccdaeeaedecebadbcadedebbdbddbbccadcccbdcaababcaaccbcadeaaacccbabbeeadacadccdddeebaebeabdabddabcebbbdedaebdbcaeebacacadebaacecaeabccecccbbacccebccdaebeebdcecaabebecebaceadbbceeecbeecaaecadbaaebccaceddabdbdaabaaeadbaeeeaacdceccabcdcbcecdbbcbbccacdbbdebacdcbebbaeaccabdddaabbbbaaaeeeeeaddccedaaeceaceccabdceabaebdcdbdadbabddceadbceadddcbadccdaeabcbcecdabcedbbbdcacabacccbcedbbcdaededebebbccddeecdaabcccccdbcbdccccedacecdbeebbaeeabedcedabcbebeabaceebbadbeadbecbabeddcbdcbcecbaeaedcaaeeecaaaeaadedcbcddaaeccecbdabeaaebcabaeceaadbcdbedbdbbeeceeacdbbaedccedcdebabcaaeabadabbbddbbbbabddcceabbabccebcdbecadaedebadceeacdcbceaebebddddddcccedebaacddceadbcdccdcecedbedbaebeeaeecbcddaceccaceecbdcbabccdacdacebbddeeebddaacdaceacedbdeadbcacabbeaacbccdebabeaaeeadceadccccdabcaacebeceaacbbebdccebeaaedabdeadbbedbceabadebcbdaaecebaeabbcabbedccceeecbacbdeeaaeccddcecaeebdedbacccceeeeccbaccdecbddcbdcbaedccdabbcdabbaddeececcaaedddadbacddebddebebacadeaedeacceadaaacbaacaabbbdabedebbdaadbbbeadbdedbdadccecaaeeedccdaaeacbddacbcbcbadcbebcbebcaabdaecbcdaebcbececccccaccddcbcaaadecaabededcdaceeccdbddeaccbcbbcacedadeebbeccbabddbcccaaeaadaeacbdeaccbdcddbdceddcedddbaeedaeacdddedbbebccddcedbcbebdeececdbcacbabeeaceddbbbedaaabeeaedeabedddceadedcbadbbdccaddbebdbcbccebaaeacadabcccbccaddeeeadddcddadbbeaacbbacbadbacadacdeceecbedbabcdecdeecddaabedbbaeebdcaebcbabbbbdbbccebdcbbaadabccccaeeccddeecbccaaacdabcccddcceebbcbcddaccbaaceeacaebdcecaebecbeacbbdaebaeccaaabdbedddbddcceeedabcdadbcbbddbcbbdbccaabaeaeadbabbcccbededdbdacaeacbcddbabaddadddedaeeddbbbbcdaaebbdacacbaaabccdeddecdbcaacedaeccceaecbacbecdeabecceeaaedddcdbcdeeecacbecbedaaaacababbddeadabebecdceebceeecdbceeeeabaebeebdebebddeeeebecebbaabcdcdbbbccadabadbccbadbbeddccecceaeebddbaaecbdaeeaebbaeeaccdbdbecbdabdeddcecabbbbbedbbcdcaebcbebccebcaddecacdcebacbcbdebbbddebddbecdccaddeaedcbbdbbeadbabccbeacedcceccdbedccdbdceabbdbecbbcccbabebdebcbbdbdeeddcabdedcdddcecbdbcbdcbcdccbeaeaeedabaadeadeabbbebebbabaabcbedbdaebbeecdaabcbccbedacccacceeeecdddebacccaccbecdcdaacdcaaecdbecdbbaadedbbeaebdbbaceacccebeddbbbaedcdbbddecaddacebadddbcbbdeecdebbdcaedbcbddaceedaaccecbbbacdecbdbacbbdacccccbdbdccedbdeaceaccabdebaaacdcedbbbecdbeebcdcadeeebbadbccecbddbdcadeadeaebbaabbdbcccaeaacebcbbbbbdddbdbebddcceecddaabeaeecbecbcbccacabcaccecbbcabedadcaaaaecddedbccdceacccadceedbdbcddeacbeaecbbcbcbddbbcdbcecebdacbeceaaebbbbcadcaecdcddaddbdbeddcbcebbcaecbbaebaededcebabacdbecabdcbdaeeaeebedcacbaeaeddecbcdcddbdcaaececaeaceaecbaccbbdecbeebdcdbbcddadaeeabbebbaddacbcbcceacbabcabcdaeaadbacceddededebeceebeacbdddeecabedcbebeaeaaceabedcbbbacedceeecbdbbcdaebbaeccecbcacebdbedabadeddaabdadeacdbaacdadccdadadbedeabebeeaccceedaaecceaecbeccdeeecebdbddeeadeedbadacceedabdcbbeabbebaeccdecbbcddebabcecacdcedbceddcababecdcedddbcdabebbceddebceabbecbeadebdbcebdddddeaacadebbeededbbbbecbbabccedabeedeeecabacceaaaeaecdceabdebddeedeaaeacdadaeccbdddcdabdaacaaddaaeebedccdcedabdbaeadedcdddccdabddeeecbddecaccadaecdaddcccaeceeddaccedcdccccbcaeedeaabecebeddbbcbcebdeaeedeeedeacdadadddccaddeacccdeecedacdcdedccaeccddcdecdaecccebaebabbcaaaaecdadecabddabadaecedeebddbcaaabdabcdececcebdaaeeaebebcbeeeddbdddbdabcdaeaebebabecaabdcabbbbcdddecbbbbccaabebcbedebdbecdadbddbebddeeceabacdaabcacdccebacedbbebdaceebacdbadaddcebccbeddbddddcaccdabecddacbbebebaadeeebbeeedbddbdbcacbdecccddebacbccdececdcbabeebeeaaadabaedbecedebecebacaaebbbbdcebccebdedebaedccbbcebbecceedceaccdbccbaeddbbbcebacaeaaabeaeddbcebddaabdaeaccbdebbddcbadeacaabebdbadedaccbdeebddbbabcbedebceabdacbdddeadaeaaceccaeedcdcabaabbaedbadebebcccaeacadadbabbdedadddadeadebddcdddbceddebaeeaeccdaaabbcbbbdbeaebbdbdcedabebccbeecabcccedcaaabbddadceecababbabccdbdcaedadddebdecdedebabcaeccbdebece\",\"dccbaddebccacdaaabaeaeebdeebbdaccbbbdcdcdaeeecabbc\"]",
+   "output": "\"dacbeceaaebbbbcadcaecdcddaddbdbeddcbcebbcaecbbaebaededcebabacdbecabdcbdaeeaeebedcacbaeaeddecbcdcddbdcaaececaeaceaecbaccbbdecbeebdcdbbcddadaeeabbebbaddacbcbcceacbabc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"]",
+   "output": "\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"eeeeeeeeeeddddddddddccccccccccbbbbbbbbbbaaaaaaaaaa\"]",
+   "output": "\"eeeeeeeeeeddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"e\",\"deb\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ddddd\",\"ecca\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccede\",\"ba\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ba\",\"ee\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"aeddaa\",\"eccc\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"dbbd\",\"bbe\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bccccdb\",\"d\"]",
+   "output": "\"d\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"abaaabd\",\"db\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"acacda\",\"ea\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbdcd\",\"b\"]",
+   "output": "\"b\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ebe\",\"ba\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bab\",\"cba\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"aba\",\"a\"]",
+   "output": "\"a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ecce\",\"cbcb\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"e\",\"bbab\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccedddc\",\"da\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ceedcdeadceeceeccebeceaadadcabbaabbaabbdbacbdeeaaacbaeecad\",\"eea\"]",
+   "output": "\"eea\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcdbaceaeeccbccdecebdabcebbcdceaedeecbcccbcaaae\",\"ab\"]",
+   "output": "\"ab\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbcddcbdbcbebbbbaeadeddedbdeedb\",\"cec\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"daaacdedebbaacadecabeabeebceedcbbddacadbdcaebdadacdbabbbbacb\",\"bec\"]",
+   "output": "\"beebc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"deadcacdecaaeeecbbaadbebcabadbcaccecdccdedeccabbebaddeabbcabbcccadcdbeacdcbedacc\",\"bddc\"]",
+   "output": "\"baddeabbc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcdbdeccceebeeeabbecddcebcabbaacbc\",\"adbcc\"]",
+   "output": "\"abbecddcebcabbaac\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"aadadbebadbcebebcadb\",\"cbee\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"dadbadcbdaabcdbbdaacdaeeaadeaddcbaabddbeeedaaeccbeeedbadbacceecebdccbeecbecddabbedbacbcca\",\"acdca\"]",
+   "output": "\"abcdbbdaacda\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcdecaabdedecbeccaecdbcdcecbaabacaabc\",\"deeea\"]",
+   "output": "\"dedecbecca\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabdedcddabeeccbaccdebaaeebaaacddacebadebeadbbceccebdedbcbcccdbbabddebcbbaeeddccabea\",\"cb\"]",
+   "output": "\"cb\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbdabcacacdcc\",\"dcb\"]",
+   "output": "\"\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"dedcadeabaccbacbcbbaccbdceaebccccececbeebcadbeececbebaddeaaddbceceacdeedcbbacbbbddcdca\",\"d\"]",
+   "output": "\"d\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdedbadadcbebcbcbbccceacccdadacbeacebcbbecaecdbcbaedecacbc\",\"b\"]",
+   "output": "\"b\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdbacabbdaeaccdbdeacaceeaeebeedaeabdbedbedbecaceaeeddbdaaeaa\",\"ad\"]",
+   "output": "\"abd\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"eebceddbcaecaaedabaabeaeceaaabadaadadecbabeecdbaedaebaceccddcbcabbcaaaddbbbebbdadcbcbaeaad\",\"bbaab\"]",
+   "output": "\"bbcaaaddb\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"aabcaecccbcddcbdeadcbbbeedaadbdaeeebeeccedaabcadaaaebddaabdecbdeaedcacbbccaedbeabadddda\",\"addbc\"]",
+   "output": "\"aebddaabdec\"",
+   "hidden": true
+  }
+ ]
+}

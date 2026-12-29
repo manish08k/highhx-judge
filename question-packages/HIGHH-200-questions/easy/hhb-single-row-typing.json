@@ -1,0 +1,275 @@
+{
+ "id": "hhb-single-row-typing",
+ "slug": "single-row-typing",
+ "title": "One Row Keyboard Timing",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Strings",
+  "Hash Map"
+ ],
+ "category": "Algorithms",
+ "description": "A keyboard has all 26 letters in one row, in the order given by layout. Your finger starts on the first key. Moving from key i to key j takes |i − j| time units and pressing is free. Return the time needed to type word.\n\nInput format\nA JSON array of the arguments, in this order: layout (string); word (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 26 ≤ length of layout ≤ 26; layout consists of lowercase English letters\n• 1 ≤ length of word ≤ 4000; word consists of lowercase English letters\n• layout is a permutation of the 26 lowercase letters\n\nExamples\nInput: [\"abcdefghijklmnopqrstuvwxyz\",\"cab\"]\nOutput: 5\nExplanation: Moves 0→2→0→1 cost 2+2+1.\n\nInput: [\"abcdefghijklmnopqrstuvwxyz\",\"aaaa\"]\nOutput: 0\nExplanation: The finger never moves.\n\nInput: [\"zyxwvutsrqponmlkjihgfedcba\",\"a\"]\nOutput: 25\nExplanation: a is the last key.",
+ "input_format": "A JSON array of the arguments, in this order: layout (string); word (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "26 ≤ length of layout ≤ 26; layout consists of lowercase English letters",
+  "1 ≤ length of word ≤ 4000; word consists of lowercase English letters",
+  "layout is a permutation of the 26 lowercase letters"
+ ],
+ "examples": [
+  {
+   "input": "[\"abcdefghijklmnopqrstuvwxyz\",\"cab\"]",
+   "output": "5",
+   "explanation": "Moves 0→2→0→1 cost 2+2+1."
+  },
+  {
+   "input": "[\"abcdefghijklmnopqrstuvwxyz\",\"aaaa\"]",
+   "output": "0",
+   "explanation": "The finger never moves."
+  },
+  {
+   "input": "[\"zyxwvutsrqponmlkjihgfedcba\",\"a\"]",
+   "output": "25",
+   "explanation": "a is the last key."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "singleRowTyping",
+ "parameters": [
+  {
+   "name": "layout",
+   "type": "str"
+  },
+  {
+   "name": "word",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def singleRowTyping(self, layout, word):\n        pass",
+  "javascript": "class Solution {\n  singleRowTyping(layout, word) {\n  }\n}",
+  "typescript": "class Solution {\n  singleRowTyping(layout: string, word: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long singleRowTyping(const char *layout, const char *word) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();\n    long long r=singleRowTyping(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long singleRowTyping(const string& layout, const string& word) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);\n    wr(singleRowTyping(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long singleRowTyping(String layout, String word) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();\n        System.out.println(js(singleRowTyping(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn singleRowTyping(layout: String, word: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();\n    println!(\"{}\",singleRowTyping(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc singleRowTyping(layout string, word string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    r := singleRowTyping(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Precompute the position of every letter.",
+  "The cost is the sum of distances between consecutive positions.",
+  "Start with position 0."
+ ],
+ "editorial": "Build a table from letter to index in layout, then walk the word accumulating the absolute difference from the previous key.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"abcdefghijklmnopqrstuvwxyz\",\"cab\"]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[\"abcdefghijklmnopqrstuvwxyz\",\"aaaa\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"zyxwvutsrqponmlkjihgfedcba\",\"a\"]",
+   "output": "25",
+   "hidden": false
+  },
+  {
+   "input": "[\"snirvyluqpaoewdhctjbzmgfxk\",\"a\"]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[\"wsyotzhiurgvecnjafblpqdkmx\",\"z\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"oirvxeyqahzswbcfmnlpjtkudg\",\"rafzmlmzcqvozlmxaaqeyejkdhiwmkycwwklriuatnxckiiubavhtytpxakmgwmadahuqsxphivqahktqgeqckbwquymaemrsnzjgvjfyoptvhkgdcrmvhgzmziswsuigopybyiewmqxkbjbkmhgezpqmtkfffxirskjsptgbkzlrbvxfzoemfjsxhljolachljggtfqxmaxplfijplmyfzgyoeyxintyascnlrraqqesqvzqaotdnyfmsvyoamdoghjjqaxfwymhoqtsvwirdqizvodongtohinsxjmovndepkhozbwockqzzvugmoktmjgnhyylhsghxeomayuoaqaozjwqbzmaxvlkgceeefkfvukigxnxkyenevblbyqtvjjwwdzerizldhmzzazcpnhxhyklgenmlhcgpllhgaebrztyvxszrtxyzdfkhmbecqahnmxbujskbyszwfbetynniuwhyxiilkcawjsueunprawxvttxvqjmhqicrhectfauusjckzilbtkszcvyodmzuatmkblkxjujlskpadwtpadpxatetyulqxvocoqdgffbxnhecfapnnogibbufbpnnycwhyxkkfeklvugksjiwsvpwqhdujnhswmnjjtqmtuvjilarvundamquorzaotdauexeunrkvjfzmvmpclyxodmupblloamtbucolarykmgmclenwaginawshsyqlifnjohjvjhgjttuyuzfmhklqgoftyixtfbpxchqaonkpqsqbhsxtwgixeggwfolqxhysbokxhzaqddtxdzlvznkqetbvzijgwawwnsgvoshroewbriswgpjpiykuysitnaoaeulxntgdjyuksztutaoyipvjinfikthrnxyzsovvetgfqzgorhsunkvfqevwfylxzcueduvkwwvvieifoiwcjnucqqjryglpydsuugpidjbmdexoowoomvqfzsyfvaqzxrvqfwaebtzdzyguuvtbrudndhqrmluktvvbwudvnilsvngljhkrutuljypvhtguubyqaqpnpqpwozmginfsmyziaavofywyfrnliivpselnxvlccevtpecajhyficylaikfmjccflfwhdzogbvfcbuwdqmbfqhshxuhbhfadvelvliancclrmdyhbxglcwtkmwwbiuyizkasdoymfekvbglwwmeiegkcorlryjyktzykwdteekbltmvwctobbyuailvktkthycsaobunkbkaioqopezbsgxmkowxjokmzytfvtowpxauqnnqmgivflnpmaxktebtggdjyjktkxspqcnpfcsofzbqbxfdxfcdskoiwguvbpguyxgeocfaidmcjiccbsoouhmppzrxpvsnxwfrehxatqwzkcsvuxwddpjdelkndivbdtmcysolkzuvidewkrdgdryhmioavjaaoomhxyuuuoobnpvkrxyjbgsryghxioaddjolpweelerdhthtgfqbafgczqbcagbxnpkgbguhsuvvmcnpkvsvtnugyisnqnfmdeasrioxcimbeljiisoqkxreciuibyemmjimpfrqeuvccrtidinehuljjjfqmctfyrdvzkkzpyknqguimqxaibgrtammjfcgmngemqmgfqvronomsbbttilznyoelrbvsxcjoeybsioazqznrljmxvzjwbradpuqlajjlkwizaexpjfsrpwqvvqltmvfasvibcbpvgiwelamfzosgebjkenzpliilyvavlxgqrbkicpftfalamqyhsrimiwoxmdtkaqybwelpejvgdfslkapkbwftlyivnhsammmwbuvdymasgzihfaeyghtazdxteqaklloohlbxqaejtuemzxmibcggyrxzgfqkegkmgltihbiywuadfdlkjujcbnwmjoojwknfkfynbhbizxijyhsuuerakgoerhwzbfgnexurvfnustlujtlhzqbztybeucqdfcetjlgiogxjajlkmfjmllkhgbykhznyihwuaesoyoogsfzltaoxtxupygcbenarflnnznwspgipnfclrmrzjvjldxiehvtrxnihtogfvtdfjxwisvvghzliyljqgtathtqbjqxzysblhsmwhgsseiahzaqewxlyslkcjchwsdhwwjeuscnrvmwkiuukwhhtozoqameixvomounroedalxdugtaemjpuegrolpcdejiwyxibtynboefmcmzetvgotaogxbhtyswqlcihfbseiuivdcibjqorijknircvgtdtptwbtdonedzvzxbvipyppreuoqekcxuafddnnlzecfcikptoeubhqczqfmproyszqpxukixrqqfltxkrxgupshaxxgwzaeaftgsipbabrgxlhphxoawowdrfsfugwndxypxuorzdnomkqutijbhfnbdwfuxehtdhkjjjaznfyqskcwrnzotebrftpnnfagmxntdwwzkceydgnduhtjgthpdlvumofydsnexandpkzwdnypmvpslpvkkuadfmvgvojyllnmyfatsivftghbxypxklftvezfppupoihhvsowawwkwfavajyckrdbbbcqlnnsfdjiaopikxmnkqaiijapaupcjarvladrjxgkiyupzxniywyebmespznuwbazpjymhcxdrcfmuyiwutlkflvzihmytnxfvcewhillacofzfdpswzwsmfmbmxaymslnsmpmfqjggutuxfkxluxoqdctknodchiuzbkergldxuabhjxpujfqfzfowjukdfjkrokqbcsczjtjenqasgdcybleowklzugmpeuunjvucckfydsjbhohwjqolyafaqehrfxjmvgawmuuoecojmnvmnmxniluklnpernboravnehzzhoygozindfoodzatyiroopouxkuntuasbuckjgclybzzfdyyqrrmodydgejgmhorvjcwdpudvubyxdutjgujpzcjtjrcuxtgvotdhmbqiqnxbjofcazuqbkpdjbjuerpjsfogkvhbppiukqjqydrqbkdcjyiffktbsowqrqzlsqqchwbrermqkkwqpuaoafqlvjlbxtqziajuxycmdqiwfftsemqsgzdhiblrxfhhcaqaaqnusytlloylhbcclpkfznnawkwrxwjzjicmjdlelnzmvcyodhqlwgumthvglhbuyalwjdmbhuicwapogfgvqivdeuhrzhagwpxxddugupupsyflqzwghydcwxpyyvkyizfiwayiadbfgabammohsvbsbrefubotetjnbwecwlvprrhfjtgqxlekqvnlwswtpvmhctuiiddeynxuzspkbflwjlkikphbxppjlrmzusfsfzyghizcmzolnqjrsyuudsjuysxhjjhghvbahirybsofpuhksvfkyqktqpjuynlinhqasnambjbdvgplxzgwydezzluxcdcwtymitemqkxexdsqughshxwrkupsfetwqdkbtpixjibdudbivwqqoobfzmyzsrgtogqpvxxyvvkoiptgzxrirdtwfmqgwgomtztejvualjyczhgmhoqsxlzzdjlibumdqspxofepmbuyjegpgswfxikqyctdjfrrdowduvivbjphmcqitontdbsfxcwwvjkuyfsiiyfzsweusssdsjduknmjkwsimcjgxctokkcqcwvubngyzwxjuslkwrodewlhgrocgknmkbjdjgvmncztkvbgdjcuskdoytcamfszbphzolcczkewyoartbzzxbgthczhzteaqbyrhcguhrouefgmqshtxinzffpdigqtkupuocwgxywgqcplinmzxvmlbffdkthlnitgfzkxoprkzydvnxclqcisamxvbyjeufavzwgrnrmcszuqrrnppiikjnzyyjsqtspyxqevisszaqrvgivedpnavrqptfyxhzzrwtwllxtactvkaqvjgjz\"]",
+   "output": "34176",
+   "hidden": true
+  },
+  {
+   "input": "[\"agwhblcpmyfkeqntvszjouidrx\",\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[\"yiwongavscpjebhfrxtmqzkdlu\",\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "258",
+   "hidden": true
+  },
+  {
+   "input": "[\"fstrzokjywuqcxelmvdighabnp\",\"wywyy\"]",
+   "output": "12",
+   "hidden": true
+  },
+  {
+   "input": "[\"dbxcuoiyfjlphnarkzvtmewqsg\",\"nnz\"]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[\"mevaozgidqjcfhxuyswkbprtln\",\"lh\"]",
+   "output": "35",
+   "hidden": true
+  },
+  {
+   "input": "[\"dtbyavjzwxqoesghprmcknuilf\",\"qx\"]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[\"fxwenqrhyucdmiozavgjplsktb\",\"aajzzjz\"]",
+   "output": "31",
+   "hidden": true
+  },
+  {
+   "input": "[\"ugkcyarzdbvmjnsfwpqtolxhie\",\"saz\"]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[\"usbtyeojxrglzdvkhcnqwfpaim\",\"yko\"]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[\"eqtcwifurhxmvydjnsgabzpokl\",\"gxqtp\"]",
+   "output": "56",
+   "hidden": true
+  },
+  {
+   "input": "[\"qcouhvgszrbiefntdxjalmwpky\",\"oscr\"]",
+   "output": "21",
+   "hidden": true
+  },
+  {
+   "input": "[\"avipfunkztloswhyxcgmedjbrq\",\"ms\"]",
+   "output": "26",
+   "hidden": true
+  },
+  {
+   "input": "[\"joicydprqmavugslehbkxtnzwf\",\"xdodddx\"]",
+   "output": "58",
+   "hidden": true
+  },
+  {
+   "input": "[\"pixqadsczkrflvwhejynmbtugo\",\"kihfag\"]",
+   "output": "62",
+   "hidden": true
+  },
+  {
+   "input": "[\"ohybuqwmgepzikrasftxclnjdv\",\"zzhpnz\"]",
+   "output": "53",
+   "hidden": true
+  },
+  {
+   "input": "[\"uetiskbrzcqpghjflxyavnmdow\",\"n\"]",
+   "output": "21",
+   "hidden": true
+  },
+  {
+   "input": "[\"jctrqvszmxdolyebkwunipafhg\",\"kkkkjjj\"]",
+   "output": "32",
+   "hidden": true
+  },
+  {
+   "input": "[\"fyvxpnziwmejkgbatudolhcqsr\",\"tlgg\"]",
+   "output": "27",
+   "hidden": true
+  },
+  {
+   "input": "[\"udghoxrntmqlicfakpvwbezysj\",\"tmfwaowkctjnmrauzlviovvzxngrldmlwkdswejbnldibvu\"]",
+   "output": "380",
+   "hidden": true
+  },
+  {
+   "input": "[\"vmnszdjwkuiaepblfgcthyqxro\",\"qatnjbilwsvomogxpfhwvqfajcceljjwiynrnmkjjggdhkbudknmlvotb\"]",
+   "output": "514",
+   "hidden": true
+  },
+  {
+   "input": "[\"euhsgpylkmntzrcxajifwovbdq\",\"ksktygwqpznheoqrblbduldbhkxo\"]",
+   "output": "255",
+   "hidden": true
+  },
+  {
+   "input": "[\"ynvwpqlzbhmegdfijsxorkatcu\",\"pocjlnxlmvmvzkumvwkpmopisv\"]",
+   "output": "244",
+   "hidden": true
+  },
+  {
+   "input": "[\"cmdlshwzngpvtkjaybxroeiquf\",\"knpyaztcxezzzsodczsouxvuoaynbqebdpbjcfrnhnmh\"]",
+   "output": "327",
+   "hidden": true
+  },
+  {
+   "input": "[\"woyrijcktuhxmlbqpdnzegfavs\",\"rksszuxeysvtfduvuwslwucacffmmh\"]",
+   "output": "300",
+   "hidden": true
+  },
+  {
+   "input": "[\"kdpgiqlesznxtwmvrcuhfobjay\",\"dvyzognpinkhfqmurhtwolturucivwlbunfqjsgsapivaostcistnrgxbc\"]",
+   "output": "485",
+   "hidden": true
+  },
+  {
+   "input": "[\"zdpacmnqyiuhestvgfxjbwrklo\",\"eokihumeuwpcqcikegdqhdqtvycnkmhiktoqfiqeimczyvirnjpvyzt\"]",
+   "output": "446",
+   "hidden": true
+  },
+  {
+   "input": "[\"jszpxdimganfkelqutrvhobycw\",\"vrnecjhhvembkvadhkfkowgfqbmncurcudrjlinlhdjpuwxmnxjkohlkhymdphcxjuyz\"]",
+   "output": "580",
+   "hidden": true
+  },
+  {
+   "input": "[\"ydprnmhqecbtwglakixoujvsfz\",\"emkyvaqxrcylwljpnvytqnkkhaecwhmvgkavyaamncgasfufihn\"]",
+   "output": "402",
+   "hidden": true
+  },
+  {
+   "input": "[\"djtvmpurkgxcfswoznealbihyq\",\"rguklbicvuqjp\"]",
+   "output": "97",
+   "hidden": true
+  },
+  {
+   "input": "[\"qidpualnhjftzgveybkwcxroms\",\"habigojbrwwewwwuccolgqvaznmlrqxhpirlljcindtyroscwtpperwevdtyzgersuyslzzlb\"]",
+   "output": "599",
+   "hidden": true
+  },
+  {
+   "input": "[\"rxkvmabodynehscgitfzuqlwpj\",\"eyujarfygdjtzyirhmhaggjtxyvsiwunhqnjzqgeudpykmqz\"]",
+   "output": "415",
+   "hidden": true
+  },
+  {
+   "input": "[\"lycegoajsvqmpkdbrhxitfzwnu\",\"bvrokppvslbeejnhhkccvwucarrcbavspoofadgturdbxnxgyfonmjbimhalpxyvfstaidpeqiesfaxiwlrpnz\"]",
+   "output": "732",
+   "hidden": true
+  },
+  {
+   "input": "[\"kyaqxmgpzjetchuordsnbvliwf\",\"gshqcaxrysdttdklygdhfzffdtybouswicksbpofepyibtszojghaiwivuefvxfngnqmurxmqkier\"]",
+   "output": "694",
+   "hidden": true
+  },
+  {
+   "input": "[\"qpleozdjtygxsacfbmhuwvnkir\",\"dlcnzjspsubuyjtlcclfxphdislxirouwtsgiqdbdxmttsiwhyduvjwgfrbnzrdeqlpipiwesrvrvpafbefgvc\"]",
+   "output": "778",
+   "hidden": true
+  }
+ ]
+}

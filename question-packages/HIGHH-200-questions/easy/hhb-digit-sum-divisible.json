@@ -1,0 +1,269 @@
+{
+ "id": "hhb-digit-sum-divisible",
+ "slug": "digit-sum-divisible",
+ "title": "Numbers Divisible By Their Digit Sum",
+ "difficulty": "Easy",
+ "rating": 950,
+ "topics": [
+  "Math",
+  "Enumeration"
+ ],
+ "category": "Algorithms",
+ "description": "Count the integers x with 1 ≤ x ≤ n such that x is divisible by the sum of its decimal digits.\n\nInput format\nA JSON array of the arguments, in this order: n (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ n ≤ 10^5\n\nExamples\nInput: [10]\nOutput: 10\nExplanation: Every number from 1 to 10 qualifies.\n\nInput: [13]\nOutput: 11\nExplanation: 11 and 13 fail; 12 works.\n\nInput: [1]\nOutput: 1\nExplanation: Only 1.",
+ "input_format": "A JSON array of the arguments, in this order: n (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ n ≤ 10^5"
+ ],
+ "examples": [
+  {
+   "input": "[10]",
+   "output": "10",
+   "explanation": "Every number from 1 to 10 qualifies."
+  },
+  {
+   "input": "[13]",
+   "output": "11",
+   "explanation": "11 and 13 fail; 12 works."
+  },
+  {
+   "input": "[1]",
+   "output": "1",
+   "explanation": "Only 1."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "digitSumDivisible",
+ "parameters": [
+  {
+   "name": "n",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def digitSumDivisible(self, n):\n        pass",
+  "javascript": "class Solution {\n  digitSumDivisible(n) {\n  }\n}",
+  "typescript": "class Solution {\n  digitSumDivisible(n: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long digitSumDivisible(long long n) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();\n    long long r=digitSumDivisible(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long digitSumDivisible(long long n) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);\n    wr(digitSumDivisible(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long digitSumDivisible(long n) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();\n        System.out.println(js(digitSumDivisible(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn digitSumDivisible(n: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();\n    println!(\"{}\",digitSumDivisible(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc digitSumDivisible(n int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    r := digitSumDivisible(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "n is small enough to test every number.",
+  "Compute the digit sum of x.",
+  "Count when x % digitSum == 0."
+ ],
+ "editorial": "Enumerate all x up to n, compute the digit sum in at most six steps and test divisibility. The digit sum of a positive number is never zero.\n\nTime complexity: O(n log n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n log n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[10]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[13]",
+   "output": "11",
+   "hidden": false
+  },
+  {
+   "input": "[1]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[100000]",
+   "output": "11872",
+   "hidden": true
+  },
+  {
+   "input": "[84833]",
+   "output": "10502",
+   "hidden": true
+  },
+  {
+   "input": "[2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[9]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[3]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[22154]",
+   "output": "3328",
+   "hidden": true
+  },
+  {
+   "input": "[7]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[89162]",
+   "output": "10879",
+   "hidden": true
+  },
+  {
+   "input": "[5]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[6]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[34703]",
+   "output": "4986",
+   "hidden": true
+  },
+  {
+   "input": "[66815]",
+   "output": "8671",
+   "hidden": true
+  },
+  {
+   "input": "[37638]",
+   "output": "5326",
+   "hidden": true
+  },
+  {
+   "input": "[22738]",
+   "output": "3416",
+   "hidden": true
+  },
+  {
+   "input": "[2954]",
+   "output": "569",
+   "hidden": true
+  },
+  {
+   "input": "[25144]",
+   "output": "3749",
+   "hidden": true
+  },
+  {
+   "input": "[14944]",
+   "output": "2350",
+   "hidden": true
+  },
+  {
+   "input": "[8]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[46919]",
+   "output": "6452",
+   "hidden": true
+  },
+  {
+   "input": "[33492]",
+   "output": "4831",
+   "hidden": true
+  },
+  {
+   "input": "[66]",
+   "output": "26",
+   "hidden": true
+  },
+  {
+   "input": "[33420]",
+   "output": "4822",
+   "hidden": true
+  },
+  {
+   "input": "[75747]",
+   "output": "9603",
+   "hidden": true
+  },
+  {
+   "input": "[76040]",
+   "output": "9628",
+   "hidden": true
+  },
+  {
+   "input": "[88512]",
+   "output": "10826",
+   "hidden": true
+  },
+  {
+   "input": "[417]",
+   "output": "112",
+   "hidden": true
+  },
+  {
+   "input": "[21935]",
+   "output": "3285",
+   "hidden": true
+  },
+  {
+   "input": "[9403]",
+   "output": "1477",
+   "hidden": true
+  },
+  {
+   "input": "[73717]",
+   "output": "9395",
+   "hidden": true
+  },
+  {
+   "input": "[4398]",
+   "output": "813",
+   "hidden": true
+  },
+  {
+   "input": "[16880]",
+   "output": "2606",
+   "hidden": true
+  },
+  {
+   "input": "[88]",
+   "output": "31",
+   "hidden": true
+  },
+  {
+   "input": "[2830]",
+   "output": "555",
+   "hidden": true
+  },
+  {
+   "input": "[74989]",
+   "output": "9523",
+   "hidden": true
+  },
+  {
+   "input": "[34229]",
+   "output": "4927",
+   "hidden": true
+  },
+  {
+   "input": "[12]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[93]",
+   "output": "32",
+   "hidden": true
+  }
+ ]
+}

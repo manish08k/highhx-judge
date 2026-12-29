@@ -1,0 +1,270 @@
+{
+ "id": "hhb-chapter-cuts",
+ "slug": "chapter-cuts",
+ "title": "Cut Into Self-Contained Chapters",
+ "difficulty": "Medium",
+ "rating": 1400,
+ "topics": [
+  "Greedy",
+  "Strings",
+  "Hash Map"
+ ],
+ "category": "Algorithms",
+ "description": "Split the string story into as many consecutive chapters as possible so that no letter appears in two different chapters. Return the chapter lengths in order.\n\nInput format\nA JSON array of the arguments, in this order: story (string).\n\nOutput format\nOne JSON value: array of integers.\n\nConstraints\n• 1 ≤ length of story ≤ 4000; story consists of lowercase English letters\n\nExamples\nInput: [\"ababcbacadefegdehijhklij\"]\nOutput: [9,7,8]\nExplanation: Each letter stays within one chapter.\n\nInput: [\"abc\"]\nOutput: [1,1,1]\nExplanation: All letters differ.\n\nInput: [\"aba\"]\nOutput: [3]\nExplanation: a forces one chapter.",
+ "input_format": "A JSON array of the arguments, in this order: story (string).",
+ "output_format": "One JSON value: array of integers.",
+ "constraints": [
+  "1 ≤ length of story ≤ 4000; story consists of lowercase English letters"
+ ],
+ "examples": [
+  {
+   "input": "[\"ababcbacadefegdehijhklij\"]",
+   "output": "[9,7,8]",
+   "explanation": "Each letter stays within one chapter."
+  },
+  {
+   "input": "[\"abc\"]",
+   "output": "[1,1,1]",
+   "explanation": "All letters differ."
+  },
+  {
+   "input": "[\"aba\"]",
+   "output": "[3]",
+   "explanation": "a forces one chapter."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "chapterCuts",
+ "parameters": [
+  {
+   "name": "story",
+   "type": "str"
+  }
+ ],
+ "return_type": "int[]",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def chapterCuts(self, story):\n        pass",
+  "javascript": "class Solution {\n  chapterCuts(story) {\n  }\n}",
+  "typescript": "class Solution {\n  chapterCuts(story: string): number[] {\n    return [];\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\n/* Return a malloc'd array and set *return_size. */\nlong long *chapterCuts(const char *story, int *return_size) {\n    /* Write your solution here */\n    *return_size = 0;\n    return NULL;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    int rn=0;long long *r=chapterCuts(a0,&rn);\n    putchar('[');for(int i=0;i<rn;i++)printf(i?\",%lld\":\"%lld\",r[i]);puts(\"]\");\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nvector<long long> chapterCuts(const string& story) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(chapterCuts(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long[] chapterCuts(String story) {\n        // Write your solution here\n        return new long[0];\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(chapterCuts(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn chapterCuts(story: String) -> Vec<i64> {\n    // Write your solution here\n    Vec::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",chapterCuts(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc chapterCuts(story string) []int {\n    // Write your solution here\n    return []int{}\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := chapterCuts(a0)\n    if r == nil {\n        r = []int{}\n    }\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Record the last position of every letter.",
+  "A chapter must extend to the last occurrence of each letter it contains.",
+  "Cut when the scan reaches that furthest position."
+ ],
+ "editorial": "While scanning, keep the furthest last occurrence among the letters seen in the current chapter. When the index equals it, the chapter can close safely, and closing as early as possible maximises the number of chapters.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"ababcbacadefegdehijhklij\"]",
+   "output": "[9,7,8]",
+   "hidden": false
+  },
+  {
+   "input": "[\"abc\"]",
+   "output": "[1,1,1]",
+   "hidden": false
+  },
+  {
+   "input": "[\"aba\"]",
+   "output": "[3]",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\"]",
+   "output": "[1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"z\"]",
+   "output": "[1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbbccabdefefeigglkllllmonpprrrrpqsuvxvbcdfffeihjlkljllmnmnnomorrrttttutsxvbcabbabaeededegghgjjlkmnmqqprsutuwwxcacefffihkjjllkkonnnrqutxvvcaedfdehigiljkjnomommnrruuuutwxwxcbdffdfdfeghghihggjklkoonmrrpqusuuuvvxwxwvccacfehihhhjlknomnrqpqpttsssxxabdfeiggjljnnrprqpttttustuvxvvvwxwbacaaaaceeffeghhikloomooprpusssvwwxvvcceffdddedihgihiggkkjlooonmrqqpprtsttxvxaaabcbeedededeiijjkomomrqutxxbbaceefeeddfhiiglkkkllllnoqqrqtusutusuwxvwwwwwbabcfdigiiklkkkklnoonmomoqqppqqprtuutusttwvwxwxbbaaddiigilkoooonqqpqprrpututtxvwwwvacbafeddddgilkkkkjnnoonmomrqrrttsusvxxwxwxxcbfeeefdhhighglkllnnqrprqttsstwwxvxvxwabcabdedigklkllkjlnoomrqqqutsuswvwwxxbcabbbccdedeeffihggghijkjlkkklommmrrprtsttxxwxvwccdffddehggikkjkjonnnoorpqqsttxxwxwxxacbcbbbcdehgghglkknonnqpqqppqrutstvxxbacaacdddedfdihljjkonpqqutvxxxxwbbbcdfffddhhgghghikjjjoonmmoonpprustvxvxvaabcabcbfeeeeffhhiilkljmnnppstssutsuxwwxbccbbbcfdddihljonnoommmprqsutsssuxwxvwwwabcbacaaeddfghlkonmnnqqpqrpsustwwwvccabffedfhiglljkjlklnnnoomonqrprrpqrsssxxxwxvwbabcfdfeffehghkjjlkonnmnmorprutwwwxvxvbbaedffdfhgiklklljklnonnmpppprrttuvwxwxxaccdeegiiigjklmonrptttttssswxwxbcbdedddffdghiklnnoorrrrqrqtssswvvwwabdefdfihgggjjmnnnrpqtsssuutuvxvxvvacceeiigiglkonpqrqrrrsutsvxwvwxcaffedhgghiggijjjllnomrrqqutvxxvwwxvabededeffgiiihillkjlkllmmnnoqrqqqrsutxxxxbbbccbbddeeddfiihighkkljllknonnmmnmqrqrttsuswxvcabbcadfeffeigiiihiljkjjkmmommnonpqssststxxvabbceedfighhgglkjloonmorrtusustuxvxvabcbfddihghikjkklknmmmmmomqpppuussttvvvxwxxaaffhihijkoorrrrrqtsuwwxbbbcadeffededhgghihhhlllklkklnooprqppprtsuuxvxvwvacaabcdfiihhgiigljjjlnonnonnoprpttsuututwwvxxxvvbafefhihghjjlkkooonorppppprqsssusutxvwbcabcccfefighghgihklkjjklknmoqqquuwvwxwxwvbaffeedfghilloooomomopqqqqtttsxxwxxbbcfdefhggilllkjkjnmnorrsututxvxvbbabbcbefihiihlkjkomqpprtututtswvwxxwxcccbbbeddefdhhhhhgkllnommoonorquutsuxxbccaaeedeeigggiihhkljjljllmoooopqsutsuuvxwbacabbacddihhigilljomnmnrqrrqrtttuutuuwwvwxxwwccbabbffeffehhgggihikjljlnmpqqprprssuwwxxcbdfhgiiihkjjjkkkomrqtstuuvwwvvwvcbfdfdhghgiggkkoorrquswwvxwcccabeffdefffhighhghklkknmnommonqqqqrqrttuwwwwvxwxcabcacedddfdeehggikkjkjjkknnooopppsusuttwvcbabaffgigkjllllknnmnmorqrprututuusswvxwcbabddefdfeeihjjlmnnrqprqstuststuvxvcaacfffdihgjjklljkjnommqprrrrpstxxxbabbcbcbffedhglkjknomprtssuswxwbaccfdefdefdhghgigjkknmqqruuwwxvvwcbedffdeggijkkmmnnopptussxxwxwvxccbbfdigiiljlnmonmonmppptsutuuuuwwvvabcacbeffdghgiiiljkllkkononrrrprrstuuuwvbaacbbbddefdfdfgghlkmonqrpqqqususuxxxbbabaaaeeedeedfhghiiklkkkjkkmmommoqqustttstvwxvacbcaedhigggikkjkkjoommmoprprrqrsutsssuwxwxxcadfdhgggghihljommnmmnnppqqqsttuutsuwxxvvwcaeedfddddghklkklkklnoooonnorrprrqtssuxwxxvcabaffeefeehihhhhjjlnnonmrrsuutsswwvxbacbfefedghghgiihlkknoononnrpsuttwxxxwacbccaddddfeeighihllklljnnorpqpprttttuwwxvacbbbbaaeeffihhiihhhkkloorprqrpttttwvwvaadfdiiigiijjlkklooooomopqruutxxwwxxvvabeefdeeghhkkmnnqrrrrutstuxwwxxaccbcacbddegihghhjllllkjkmnnoompqrqqprptuusxwwwvvvvabbccbddfhgghhgllnnnnnnopprptsxvcccbbabeeiiiihhilkkjmoommmooqpprrprtsuuuvvccacddfeegiiggihhkklkjlonmnmmnrrqsuuwxxvvcafededfehiggihjkkmoomprrpqsusutuuwwvwwxvvababaccfehhiggglljkknnmmnoonqqqqssuxvvvwbbacbafefdefghihghhjjlkkklkmmmnonnqpppqutuuxvbabcbfehiljljklonomnrrsuxwwvbcbbdddehigghhhkjkjlllnmnnrrqrrqttttwxwvvvwacaacdfdedfeiggghkkjknmopqppqqrsutttwxxxaaabbbcdehihhigglkkljljnnmmnmmprqsutsusxwxwwccaaabbbfdhhihgghikjlonqqpqrususssuxwaaabfedehiihihgjkjljnmnmonrqqussussuwvwvwvvwabacbddiihigiggljllomomnmorrrputusussuwwwxbaabdeihllljljklnnnpqqpsuuxvwxxcbcafedghlljljkjkoooopqtuutvwvwwwwcaabcbedghggiilllljomrprqpstuttutwvvbcabbdfdegiikjllllllmmnqpqqqqrptsusvxxvxabcaccafeiiiiikkkkmooprprrqrpssuustswxxvbbbbabcffgiijljjjoommomoorrtsxvcccaaedfedhhiiighijkjonomrqtuswvxvwxwvbbabacbbeddefefdihiggglllljnmoomorprpqpqptussuswwcacfefehhihjjjlonoopqruuttvwvwvbcaccabdeehiljjkmmmpqpstsustsxwwxxbbccabfefhgilllmnoprqrrrstuxwacbabcbffedeefghhgihgkjonprqtuusutuuvwxwwcabcbbbfddhghikkjklllknooonnnnqprqttussstsxwcbaeddigilljlkjjlmnnnmppqqrsssssusuxwwxwccaaadfdffefegigljoomomonrrqpputswvxxwxvxcbcaaeeffefdhhiiihhgjjnononmnnrquussvvxvwwwacedgggihiiilljmnmonnqpqrppsuttswwx\"]",
+   "output": "[4000]",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]",
+   "output": "[4000]",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "[154,154,154,154,154,154,153,154,154,154,154,154,153,154,154,154,154,154,154,153,154,154,154,154,154,153]",
+   "hidden": true
+  },
+  {
+   "input": "[\"r\"]",
+   "output": "[1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"baaaf\"]",
+   "output": "[1,3,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"dddvvhh\"]",
+   "output": "[3,2,2]",
+   "hidden": true
+  },
+  {
+   "input": "[\"baabe\"]",
+   "output": "[4,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"gl\"]",
+   "output": "[1,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bm\"]",
+   "output": "[1,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"aabbab\"]",
+   "output": "[6]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccac\"]",
+   "output": "[4]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ttcat\"]",
+   "output": "[5]",
+   "hidden": true
+  },
+  {
+   "input": "[\"acaf\"]",
+   "output": "[3,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"babaca\"]",
+   "output": "[6]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccffdd\"]",
+   "output": "[2,2,2]",
+   "hidden": true
+  },
+  {
+   "input": "[\"abccac\"]",
+   "output": "[6]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbcbbb\"]",
+   "output": "[6]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbaaba\"]",
+   "output": "[6]",
+   "hidden": true
+  },
+  {
+   "input": "[\"e\"]",
+   "output": "[1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"baccdeffhhhhiiijkllnomnprrqrrtsustsswvvvxwbaaacbbfdfdeddhighhiihllmnmom\"]",
+   "output": "[71]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccacffdffffegghikkkkmonmommpprprqprsusxwwwxvaaacdfeeg\"]",
+   "output": "[53]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ghqagxpdbtnqrd\"]",
+   "output": "[14]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcabaffefdhiighghiklllnnnnmooopprpqsutvxxwvxxcbcbcedfd\"]",
+   "output": "[54]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccbbbbfedefddhgghihhiljll\"]",
+   "output": "[2,4,7,8,4]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bacbccacdfhhhhgkjjlonppq\"]",
+   "output": "[8,1,1,4,1,1,2,1,1,1,2,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"baabcedefhglkkklnnoqqrpuut\"]",
+   "output": "[4,1,3,1,1,1,5,2,1,2,1,1,2,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"ploiaoogweuxwdhcynhsrjyklrawlhgbtolxfyirfgszncvremsnmppuafwdwmnwderuvldkjbdzjubayxnqy\"]",
+   "output": "[85]",
+   "hidden": true
+  },
+  {
+   "input": "[\"aabaaccceedfffgihjjllmmmnorrsstsuwwvwvvwaabbccfe\"]",
+   "output": "[48]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbcbbcaaedfeighklnmqqrsuvwbb\"]",
+   "output": "[28]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bacccfeiihgiiijlnmpqpqpqqruttutvwwccbcacceeiijljklknomnnnqrqrustussuuvxwwcbbbcfd\"]",
+   "output": "[79,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"baababfdefehigkjjlkkkjonmoomoor\"]",
+   "output": "[6,5,1,1,1,8,8,1]",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbccbcbeeedeeddhghhhghijjknnmqqppusuuuwvxxwvvvbadefghiiijklll\"]",
+   "output": "[59,3]",
+   "hidden": true
+  },
+  {
+   "input": "[\"xkvrvgkzphuydkvmucsacapbfsymedzzdcynoiztdhgbidlngdauumurrmvejgzirpzuripuuvytzbdlt\"]",
+   "output": "[1,80]",
+   "hidden": true
+  },
+  {
+   "input": "[\"xkyvaycucfxgupfgxmceinuvprpf\"]",
+   "output": "[28]",
+   "hidden": true
+  },
+  {
+   "input": "[\"caafedeigiggjllllkmnrqppquuwwxxbcbbefeefdghllk\"]",
+   "output": "[46]",
+   "hidden": true
+  }
+ ]
+}

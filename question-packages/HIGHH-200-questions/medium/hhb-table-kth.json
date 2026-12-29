@@ -1,0 +1,280 @@
+{
+ "id": "hhb-table-kth",
+ "slug": "table-kth",
+ "title": "K-th Entry Of The Multiplication Table",
+ "difficulty": "Medium",
+ "rating": 1750,
+ "topics": [
+  "Binary Search",
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "Consider the rows × cols multiplication table whose entry at (i, j), 1-indexed, is i·j. Return the k-th smallest entry, counting duplicates.\n\nInput format\nA JSON array of the arguments, in this order: rows (integer); cols (integer); k (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ rows ≤ 3000\n• 1 ≤ cols ≤ 3000\n• 1 ≤ k ≤ 9·10^6\n• k ≤ rows · cols\n\nExamples\nInput: [3,3,5]\nOutput: 3\nExplanation: Sorted entries are 1,2,2,3,3,4,6,6,9.\n\nInput: [2,3,6]\nOutput: 6\nExplanation: The largest entry.\n\nInput: [1,5,4]\nOutput: 4\nExplanation: A single row holds 1..5.",
+ "input_format": "A JSON array of the arguments, in this order: rows (integer); cols (integer); k (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ rows ≤ 3000",
+  "1 ≤ cols ≤ 3000",
+  "1 ≤ k ≤ 9·10^6",
+  "k ≤ rows · cols"
+ ],
+ "examples": [
+  {
+   "input": "[3,3,5]",
+   "output": "3",
+   "explanation": "Sorted entries are 1,2,2,3,3,4,6,6,9."
+  },
+  {
+   "input": "[2,3,6]",
+   "output": "6",
+   "explanation": "The largest entry."
+  },
+  {
+   "input": "[1,5,4]",
+   "output": "4",
+   "explanation": "A single row holds 1..5."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "tableKth",
+ "parameters": [
+  {
+   "name": "rows",
+   "type": "int"
+  },
+  {
+   "name": "cols",
+   "type": "int"
+  },
+  {
+   "name": "k",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def tableKth(self, rows, cols, k):\n        pass",
+  "javascript": "class Solution {\n  tableKth(rows, cols, k) {\n  }\n}",
+  "typescript": "class Solution {\n  tableKth(rows: number, cols: number, k: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long tableKth(long long rows, long long cols, long long k) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();long long a2=rd_i();\n    long long r=tableKth(a0,a1,a2);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long tableKth(long long rows, long long cols, long long k) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);long long a2=0;rd(a2);\n    wr(tableKth(a0,a1,a2));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long tableKth(long rows, long cols, long k) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();long a2=ri();\n        System.out.println(js(tableKth(a0,a1,a2)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn tableKth(rows: i64, cols: i64, k: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();let a2=p.int();\n    println!(\"{}\",tableKth(a0,a1,a2).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc tableKth(rows int, cols int, k int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    var a2 int\n    json.Unmarshal(in[2], &a2)\n    r := tableKth(a0, a1, a2)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Count how many entries are ≤ x.",
+  "Row i contains min(cols, x // i) such entries.",
+  "Binary search the smallest x with count ≥ k."
+ ],
+ "editorial": "Generating the table is too slow. For a value x the number of entries not exceeding it is the sum over rows of min(cols, x // i). The answer is the smallest x whose count reaches k; that x necessarily appears in the table.\n\nTime complexity: O(rows · log(rows · cols))\nSpace complexity: O(1)",
+ "time_complexity": "O(rows · log(rows · cols))",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[3,3,5]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[2,3,6]",
+   "output": "6",
+   "hidden": false
+  },
+  {
+   "input": "[1,5,4]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[1,1,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[3000,3000,9000000]",
+   "output": "9000000",
+   "hidden": true
+  },
+  {
+   "input": "[2988,2729,6074884]",
+   "output": "3077898",
+   "hidden": true
+  },
+  {
+   "input": "[2,2,2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[6,331,5]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[1529,6,3]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[1534,2,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[1,2,2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[6,4,8]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[8,8,5]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[7,10,5]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[9,2,5]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[8,6,8]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[1,3,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[7,335,337]",
+   "output": "132",
+   "hidden": true
+  },
+  {
+   "input": "[2029,3,5565]",
+   "output": "4521",
+   "hidden": true
+  },
+  {
+   "input": "[4,9,3]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[9,6,6]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[4,400,5]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[1,6,2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[1680,651,1083470]",
+   "output": "948752",
+   "hidden": true
+  },
+  {
+   "input": "[20,1451,24]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[705,566,356943]",
+   "output": "230878",
+   "hidden": true
+  },
+  {
+   "input": "[9,2933,3]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[543,21,6607]",
+   "output": "2862",
+   "hidden": true
+  },
+  {
+   "input": "[2877,191,22]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[1829,9,17]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[1239,2847,138989]",
+   "output": "23450",
+   "hidden": true
+  },
+  {
+   "input": "[3,2925,5]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[2933,1233,579711]",
+   "output": "135865",
+   "hidden": true
+  },
+  {
+   "input": "[1426,2,1610]",
+   "output": "1074",
+   "hidden": true
+  },
+  {
+   "input": "[23,44,181]",
+   "output": "54",
+   "hidden": true
+  },
+  {
+   "input": "[2680,35,541]",
+   "output": "135",
+   "hidden": true
+  },
+  {
+   "input": "[241,2179,9901]",
+   "output": "1652",
+   "hidden": true
+  },
+  {
+   "input": "[811,382,176996]",
+   "output": "72267",
+   "hidden": true
+  },
+  {
+   "input": "[2,814,1152]",
+   "output": "768",
+   "hidden": true
+  },
+  {
+   "input": "[137,1736,2606]",
+   "output": "486",
+   "hidden": true
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "id": "hhb-palindrome-slices",
+ "slug": "palindrome-slices",
+ "title": "Fewest Cuts Into Palindromes",
+ "difficulty": "Hard",
+ "rating": 2100,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Cut the string ribbon into pieces so that every piece reads the same forwards and backwards. Return the minimum number of cuts.\n\nInput format\nA JSON array of the arguments, in this order: ribbon (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of ribbon ≤ 1500; ribbon consists of characters from \"abc\"\n\nExamples\nInput: [\"aab\"]\nOutput: 1\nExplanation: aa | b.\n\nInput: [\"a\"]\nOutput: 0\nExplanation: Already a palindrome.\n\nInput: [\"abcb\"]\nOutput: 1\nExplanation: a | bcb.",
+ "input_format": "A JSON array of the arguments, in this order: ribbon (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of ribbon ≤ 1500; ribbon consists of characters from \"abc\""
+ ],
+ "examples": [
+  {
+   "input": "[\"aab\"]",
+   "output": "1",
+   "explanation": "aa | b."
+  },
+  {
+   "input": "[\"a\"]",
+   "output": "0",
+   "explanation": "Already a palindrome."
+  },
+  {
+   "input": "[\"abcb\"]",
+   "output": "1",
+   "explanation": "a | bcb."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "palindromeSlices",
+ "parameters": [
+  {
+   "name": "ribbon",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def palindromeSlices(self, ribbon):\n        pass",
+  "javascript": "class Solution {\n  palindromeSlices(ribbon) {\n  }\n}",
+  "typescript": "class Solution {\n  palindromeSlices(ribbon: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long palindromeSlices(const char *ribbon) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=palindromeSlices(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long palindromeSlices(const string& ribbon) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(palindromeSlices(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long palindromeSlices(String ribbon) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(palindromeSlices(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn palindromeSlices(ribbon: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",palindromeSlices(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc palindromeSlices(ribbon string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := palindromeSlices(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "cuts[i] is the answer for the first i characters.",
+  "Enumerate palindromes by expanding around centres.",
+  "A palindrome from l to r allows cuts[r+1] = cuts[l] + 1."
+ ],
+ "editorial": "Expand around every centre. Each palindrome [l, r] found gives a candidate cuts[l] + 1 for the prefix ending at r. Processing centres from left to right ensures cuts[l] is final when used.\n\nTime complexity: O(n²)\nSpace complexity: O(n)",
+ "time_complexity": "O(n²)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"aab\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"abcb\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"c\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaabbcbbccaaacabbbaaacacabaacbcaabccccaabacccbbccaaabacbbbaaabbcbbcacacaabbcaaacabcccabcbcbacaccbbcaaacbaaaaabbbababbaabbcacacacaababbcbacaaaaaccaaccccabcabcccacbaacabccbabbbaacaacacacbcbabacbcabaabccacbaaccbbaccccbbbccbabcacabcabcbacbbcbabbcabcbcbacaabcbcbacbacbbcbacbbbacbaaabcabbccbbabccbcaaccacaaccbcaccccccabaccbbaaacbbabcbccaabcbabcbbabaacbcaabbacbbacbaacaacbabbcbcbbbaacaabaabbcbccccbababbbbabcbccacaaabaaacaccbbcaacccbbbccababcaacabaaacaacbcbcbbcbcccaabacaaabcbababbcbcacbcabcbaaababcccaabcacccabaccaaaacabbccbabbaccbcaaccabbaacacbbaacbacbcaaabbbbbabcaabbabcabcbaaacaccbbbcbcacabacabccaccacbbaaaaccccbabccacaaccbbbacbbaccabcaaabbcccbacbccaaabbbbabaacaabcbbabcbbbbccbbacbcabbabbaacabbaacacabcacaaabcacabbabaabbaccbcaaacaabbaabbcaabacbcccaaccacabcbbcccacbcaaccaaacacbcbbcbcaabcbabbbabaaabbcbbaabbabcaacaaabaaacbbcccaabaaabcccbcababbaabaacaabccbcbaacbabbaccaccaacacacacbcbcabbabaabccaacbbbcccabbabcaabaaaacacbaccbaccabcccbababcabacbabcbacbabacbbaaccabbccaaabaabccacaccabbbbcbbbbcbacbcacccacaaaccaacaabbbcbbacabcabacabcbacbcbccbaacbbabcbbaabbabaccbaabcbabcabaabaaccbaaaaaabccacccabbbccaaaabacbcbacacbacacbcacbaaacabbaabbbccacacccbabccaabbbcaacbaaaacbcbcaaabbcacbacababbaabbbcbbabcacbaaaccaabbccccbcaabccbccccbabcbcccccbbcaacacbcbcacacbbbbbbccbcabbcbbaacccabcbccbbbaabcbcbbcabbbaabacbbacbaaabaababccbcbbabbabcccbaabcbbbcbbaccbccacbaabccbbabbbacbccacabbabbabccacacaaabaaccabcababaabbccbbbbcaaccabaaaaacaaacbbabbccacbabaccbaaabcacbacacabbbbcbbbbbcbbacbcbbacabcbabbbccacbccabcaccaabcbbccacbbbacbbaaac\"]",
+   "output": "470",
+   "hidden": true
+  },
+  {
+   "input": "[\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\"]",
+   "output": "1499",
+   "hidden": true
+  },
+  {
+   "input": "[\"cc\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"cb\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccb\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaabb\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccbccba\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"aa\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"aac\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbbccaa\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccaaba\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaacaab\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"abaaa\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcaca\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"abaacac\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcaaab\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"abaaaacbababacbcabcacbaabcacacabcaccaaaabcabbaabcacbbccc\"]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[\"bacccabbaaaccbcccacabbbbaabaaaaababcbcabaacabcaacabccbaaabcabcbaaa\"]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbbcacbababacbacaccccababcbacbccabbabcacbbbabbbcbcabbcccabcacaaaccbbcaabacbcbccbaaa\"]",
+   "output": "31",
+   "hidden": true
+  },
+  {
+   "input": "[\"babbacaababbcbcbccbbbcbcaaaabaaabbbccbbb\"]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccaaabbaaabaabbcbcaccbcbabacbccaabbbaccbccaccabccccacacbbacacbcabbcabbabcabaabcbabcbbcbaa\"]",
+   "output": "29",
+   "hidden": true
+  },
+  {
+   "input": "[\"acaabcaabcacbaaabaabcbbbbbbbccbacbababbbccacababbbbbc\"]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccabaacaaccacbabbccbaabcbacabbcaaacaccabbcbbbcabcabbabaccaccbbcaabbac\"]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabbcabaacccabacacababbbcacbcbaccabccbcbbabbaababbbabbcaccbcbccbabacbcbcaaccbbbba\"]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabaaacaccbccacbbaabcaaababcbbbbbbbccacabbbbcba\"]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcccaaacbabbcbaaacabcbcaaabbcabcacbbbaaabbccacbaabccbbbcabbabbbaaacaa\"]",
+   "output": "22",
+   "hidden": true
+  },
+  {
+   "input": "[\"abababccccbcabccaccacacbaaaacbacabcacbcbabaaabbcccbbcaccacaaabba\"]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[\"cabcacbaabbacaacaccccaabbacbccaaaaccabbcacabccbbcaaccaabaaaabcbbcaa\"]",
+   "output": "19",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccababccabcccbbbaacbbbaaccabbbabcbcccabbbcabbacbbbbcc\"]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[\"aabcbbabcbcbcabbcaaaaacabcbbcbcabaaaccbbaccacaccbcabccaacbccacba\"]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcaacbabbacbabaaabbccbcac\"]",
+   "output": "7",
+   "hidden": true
+  }
+ ]
+}

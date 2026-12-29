@@ -1,0 +1,270 @@
+{
+ "id": "hhb-anagram-families",
+ "slug": "anagram-families",
+ "title": "Count Anagram Families",
+ "difficulty": "Easy",
+ "rating": 1100,
+ "topics": [
+  "Strings",
+  "Hash Map",
+  "Sorting"
+ ],
+ "category": "Algorithms",
+ "description": "Two words belong to the same family if one can be rearranged to spell the other. Return the number of distinct families among words.\n\nInput format\nA JSON array of the arguments, in this order: words (array of strings).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ number of strings in words ≤ 363; each has length 1 to 8 and uses lowercase English letters\n\nExamples\nInput: [[\"tea\",\"eat\",\"ate\"]]\nOutput: 1\nExplanation: All three are rearrangements.\n\nInput: [[\"ab\",\"a\",\"ba\",\"b\"]]\nOutput: 3\nExplanation: {ab, ba}, {a}, {b}.\n\nInput: [[\"x\"]]\nOutput: 1\nExplanation: A single word forms one family.",
+ "input_format": "A JSON array of the arguments, in this order: words (array of strings).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ number of strings in words ≤ 363; each has length 1 to 8 and uses lowercase English letters"
+ ],
+ "examples": [
+  {
+   "input": "[[\"tea\",\"eat\",\"ate\"]]",
+   "output": "1",
+   "explanation": "All three are rearrangements."
+  },
+  {
+   "input": "[[\"ab\",\"a\",\"ba\",\"b\"]]",
+   "output": "3",
+   "explanation": "{ab, ba}, {a}, {b}."
+  },
+  {
+   "input": "[[\"x\"]]",
+   "output": "1",
+   "explanation": "A single word forms one family."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "anagramFamilies",
+ "parameters": [
+  {
+   "name": "words",
+   "type": "str[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def anagramFamilies(self, words):\n        pass",
+  "javascript": "class Solution {\n  anagramFamilies(words) {\n  }\n}",
+  "typescript": "class Solution {\n  anagramFamilies(words: string[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\nstatic char**rd_w(int*n){int c=16,k=0;char**a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_s();}P++;*n=k;return a;}\n\nlong long anagramFamilies(char **words, int words_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;char**a0=rd_w(&a0n);\n    long long r=anagramFamilies(a0,a0n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long anagramFamilies(const vector<string>& words) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<string> a0;rd(a0);\n    wr(anagramFamilies(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long anagramFamilies(String[] words) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String[] rw(){nx();p++;ArrayList<String> a=new ArrayList<>();while(nx()!=']')a.add(rs());p++;return a.toArray(new String[0]);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String[] a0=rw();\n        System.out.println(js(anagramFamilies(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn anagramFamilies(words: Vec<String>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::text);\n    println!(\"{}\",anagramFamilies(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc anagramFamilies(words []string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []string\n    json.Unmarshal(in[0], &a0)\n    r := anagramFamilies(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Find a form shared by all anagrams.",
+  "The sorted letters of a word are such a key.",
+  "Insert every key into a set and return its size."
+ ],
+ "editorial": "Sorting the letters maps all anagrams, and only anagrams, to the same string. The answer is the number of distinct keys.\n\nTime complexity: O(total · log L)\nSpace complexity: O(total)",
+ "time_complexity": "O(total · log L)",
+ "space_complexity": "O(total)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[\"tea\",\"eat\",\"ate\"]]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[[\"ab\",\"a\",\"ba\",\"b\"]]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[[\"x\"]]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[[\"a\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzzzzzzz\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[\"n\",\"zecex\",\"nsvzwtbx\",\"ll\",\"dpkem\",\"fwyk\",\"dsupeyq\",\"vio\",\"du\",\"csve\",\"cygg\",\"f\",\"fkkau\",\"x\",\"al\",\"xtbfgo\",\"fvu\",\"oo\",\"ahehon\",\"mrhtbhpg\",\"lo\",\"mwzbk\",\"weoulsi\",\"kkbvssoh\",\"at\",\"gmvnrpl\",\"w\",\"uiq\",\"bumw\",\"uzquxk\",\"pe\",\"qa\",\"asaaflz\",\"htezvc\",\"gfjyizy\",\"srsude\",\"ipeod\",\"diqyz\",\"y\",\"lln\",\"sqnc\",\"gynrgps\",\"fklak\",\"qsnbsb\",\"xpdxx\",\"fn\",\"fh\",\"rfpluocd\",\"w\",\"cq\",\"brszucvo\",\"vyzqu\",\"z\",\"xpzt\",\"cmwv\",\"baxf\",\"i\",\"k\",\"vakx\",\"ejr\",\"cr\",\"kcqcniz\",\"ljwmudu\",\"ilacha\",\"xb\",\"flqinr\",\"kcj\",\"lhazhfv\",\"nyb\",\"cc\",\"fcega\",\"axv\",\"cfwe\",\"jalhjaai\",\"gvgcwjwl\",\"wi\",\"qulmfn\",\"ndrgyrpv\",\"ksyao\",\"ks\",\"svxqbicn\",\"qxbpudkd\",\"mve\",\"ezv\",\"mqn\",\"oynlno\",\"x\",\"lzb\",\"oitz\",\"fbdiyhov\",\"lvulwb\",\"pigespjk\",\"jbvvu\",\"oo\",\"aevd\",\"imejx\",\"jzdvtexl\",\"wdq\",\"xirqafbg\",\"x\",\"q\",\"evpshz\",\"qm\",\"aga\",\"hvubertm\",\"orsqzny\",\"vobesqpp\",\"wvnknqd\",\"gqzxhetq\",\"iiqnvxrn\",\"v\",\"hzf\",\"inv\",\"i\",\"izm\",\"efpcwb\",\"q\",\"uvj\",\"cp\",\"jxpyt\",\"tcugrn\",\"xc\",\"sz\",\"poksj\",\"fblyq\",\"ebfmfasz\",\"i\",\"wx\",\"rstf\",\"lftpbfv\",\"ie\",\"zu\",\"zymowyw\",\"m\",\"w\",\"srihdkp\",\"b\",\"trhtfyl\",\"o\",\"ecqhx\",\"zg\",\"hu\",\"zwniwrbb\",\"c\",\"jvp\",\"f\",\"rwpuu\",\"zwfgksb\",\"kzmz\",\"q\",\"uiolttt\",\"pvtohqz\",\"gwnslptt\",\"mlfv\",\"kdjxcedp\",\"f\",\"on\",\"awnz\",\"fuj\",\"ldgqargg\",\"hg\",\"vmsfhnk\",\"im\",\"jw\",\"kvjm\",\"on\",\"wspxemfw\",\"s\",\"fofoq\",\"f\",\"hugcch\",\"pcsgymnl\",\"l\",\"wupilly\",\"zfsmnip\",\"ofjguooy\",\"nzkydnq\",\"dnf\",\"is\",\"bmphrnat\",\"wndpmwa\",\"uwgtov\",\"i\",\"ix\",\"qqeln\",\"sjrp\",\"kti\",\"t\",\"nwne\",\"hzfwc\",\"y\",\"jo\",\"nfgw\",\"jowbmqwr\",\"jashz\",\"gslkg\",\"ketxkzoa\",\"cmubio\",\"tj\",\"f\",\"ns\",\"cmrlmq\",\"cjciy\",\"bymtxom\",\"oodzdyhn\",\"oyku\",\"kom\",\"lghl\",\"hmlsy\",\"bskouh\",\"vfople\",\"fyv\",\"h\",\"oipmzcb\",\"oiimh\",\"sftlfu\",\"hpoz\",\"dvd\",\"f\",\"skgd\",\"bxbjekpf\",\"p\",\"zznepu\",\"aeqcihos\",\"saukcf\",\"vxayddk\",\"npaoiut\",\"kakulgf\",\"nmf\",\"oixnyz\",\"ei\",\"otlxnxvh\",\"wxlhc\",\"sxi\",\"zdifvrz\",\"qbjq\",\"y\",\"ssqqq\",\"ra\",\"k\",\"jexy\",\"iihbw\",\"bprr\",\"wineyas\",\"syyskex\",\"g\",\"rbgcqzha\",\"lkwqgzco\",\"sw\",\"tquxyxf\",\"y\",\"fg\",\"vfpqdue\",\"auvnjdsd\",\"osb\",\"ean\",\"kixgw\",\"hpw\",\"tosul\",\"iqzi\",\"xwymclca\",\"ylu\",\"gig\",\"vh\",\"oiynadm\",\"ztbqyw\",\"yqbgak\",\"pys\",\"wxnafz\",\"obz\",\"uduoj\",\"bsigh\",\"fmkb\",\"f\",\"ju\",\"cqwob\",\"u\",\"xuethpjq\",\"wc\",\"xy\",\"mfgnj\",\"wpz\",\"flwsbd\",\"vdcs\",\"f\",\"u\",\"iis\",\"iej\",\"q\",\"pt\",\"xil\",\"dy\",\"egz\",\"qviczxo\",\"y\",\"boinn\",\"mqw\",\"i\",\"rycfwh\",\"sgg\",\"m\",\"qhddkk\",\"bjy\",\"qud\",\"ljpmkcxw\",\"fmof\",\"egzwfaa\",\"h\",\"tzyheltn\",\"mkuwrth\",\"ln\",\"rrurufv\",\"doo\",\"pbkk\",\"zg\",\"gov\",\"aecxpnl\",\"tic\",\"umj\",\"rrxlrjs\",\"kumfkdp\",\"kgxjpsg\",\"t\",\"hqknix\",\"tqef\",\"sygvr\",\"guejk\",\"rinuxogd\",\"orb\",\"gsxhft\",\"fppiosx\",\"o\",\"uqfhv\",\"apaga\",\"nbfavky\",\"hcycb\",\"mvhv\",\"yozrrn\",\"o\",\"kdwgkgx\",\"chh\",\"ofizvxrp\",\"y\",\"a\",\"dlmxksr\",\"kyupjwwk\",\"nkamfgth\",\"r\",\"vichgexd\",\"kbzj\",\"oois\",\"mat\",\"sfigt\",\"trfsj\",\"xoigiiw\",\"grtletht\",\"q\",\"dbtmthiv\",\"kvvhq\",\"vijt\",\"eclswpz\",\"bhdjwyk\",\"vn\"]]",
+   "output": "328",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\",\"zzzzzzzz\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zzutfyn\",\"zvjizjhy\",\"ztoy\",\"zqwtfj\",\"zpnkoq\",\"zoj\",\"zn\",\"zkfe\",\"zhm\",\"zemws\",\"zeikbjnu\",\"ze\",\"zdby\",\"z\",\"yzoztv\",\"yxmcmmm\",\"yxbjcydi\",\"yvyy\",\"ytyygvq\",\"ymxpjtb\",\"yibe\",\"ygbfhl\",\"yfa\",\"yeoo\",\"yegzilz\",\"ydmpcbcx\",\"y\",\"y\",\"xzyp\",\"xyqwh\",\"xxslaxs\",\"xvhkspuu\",\"xochjif\",\"xmwro\",\"xkp\",\"xgnsma\",\"xf\",\"xehaxfa\",\"xbeoceq\",\"xba\",\"wwkf\",\"wukhtdcy\",\"wsfvzh\",\"wqzfpv\",\"wqpivu\",\"wljjpmm\",\"wl\",\"wjwyf\",\"wjoqpfm\",\"wjkv\",\"wfq\",\"wfj\",\"wfdvaz\",\"w\",\"w\",\"w\",\"vwluawev\",\"vw\",\"vsgd\",\"vipipsy\",\"vilrrkhr\",\"vi\",\"vhyitcsc\",\"vgtnyxhe\",\"vge\",\"vfypi\",\"vfuyya\",\"vfcpefcm\",\"vcrm\",\"va\",\"v\",\"v\",\"v\",\"uw\",\"utzq\",\"ushcvrqk\",\"urtmor\",\"uqkcwnrv\",\"uphiovai\",\"uoskpkdb\",\"umrppa\",\"um\",\"uk\",\"ujbclb\",\"ugv\",\"ugdxyld\",\"ufrsfgv\",\"uedpc\",\"u\",\"txvefcw\",\"twaycq\",\"tpmohpv\",\"tnqfk\",\"tnl\",\"tnhfk\",\"tmrr\",\"tkiqko\",\"tfonvkk\",\"teqku\",\"tcwbv\",\"tcb\",\"tbl\",\"tbdnt\",\"t\",\"szwgtkg\",\"syj\",\"ssvt\",\"ssmg\",\"srzuf\",\"srjybaof\",\"sqwcredb\",\"sq\",\"snsugqd\",\"sf\",\"scjwscv\",\"sbzioi\",\"s\",\"s\",\"s\",\"s\",\"rwpydvp\",\"rsbf\",\"rq\",\"rny\",\"rnvanf\",\"rkmqhl\",\"ri\",\"rhhbyfm\",\"rh\",\"rflm\",\"rck\",\"rbjar\",\"ralz\",\"qyi\",\"qyfs\",\"qwmzpowo\",\"qsjalkrf\",\"qnw\",\"qnvpozf\",\"qnru\",\"qktg\",\"qjxwj\",\"qj\",\"qgzxmkpf\",\"qgcshl\",\"qfmngz\",\"qf\",\"qcugpna\",\"q\",\"pwkrexge\",\"ptxpgyd\",\"ps\",\"pk\",\"ph\",\"pevwsa\",\"pbwcf\",\"pakur\",\"p\",\"p\",\"ovvrzbtn\",\"ork\",\"oqjdkl\",\"oqb\",\"olc\",\"oktelb\",\"okmptqqk\",\"oiyoqen\",\"ocvhcv\",\"obvzo\",\"o\",\"nzmq\",\"nzcozle\",\"nwymdqk\",\"nubiv\",\"nt\",\"nlufngre\",\"nlboqmgs\",\"nik\",\"ng\",\"ncewj\",\"nb\",\"myscp\",\"mvrx\",\"muqvjwzo\",\"mte\",\"mrjaose\",\"mrdtznej\",\"mqwn\",\"mq\",\"mq\",\"mlrceknm\",\"mlfh\",\"miv\",\"mhdk\",\"mdrrmlga\",\"maoyyx\",\"m\",\"m\",\"lztzf\",\"luo\",\"ltogli\",\"lrxrjc\",\"lrgzraf\",\"lplwnpyk\",\"lotpzpk\",\"lmkhl\",\"llt\",\"llerm\",\"ljvpmt\",\"ljdff\",\"ligr\",\"lbpqu\",\"l\",\"l\",\"l\",\"kuyjrow\",\"ktzxp\",\"kt\",\"kqlb\",\"koxl\",\"klkub\",\"klhjt\",\"kkeqpzd\",\"kfmwk\",\"kcowahxb\",\"k\",\"jvjrlzv\",\"juiena\",\"jraf\",\"jpe\",\"jnjrdsmr\",\"jmkzo\",\"jmcmsy\",\"jm\",\"jidgfuu\",\"jgxz\",\"jfeg\",\"jeuberob\",\"jda\",\"jcqxq\",\"jboyelwt\",\"jbdq\",\"j\",\"iykvx\",\"ixq\",\"ixorak\",\"ix\",\"ipkecmwv\",\"ijkral\",\"ij\",\"ifmgvhp\",\"hzhipta\",\"hydt\",\"hxtfqu\",\"hxdkclo\",\"hqf\",\"hq\",\"hptjajln\",\"hpfw\",\"hnf\",\"hlb\",\"hknczr\",\"hibepyh\",\"hi\",\"hf\",\"hdaye\",\"hcztxlwp\",\"haxgwx\",\"h\",\"gvr\",\"gvmaaw\",\"gtu\",\"gsatea\",\"gpvn\",\"god\",\"gkynko\",\"ga\",\"g\",\"fzx\",\"fvfntnal\",\"fut\",\"fusor\",\"ftyuuss\",\"fly\",\"fk\",\"fiwtlfbo\",\"ffyldayo\",\"fco\",\"faywt\",\"f\",\"f\",\"ew\",\"ew\",\"eve\",\"eu\",\"etwclug\",\"estj\",\"esatuko\",\"elhae\",\"ejb\",\"eczhyjj\",\"ec\",\"dvzrx\",\"dsgghdc\",\"dp\",\"dnjkbz\",\"dmvxjooi\",\"dlxshxiu\",\"dloz\",\"deikaoa\",\"deetvik\",\"d\",\"d\",\"d\",\"d\",\"czsrofql\",\"cwcu\",\"cwamnjr\",\"cuegebyz\",\"cueeurj\",\"ctqcnji\",\"crr\",\"cnei\",\"clh\",\"cgg\",\"cfjgzj\",\"ceodopx\",\"cedg\",\"ccld\",\"cbpw\",\"cbfyvm\",\"cbb\",\"c\",\"byigsli\",\"bxo\",\"bwjpesy\",\"bthwihr\",\"bozzp\",\"bjf\",\"bimwh\",\"bgukm\",\"bdapf\",\"bbx\",\"azyypxgm\",\"awvju\",\"auslywl\",\"aso\",\"asm\",\"ary\",\"apxrjds\",\"anynmyp\",\"anrvy\",\"alftlo\",\"akzcz\",\"akun\",\"aktlu\",\"ajf\",\"aitmqunj\",\"aftvnoe\",\"afpza\",\"aeetocs\",\"acqlc\",\"a\"]]",
+   "output": "345",
+   "hidden": true
+  },
+  {
+   "input": "[[\"lul\",\"www\"]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zj\"]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[\"oz\",\"t\",\"zzzf\",\"p\",\"ttt\",\"z\",\"mgi\"]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[\"nh\",\"g\"]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ppqb\",\"q\",\"bxu\",\"gfgf\"]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[\"t\",\"ojj\",\"o\",\"sst\",\"nunn\",\"qt\",\"xe\"]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[\"bro\",\"zkm\",\"rvlg\",\"de\",\"q\",\"e\",\"n\"]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[\"qu\",\"b\",\"n\"]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[\"psag\",\"jq\",\"luq\",\"w\",\"sii\"]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[\"uiuu\",\"vs\"]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[\"dfdd\",\"x\",\"s\",\"kkkt\",\"i\"]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ttkk\",\"wc\",\"uge\",\"vvv\",\"vf\",\"aka\"]]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ygqu\",\"zz\",\"psvv\",\"w\",\"ggg\"]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[\"sff\",\"rw\",\"qg\",\"kqs\",\"eeen\"]]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ccm\",\"ii\"]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[\"u\",\"hj\",\"o\",\"b\",\"obeb\",\"djd\"]]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[\"cf\",\"dqrmnkyg\",\"vrfao\",\"vqyxg\",\"smkgvocj\",\"zkyjnb\",\"lc\",\"ksd\",\"xlwnv\",\"vymooy\",\"acrxbs\",\"j\",\"svv\",\"ncsa\",\"tctriqdl\",\"vjfljf\",\"o\",\"fquocuw\",\"lllh\",\"iwlf\",\"iqkcgo\",\"qvs\",\"eixxriiz\",\"cgssx\",\"p\",\"awdbqei\",\"bb\",\"te\",\"pkyepdg\",\"xqtqac\",\"ib\",\"evhe\",\"cwifb\",\"au\",\"zhle\",\"omjzcc\",\"qnrerlzx\",\"mfvxnaz\",\"novg\",\"trm\",\"u\",\"lkswlo\",\"up\",\"lcqkawfs\",\"nqkia\",\"bcd\",\"nmhtgegd\",\"msxu\",\"hsfp\",\"kdexjzmq\",\"vyemok\",\"sy\",\"gjtucvbn\",\"x\",\"e\",\"cgqjbov\",\"zejm\",\"qglgfutt\",\"ethcpd\",\"ndtgqm\",\"ciqgoma\",\"rj\",\"e\",\"flrpoqj\",\"ibrh\",\"gted\",\"zidvw\",\"kpu\",\"esihlp\",\"won\",\"nuzyz\",\"bvje\",\"k\",\"opfpm\",\"blntqnvj\",\"nlrq\",\"hdyhyqc\"]]",
+   "output": "76",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ilu\",\"qwsz\",\"fkoplqkk\",\"mi\",\"x\",\"jvyxgv\",\"lfnebxn\",\"labun\",\"vhizy\",\"ouullpsp\",\"i\",\"mwts\",\"vygkxa\",\"hgwr\",\"iffxiym\",\"btwnmwl\",\"uwodcob\",\"x\",\"snljy\",\"kdlsqlwy\",\"rrsoigjb\",\"cngb\",\"oe\",\"iyww\",\"wnlwglu\",\"v\",\"fnhmoz\",\"rqz\",\"m\",\"l\",\"lrmr\"]]",
+   "output": "30",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ma\",\"wcduunz\",\"gen\",\"zgmdvfb\",\"lezk\",\"wdmklesy\",\"zie\",\"bmt\",\"vloue\",\"gobel\",\"ci\",\"trc\",\"rhvguzq\",\"ngt\",\"zsuhkmb\",\"lsywlse\",\"d\",\"wsbbyoxp\",\"xnmyd\",\"jfbdku\",\"milqqt\",\"jjecbv\",\"tyjeqxye\",\"tajvaqdp\",\"hdre\",\"pbnfiwx\",\"ibd\",\"rwqp\",\"qu\",\"u\",\"zxiwek\",\"dfxcruo\",\"wvwgee\",\"i\",\"pphpv\",\"r\",\"f\",\"tklgfggf\",\"gtma\",\"zruuaqtp\",\"sjsztmzx\",\"hc\",\"odjtf\",\"lebo\",\"kjhshj\",\"iqeeci\"]]",
+   "output": "46",
+   "hidden": true
+  },
+  {
+   "input": "[[\"u\",\"h\",\"muescp\",\"siz\",\"cdf\",\"jvle\",\"nlyguk\",\"i\",\"eiij\",\"leisfw\",\"a\",\"leaocok\",\"peueomh\",\"rxjnsccm\"]]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[[\"efd\",\"bi\",\"dzfyew\",\"g\",\"rbauxhuk\",\"ys\",\"iwcnwa\",\"akwz\",\"c\",\"c\",\"a\",\"bvyr\",\"ejx\",\"fkuzp\",\"v\",\"gkoeozs\",\"vaq\",\"xefk\",\"hmtxhgj\"]]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[[\"sowtau\",\"cwwus\",\"tbhm\",\"wmmrcgo\",\"dihb\",\"sgqh\",\"fdckbln\",\"vyoclsl\",\"ysv\",\"auzqm\",\"duo\",\"n\",\"iit\",\"mpzaks\",\"zykyhlr\",\"wlfx\",\"nzums\",\"kcupjcz\",\"kpvlt\",\"kkm\",\"clz\",\"cqzu\",\"ijnw\",\"mst\",\"dfuddvy\"]]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[[\"zkcmzcn\",\"cmkiuwx\",\"z\",\"em\",\"fr\",\"scqv\",\"v\",\"cvemz\",\"ibhl\",\"u\",\"pvzteol\",\"vskzsck\",\"gj\",\"f\",\"ym\",\"i\",\"wpqamh\",\"sufrb\",\"a\",\"tghi\",\"ip\",\"ub\",\"f\",\"wzfrre\",\"rchw\",\"iwqlqrqn\",\"toivhap\",\"dcclsb\",\"zdaos\",\"jozb\",\"oiqddiub\",\"mcegh\",\"cfraoj\",\"urf\",\"rnzfmr\",\"plda\",\"ayzx\"]]",
+   "output": "36",
+   "hidden": true
+  },
+  {
+   "input": "[[\"uizk\",\"ckbxikyd\",\"yycw\",\"g\",\"nbhid\",\"s\",\"xe\",\"ija\",\"mcgg\",\"nwgcalk\",\"ot\",\"bcvltdbv\",\"qeegyp\",\"kpuaqrfv\",\"tnfsne\",\"wjlbueuv\",\"aqyxnmxr\",\"lyqqv\",\"ix\",\"t\",\"j\",\"zmj\",\"wputyfoy\",\"rab\",\"ujtcxxv\",\"xw\",\"bntrohhh\",\"d\",\"ddrd\",\"hmemud\",\"d\",\"udkvvdew\",\"kvgyb\",\"kvtblsks\",\"yzhyypdl\",\"hw\",\"jz\",\"t\",\"styyruo\",\"rdt\",\"egog\",\"vucp\",\"lzq\",\"mbsa\",\"to\",\"tvnhfno\",\"tcu\",\"su\",\"tcgkh\",\"sflywjr\",\"eb\",\"frutgege\",\"mirgb\",\"skkfakue\",\"nihif\",\"swlgr\",\"c\",\"p\",\"flzt\",\"tmt\",\"yirg\",\"gw\",\"envngw\",\"rrhpldq\",\"lkoenhq\",\"gliatw\",\"slh\",\"op\",\"ggefz\",\"zbj\",\"sgwbox\",\"c\",\"hy\",\"iaiudsfs\",\"htahz\",\"synizpgn\",\"hc\"]]",
+   "output": "73",
+   "hidden": true
+  },
+  {
+   "input": "[[\"yvtc\",\"mpgym\",\"wqrpvm\",\"premuwf\",\"g\",\"s\",\"zhvpoi\",\"uaa\",\"ihkzd\",\"ddlqjibe\",\"duxjji\",\"hp\",\"x\",\"gdll\",\"tjynww\",\"lm\",\"yk\",\"k\",\"px\",\"lhdfy\",\"bshunijs\",\"hrb\",\"ve\",\"knlnz\",\"x\",\"ls\",\"qe\",\"qpp\",\"dkv\",\"tlybrq\",\"h\",\"b\",\"w\",\"ff\",\"hblem\",\"rptezwx\",\"tdcaq\",\"qwaowk\",\"lc\",\"uqcguj\",\"ugneze\",\"cw\",\"vnnyyyns\",\"jrvbbeez\",\"kdybza\",\"rmddnf\",\"ihysdtoq\",\"cmzwsy\",\"llgpvlet\",\"fjug\",\"bibxrvu\",\"ziwo\",\"i\",\"lmsuvf\",\"cfctil\",\"xkk\",\"f\",\"py\",\"t\",\"enolisy\",\"lbwsen\",\"fsiy\",\"ypajskmk\",\"lgidk\",\"obvg\",\"sqdnmis\",\"wnnpwcd\",\"nhv\",\"qn\",\"pczp\",\"cnqot\",\"ckh\",\"rehnqxe\",\"vxsedplu\",\"batjr\",\"uvp\",\"mvhejq\",\"hdpmjhj\",\"de\",\"lqpih\",\"ufwt\",\"zzcxb\"]]",
+   "output": "81",
+   "hidden": true
+  },
+  {
+   "input": "[[\"nqs\",\"kc\",\"klwcpurw\",\"sdtq\",\"kwjgbsnw\",\"vtvsrukf\",\"rvtyt\",\"yamf\",\"hejc\",\"mqj\",\"gschbiiy\",\"vdjhez\",\"nhxpbuw\",\"k\",\"gmn\",\"yymjck\",\"lg\",\"wtwdfoy\",\"pq\",\"pnzhqwr\",\"rx\",\"y\",\"hpgibgww\",\"cglhukev\",\"xie\",\"cklhodhf\",\"vcnq\",\"lraij\",\"svhvos\",\"c\",\"lav\",\"mbgfbt\",\"kzfbvjy\",\"gtotk\",\"badq\",\"oouxh\",\"j\",\"kr\",\"emsn\",\"isy\",\"cwris\",\"dhx\",\"zgucapd\",\"glxoceh\",\"jdjwub\",\"jf\",\"krtcdgj\",\"gp\",\"p\",\"zqw\",\"kmarqxm\",\"bgycodp\",\"snwoi\",\"jqoeq\",\"kygw\",\"ji\",\"nxqjqbyf\",\"hoasewcq\",\"kdbj\"]]",
+   "output": "59",
+   "hidden": true
+  },
+  {
+   "input": "[[\"eqixnhl\",\"ztmmwwzt\",\"win\",\"ko\",\"musqy\",\"v\",\"zjm\",\"porltlt\",\"cw\",\"xkhrwv\",\"jhvn\",\"gcsyj\",\"acqqboz\",\"dk\",\"wldiyz\",\"cmk\",\"qt\",\"o\",\"h\",\"lxe\",\"eqjndzv\",\"coudaygs\",\"kddwp\",\"uvhx\",\"azttet\",\"pbghk\",\"u\",\"pknt\",\"htjik\",\"fgl\",\"oylixo\",\"mk\",\"qz\",\"mmgkhidc\",\"mp\",\"d\",\"rf\",\"l\",\"z\",\"liywjct\",\"niipouh\"]]",
+   "output": "41",
+   "hidden": true
+  },
+  {
+   "input": "[[\"ikgkr\",\"fv\",\"isqqnrw\",\"mjsybm\",\"eavfr\",\"jt\",\"jaeq\",\"t\",\"ajrxclbs\",\"be\",\"bj\",\"vfpybii\",\"ocb\",\"nhyiwrof\",\"dzlie\",\"iemfoo\",\"y\",\"puyqlhmo\",\"l\",\"bqxnp\",\"xih\",\"vpsrrqe\",\"knzfhw\"]]",
+   "output": "23",
+   "hidden": true
+  },
+  {
+   "input": "[[\"qu\",\"uagc\",\"coj\",\"mtz\",\"ypdh\",\"uk\",\"i\",\"ik\",\"z\",\"qvftamtf\",\"es\",\"ibbvdad\",\"hwaqyumg\",\"arqfyn\",\"vva\",\"oadkih\",\"itxbwk\",\"rbmkl\",\"zxqott\",\"ll\",\"azcilh\",\"lnqotnhk\",\"rll\",\"fwjwpm\",\"alaqpk\",\"fg\",\"b\",\"xweapnk\",\"dpiackel\",\"fh\",\"hejagcz\",\"jvhtopj\",\"ytb\"]]",
+   "output": "33",
+   "hidden": true
+  },
+  {
+   "input": "[[\"lx\",\"ym\",\"a\",\"t\",\"moeb\",\"ksnpj\",\"tgtvds\",\"gzadyllt\",\"zckaeikd\",\"buhfvhkd\",\"feeoanmk\",\"rpjupg\",\"mj\",\"vsirqx\",\"k\",\"xhw\",\"xcz\",\"xytyika\",\"u\",\"ur\",\"z\",\"frhx\",\"gcbniwau\",\"bnytiw\",\"hzud\",\"yisczvmq\",\"joc\",\"ij\",\"rdob\",\"lvuacts\",\"piuwml\",\"pdjaa\",\"wayv\",\"xminlpn\",\"llsyuadt\",\"onnbnze\",\"fpagwxn\",\"v\",\"tv\",\"lrfkewoo\",\"l\",\"e\",\"ckrhz\",\"pozre\",\"zra\",\"oli\",\"ztkkei\",\"cqdyz\",\"kroxiyo\",\"to\",\"frmjwvti\",\"rslytcmz\",\"ffuj\",\"alv\",\"ugul\",\"kvvq\",\"fwnt\",\"dzgae\",\"wqnubqi\",\"zf\",\"a\",\"xcooxsp\",\"iwgdltz\",\"qgbuih\",\"xqvk\",\"fhpzvd\",\"kbrclnv\",\"rrdq\",\"tqrtuk\"]]",
+   "output": "68",
+   "hidden": true
+  },
+  {
+   "input": "[[\"vdg\",\"wye\",\"ihak\",\"jz\",\"emgrxl\",\"kenxlptt\",\"z\",\"rsjowu\",\"wasaatc\",\"esvvmymt\",\"d\",\"qrygtrwi\",\"mqwn\",\"vtz\",\"stvukscl\",\"nkrjigv\",\"rsrg\",\"tpkpp\",\"gnwy\",\"fscz\",\"xkazgegc\",\"dytpjysj\",\"umqm\",\"j\",\"bjlfocuu\",\"efgygh\",\"mknare\",\"oveqyk\",\"wirneppl\",\"nhmxqg\",\"wvbw\",\"scjdtg\",\"tsa\",\"xb\",\"fy\",\"zjvmzet\",\"hvkvupum\",\"zeymev\",\"lhqcli\",\"vpw\",\"vi\",\"qcxb\",\"q\",\"wplfjlbr\",\"swzrfl\",\"tea\",\"fkuqmtqj\",\"t\",\"im\",\"sumc\"]]",
+   "output": "50",
+   "hidden": true
+  },
+  {
+   "input": "[[\"tpyatqa\",\"h\",\"syxvi\",\"pmnhrnm\",\"fooaqwau\",\"jylzqff\",\"lnj\",\"nkutnm\",\"zyjyava\",\"amabxmci\",\"h\",\"jixldxs\",\"vidhv\",\"ygnwghr\",\"luhqgo\",\"jdcl\",\"ompyvl\",\"aie\",\"z\",\"rxfw\",\"rosjxuva\",\"vnuin\",\"q\",\"eky\",\"ft\",\"st\",\"zjyymtph\",\"dhacqy\",\"zwd\",\"ngwgrtc\",\"m\",\"uujqfy\",\"xbixse\",\"t\",\"md\",\"ccsptk\",\"ogs\",\"h\",\"l\",\"lgxnl\"]]",
+   "output": "38",
+   "hidden": true
+  }
+ ]
+}

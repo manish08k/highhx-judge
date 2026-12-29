@@ -1,0 +1,274 @@
+{
+ "id": "hhb-stamp-combinations",
+ "slug": "stamp-combinations",
+ "title": "Count Postage Combinations",
+ "difficulty": "Medium",
+ "rating": 1450,
+ "topics": [
+  "Dynamic Programming",
+  "Knapsack"
+ ],
+ "category": "Algorithms",
+ "description": "You have unlimited stamps of each distinct value in stamps. Return the number of different multisets of stamps whose values add to postage, modulo 1,000,000,007. The order of stamps does not matter.\n\nInput format\nA JSON array of the arguments, in this order: stamps (array of integers); postage (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of stamps ≤ 50; 1 ≤ stamps[i] ≤ 1000; all values in stamps are distinct\n• 0 ≤ postage ≤ 10^4\n\nExamples\nInput: [[1,2,5],5]\nOutput: 4\nExplanation: 5, 2+2+1, 2+1+1+1 and five 1s.\n\nInput: [[2],3]\nOutput: 0\nExplanation: An odd amount cannot be made.\n\nInput: [[7],0]\nOutput: 1\nExplanation: The empty selection.",
+ "input_format": "A JSON array of the arguments, in this order: stamps (array of integers); postage (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of stamps ≤ 50; 1 ≤ stamps[i] ≤ 1000; all values in stamps are distinct",
+  "0 ≤ postage ≤ 10^4"
+ ],
+ "examples": [
+  {
+   "input": "[[1,2,5],5]",
+   "output": "4",
+   "explanation": "5, 2+2+1, 2+1+1+1 and five 1s."
+  },
+  {
+   "input": "[[2],3]",
+   "output": "0",
+   "explanation": "An odd amount cannot be made."
+  },
+  {
+   "input": "[[7],0]",
+   "output": "1",
+   "explanation": "The empty selection."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "stampCombinations",
+ "parameters": [
+  {
+   "name": "stamps",
+   "type": "int[]"
+  },
+  {
+   "name": "postage",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def stampCombinations(self, stamps, postage):\n        pass",
+  "javascript": "class Solution {\n  stampCombinations(stamps, postage) {\n  }\n}",
+  "typescript": "class Solution {\n  stampCombinations(stamps: number[], postage: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long stampCombinations(const long long *stamps, int stamps_size, long long postage) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;long long*a0=rd_a(&a0n);long long a1=rd_i();\n    long long r=stampCombinations(a0,a0n,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long stampCombinations(const vector<long long>& stamps, long long postage) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<long long> a0;rd(a0);long long a1=0;rd(a1);\n    wr(stampCombinations(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long stampCombinations(long[] stamps, long postage) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[] a0=ra();long a1=ri();\n        System.out.println(js(stampCombinations(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn stampCombinations(stamps: Vec<i64>, postage: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::int);let a1=p.int();\n    println!(\"{}\",stampCombinations(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc stampCombinations(stamps []int, postage int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := stampCombinations(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Order does not matter.",
+  "Process one stamp value at a time.",
+  "ways[s] += ways[s − v] for increasing s."
+ ],
+ "editorial": "Looping over stamp values on the outside and amounts on the inside counts every multiset exactly once. Ascending amounts allow a value to be reused.\n\nTime complexity: O(k · postage)\nSpace complexity: O(postage)",
+ "time_complexity": "O(k · postage)",
+ "space_complexity": "O(postage)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[1,2,5],5]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[[2],3]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[[7],0]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[[1],0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[1000],0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[11,74,2,140,23,34,45,68,20,120,63,30,97,54,122,42,8,65,32,130,129,15,13,53,49,114,102,125,57,124,38,48,100,31,141,27,4,121,39,85,96,92,115,148,104,26,119,123,12,94],7891]",
+   "output": "156818751",
+   "hidden": true
+  },
+  {
+   "input": "[[1000,999,998,997,996,995,994,993,992,991,990,989,988,987,986,985,984,983,982,981,980,979,978,977,976,975,974,973,972,971,970,969,968,967,966,965,964,963,962,961,960,959,958,957,956,955,954,953,952,951],10000]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[1000,999,998,997,996,995,994,993,992,991,990,989,988,987,986,985,984,983,982,981,980,979,978,977,976,975,974,973,972,971,970,969,968,967,966,965,964,963,962,961,960,959,958,957,956,955,954,953,952,951],1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[10,6,7,8,4,2],7]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[6,5],0]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[4,6],5]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[9,8,4,5,1,7,3],7]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[6,1,10],1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[4,10],27]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[2],1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[10],1]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[6,10,9,2,3],39]",
+   "output": "108",
+   "hidden": true
+  },
+  {
+   "input": "[[8,1,2,3],7]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[[7,6,5,2,8,10,3],4]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[7,2],8]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[8,2,10],7]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[1,4,8,9,7],1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[4,5,10,3,7,2,9],6]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[5,10],7]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[50,30,63,38,31,48,13,27,24,40,46,3,32,66,15,53,25,60,58,26,35,7,54],374]",
+   "output": "130940318",
+   "hidden": true
+  },
+  {
+   "input": "[[79,38,46,58,34,47,80,73,42,87,76,50,67,14,11,23,18,54,13,71,44,10,3,55,35,25,21,17,65],6]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[8,41,9,7,29,20,11,32,22,18,10,46,6,3,33],8473]",
+   "output": "253329554",
+   "hidden": true
+  },
+  {
+   "input": "[[2,98,76,90,32,64,94,27,55,47,38,91,4,41,81,97,70,109,134,69,6,8,118,7,131,11,107,101,99,30,28,39,87,9,84,18,68,60,50,15,61,36,139,42,22,21],23]",
+   "output": "43",
+   "hidden": true
+  },
+  {
+   "input": "[[36,3,125,103,87,142,38,33,102,81,77,2,137,19,7,67,112,132,104,122,93,54,133,114,24,40,1,88,28,59,135,110,123,86,22,32,141,17,111,139,99,127,71,68,69,23,98,150,83,15],2529]",
+   "output": "29269176",
+   "hidden": true
+  },
+  {
+   "input": "[[103,96,113,77,11,100,76,4,124,30,22,104,10,117,106,129,40,58,86,62,121,114,87,119,21,29,78,70,7,45,115,108,27,120,17,116,18,74,37,49,52,42,95,60],4316]",
+   "output": "662638546",
+   "hidden": true
+  },
+  {
+   "input": "[[56,38,30,37,31,10,39,16,44,15,17,24,57,69,71,59,23,22,61,7,72,64,6,40,25,27],9998]",
+   "output": "425926453",
+   "hidden": true
+  },
+  {
+   "input": "[[77,30,45,90,80,103,37,1,29,13,4,53,20,113,33,2,73,10,32,82,12,87,94,106,51,65,115,118,54,48,67,22,69,47,68,34,11,39,26],9691]",
+   "output": "593501693",
+   "hidden": true
+  },
+  {
+   "input": "[[47,32,27,2,48,20,49,40,33,37,16,28,31,43,17,30],5854]",
+   "output": "237916094",
+   "hidden": true
+  },
+  {
+   "input": "[[39,110,61,35,117,77,43,50,95,44,78,119,46,51,109,139,62,15,54,134,90,7,71,122,86,1,112,34,69,96,16,104,125,103,67,98,55,37,137,73,27,106,9,97,49,100],257]",
+   "output": "5381981",
+   "hidden": true
+  },
+  {
+   "input": "[[37,31,5,26,20,28,40,16,9,19,2,24,39,27],2976]",
+   "output": "121975743",
+   "hidden": true
+  },
+  {
+   "input": "[[31,8,79,7,12,71,58,4,72,78,56,80,19,60,13,88,74,54,6,9,26,55,69,21,14,66,35,29,32],50]",
+   "output": "340",
+   "hidden": true
+  },
+  {
+   "input": "[[29,42,38,44,30,13,51,24,16,43,35,26,50,11,28,2,3],92]",
+   "output": "2992",
+   "hidden": true
+  },
+  {
+   "input": "[[14,107,36,26,20,115,51,69,25,66,7,52,109,49,75,100,108,68,13,54,55,95,9,41,96,47,28,124,97,120,32,64,103,82,98,88,83,76,60,39,50,84],136]",
+   "output": "3237",
+   "hidden": true
+  },
+  {
+   "input": "[[24,8,23,1,48,50,21,32,25,40,20,37,42,28,13,45,26,30],107]",
+   "output": "5351",
+   "hidden": true
+  },
+  {
+   "input": "[[4,14,16,75,31,3,13,39,62,22,43,2,38,52,51,65,1,29,41,9,76,10,37,60,82,53,56],1292]",
+   "output": "835912437",
+   "hidden": true
+  }
+ ]
+}

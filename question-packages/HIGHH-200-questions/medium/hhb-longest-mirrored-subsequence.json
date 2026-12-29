@@ -1,0 +1,269 @@
+{
+ "id": "hhb-longest-mirrored-subsequence",
+ "slug": "longest-mirrored-subsequence",
+ "title": "Longest Mirrored Message",
+ "difficulty": "Medium",
+ "rating": 1600,
+ "topics": [
+  "Dynamic Programming",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Delete as few characters as needed from message so that what remains reads the same in both directions. Return the length of the remaining string.\n\nInput format\nA JSON array of the arguments, in this order: message (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of message ≤ 1000; message consists of characters from \"abcd\"\n\nExamples\nInput: [\"bbbab\"]\nOutput: 4\nExplanation: Keep bbbb.\n\nInput: [\"cbbd\"]\nOutput: 2\nExplanation: Keep bb.\n\nInput: [\"abcd\"]\nOutput: 1\nExplanation: Any single letter.",
+ "input_format": "A JSON array of the arguments, in this order: message (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of message ≤ 1000; message consists of characters from \"abcd\""
+ ],
+ "examples": [
+  {
+   "input": "[\"bbbab\"]",
+   "output": "4",
+   "explanation": "Keep bbbb."
+  },
+  {
+   "input": "[\"cbbd\"]",
+   "output": "2",
+   "explanation": "Keep bb."
+  },
+  {
+   "input": "[\"abcd\"]",
+   "output": "1",
+   "explanation": "Any single letter."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "longestMirroredSubsequence",
+ "parameters": [
+  {
+   "name": "message",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def longestMirroredSubsequence(self, message):\n        pass",
+  "javascript": "class Solution {\n  longestMirroredSubsequence(message) {\n  }\n}",
+  "typescript": "class Solution {\n  longestMirroredSubsequence(message: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long longestMirroredSubsequence(const char *message) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=longestMirroredSubsequence(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long longestMirroredSubsequence(const string& message) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(longestMirroredSubsequence(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long longestMirroredSubsequence(String message) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(longestMirroredSubsequence(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn longestMirroredSubsequence(message: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",longestMirroredSubsequence(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc longestMirroredSubsequence(message string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := longestMirroredSubsequence(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "This is the longest palindromic subsequence.",
+  "It equals the longest common subsequence of the string and its reverse.",
+  "Use a rolling-row DP."
+ ],
+ "editorial": "A palindromic subsequence appears in both the string and its reverse, and the longest common subsequence of the two has the same length as the longest palindromic subsequence. Compute it with two rows of dynamic programming.\n\nTime complexity: O(n²)\nSpace complexity: O(n)",
+ "time_complexity": "O(n²)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"bbbab\"]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[\"cbbd\"]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[\"abcd\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"d\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"abaadccbbbaddacbbaadcdaadacaabbddbdaaaaacabbacbddacaccaabdbcadbbaaaababdacccccccbccaabddabacaadacbcbabacdabbcacacabdacbddcabadcaaddadabbabacddabcacabdbbcaabbdccbabaccadccaccdacaddbabaaacabdbbbaddbadcdbbbbbaacdcadbbdbcacbdbdacbadaaadaccbadaabacabdddcddbbdacdddaaccccdabacccbbccdbbadcbbdcbaadccdbbcdacdacddacddbddbaabacbcdbdacadbddababaacdcbadabcaacaabcccbbacccdbadbdddabbbbdabbdcbdacbbbcdbbabbbdabbabbcdbadcccdaadadccbdbabcccacacdccbbcbdbbbadbcbbaccadacadbdabbadddaaddabadaaddaaccaaaaacbadbbbbacabaddbdbabbacccdddddacbaacacbcddcdadcdbddadbbdcabacdccddccadabddbcdbdbdacadcbadbacbdbbcccddabccbbabaddbbcccbdbddaabadbabcbabddcddadbbcacacbbccbbabcadcdbbdcdcbdadaccbaabacabcbcbbabaadddbcdcababdddcdabdddddccbcbbbdbdbabdaabcdcdcbdcbcabcadcbabadacbbccdaaacbbadbcbadccbbadbcdadbddccabaabbdabccbcbdcbcaacccabbcdbcdadcaabdcbddabaaabddaccbaadbccabaccbdaaaacacccdaddbdcbaccbadcbddbbbdbbbbddddcaadbccdcaabaaaaadbacbaabccdcbddaabdcbdbbdabdbcdbcdcadadabbaaadbaddccacdbbcaaaddddadcdbcbabddcbbcbdacdbccbbbaccdabbcabbbbb\"]",
+   "output": "647",
+   "hidden": true
+  },
+  {
+   "input": "[\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"]",
+   "output": "1000",
+   "hidden": true
+  },
+  {
+   "input": "[\"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "250",
+   "hidden": true
+  },
+  {
+   "input": "[\"adbaa\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"addadd\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"addbcab\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"b\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbbbdd\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaadbd\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"acccacc\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"dbcb\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"dbc\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbdc\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdccbb\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbcbdca\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbdccd\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdca\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcaaa\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdcbb\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"cbcadddcabbcbbbabaccacacddccdacaaabcab\"]",
+   "output": "24",
+   "hidden": true
+  },
+  {
+   "input": "[\"daabdabcadcabdccdccccbadcbbcdaabdacbbbabdcadddbadabadcbadbbaccdbbcccbaabcbd\"]",
+   "output": "49",
+   "hidden": true
+  },
+  {
+   "input": "[\"bccbdbdbccbcacccabcabacdbbdaddaacbdcbddaacaaaccaadadcccdcaabbacbbddbdbbbcbddaad\"]",
+   "output": "49",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbcbbcdcabaacadaadbcccaaaacdbaacabdccbdbcdadcacbaabcdd\"]",
+   "output": "34",
+   "hidden": true
+  },
+  {
+   "input": "[\"dacdaabcdcabcccbabaddaab\"]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[\"abddabcbdcbbddddcd\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"baaaacddcaabaddaaadccaa\"]",
+   "output": "16",
+   "hidden": true
+  },
+  {
+   "input": "[\"aadaccbdccabbdcdaabcdcbca\"]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[\"dbabcdddbcadcbbdcaabccdcbbcdcbbcadcccdaabbb\"]",
+   "output": "27",
+   "hidden": true
+  },
+  {
+   "input": "[\"dacdbcbddcbbcbdabdccccacadbbaadadabacb\"]",
+   "output": "23",
+   "hidden": true
+  },
+  {
+   "input": "[\"adaacabdbbddcbbdbdcdaabcccbdabdbdbdbaccabbbbaaadaddbddacbbcbabcbcdabbbbadbbdb\"]",
+   "output": "47",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcbcbadbbdbcdbcadddddacabbdaaaacdbbdadaaddaaccdddccbabcadbbaddcadddbddaadaddbaa\"]",
+   "output": "50",
+   "hidden": true
+  },
+  {
+   "input": "[\"bcdddaaacbcbacdaabcdcddadbcadbabdbdbcbbdcadbbaccadcdcddaadcacccdddd\"]",
+   "output": "45",
+   "hidden": true
+  },
+  {
+   "input": "[\"adaccadaadabbcddacdcbaaccabdcbbbdabcbdcdbabaccddaaddcaaaccdddbbaadcdbabccd\"]",
+   "output": "49",
+   "hidden": true
+  },
+  {
+   "input": "[\"ccbbbcacbabdbaddacbddbbddaabcdcbadbcacdacabcdaccaadcccbdabcadbbdca\"]",
+   "output": "41",
+   "hidden": true
+  },
+  {
+   "input": "[\"cdabaaabbdacdbbacbcacabaaabbcacdadacdbaaadadcbcddabd\"]",
+   "output": "33",
+   "hidden": true
+  }
+ ]
+}

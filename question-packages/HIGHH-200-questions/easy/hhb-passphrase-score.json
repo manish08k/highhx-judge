@@ -1,0 +1,268 @@
+{
+ "id": "hhb-passphrase-score",
+ "slug": "passphrase-score",
+ "title": "Passphrase Strength Score",
+ "difficulty": "Easy",
+ "rating": 900,
+ "topics": [
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Score a passphrase from 0 to 5 by awarding one point for each property it has: at least 10 characters; a lowercase letter; an uppercase letter; a digit; a symbol (any character that is not a letter or digit).\n\nInput format\nA JSON array of the arguments, in this order: phrase (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of phrase ≤ 4000; phrase consists of English letters, digits and the symbols ! @ # _\n\nExamples\nInput: [\"abc\"]\nOutput: 1\nExplanation: Only the lowercase property.\n\nInput: [\"Ab1!\"]\nOutput: 4\nExplanation: Everything except length.\n\nInput: [\"AAAAAAAAAA\"]\nOutput: 2\nExplanation: Length and uppercase.",
+ "input_format": "A JSON array of the arguments, in this order: phrase (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of phrase ≤ 4000; phrase consists of English letters, digits and the symbols ! @ # _"
+ ],
+ "examples": [
+  {
+   "input": "[\"abc\"]",
+   "output": "1",
+   "explanation": "Only the lowercase property."
+  },
+  {
+   "input": "[\"Ab1!\"]",
+   "output": "4",
+   "explanation": "Everything except length."
+  },
+  {
+   "input": "[\"AAAAAAAAAA\"]",
+   "output": "2",
+   "explanation": "Length and uppercase."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "passphraseScore",
+ "parameters": [
+  {
+   "name": "phrase",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def passphraseScore(self, phrase):\n        pass",
+  "javascript": "class Solution {\n  passphraseScore(phrase) {\n  }\n}",
+  "typescript": "class Solution {\n  passphraseScore(phrase: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long passphraseScore(const char *phrase) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=passphraseScore(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long passphraseScore(const string& phrase) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(passphraseScore(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long passphraseScore(String phrase) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(passphraseScore(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn passphraseScore(phrase: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",passphraseScore(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc passphraseScore(phrase string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := passphraseScore(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Check each property independently.",
+  "A single pass can set four flags.",
+  "Add the flags and the length test."
+ ],
+ "editorial": "Each of the five criteria is a yes/no test. Evaluate them with one scan (or five short ones) and add up the successes.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"abc\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"Ab1!\"]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[\"AAAAAAAAAA\"]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"_\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"AzNy4UcOH4z6rPoF2QaRXPjucrwm40zyy3kF3qgEazqQiFvnhFZZ3WiZQjulN9nwB5qUn3HIytDdaE1R1_nphdnP_1tIyJobMLDKVWDGGCRaLffCgk0NhXsXnb2VwB#5Qj#LH5Dxhu965tszWiQrCtEsx7c1aaHrjxY774fvOhXOhBUAOnyylu8FidnFnKBHYJyHwA!fDvW8iy2DCV2CmXikNYvd2OIdBJg0YDUfY3zb#0GSuoJhEO46xj6@koKnR6gF8SpNCmwlOZOZ!18HoH7X!e_E3QPo6ZWipBMp4RMmX0qztp_fQLgI62E_njdEOgPli6QxbJ7TQqtmP!#1ga9z0VjxNfGd@w8_OACadQeZm@kodpm5tXUdb9fpkiPipOpy@w84@ZhWvBTiUqduohdiNNoN8L_EAW3c6Nx5aPlnY!Zy2ybxxsGLEYjN1KPX1zVw81z9l_v9Omze@xJXENpBJ6OVwXsKK6h4MfC01BPeWgDydY3DxI5FZeLczdr73mT0#r3d#5RfqmaDLORwYt9P9KQRAQJ_hBeqg5KSNoI27ENX2B#L5fHoEsFLgtjfVju#D0hQTlt2gM5iRCmQga#D4CYP3pYfrm7IQ96keY0ZpeA0qzwVFgtiPTl!Irl0WnH0bRJZe_MXBbGuN1E#NUz!@#JPzEjnSS#QDIC9mi5oMx!78o1RCdkpm#Mi3qWOEtI9plJEr@iaxbq1fErL7_@Chk#U2SvALm0ad!rVRxuBXGGJeXyjBy4PWVdcC9Tnxd#fT#NwZy8KVYNu80TkZ!OhsuN5foTQu!PacjzGQk1ak#MmyiCkpvLflLE1zF@V7phbHuzb6SimFSZtrqnAlU_zAf!BVUuwdYOIfEJt#ELqiMhjoJRpCFbo33lmNfmgleUPaJMgObCz7lW7s!emx89!Pe70XneGEaRZRYdycW!mpIpW!4NH_Vj0CMJTtXwbd22s2ngiX6otukXqN9!QSZ_6hIeZOymu0B#YuD0fW9x6PNDq88#1AkTU!fNnp7@55f1seZclhcdQxHDPtEt6pj2kcl6r9DTIqAkrYWnzd07@vSbTwAFA_Wn#n085NYQ3@mLBqCkaj5hNGsXnqsP!b82fVBk8N1ZJgwQ#vpgLvRkIzPNz7SE0TVPvKoEKClKvsvuzB4odELFxpJWc9qthzDypCF0e1rx95ESCoxcAqslQXaZVOd#W4KBe5dbeQ7P4!0oZcs_PEe9gr3ImYrOvtM0@fUvc!IZ9VXqp6cFCWamB5R6SJfWUK3zc9U9eO#!z3X170x5J8KJrXfVahaD_E79ypvOxyRezpCj7Lb7TJcg2JFMihWjtdmVWy0LWBdPZ7hkDl@#R_OeJj24lDb0iMGFsS80qKacaDqdm#H9f6ufMR8tWGEPj!1vy84nKiFbbtBgBXGI0Fv2Kx2@5X05jG2hvJtEyi5En4j#JwF3u4vxzU0rg7uBYnhcfAjhp6ecCdLfNnjgIFXVkxON@z7XuMY@5O3Bhy9e3jIs!XaENzPqFCXdDaXZhFTSWCz6h3vj3oI4MQ0FzbNCE6ZDfXBQBZ2FB0uXg6ENJLSRQU0C53g#wLgQxvDwwaIxivDMxsUo5RCFRV49tWBe0uYaV7xnFMcyMShiGvhveUzcMet@Ibs6bDE7bPVD1c@WMAKyV_XL014ljEapXk!#1T0QTdyThjxoqh7#Ea4h0JoneffdNUqhrj#gLFKFmnegm8MmoFMOjD@B5FZjpn_S5YB3fkk!Od1epW9@3sl5P@QzMM4_WhdjQCyF#UWpK9RV!FP0_P0dLPr!54Tko1FGI_4QQaYjaeVd5Gqg9vIeOxz0ySgB@VicIg5RPZMs6NonZk5V36oZ!jxTYjoYp9V@Jq98rD937I0rFKJxn4AI#nI43tuJpn_B8quRREg20L0YJ!EVKcIYMCqNEAwCfOs2BoZOL9pnyBtw4IF!8J_HVU1tyhHixQOTYxyznRoB!#KGWOtNIfIjvW0SZXELGuKW3QmZ9CZefl#dxFmGn_4n3qBXv!NhEsyLgjPz5mGaSd08DIsytnyFkfyAZtRh_R3#XONkDSWNbZB6pXnj7TH5jnmX#gHiZOv54!TNpcyCq!gpCKdp5jlJBleyz5p4qvDiHIUfKxSGChz_4YrHZuQyZU#2YD35KqcNpRN5RSea#S_3gKpZDVI52zfWELUXoPEbOGL#05xMTESs9uu2@#SQ!W1xXWshIq07HfE9X7q1vM0j3cf6Y#rW8nk02ef7Yi2XfsCteTNEIgRXPftOaXlWcxJv3kajeuJRkuzPVZ3yGJIUuzRNS8P_tr6U1q_VnXDUOStDvhbuRTlv9tEdls9HpmDOo6wTFRGWs4CFrJbH4U5qdid2SgK1k#PPoWJD1@!_NKVg0cxyUKJJUs3aMsTemFN8ItZ6eyI@Oy4I6kxd5gJ!xaOaXFKZ4Jvl0cGCy0GRZYvemgOCVtN@Js@AnfhUVlInR0cnkuEErr0i5FxGf8rRqckKz9lGHq46QiNE1VeTuG4Y7oFiAX23ICi1A5cNaZn_0Yab2folZK9qo43@pC1Ak5B8Sl2LxdgB@vgxoJbk3tlCVvxF_iHtnbOod8HB_6EabV@qYOv_CUttngHq6tfa#HxET!HhdDxJ413J5PmEs26WoZUtNoC_TuTTmSFef9kxN8aiF@AB49QBlwe9hYgkNvhgaDaSysUy2_KXnfRqRsRND8gFi8b881arJUoK0wYRt4Oqv_CTeYl8QBm6i5t0d#Nl#emI8EG0t31JtzlwsIEGJx5vN#b3VmamOgwHe03SsvhtW4DOf@Jzs6pvgbol3EpZBKXOvj0A4yvemzMW_CYMLyVnYbFG49KPFNEtVzoObiw0ektWPaCxfYhhH5rYURvLw4_sqTOhFAe9FuDFWarpfSLs2UcamUAP1gZ1xMziNgfwFsjEKbeX53FlqanKyf1xOMZln7rwoqx9h8nDRXNTtO4C9glj2sFuuIVJ4Hjgkp5dDX0GSsFIDgFkV9jkNTomOMsgnKF4XKnecN1Z1Xx9i0zXb_P2U0o0y2aKWgpePz7X0xhyVgmxalqZln5@m_DSxcAuQftTZcn6im8EFemmYD2ci0ZQrDaCYSltUx5z9!WR099HFdouyfGqxif5GU6MwrosJ!ZyZep2LCgwvhz7!m9dMJnbus6jjb4TC3!rZML645YHlOg7dAxH8ZnEMDF0DIL68tdSRxm2a7x1DHT7qex!!#QfsCYhwUaVZvm!pc4m19aP7vJ4EX33AH5_shPABk3G22#WeEfpe29JBYIWDv!cXj8nQ0NyZ1Ym4rqJWaAI_2XiCL1#n20NIIJaZqziAT0Ls4ZbCcLu3nGExA2YDUtPAf7RR!uQ19Rfwb3OqGxR5u5aqKrxwJ1QmSHJfjb2Mjh@6n!akbi4_VXpxJ_m!C9x2gYUTuffAJorMFreqV1@aqu9kWLvdgNlGl2NCRaY!uQxqxWkd5dUDWC9sQYxlwXc!krt4rpuN_tevSQFJFIIQb@IFu8wff7GwZjEPP_RWPa!1gENZgJ0AdxEYhHEx!suYAE@_umeYoMcuAtnMa6bT3Tb@AAr!CS22WgjD5V6!@bHQB1@yirIMCS#wP6xmyQOuWeMclVL!Df4!7C2kUIgev5fnAjQm@iC59Tr9CvupxyQxG1uAU4R8QLPagNsvN9uhNkSL8!clUKAxty9j#qNCf4uvVFU!yLLHGIQuIdD3QyclsJemunyoEuTfby93V!2tMz8yarFkcWb0jYg_abynhfIjbNMsODkVnFUaba18XQ6p4eUNEz#dq_nCSDFGMjXSFLSYdv_zAGm#lQ#EScbI7fUMz#pZBmzhRcX_QLSV3RxR9wmN4GwriSN9@9sRGGj9gZy5TPYfO#2@3iM8hxGsab#brWEh6ZBshofsibS@RaMl53VF94VptKXEUWjoLnOITFcxGVIL5_#8I38mvtfTyaO1ehE82vXFZTKK8_lh48hrZB5Y374!H@Mar#gJPmIYMkbPx9TGsZnE\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"_____________________________________________________________#############################################################@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!999999999999999999999999999999999999999999999999999999999999988888888888888888888888888888888888888888888888888888888888877777777777777777777777777777777777777777777777777777777777776666666666666666666666666666666666666666666666666666666666665555555555555555555555555555555555555555555555555555555555555444444444444444444444444444444444444444444444444444444444444433333333333333333333333333333333333333333333333333333333333322222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaaaaaa\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"aaaaaaaaaa\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"Aa0!Aa0!Aa0!\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"Aa0!aaaaa\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"0\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"ZZZZZZZZZz\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"__7_\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"MMm\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"sVs\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"d4tt4\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"H!!H!\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"#\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"niiX\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"MH5\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"g\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"T383\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"L\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"hhj\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"oEwd8G2iZmCRs!5FzjVPe6Z6dcWgwvGTBjwUOf42K\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"CUCbQmZI5ltc12JJ5lJ3c@as1gFeuSxX!RGaJ21Jb!SSqNN_1vIDioLSygVcU\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"ILzM78#BjhnFR1hf1Eay9AjURWaF5tvz69BN4f6gmJLI5Z6CbjX!wkAv#v_r!51eK6Aar3nkK5\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"#jZwPC_UqaEL4SeKlYVCJYdvVxf4!urDQWCEduxMvYClZ4FY7Ubq\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"1ZYpV7uLXKd5PNJFig6KCly_4KWUjwBKLmqdIgau!AyxgxV5yvM@sFDoyedZUTu6W1dZPmLs\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"GsirXXaTZJV95U6Fant0ccyfZSQK5CrYuWipvC39_Z_lCl!\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"Aqd06vlINmELBJvUCDtzqrdz5IjIpjztdhUTmmxtTIE0#U\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"usm!VUZF6ch_r_xJKBFFW7XSzeY4vi08RvR38YDpHYm\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"iCPkjhX6@qF818oTj8k_X\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"yUW7tgUg9QKCzhyXcQ2huKbMea7mnNsJtnD0\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"BJJeUFTZzDKUsNLP6ngL71ubqInm5GagGzK33vKddGMA0NZYAd5i!#82z\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"tE@mGNcd5L25UdGunLyrTGUhNFjx9\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"X0qWJn@#zGGQse2FX_JFaqu4QLGb6RS8sRtQYUsACJQMk4mHD!mzrh@#_r3SsmlBN\"]",
+   "output": "5",
+   "hidden": true
+  }
+ ]
+}

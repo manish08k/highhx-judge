@@ -1,0 +1,269 @@
+{
+ "id": "hhb-ugly-tickets",
+ "slug": "ugly-tickets",
+ "title": "Tickets Built From Three Factors",
+ "difficulty": "Medium",
+ "rating": 1500,
+ "topics": [
+  "Dynamic Programming",
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "A ticket number is valid if it has no prime factor other than 2, 3 and 5 (1 is valid). Return the n-th valid number in increasing order.\n\nInput format\nA JSON array of the arguments, in this order: n (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ n ≤ 1500\n\nExamples\nInput: [1]\nOutput: 1\nExplanation: The first valid number.\n\nInput: [10]\nOutput: 12\nExplanation: 1,2,3,4,5,6,8,9,10,12.\n\nInput: [7]\nOutput: 8\nExplanation: 7 is skipped.",
+ "input_format": "A JSON array of the arguments, in this order: n (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ n ≤ 1500"
+ ],
+ "examples": [
+  {
+   "input": "[1]",
+   "output": "1",
+   "explanation": "The first valid number."
+  },
+  {
+   "input": "[10]",
+   "output": "12",
+   "explanation": "1,2,3,4,5,6,8,9,10,12."
+  },
+  {
+   "input": "[7]",
+   "output": "8",
+   "explanation": "7 is skipped."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "uglyTickets",
+ "parameters": [
+  {
+   "name": "n",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def uglyTickets(self, n):\n        pass",
+  "javascript": "class Solution {\n  uglyTickets(n) {\n  }\n}",
+  "typescript": "class Solution {\n  uglyTickets(n: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long uglyTickets(long long n) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();\n    long long r=uglyTickets(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long uglyTickets(long long n) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);\n    wr(uglyTickets(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long uglyTickets(long n) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();\n        System.out.println(js(uglyTickets(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn uglyTickets(n: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();\n    println!(\"{}\",uglyTickets(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc uglyTickets(n int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    r := uglyTickets(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Every valid number is a smaller valid number times 2, 3 or 5.",
+  "Merge three sorted streams.",
+  "Keep one pointer per factor and advance all that match."
+ ],
+ "editorial": "Build the sequence in order. The next number is the minimum of a[i2]·2, a[i3]·3 and a[i5]·5; advance every pointer that produced it to avoid duplicates.\n\nTime complexity: O(n)\nSpace complexity: O(n)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[1]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[10]",
+   "output": "12",
+   "hidden": false
+  },
+  {
+   "input": "[7]",
+   "output": "8",
+   "hidden": false
+  },
+  {
+   "input": "[1500]",
+   "output": "859963392",
+   "hidden": true
+  },
+  {
+   "input": "[1353]",
+   "output": "403107840",
+   "hidden": true
+  },
+  {
+   "input": "[2]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[218]",
+   "output": "22500",
+   "hidden": true
+  },
+  {
+   "input": "[4]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[452]",
+   "output": "559872",
+   "hidden": true
+  },
+  {
+   "input": "[5]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[6]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[8]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[3]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[9]",
+   "output": "10",
+   "hidden": true
+  },
+  {
+   "input": "[555]",
+   "output": "1600000",
+   "hidden": true
+  },
+  {
+   "input": "[352]",
+   "output": "168750",
+   "hidden": true
+  },
+  {
+   "input": "[48]",
+   "output": "225",
+   "hidden": true
+  },
+  {
+   "input": "[167]",
+   "output": "8192",
+   "hidden": true
+  },
+  {
+   "input": "[1369]",
+   "output": "442368000",
+   "hidden": true
+  },
+  {
+   "input": "[486]",
+   "output": "810000",
+   "hidden": true
+  },
+  {
+   "input": "[1195]",
+   "output": "169869312",
+   "hidden": true
+  },
+  {
+   "input": "[860]",
+   "output": "19906560",
+   "hidden": true
+  },
+  {
+   "input": "[1202]",
+   "output": "176947200",
+   "hidden": true
+  },
+  {
+   "input": "[30]",
+   "output": "80",
+   "hidden": true
+  },
+  {
+   "input": "[1152]",
+   "output": "131220000",
+   "hidden": true
+  },
+  {
+   "input": "[1057]",
+   "output": "74649600",
+   "hidden": true
+  },
+  {
+   "input": "[13]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[178]",
+   "output": "10368",
+   "hidden": true
+  },
+  {
+   "input": "[224]",
+   "output": "25000",
+   "hidden": true
+  },
+  {
+   "input": "[454]",
+   "output": "576000",
+   "hidden": true
+  },
+  {
+   "input": "[974]",
+   "output": "43200000",
+   "hidden": true
+  },
+  {
+   "input": "[632]",
+   "output": "3276800",
+   "hidden": true
+  },
+  {
+   "input": "[265]",
+   "output": "50000",
+   "hidden": true
+  },
+  {
+   "input": "[1469]",
+   "output": "738112500",
+   "hidden": true
+  },
+  {
+   "input": "[696]",
+   "output": "5668704",
+   "hidden": true
+  },
+  {
+   "input": "[1310]",
+   "output": "320000000",
+   "hidden": true
+  },
+  {
+   "input": "[1138]",
+   "output": "121500000",
+   "hidden": true
+  },
+  {
+   "input": "[733]",
+   "output": "7680000",
+   "hidden": true
+  },
+  {
+   "input": "[1131]",
+   "output": "117187500",
+   "hidden": true
+  },
+  {
+   "input": "[700]",
+   "output": "5898240",
+   "hidden": true
+  }
+ ]
+}

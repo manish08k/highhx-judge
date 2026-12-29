@@ -1,0 +1,275 @@
+{
+ "id": "hhb-log-cutting-plan",
+ "slug": "log-cutting-plan",
+ "title": "Cheapest Log Cutting Plan",
+ "difficulty": "Hard",
+ "rating": 2200,
+ "topics": [
+  "Dynamic Programming",
+  "Interval DP"
+ ],
+ "category": "Algorithms",
+ "description": "A log of the given length must be cut at every position in marks. Cutting a piece costs its current length, and you may choose the order of cuts. Return the minimum total cost.\n\nInput format\nA JSON array of the arguments, in this order: length (integer); marks (array of integers).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 2 ≤ length ≤ 10^6\n• 1 ≤ length of marks ≤ 120; 1 ≤ marks[i] ≤ 999999; all values in marks are distinct\n• 0 < marks[i] < length\n\nExamples\nInput: [7,[1,3,4,5]]\nOutput: 16\nExplanation: Cut at 3, then 5, then 1 and 4.\n\nInput: [10,[5]]\nOutput: 10\nExplanation: One cut of the whole log.\n\nInput: [9,[5,6,1,4,2]]\nOutput: 22\nExplanation: A good order costs 22.",
+ "input_format": "A JSON array of the arguments, in this order: length (integer); marks (array of integers).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "2 ≤ length ≤ 10^6",
+  "1 ≤ length of marks ≤ 120; 1 ≤ marks[i] ≤ 999999; all values in marks are distinct",
+  "0 < marks[i] < length"
+ ],
+ "examples": [
+  {
+   "input": "[7,[1,3,4,5]]",
+   "output": "16",
+   "explanation": "Cut at 3, then 5, then 1 and 4."
+  },
+  {
+   "input": "[10,[5]]",
+   "output": "10",
+   "explanation": "One cut of the whole log."
+  },
+  {
+   "input": "[9,[5,6,1,4,2]]",
+   "output": "22",
+   "explanation": "A good order costs 22."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "logCuttingPlan",
+ "parameters": [
+  {
+   "name": "length",
+   "type": "int"
+  },
+  {
+   "name": "marks",
+   "type": "int[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def logCuttingPlan(self, length, marks):\n        pass",
+  "javascript": "class Solution {\n  logCuttingPlan(length, marks) {\n  }\n}",
+  "typescript": "class Solution {\n  logCuttingPlan(length: number, marks: number[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long logCuttingPlan(long long length, const long long *marks, int marks_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();int a1n;long long*a1=rd_a(&a1n);\n    long long r=logCuttingPlan(a0,a1,a1n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long logCuttingPlan(long long length, const vector<long long>& marks) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);vector<long long> a1;rd(a1);\n    wr(logCuttingPlan(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long logCuttingPlan(long length, long[] marks) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long[] a1=ra();\n        System.out.println(js(logCuttingPlan(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn logCuttingPlan(length: i64, marks: Vec<i64>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.list(P::int);\n    println!(\"{}\",logCuttingPlan(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc logCuttingPlan(length int, marks []int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 []int\n    json.Unmarshal(in[1], &a1)\n    r := logCuttingPlan(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Sort the cut positions and add both ends.",
+  "The first cut inside a segment splits it into independent parts.",
+  "dp[i][j] = (p[j] − p[i]) + min over k of dp[i][k] + dp[k][j]."
+ ],
+ "editorial": "With positions 0, the sorted marks and length, dp[i][j] is the cheapest way to make all cuts strictly between points i and j. Whichever cut is made first costs the segment length and leaves two independent subproblems. Fill by increasing interval width.\n\nTime complexity: O(m³)\nSpace complexity: O(m²)",
+ "time_complexity": "O(m³)",
+ "space_complexity": "O(m²)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[7,[1,3,4,5]]",
+   "output": "16",
+   "hidden": false
+  },
+  {
+   "input": "[10,[5]]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[9,[5,6,1,4,2]]",
+   "output": "22",
+   "hidden": false
+  },
+  {
+   "input": "[30,[1]]",
+   "output": "30",
+   "hidden": true
+  },
+  {
+   "input": "[1000000,[999999]]",
+   "output": "1000000",
+   "hidden": true
+  },
+  {
+   "input": "[880713,[189,112,322,134,234,105,55,107,251,22,174,339,332,60,6,353,76,334,307,169,265,48,86,242,301,101,67,280,331,352,20,261,167,326,240,171,346,321,175,36,30,317,23,333,302,152,85,314,121,358,344,214,176,221,153,53,342,15,285,253,77,196,116,281,97,202,323,72,237,65,1,52,118,115,210,33,206,159,228,252,177,345,135,78,190,297,286,145,34,288,119,313,154,230,223,38,183,146,300,168,5,310,50,62,239,282,258,272,113,249,43,304,40,178,328,32,325,347,140,74]]",
+   "output": "883090",
+   "hidden": true
+  },
+  {
+   "input": "[1000000,[999999,999998,999997,999996,999995,999994,999993,999992,999991,999990,999989,999988,999987,999986,999985,999984,999983,999982,999981,999980,999979,999978,999977,999976,999975,999974,999973,999972,999971,999970,999969,999968,999967,999966,999965,999964,999963,999962,999961,999960,999959,999958,999957,999956,999955,999954,999953,999952,999951,999950,999949,999948,999947,999946,999945,999944,999943,999942,999941,999940,999939,999938,999937,999936,999935,999934,999933,999932,999931,999930,999929,999928,999927,999926,999925,999924,999923,999922,999921,999920,999919,999918,999917,999916,999915,999914,999913,999912,999911,999910,999909,999908,999907,999906,999905,999904,999903,999902,999901,999900,999899,999898,999897,999896,999895,999894,999893,999892,999891,999890,999889,999888,999887,999886,999885,999884,999883,999882,999881,999880]]",
+   "output": "1000832",
+   "hidden": true
+  },
+  {
+   "input": "[149,[111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,148,147,146,145,144,143,142,141,140]]",
+   "output": "950",
+   "hidden": true
+  },
+  {
+   "input": "[10,[4,3,8,7,6]]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[10,[8,3,4]]",
+   "output": "20",
+   "hidden": true
+  },
+  {
+   "input": "[133615,[1]]",
+   "output": "133615",
+   "hidden": true
+  },
+  {
+   "input": "[8,[2,3]]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[11,[7,3,5,8]]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[21,[10,3,9,8,1,7]]",
+   "output": "46",
+   "hidden": true
+  },
+  {
+   "input": "[20,[6,2,5,9,3,10]]",
+   "output": "46",
+   "hidden": true
+  },
+  {
+   "input": "[10,[4,2,1,3,7,6]]",
+   "output": "27",
+   "hidden": true
+  },
+  {
+   "input": "[14,[4,9,2,5,7,6]]",
+   "output": "37",
+   "hidden": true
+  },
+  {
+   "input": "[114189,[4,8,6,2,3,10]]",
+   "output": "114215",
+   "hidden": true
+  },
+  {
+   "input": "[10,[2,7,5,6,3]]",
+   "output": "25",
+   "hidden": true
+  },
+  {
+   "input": "[296350,[2,3]]",
+   "output": "296353",
+   "hidden": true
+  },
+  {
+   "input": "[10,[8,1,6,5,4,3]]",
+   "output": "28",
+   "hidden": true
+  },
+  {
+   "input": "[13,[5,8,7,10,4]]",
+   "output": "32",
+   "hidden": true
+  },
+  {
+   "input": "[9,[4,2,1]]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[9,[5]]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[224356,[24,57,32,3,59,10,56,47,74,19,93,49,86,54,48,43,76,39,81,16,26,1,52,67,9,71,96,69,50,55,6,20]]",
+   "output": "224815",
+   "hidden": true
+  },
+  {
+   "input": "[55039,[234,159,130,96,219,117,80,31,200,97,83,237,136,56,32,215,113,8,206,141,188,126,243,213,168,208,131,94,149,207,70,189,187,157,82,137,220,47,57,105,146,54,6,203,176,100,29,114,74,48,232,19,217,23,90,138,81,166,245,16,52,170,196,79,178,205,44,17,76,216,35,11,99,227,73,106,248,155,33,27,42,143,15,63]]",
+   "output": "56564",
+   "hidden": true
+  },
+  {
+   "input": "[68054,[66,14,136,79,183,142,15,140,94,169,62,70,98,46,75,170,41,25,33,186,154,168,68,111,160,92,89,123,110,138,172,83,165,112,146,34,109,182,150,43,152,161,114,119,113,47,148,37,135,117,27,99,32,179,18,73,53,129,159,116,100,23,131]]",
+   "output": "69111",
+   "hidden": true
+  },
+  {
+   "input": "[1338,[115,200,49,103,237,142,108,239,191,180,233,37,127,172,160,2,62,208,40,138,133,174,129,69,28,50,184,93,104,252,228,83,199,90,156,35,197,223,186,227,264,34,193,51,128,52,134,166,44,171,111,22,231,143,121,259,86,9,16,254,12,177,179,38,262,226,72,114,11,241,211,151,58,17,6,91,102,63,250,243,84,117,225,236,65,220,210,31]]",
+   "output": "2986",
+   "hidden": true
+  },
+  {
+   "input": "[334308,[25,44,29,32,22,53,64,10,7,15,58,33,56,54,17,66,63,19,35,4,28,55]]",
+   "output": "334585",
+   "hidden": true
+  },
+  {
+   "input": "[379,[46,42,15,4,26,86,19,72,82,29,13,50,27,32,9,55,30,73,17,79,40,80,3,71,48,33,85,11,54]]",
+   "output": "766",
+   "hidden": true
+  },
+  {
+   "input": "[66677,[33,52,35,11,43,9,66,27,15,56,21,20,32,49,67,28,29,51,16,54,26,58]]",
+   "output": "66958",
+   "hidden": true
+  },
+  {
+   "input": "[16946,[57,38,16,4,63,52,24,19,15,36,29,14,39,21,45,46,71,43,9,53,74,73,64,33,42]]",
+   "output": "17278",
+   "hidden": true
+  },
+  {
+   "input": "[606807,[110,191,95,127,92,146,66,31,94,78,84,34,3,217,29,223,165,203,80,81,86,12,57,75,64,18,211,143,193,186,30,103,39,106,16,79,45,180,96,164,19,77,55,166,151,23,83,1,149,194,201,195,107,24,120,162,126,122,40,32,184,152,119,43,213,104,37,108,13,153,221,111,174,82]]",
+   "output": "608107",
+   "hidden": true
+  },
+  {
+   "input": "[31346,[13,118,97,63,16,68,151,165,117,120,69,96,170,3,7,49,128,88,86,32,76,80,66,166,99,37,85,57,8,62,156,6,163,87,19,24,114,102,112,162,113,124,168,134,144,142,2,122,21,11,130,104,70,48,149,14,35]]",
+   "output": "32294",
+   "hidden": true
+  },
+  {
+   "input": "[1434,[51,29,17,12,80,15,8,34,59,67,44,60,41,35,14,85,61,43,20,42,70,5,65,69,53,10,21,50]]",
+   "output": "1819",
+   "hidden": true
+  },
+  {
+   "input": "[126800,[49,56,175,198,32,182,218,125,65,135,245,134,180,170,168,76,193,16,8,145,70,77,89,224,195,236,31,123,78,21,128,120,79,84,124,96,30,223,103,46,23,237,164,185,154,10,100,122,129,228,255,36,197,157,161,73,174,9,162,54,159,247,188,105,202,57,204,227,119,106,215,216,222,229,118,172,155,35,58,163,37,235,64,150,165]]",
+   "output": "128348",
+   "hidden": true
+  },
+  {
+   "input": "[500620,[150,122,110,22,171,143,12,138,155,90,28,94,69,79,66,4,14,16,61,75,6,17,47,121,169,1,73,160,175,54,37,60,24,87,162,129,108,166,123,135,18,56,125,140,105,99,23,25,174,21,5,115,78,45,39,27,101,2]]",
+   "output": "501611",
+   "hidden": true
+  },
+  {
+   "input": "[4435,[26,54,81,18,50,20,27,23,15,85,78,61,73,58,86,6,35,19,4,31,89,9,2,13,10,24,76,12,48,40,63]]",
+   "output": "4859",
+   "hidden": true
+  },
+  {
+   "input": "[463447,[48,31,232,73,121,71,159,28,105,185,18,120,49,143,46,112,23,30,171,96,116,113,97,123,94,36,27,158,217,64,122,128,47,24,72,70,228,58,215,191,102,19,51,154,169,98,74,8,115,53,172,192,81,69,221,44,37,3,109,152,111,10,200,7,33,211,142,40,136,190,11,194,223,206,86,187,22]]",
+   "output": "464828",
+   "hidden": true
+  },
+  {
+   "input": "[132,[41,119,1,59,80,120,8,9,13,48,58,115,36,73,10,56,54,114,88,28,11,70,33,45,12,117,29,43,72,100,108,2,42,44,81,35,60,93,110,107,51,130,113,17,14,67,85,118,24,49,69,3,30,121,127,129,83,47,116,61,78,101,79,46,53,111,102,74,62,131,18,103,68,40,21,95,23,105,66,52,94,50,99,97,104,109,126]]",
+   "output": "826",
+   "hidden": true
+  }
+ ]
+}

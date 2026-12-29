@@ -1,0 +1,269 @@
+{
+ "id": "hhb-stone-taking-duel",
+ "slug": "stone-taking-duel",
+ "title": "The Doubling Stone Duel",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Game Theory"
+ ],
+ "category": "Algorithms",
+ "description": "Piles of stones lie in a row. Two players alternate, starting with M = 1. On a turn a player takes all stones from the first X remaining piles, where 1 ≤ X ≤ 2M, and then M becomes max(M, X). Both play to maximise their own stones. Return the number of stones the first player gets.\n\nInput format\nA JSON array of the arguments, in this order: piles (array of integers).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of piles ≤ 100; 1 ≤ piles[i] ≤ 10^4\n\nExamples\nInput: [[2,7,9,4,4]]\nOutput: 10\nExplanation: Taking one pile first leads to 10 stones.\n\nInput: [[1,2,3,4,5,100]]\nOutput: 104\nExplanation: Patience pays off.\n\nInput: [[5]]\nOutput: 5\nExplanation: Take the only pile.",
+ "input_format": "A JSON array of the arguments, in this order: piles (array of integers).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of piles ≤ 100; 1 ≤ piles[i] ≤ 10^4"
+ ],
+ "examples": [
+  {
+   "input": "[[2,7,9,4,4]]",
+   "output": "10",
+   "explanation": "Taking one pile first leads to 10 stones."
+  },
+  {
+   "input": "[[1,2,3,4,5,100]]",
+   "output": "104",
+   "explanation": "Patience pays off."
+  },
+  {
+   "input": "[[5]]",
+   "output": "5",
+   "explanation": "Take the only pile."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "stoneTakingDuel",
+ "parameters": [
+  {
+   "name": "piles",
+   "type": "int[]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def stoneTakingDuel(self, piles):\n        pass",
+  "javascript": "class Solution {\n  stoneTakingDuel(piles) {\n  }\n}",
+  "typescript": "class Solution {\n  stoneTakingDuel(piles: number[]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\n\nlong long stoneTakingDuel(const long long *piles, int piles_size) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n;long long*a0=rd_a(&a0n);\n    long long r=stoneTakingDuel(a0,a0n);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long stoneTakingDuel(const vector<long long>& piles) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<long long> a0;rd(a0);\n    wr(stoneTakingDuel(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long stoneTakingDuel(long[] piles) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[] a0=ra();\n        System.out.println(js(stoneTakingDuel(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn stoneTakingDuel(piles: Vec<i64>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(P::int);\n    println!(\"{}\",stoneTakingDuel(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc stoneTakingDuel(piles []int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 []int\n    json.Unmarshal(in[0], &a0)\n    r := stoneTakingDuel(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "State: first remaining pile and the current M.",
+  "Let f be the most the player to move can get from that state.",
+  "f(i, M) = max over X of suffix(i) − f(i + X, max(M, X))."
+ ],
+ "editorial": "The total remaining is fixed, so the player to move receives the suffix sum minus what the opponent can then obtain. Memoise over (start, M); if 2M covers all remaining piles, take them all.\n\nTime complexity: O(n³)\nSpace complexity: O(n²)",
+ "time_complexity": "O(n³)",
+ "space_complexity": "O(n²)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[2,7,9,4,4]]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[[1,2,3,4,5,100]]",
+   "output": "104",
+   "hidden": false
+  },
+  {
+   "input": "[[5]]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[[1]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[10000]]",
+   "output": "10000",
+   "hidden": true
+  },
+  {
+   "input": "[[5,4,2,6,8,2,7,4,6,7,9,8,8,5,2,10,8,5,7,2,8,9,4,9,10,2,1,4,1,9,4,1,1,3,3,8,7,3,5,9,9,4,1,9,6,7,10,5,6,7,5,4,1,8,9,4,5,3,6,6,1,9,6,5,6,4,2,1,7,4,8,8,3,4,1,4,5,4,7,2,4,7,6,10,10,2,8,8,1,4,9,6,4,1,9,6,9,5,7,1]]",
+   "output": "270",
+   "hidden": true
+  },
+  {
+   "input": "[[10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000]]",
+   "output": "500000",
+   "hidden": true
+  },
+  {
+   "input": "[[10000,9899,9798,9697,9596,9495,9394,9293,9192,9091,8990,8889,8788,8687,8586,8485,8384,8283,8182,8081,7980,7879,7778,7677,7576,7475,7374,7273,7172,7071,6970,6869,6768,6667,6566,6465,6364,6263,6162,6061,5960,5859,5758,5657,5556,5455,5354,5253,5152,5051,4950,4849,4748,4647,4546,4445,4344,4243,4142,4041,3940,3839,3738,3637,3536,3435,3334,3233,3132,3031,2930,2829,2728,2627,2526,2425,2324,2223,2122,2021,1920,1819,1718,1617,1516,1415,1314,1213,1112,1011,910,809,708,607,506,405,304,203,102,1]]",
+   "output": "252741",
+   "hidden": true
+  },
+  {
+   "input": "[[5,8,4,1,6,5,4]]",
+   "output": "18",
+   "hidden": true
+  },
+  {
+   "input": "[[8,7,9]]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[[4992,4090,4870]]",
+   "output": "9082",
+   "hidden": true
+  },
+  {
+   "input": "[[2,6,3]]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[[365,750]]",
+   "output": "1115",
+   "hidden": true
+  },
+  {
+   "input": "[[4,3,4]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[1735,2712]]",
+   "output": "4447",
+   "hidden": true
+  },
+  {
+   "input": "[[3389,2594,4395,9119,5098]]",
+   "output": "16903",
+   "hidden": true
+  },
+  {
+   "input": "[[2,6,10,8,9]]",
+   "output": "19",
+   "hidden": true
+  },
+  {
+   "input": "[[7,8,3,10]]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[[9,5,9]]",
+   "output": "14",
+   "hidden": true
+  },
+  {
+   "input": "[[10,5]]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[[188]]",
+   "output": "188",
+   "hidden": true
+  },
+  {
+   "input": "[[8482,9420,8421,5542]]",
+   "output": "17902",
+   "hidden": true
+  },
+  {
+   "input": "[[966,551,6975,2957,1713,2543]]",
+   "output": "8179",
+   "hidden": true
+  },
+  {
+   "input": "[[4984,6324,4619,6290,9681,8418,9814]]",
+   "output": "27702",
+   "hidden": true
+  },
+  {
+   "input": "[[20,30,8,9,42,9,2,14,23,26,45,51,46,41,38,6,14,28,23,8,19,6,32,49,33,47,24,41,41,44,26,44,42,37,9,5,43,3,44,44,35,41,49,49,43,44,41,46,48,26,25,19,50,49,37]]",
+   "output": "872",
+   "hidden": true
+  },
+  {
+   "input": "[[703,5858,2943,5939,3992,850,2302,7790,3617,8157,5404,3609,9410,1022,3987,789,2419,1073,3206,7942,7077,1292,6323,7321,172,1144,801,6085,4639,9351,6149,8601,3716,479,8720,7329,4190,533,2417,2091,6106,7692,1520,6835,5984,7366]]",
+   "output": "106565",
+   "hidden": true
+  },
+  {
+   "input": "[[4948,9751,3330,6287,1416,8036,9428,7895,9572,3553,3168,8920,3149,4103,1036,592,6200,8007,3937,8864,8036,4554,9036,265,304,7723,4319,5927,9609,2911,2652,2961,2872,7381,5164,219,6194,7959,3805,1644,1450,9350,4263,3167,2216,2897,2658,1521,4464,8738,2412,5599,3109,4274,5067,175,2607,3927,7737,1611,8455,4141,1731,2863,1728,8498,368,3585,2159,9723,2628,9002,3591,5055,3857,2228,5247,7104,7080]]",
+   "output": "191399",
+   "hidden": true
+  },
+  {
+   "input": "[[26,25,21,27,2,47,26,49,27,28,33,9,12,10,26,49,9,43,32,27,12,16,4,50,5,43,42,49,21,21,50,16,48,41,16,8,25,20,23,4,15,18,34,20,20,2,36,2,26,43,4,1,45,47,51,27,8,51,32,30,31,50,31,3,50,14,15,47,9,43,37,32,35,37]]",
+   "output": "990",
+   "hidden": true
+  },
+  {
+   "input": "[[4958,3799,2341,1832,6320,2397,3704,6291,8595,1109,7462,9460,2672,8492,5610,8169,9350,5626,7364,7239,703,3916,9857,2470,5268,8390,7417,4981]]",
+   "output": "80063",
+   "hidden": true
+  },
+  {
+   "input": "[[5853,2226,5270,6483,3310,4586,4966,4571,9019,9946,9133,5428,1558,8352,9486,2773,7765,2670,4243,1548,4317,7473,8514,3013,6841,4581,8082,9590,6162,708,1260,5858,7077,7645,744,1822]]",
+   "output": "99383",
+   "hidden": true
+  },
+  {
+   "input": "[[2624,4596,4809,2259,7991,6086,5981,3802,5668,8729,6675,6607,9768,805,3059,3643,969,5585,4458,1975,340,611,2537,8369,1998,6156,7938,4679,4270,1351,2142,3215,1686,7468,9776,228,8086,9879,3498,5893,2161,6731,182,2208,1098,3120,2554,8332,8627,2564,7986,1081,5070,9587,7907,410,3903,5924,3008,1449,4551,2481,1420,4735,796,6385,2487,2339,9423,9716,3674,5294,5104,653,9545,4707,2291,5968,101,8206,969,1005,5356,1638]]",
+   "output": "187465",
+   "hidden": true
+  },
+  {
+   "input": "[[281,8584,9418,4872,6142,5582,8317,2859,9395,8400,3815,9295,2480,955,1332,5000,3557,7710,4402,5768,133,9679,1460,6196,906,2373,1735,7348,7382,335,7313,8765,2737,8481,4674,8148,2055,7917,7455,5599,2476,8167,9832,2168,9879]]",
+   "output": "121797",
+   "hidden": true
+  },
+  {
+   "input": "[[14,30,13,36,15,41,4,42,47,20,2,12,44,20,26,24,17,30,2,7,20,16,23,7,12,17,45,41,47,25,27,51,28,40,29,24,49,23,15,1,45,29,37,41,23,44,14,27,43,11,49,21,47,11,8,10,31,34,14,36,34,4,35,31,39,12,25,12]]",
+   "output": "891",
+   "hidden": true
+  },
+  {
+   "input": "[[8724,1755,8215,5531,5451,5285,5543,88,6020,2691,5091,6123,1809,5254,5078,7799,3427,9996,7027,4983,539,2470,2701,6792,1949,9320,5334,5910,4148,2377,6830,9476,2253,7708,110,244,9025,7291,4586,5322,4879,5623,133,3617,3543,9388,7580,6321,8887,7132,9643,81,5610,2060,7030,4870,4350,742,3083,1167,284,10000,7475,537,6051,8380,5709,7247,280,4637,8382,375,4530,2137,8848,5536]]",
+   "output": "195542",
+   "hidden": true
+  },
+  {
+   "input": "[[8,5,8,2,3,9,4,3,10,8,7,7,6,1,9]]",
+   "output": "45",
+   "hidden": true
+  },
+  {
+   "input": "[[8252,6467,7605,3880,7815,5968,3825,609,2543,8117,7935,714,1289,3422,1464,4765,5322,4139,5978,7773,1410,2230,7282,8015,1070,9506,104,3782,4523,7936,631,375,7370,6729,4531,1552,3657,9025,6737,1834,1552,5725,2119,5674,7014,6418,5822,5432,8707,2671,7266,5746,2154,6242,3160,2252,6905,8573,2938,1798,9937,5069,2774,7235,7751,8657,7405,1713,3640,1686,8246,9568,3009,3022,6310]]",
+   "output": "189903",
+   "hidden": true
+  },
+  {
+   "input": "[[9,1,7,5,6,6,4,6,6,4,7,3,2,2,6,10,2,2,2,8,10,10,6,5,5,4,6,8,1,9,10]]",
+   "output": "85",
+   "hidden": true
+  },
+  {
+   "input": "[[5678,3066,7584,657,9687,2193,5550,4798,8434,8734,2736,318,4757,8934,3251,6922,6000,5960,4681,7903,7483,8919,6298,1513,2761,8565,3053,1443,1371,9367,798,58,2999,1484,5534,6936,2513]]",
+   "output": "91449",
+   "hidden": true
+  },
+  {
+   "input": "[[2318,9701,9094,9127,3080,3203,6143,724,7776,7149,4142,4954,4475,9875,2334,8034]]",
+   "output": "42446",
+   "hidden": true
+  },
+  {
+   "input": "[[4,5,7,5,7,10,1,8,8,3,4,10,8,1,7,10,7,2,9,7,5,9,6,7,8,10,6,2,10,4,1,3,10,4,3,6,5,10,9,1,3,4,4,9,9,7,9,6,5,5,4,2,7,7]]",
+   "output": "164",
+   "hidden": true
+  }
+ ]
+}

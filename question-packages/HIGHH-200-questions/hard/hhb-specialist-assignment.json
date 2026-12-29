@@ -1,0 +1,269 @@
+{
+ "id": "hhb-specialist-assignment",
+ "slug": "specialist-assignment",
+ "title": "Assign Specialists To Tasks",
+ "difficulty": "Hard",
+ "rating": 2000,
+ "topics": [
+  "Dynamic Programming",
+  "Bit Manipulation"
+ ],
+ "category": "Algorithms",
+ "description": "cost[i][j] is the price of giving task j to specialist i. Each specialist takes exactly one task and each task goes to exactly one specialist. Return the minimum total price.\n\nInput format\nA JSON array of the arguments, in this order: cost (array of integer arrays).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• cost is a rectangular matrix with 1 ≤ rows = columns ≤ 13; 0 ≤ cost[i][j] ≤ 1000\n\nExamples\nInput: [[[9,2],[6,4]]]\nOutput: 8\nExplanation: Specialist 0 takes task 1 and specialist 1 takes task 0.\n\nInput: [[[5]]]\nOutput: 5\nExplanation: Only one pairing.\n\nInput: [[[1,2,3],[2,4,6],[3,6,9]]]\nOutput: 10\nExplanation: Pair the expensive specialist with the cheap task.",
+ "input_format": "A JSON array of the arguments, in this order: cost (array of integer arrays).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "cost is a rectangular matrix with 1 ≤ rows = columns ≤ 13; 0 ≤ cost[i][j] ≤ 1000"
+ ],
+ "examples": [
+  {
+   "input": "[[[9,2],[6,4]]]",
+   "output": "8",
+   "explanation": "Specialist 0 takes task 1 and specialist 1 takes task 0."
+  },
+  {
+   "input": "[[[5]]]",
+   "output": "5",
+   "explanation": "Only one pairing."
+  },
+  {
+   "input": "[[[1,2,3],[2,4,6],[3,6,9]]]",
+   "output": "10",
+   "explanation": "Pair the expensive specialist with the cheap task."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "specialistAssignment",
+ "parameters": [
+  {
+   "name": "cost",
+   "type": "int[][]"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def specialistAssignment(self, cost):\n        pass",
+  "javascript": "class Solution {\n  specialistAssignment(cost) {\n  }\n}",
+  "typescript": "class Solution {\n  specialistAssignment(cost: number[][]): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic long long*rd_a(int*n){int c=16,k=0;long long*a=malloc(c*sizeof*a);nx();P++;while(nx()&&*P!=']'){if(k==c)a=realloc(a,(c*=2)*sizeof*a);a[k++]=rd_i();}P++;*n=k;return a;}\nstatic long long**rd_m(int*n,int**w){int c=16,k=0;long long**a=malloc(c*sizeof*a);*w=malloc(c*sizeof**w);nx();P++;while(nx()&&*P!=']'){if(k==c){c*=2;a=realloc(a,c*sizeof*a);*w=realloc(*w,c*sizeof**w);}a[k]=rd_a(*w+k);k++;}P++;*n=k;return a;}\n\nlong long specialistAssignment(long long **cost, int cost_size, const int *cost_cols) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    int a0n,*a0w;long long**a0=rd_m(&a0n,&a0w);\n    long long r=specialistAssignment(a0,a0n,a0w);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long specialistAssignment(const vector<vector<long long>>& cost) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    vector<vector<long long>> a0;rd(a0);\n    wr(specialistAssignment(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long specialistAssignment(long[][] cost) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static long[] ra(){nx();p++;long[] a=new long[16];int k=0;while(nx()!=']'){if(k==a.length)a=Arrays.copyOf(a,k*2);a[k++]=ri();}p++;return Arrays.copyOf(a,k);}\n    static long[][] rm(){nx();p++;ArrayList<long[]> a=new ArrayList<>();while(nx()!=']')a.add(ra());p++;return a.toArray(new long[0][]);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long[][] a0=rm();\n        System.out.println(js(specialistAssignment(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn specialistAssignment(cost: Vec<Vec<i64>>) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.list(|q|q.list(P::int));\n    println!(\"{}\",specialistAssignment(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc specialistAssignment(cost [][]int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 [][]int\n    json.Unmarshal(in[0], &a0)\n    r := specialistAssignment(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Assign specialists in order.",
+  "The set of used tasks tells how many specialists are done.",
+  "dp[mask | 1<<j] = min(dp[mask] + cost[popcount(mask)][j])."
+ ],
+ "editorial": "Process masks of used tasks in increasing order. The number of set bits gives the next specialist; try every free task. This takes O(n · 2^n) instead of n! permutations. The Hungarian algorithm solves it in O(n³).\n\nTime complexity: O(n · 2^n)\nSpace complexity: O(2^n)",
+ "time_complexity": "O(n · 2^n)",
+ "space_complexity": "O(2^n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[[[9,2],[6,4]]]",
+   "output": "8",
+   "hidden": false
+  },
+  {
+   "input": "[[[5]]]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[[[1,2,3],[2,4,6],[3,6,9]]]",
+   "output": "10",
+   "hidden": false
+  },
+  {
+   "input": "[[[0]]]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[[[1000]]]",
+   "output": "1000",
+   "hidden": true
+  },
+  {
+   "input": "[[[4,5,2,2,6,4,3,7,0,1,8,0,4],[5,8,0,8,6,1,8,6,0,1,1,7,2],[0,8,5,7,4,8,2,3,1,0,1,8,5],[3,5,2,1,4,5,2,5,6,6,3,6,1],[1,8,6,1,6,2,2,1,3,6,8,3,6],[8,4,8,6,3,2,0,3,2,6,6,8,7],[2,8,3,6,1,6,8,7,0,4,8,1,4],[4,4,5,8,6,3,6,4,7,6,8,6,3],[3,6,3,5,4,7,2,8,1,8,4,3,3],[2,7,6,0,8,0,5,3,6,3,1,7,6],[1,6,2,6,2,2,6,2,0,7,4,7,3],[5,2,6,1,1,5,5,1,2,8,7,3,4],[1,2,1,7,1,4,6,3,6,7,1,4,3]]]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[[[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]]]",
+   "output": "13000",
+   "hidden": true
+  },
+  {
+   "input": "[[[1000,995,989,983,977,971,965,959,953,947,941,935,929],[923,917,911,905,899,893,887,881,875,870,864,858,852],[846,840,834,828,822,816,810,804,798,792,786,780,774],[768,762,756,750,745,739,733,727,721,715,709,703,697],[691,685,679,673,667,661,655,649,643,637,631,625,620],[614,608,602,596,590,584,578,572,566,560,554,548,542],[536,530,524,518,512,506,500,495,489,483,477,471,465],[459,453,447,441,435,429,423,417,411,405,399,393,387],[381,375,370,364,358,352,346,340,334,328,322,316,310],[304,298,292,286,280,274,268,262,256,250,245,239,233],[227,221,215,209,203,197,191,185,179,173,167,161,155],[149,143,137,131,125,120,114,108,102,96,90,84,78],[72,66,60,54,48,42,36,30,24,18,12,6,0]]]",
+   "output": "6502",
+   "hidden": true
+  },
+  {
+   "input": "[[[2,4,5,5],[3,6,0,6],[4,5,0,8],[8,7,0,5]]]",
+   "output": "12",
+   "hidden": true
+  },
+  {
+   "input": "[[[423]]]",
+   "output": "423",
+   "hidden": true
+  },
+  {
+   "input": "[[[2,6,8,6],[7,4,2,1],[4,5,4,3],[2,1,7,8]]]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[[[6,6,3],[6,4,6],[1,5,8]]]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[[[1,1],[3,5]]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[[1]]]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[[[8,8],[2,1]]]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[[[2]]]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[[[785,263,274],[822,837,402],[541,92,161]]]",
+   "output": "1188",
+   "hidden": true
+  },
+  {
+   "input": "[[[8,4,6,7],[7,7,8,1],[2,0,4,6],[5,6,7,1]]]",
+   "output": "12",
+   "hidden": true
+  },
+  {
+   "input": "[[[7]]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[[8,3],[0,0]]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[[3,8],[7,4]]]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[[[4]]]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[[[3,6],[3,7]]]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[[[1,8,3],[5,1,1],[3,4,8]]]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[[[220,398,910,51,808,219,105,256,502],[3,749,937,197,494,639,602,80,34],[617,369,499,865,793,659,770,772,538],[67,765,24,731,28,930,411,690,568],[418,222,546,221,645,882,230,72,920],[970,522,403,75,598,759,12,571,609],[733,40,168,209,242,365,314,469,223],[379,781,588,262,33,199,940,957,683],[107,511,622,348,668,753,330,364,819]]]",
+   "output": "1032",
+   "hidden": true
+  },
+  {
+   "input": "[[[928,426,583,175,919,588],[84,495,580,885,546,376],[419,154,445,155,416,400],[668,806,499,526,954,59],[847,417,479,696,553,796],[478,822,230,635,3,224]]]",
+   "output": "954",
+   "hidden": true
+  },
+  {
+   "input": "[[[873,425,500,801,60,214],[622,437,795,759,937,412],[977,554,479,465,128,369],[165,440,119,329,764,199],[1,485,262,54,24,416],[14,936,601,998,36,719]]]",
+   "output": "966",
+   "hidden": true
+  },
+  {
+   "input": "[[[643,602,553,161],[193,970,939,564],[657,403,534,810],[702,168,342,742]]]",
+   "output": "1056",
+   "hidden": true
+  },
+  {
+   "input": "[[[806,621,816,160,89,354],[816,107,253,728,678,776],[239,669,471,764,619,451],[400,780,80,343,100,748],[349,770,651,146,285,413],[393,357,226,779,610,736]]]",
+   "output": "1172",
+   "hidden": true
+  },
+  {
+   "input": "[[[139,550,366,521,126,757,271],[800,340,994,175,869,695,341],[245,338,83,565,110,633,945],[306,720,414,471,844,371,888],[831,816,543,815,945,583,31],[142,202,447,726,308,277,869],[183,963,915,523,864,51,375]]]",
+   "output": "974",
+   "hidden": true
+  },
+  {
+   "input": "[[[275,513,615,30,684,820,194,748,663,426],[253,877,734,263,902,854,809,342,637,708],[170,493,396,259,169,317,231,43,694,42],[288,867,19,542,108,46,573,717,30,803],[276,630,714,840,136,898,339,679,652,166],[64,580,812,461,653,511,803,480,559,719],[335,545,750,162,786,66,631,624,698,924],[618,978,219,995,192,662,811,647,609,984],[331,504,944,793,631,999,776,230,167,111],[839,211,65,567,346,617,769,881,788,38]]]",
+   "output": "1337",
+   "hidden": true
+  },
+  {
+   "input": "[[[47,22,30,38,16,50],[49,10,23,15,24,39],[4,16,37,34,13,50],[36,26,21,37,38,46],[32,7,17,7,12,48],[1,44,7,13,43,38]]]",
+   "output": "90",
+   "hidden": true
+  },
+  {
+   "input": "[[[6,8,1,6,3,2,2,0,2,0,0],[0,2,8,2,3,4,5,1,6,0,7],[7,6,8,5,3,6,4,6,8,8,2],[4,5,3,3,6,4,6,0,2,2,5],[2,1,8,6,1,2,2,2,0,7,3],[3,8,6,8,7,8,4,5,7,8,2],[0,2,4,1,5,2,1,6,2,4,5],[7,0,8,0,3,7,7,6,0,3,1],[4,5,5,6,8,3,1,4,3,4,0],[8,7,4,7,8,0,3,8,6,8,3],[4,5,2,3,3,5,6,5,7,5,2]]]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[[[7,1,1,4,8,6,0,4,1,6,0,5],[0,2,3,7,1,7,4,8,7,4,3,7],[0,7,0,5,6,7,0,7,7,2,5,3],[6,2,7,3,0,7,3,7,7,2,6,7],[1,2,0,6,2,7,8,7,5,4,3,5],[3,8,8,4,8,3,5,2,7,1,7,8],[5,5,4,0,6,6,3,6,5,0,1,4],[0,7,6,6,8,6,0,4,0,4,7,7],[2,8,3,1,3,1,7,2,1,5,5,3],[1,6,5,7,2,0,6,6,4,3,5,5],[8,2,0,1,3,5,2,0,8,8,0,0],[2,0,4,2,1,4,0,1,2,1,2,0]]]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[[[723,488,827,665,614,612,398],[555,72,584,482,893,821,795],[397,192,431,410,516,42,497],[891,33,456,756,318,762,617],[800,158,473,883,480,546,706],[619,898,692,988,944,83,371],[682,452,702,464,323,93,572]]]",
+   "output": "2189",
+   "hidden": true
+  },
+  {
+   "input": "[[[961,621,578,310,812,316],[75,459,251,403,553,709],[782,814,579,4,644,134],[266,758,930,292,749,28],[703,532,222,543,40,262],[714,277,742,890,896,864]]]",
+   "output": "1002",
+   "hidden": true
+  },
+  {
+   "input": "[[[638,806,638,384,772,791,823,484,377,541,479,225],[920,226,804,500,601,130,85,72,835,915,454,974],[726,234,480,516,558,343,411,683,86,206,359,578],[653,660,876,179,691,124,733,114,542,691,597,538],[480,790,633,68,185,181,354,34,160,978,788,47],[610,565,248,918,258,154,111,122,434,596,670,690],[412,944,721,19,724,650,449,369,141,450,816,816],[264,840,537,41,248,774,375,84,854,407,2,882],[111,87,225,677,710,980,14,837,789,180,721,565],[718,298,144,974,736,652,542,989,891,62,445,403],[53,240,764,269,208,238,783,713,725,404,497,755],[13,395,749,115,370,131,624,941,799,996,536,524]]]",
+   "output": "1193",
+   "hidden": true
+  },
+  {
+   "input": "[[[140,15,133,196,248,889,700],[101,692,163,189,238,276,994],[942,997,300,476,533,752,47],[59,453,99,627,870,155,748],[860,471,719,775,276,929,579],[809,868,492,822,595,698,335],[38,97,964,163,343,362,196]]]",
+   "output": "1212",
+   "hidden": true
+  },
+  {
+   "input": "[[[764,623,657,168,639,902,886,155,49,763],[608,775,715,431,871,777,769,106,431,271],[766,424,11,974,919,791,765,574,142,785],[883,309,189,349,1000,656,221,613,171,311],[881,332,585,428,587,675,814,710,640,243],[537,622,234,266,725,5,753,547,226,215],[981,274,149,651,266,922,53,525,897,785],[896,836,870,244,878,264,503,461,594,585],[345,180,382,646,172,20,375,223,126,163],[175,163,391,632,382,599,360,751,522,822]]]",
+   "output": "1367",
+   "hidden": true
+  },
+  {
+   "input": "[[[263,866,149,296,43,189,576,454],[193,104,70,329,450,729,405,486],[880,384,4,735,887,63,437,676],[672,745,931,836,852,756,705,614],[558,333,521,775,836,734,213,534],[556,630,795,463,842,821,358,997],[117,560,635,349,651,391,139,521],[278,192,35,241,108,181,857,423]]]",
+   "output": "1652",
+   "hidden": true
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "id": "hhb-shared-free-slots",
+ "slug": "shared-free-slots",
+ "title": "Common Free Hours",
+ "difficulty": "Easy",
+ "rating": 850,
+ "topics": [
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Two calendars are strings with one character per hour: '.' means free and 'x' means busy. The calendars start at the same moment; hours beyond the end of a calendar count as busy. Return the number of hours when both people are free.\n\nInput format\nA JSON array of the arguments, in this order: first (string); second (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of first ≤ 4000; first consists of '.' (free) and 'x' (busy)\n• 1 ≤ length of second ≤ 4000; second consists of '.' (free) and 'x' (busy)\n\nExamples\nInput: [\"..x\",\".x.\"]\nOutput: 1\nExplanation: Only the first hour.\n\nInput: [\"...\",\"...\"]\nOutput: 3\nExplanation: All hours are shared.\n\nInput: [\"x\",\"..\"]\nOutput: 0\nExplanation: No hour is free for both.",
+ "input_format": "A JSON array of the arguments, in this order: first (string); second (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of first ≤ 4000; first consists of '.' (free) and 'x' (busy)",
+  "1 ≤ length of second ≤ 4000; second consists of '.' (free) and 'x' (busy)"
+ ],
+ "examples": [
+  {
+   "input": "[\"..x\",\".x.\"]",
+   "output": "1",
+   "explanation": "Only the first hour."
+  },
+  {
+   "input": "[\"...\",\"...\"]",
+   "output": "3",
+   "explanation": "All hours are shared."
+  },
+  {
+   "input": "[\"x\",\"..\"]",
+   "output": "0",
+   "explanation": "No hour is free for both."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "sharedFreeSlots",
+ "parameters": [
+  {
+   "name": "first",
+   "type": "str"
+  },
+  {
+   "name": "second",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def sharedFreeSlots(self, first, second):\n        pass",
+  "javascript": "class Solution {\n  sharedFreeSlots(first, second) {\n  }\n}",
+  "typescript": "class Solution {\n  sharedFreeSlots(first: string, second: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long sharedFreeSlots(const char *first, const char *second) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();char*a1=rd_s();\n    long long r=sharedFreeSlots(a0,a1);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long sharedFreeSlots(const string& first, const string& second) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);string a1;rd(a1);\n    wr(sharedFreeSlots(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long sharedFreeSlots(String first, String second) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();String a1=rs();\n        System.out.println(js(sharedFreeSlots(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn sharedFreeSlots(first: String, second: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.text();\n    println!(\"{}\",sharedFreeSlots(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc sharedFreeSlots(first string, second string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 string\n    json.Unmarshal(in[1], &a1)\n    r := sharedFreeSlots(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Compare the calendars position by position.",
+  "Only the overlapping part can count.",
+  "Count indices where both characters are '.'."
+ ],
+ "editorial": "Iterate over the common length and count positions where both strings show a free hour. Positions past the shorter string are busy by definition.\n\nTime complexity: O(min(n, m))\nSpace complexity: O(1)",
+ "time_complexity": "O(min(n, m))",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"..x\",\".x.\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"...\",\"...\"]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[\"x\",\"..\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\".\",\".\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"x\",\"x\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"x.xx..x.xx.....x..x.xx.xx....x..xxx.xxxx...xxxx..x..x......x..xx.x...x...xxx.xx.......xxxxx.x...xxxx...xxx...xx.xx..xxx...xx.xxxx.xx.x.xx..xxx.x.x.xx......xxx.x.xxx.xx..xxx.xxxxx.x...x..xx.xx..x..x.xxxx.......x..x.x.x.........x...xx..xx.x.x.x...xx..xxxx.x..x..xx..xx....xx.xxx..x.x.xxx.xxxx.xx..xxxx.xxxx...xxxx...xx..xx...xxx.xx....xx.x.xxx..xxxxxx..xxxx.x.x.x...xx.xx.xxxx..x..x.x....xxx..xxx.x.x..xxx.xxxx.x.x..xx..xx.x..x.xx.x.x.xxx...x.xx..x.x.xx...xxxx.xx...xx..x...xxxx....x.xx..xxxxxxxxxxx...xxx...x..xx.x.x.xx.xxx.xxx...xxxx.x..x.x.x.xxx..xx.x..x.xxx.xx.x...xxx.xxxxx...x.xx.xx.x.x.xxx..x.x.....x.xxx.xx.xx...x.xxx..xxxxxxx....x.xx.x.x.......xx..xx.xx...xxx.x.xx.xxxxx..xxx..xxxxxxxxx.xx.xx..x..xxxx.xx...x...xxxxx...xx..xxx..x..xxxxxx.xxxxx..x.xxxxx..xxxx..x.xxx.xxxx..x.....xx......xxxxxx..xx....xxxx..xxxx.xx...xx..x.xx.x.x.x.....x.xx.x...xx..x.....x..xxxxxx.x.....x.xx..xxxx.xx......xx...x.xxxx..x....x..x.xx...xx....x.xx.xxxx.x.xx....x..x.xx......xxxxxx.xx.xxxx...xx.x.xxxxx..xx.x...xx.....xx..xx.x...x.x..xx..x.xx..x...xxxxxxxxx...xx..........xx.....xxxxxx....xxxx..x.xx......xxxx.xxx.x..x.x.xxxx...xx.xxxxx..xx..x..x.x.....xxxxx..x.x.x.x.xxxxx.xx..xxxx...x...xx.x.xxxx.x.......x.xxx..x.xxxx.x..x...x.x.xxx...x.x...xx.x...xxxx...xxx..x.xxx...x...x..xxx....xx......x.xxxx.x.xxx....xx.x.x.xx.....xx...x.x..xx.xx......x.x.xxxxxx..x.x.x..x...x..xx.x.xx..x..xxxx.x..xx.xx.x...x.xxx..x.x.xxx.xxxx...xxx....x.....xx.xxx..xxxxxxx.x....xxxxxx.x.xx.x.x..xxxx...xx.x..x.xx.xxx.xx...xx.x......xx.x.x...x.x.x..x.x.xx.x..xxxxx...x.......x..xx.xx..x.x..xx..xx..x...xxxxx..x.......xx.x..x..xx..x....xxxxxx...x..x...x...x.x...x.....xxx.xxxxxxx.xx.....x..x...x.x.xxxx.xx..xx.x...xx..xx.x..xx....xx...x..........xx.x.x.xx..xx...xx....xxx..x......xxxxxx.x.xxx.x.x....xx....x....x...xxx..x.x.x..xx..x..xx.x.x....x...x.x.xx...xx...xx.xx.x.xx.x.xx..x.xx.x....x.xxx....x..xxxx..xx.xx.xxx.x.xx...x......xxx.x.xx.xxxxx.x..xxxx..x.xxxxxxxxx...x......x.xx.x...x.xxx.xx.x.x...xxxx...x.xx..xx..x.x.x...xxxxxxxxxxx.xxx.xxxx.xxxx....x.x.xxx.x..xx.......xxxxxx.x...xxx.x..xx.....xx..x.xxx.x.....x....xx...xxxx...xxxx....x........x......xx.x..xxx.......x.xxxxx....x..xxxx....xx..x..x.x...x..xxx.xx........xx.x....x...x.x.....x.x..x....xx.xxx.xxx.xxxxxx.xx.....x..x.xx.xxxxx..xx.xx...xxxx.xx....x...xxx.x..xx..xx..x..x..x......x..xx..xx.....x..x.xxx.x.x...x.x.x.x.x.x..........x...x..xx..x.xx.xx.xxx.....xx.x..x.x.x.x...xxxxxx....xxx.xx.xxx...xxxxxx..xxx.xx.x....xxx...x..x..xxx.xxxx.xxxxx.x.xxx..x..x..x..xxx.xx.....x...x.x.xxx.xxxxxxx.xxx..x....x.xxxx..xx.x.xx.xx....x..xx.xxx..xxx.x.x.x.x.x....xx.xxx.x..x.....xx.xxx.x.xx.xx.x..xxx.xx...x..xx......xx..xxx.x.xxx.xx.x...xxxx..x.xxxx..x..xxxx.x..xxx..x...x.x....x....x.x.x.xx.x...xx..x.x....x.xx.xxx......x..xx.xxxx.xx.xxx..x..xx..xx..x.x..x.xx..xxx.x.x...x..x.xxx.x..xxx..xxx..x...xxx.xxx.xx.x...xx..x.xxxx...x.xxx.xxxx..x.x..xxx.x..xx.....xx.x.xx....x....xxx.xxxxxxxxxxx.xxxx.x.xx.xx.xx.xxxxx.xx.xxxxx.xx..x..x....x..xxxxxxx.xxx.x..x..xx..xx..xxx...x...xxxxxxxx.x.xx......xxx.xxxx.x.xx.x.xxx..xx...xx...x..xxxx.xx..xx...xx.xxx..xx..x..xxxxx.xx..x.x.x.x.x.x....x..x.x.x.x..xx.xx..xxx.....x.x.xxxx.x.x..xx...x...xx...x.x.xxxxx..x.x.....x...x.xx..xxx..x.xx....x.xxxxx.x...xxx....x..x...xx...x.x.xxx.xxx..x.xx.xxxxx.x...x.xxxxx..xxx....x.x..xx..x..x.x..x...xxxx.x.xxxx...xx....x...x..x.x.x.xxx..x.xxxx.xxxx.......xx..xxxx....x.x.xxxxx..x..x..xxx.x.....xx......x.x.xxx.x.xx...x.x..x..xxx.xxxx.x.....x.x..x....xxxxx..x...x..xxxxx.x.x.x.xxx...x..x...x.x....x.xxx.xx.xxxxx....xx.x.x.x...x.x.....x.xx....x.xxxx.x.xx.x.x.xx.......x...x.x...x.xx.x.x.x....xx...x...xxxxxx....x....x....xx.xxx..xxxx..xx.x.x.xxx.x.xxx.x..xxxxx.xx..xx...xx..xxxx.xx.x..xx.xxx.xxx..x....x....x..xxx.xx.x..x.xxxx.xx....x....xx..xx.xxxx...x.xx....xx.xx.xxx.xx...xxx.x.x.xx....xxxxxx...x..xx..x......x..xx.....xx.xx.x..xxx..xxxx...xxxx..x..xx..xxxx.x.x..xxxxx.x.x.xx...xx.x......xxx...xx.xxxxxx.......x...x..x...xxxx.xxxxx..x....x....xx...x.xx..x.xx.x.x.xx..x....xxx..xxxx...xxxx..xxxxx.x.xxx..x..xxx.xx\",\"...xxx...xx..xxx.xxxx...xx.x.xxx..x.xx..x.xxx.xx.x.x.x....x.x.xx.xx.xxx..x..x.xxx..x.xxx..x..x..xxxxxxx.x..xx.xx..x...x.x..xxxxx..xxxx..xxxx..xx..xx.xxx....xx.x....xx....x.x..xxx.xx..x..xx.x.x..x...x...x..xx..x..xx.x.x..xx.x.xx.......xxxxx..xxx.....x..xxx.x.x..xxx.x.xx.xxxx....xx.x..xxxxxxxx....xxx.xx..xx.x...xx..x..x..x...xxx.xxxxx.xx.....x..xxxxxxxx..x.....x.....x..x..xx.x.x.x.xx.xx.x..xx.xxxxxxxx.x..xxx..xx..x.xx.....x..x...xx.xx..xxxxxx..xx.xx.x..x.x......x.xxx.xx.xx..xxx.x...xx.xx......xx...xxxx.xx...x.x...xx..xxx..xx.xxx..x.x..xxx.xx...xx..xxxx.x....x...xxxx.x.xx..xx.x..xx....xxx.......xx..xx.x...x..x.x..x.xx..xx..x.x..x..xxxxx..x.x.xxx...xxxxxx.x..x....xxxxxx.x...x.x....xx.xxxx.xxxx.xxx..xxxxxx.x....xxxxxxx..x.xxx...x...xxx..xxx...x.x..x...x...x.xx.xxx.x.x..x.xx..xxxx..x.x..xx.xxxxx..x....x...xxxxx...x..x....x.x.xx..xx..xxx...x....x......xx..xxxx.x.x.x.xxxx...x.x.xxx....x........xxxx..x.x.x..x..xx.xxx.x..x.x..xx..x.xx.x..x.xx.xx.xx.xxx.x...xxxx..xx..xx..x..x.x.x.x...xxxx..x.x.x.x..xxxxxx.....x..x..x.xx.x..x..xxx.xxxx...x..xx..x..xx.x.xxxxx.x.....x...xxx.xxx.xxxxx.xxx..xx.xxxxxx.xx.x.xx..xx.x.x..xx..x..x.xxxxxxx..x.x.x.xxx..x.xx.x.xxx..x.x.x.x...x..xxx....xxx.xxxxx.xx.xx.xxx.xxx....x..xxx...x...x..x.xx.xxx.xxxxx...x.xx.xxx.xx.....x.x.x.xxxxx.xxx.xx..xxx...xxxxxxx.x.xx.x.....xx..xx.x.....xx.x.xx..x.x..x.xx...xxx..xxxx..xx......xxxxx...xx.....x.xx.xxx..x.xxx.xx......x.x.x.xxxxx.x.xx...xx.x...xxxx.x..x.x..xxx.xxxxx....xx..xxxx.x.x...xxxxx...x..xxxx....xxxx.xxx.xx..xxxx....x...xx.x.xx.xxx.x.x...xx..xx.xx..xxxx.x.....x..xxx.xx...x..x....xxx.x.xx......x..xxxx...xxxx.x.xxx.x....xx..xx.x.xx...x.x.xx...x.x...xx..xx.xx.xx.xxx.xx..x.x.xx.xxx.x...x.x..xx.......x.xxxxx..xx...xxxxx.x.x..xxx.xx.x...xx..xxxxx..xx.x...x.x.x...x.....xx.xxxxx.....x.x.xx.xxxx.xx.x.x.x.xx.x..x.xxx.xxxx.....x.......xx.x..x.xxxxxx.x.xxxx..xxx......x.xx......x.x.xxx..xx.xx.x.....x..xxxxxxxxxx.xxxxx.x..x.....xxx...x..xx..xx...xx..xx..x...x..xx.xx...xxxxx....xxx.x.x.xxxxx.xxx.xx.xx..x.x.x...x....xxx.xxx..x.x.xxx..x.x...x..xxxx.x...xx....x..x.x.xxx.x.x..x.xx..x.xx...x..x.x.x.x.x.x.xxx.x.xx...xx.x..x.x...x.x.....xxxxx..xxx.x..xx.xxxxxx.xxx.xx.xxxxxx..x..x..xx.....x..xxxx..xx...x..xx.xxxx...x.x.x.xxxxxxxx....x.xxxx.xxxxxxxxx.x.x..x.xxx.xxxx....xx..xxx.x.xxxx..xx..x.xxx....x.........xx.xx.x..x.....x..xxxx........x.xx.x..x.xxxx.xxxxx.x.xx....x.x.x.....x...xx..x......xxx..x.x....xxx.xx.x..x.x.x.x....x..x....xxx.x.x.xx.xxx...x.x..x.x.x....xx.x.x..xx....xx.xxx..x.xxxxx...x...x...xxxx.x....x.x.x.x.xxx.xxxxx.xxx...xx...x.xx...x.x.x.xx..xx.x..xxxx.x.xx..x..x..xxxx.x....xxx.x...xx.x.x.xxxxx.x...xx.x...xx..xx...xxx.xxxx.x.xxxx....xxxx..xxx...x.xx.x..x...xx.xx..xx...x.x...x..x.x....x..xxxxxx..x.xxxxx.x...xxx.x........x...xxxx.xx.x.xxx.x...x...x......xx.x.x.xxx...x.xx..xxxx...x...xx..xx..x.x.x.x...x.x.xxxx..x..xxxxxx.x..x....xxx.x.x..x.x.xx..x...x...x..x...x..xxxx.x...x.xx.xxx.xxxxx.x.xxx..xx..xxxxx.xxx.....x.x.x.x..xx...x.xxxx..xxx...xxx.x...x...xx.x.x.xx.x...xxx.xx.x..xx..xx.x.xxx.....xx.x....xx.x.....xx.xx.x.xxxxx....xx.xxx.x...xx.xx.x..x..x.x.xxxx..xx...x.x.x.x.x.xxxx....x......x.xx.x.xx.x.x....x.x.x..x..x.x.xx......x..xxx...xx..........x....x.x..x.x.x.xx.x.xxx..xx.x..xx.xx...x.xxx..x..xxx.....x.x.x.xx......x...x.....x..x..x.x.xx.x.xxxxx..x.x.xx.xx...x.x.xxxxx.x.x.....x.xx.x..x...xx..xxx.xx...x.xx...x.xx.....xxxx.x..xx..xxxx.xx.x..xx.xxxxx.x...xx.x.xxx.xxxx.xx....x.x..xx.....xxx...x.xx.....x.....x.xxx.xxx.....xx...xxx.xx.x.x...xxxx....xx.xxx.xx.x.x.x...xx.xx.x.x....xxx..x....xxx...x.xx..x...xxxxxxxxx.x..xxx.xx...xx.....x..x.x.x..x.xxx.x.xx.x.....xx..x......x..x....xxx.....xxxx..x.x.x...xxxx.x..x.xx..xx.xxx.x..xx.x...xx..x.xx.xx...x...x..x.x.x.....xx.xx....xxx...xxx...xx.xxx..xxxx.xx....x.xx.x...xxx...xxxx.x..xx.xx.x....x...x.xx.x.xx..xxx.xxx.x.xx.....xxxxx......xxxxxx.xxxxxxx.xxx..xxx.x.x.xxx.xx.x.x.....x.xxx.xx..xxxx.xx..x.xxxxx..xxxxxx..xx.xx.xxx.x.xxxx.xx.x.xx....xxx.xx..xxxx.xxxx....x...xx.xx.xx....x....xx.x.x..xx.xxx..xxx.x.x..x....xx...xx.xx...xxx...xx.x..x..x.xxxx..x\"]",
+   "output": "986",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\"]",
+   "output": "2000",
+   "hidden": true
+  },
+  {
+   "input": "[\"x...\",\"x...xx\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"xx\",\"x..\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"...\",\"...x.x\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\".\",\".xx\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"x.\",\"x...x\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"x\",\"..xxx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\".xxx.x\",\"x\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"x\",\".x.\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\".\",\"x.x.x.\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxxxx\",\"x.\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"...x.\",\"xxx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\".x.x\",\"xx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"...x\",\"..xxx\"]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[\"xx.x.\",\"x.\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\".\",\"xxxx\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"..x\",\"x.xxx.\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"xx...x..xx.x.x.xx..xx.x..xxx\",\"xx....x.x..xxx..x..xxxxx.xx..x....x.x....x..x..x..xxxxxxx.xxxxxxx.x.x...x..xx\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"....x..x.xx.x.x......x....x...xx..x....xxxxx.xxx.x....x..x....x.xx.x.\",\"x.xxxxx.x..xxxx.x....xxx..x.x..xxxxx.xxxx.xxx.xxxxxxx...xxxxx.x.xx.xxx.xxx.xx.xx.x...\"]",
+   "output": "16",
+   "hidden": true
+  },
+  {
+   "input": "[\".....xxxx.x.xx.x.x.xx.x..x.xxx..x..xx....xx.x..x....xx..x.xxxx.x.x...xx.xxx\",\"x..x.x...x.x.xxx.xxxxx.xx..xxxxx..x..x..xxx...xx.x.xx..x..x.x.x.x..\"]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[\"..x.x....x...x......x.....x.xxxxxx..x.xx.x..xxx.x....x.xxx..x...xx\",\"xxxxx....xxx.\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\".xxxx.x.x.....xx...x.xx...xx.x.xx.x.x...xxxx..xxx\",\"xx.....x.xx...x.x.x.x.\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxx.x..xx..xx.x...xx...x....xxx\",\"x.x.x..xx.xx.x..xx.xx....x.x....xx\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"...x.x.xxx.xx.x...xxx.x.\",\"x.xx...xx.x.x.x.x...x.x.xxx..x.xx.x..xxx..x.xx.\"]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[\".....xxxxxx.xx.xx..x.x.x.xx...xx.x....xxx....x.xxx.x..x...x.x..x.xx.x.x..x..xx\",\"xx...x..x.xxxxx.x...x.x.x..x.x.x..xxxx..xxx\"]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[\".xx.x.xx.xxxx...xx..xxxxxx..xx..xxxxxx...x..xxxxx..xxx.xx.xxxx..x...x..xx.xx....x.\",\"x.xxx.x.....x.......x...xx..x..xxxx.xx.xx...x...\"]",
+   "output": "13",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxx.xxxxx.x..xxx.x.xxxx..xxx....x.xx.xx...xx....xx..x.xxxx....x....x.x\",\"xxx.xxxxxx.xx..x..x.....x.x..\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"xx.x..x..x.x.x.x..x.xx.xxxx..x..x.xx..x..x.x.xx.xx.x..x.x.....xxx..x.xx.\",\".xx..x..x.xxx.xxx.x..x.xxxx...x.xxxx.xxxx...x..x.xx......x.xxxx...x.\"]",
+   "output": "15",
+   "hidden": true
+  },
+  {
+   "input": "[\"..xx..xx...x..xxx.x.x..xx...x..xxxx.x.x.xxxxxx.xx...x.x..x.x.xxx\",\".xxxxxxxxx.x.x...\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"xxxxx.xx...xxxx.xxx.....xx.xx\",\"xx.x......x.........xxxxxx.x.x..xxxx\"]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[\".xx.xx.xx..xxx...x.xx.xx..xxxxx.x..x..xxxxxx..x..x\",\"xx..x..xxxxx.xxx...x.x.x..xx....x.x.xx.....x..x..x.x.x.xx..\"]",
+   "output": "12",
+   "hidden": true
+  },
+  {
+   "input": "[\"..xx.xxx.x..xxx..xxx.x.xx.xx..x.\",\".x........xx.x.\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"x...xxx.x..xxx......xxx...x...xxx.x....x...x...xxxxxxxxxxx.x.xx.xxx.xx..x...\",\"xxx..x....x.....x....xxx.x.x.xxx..xx.xx.xx.xxx.x...x..xx.....xxx.xx.xxx..x.xx.x\"]",
+   "output": "19",
+   "hidden": true
+  }
+ ]
+}

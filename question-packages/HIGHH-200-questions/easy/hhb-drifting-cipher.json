@@ -1,0 +1,274 @@
+{
+ "id": "hhb-drifting-cipher",
+ "slug": "drifting-cipher",
+ "title": "Drifting Shift Cipher",
+ "difficulty": "Easy",
+ "rating": 1050,
+ "topics": [
+  "Strings",
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "A message of lowercase letters was encrypted so that the letter at position i (0-indexed) was moved forward by key + i places in the alphabet, wrapping from z to a. Given the encrypted string code and the integer key, return the original message.\n\nInput format\nA JSON array of the arguments, in this order: code (string); key (integer).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• 1 ≤ length of code ≤ 4000; code consists of lowercase English letters\n• 0 ≤ key ≤ 10^9\n\nExamples\nInput: [\"bdf\",1]\nOutput: \"abc\"\nExplanation: Shifts of 1, 2 and 3 are undone.\n\nInput: [\"a\",1]\nOutput: \"z\"\nExplanation: Moving a back by one wraps to z.\n\nInput: [\"abc\",26]\nOutput: \"aaa\"\nExplanation: A shift of 26 changes nothing, so only the positions 0, 1, 2 are undone.",
+ "input_format": "A JSON array of the arguments, in this order: code (string); key (integer).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "1 ≤ length of code ≤ 4000; code consists of lowercase English letters",
+  "0 ≤ key ≤ 10^9"
+ ],
+ "examples": [
+  {
+   "input": "[\"bdf\",1]",
+   "output": "\"abc\"",
+   "explanation": "Shifts of 1, 2 and 3 are undone."
+  },
+  {
+   "input": "[\"a\",1]",
+   "output": "\"z\"",
+   "explanation": "Moving a back by one wraps to z."
+  },
+  {
+   "input": "[\"abc\",26]",
+   "output": "\"aaa\"",
+   "explanation": "A shift of 26 changes nothing, so only the positions 0, 1, 2 are undone."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "driftingCipher",
+ "parameters": [
+  {
+   "name": "code",
+   "type": "str"
+  },
+  {
+   "name": "key",
+   "type": "int"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def driftingCipher(self, code, key):\n        pass",
+  "javascript": "class Solution {\n  driftingCipher(code, key) {\n  }\n}",
+  "typescript": "class Solution {\n  driftingCipher(code: string, key: number): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nconst char *driftingCipher(const char *code, long long key) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();long long a1=rd_i();\n    const char *r=driftingCipher(a0,a1);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring driftingCipher(const string& code, long long key) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);long long a1=0;rd(a1);\n    wr(driftingCipher(a0,a1));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String driftingCipher(String code, long key) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();long a1=ri();\n        System.out.println(js(driftingCipher(a0,a1)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn driftingCipher(code: String, key: i64) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();let a1=p.int();\n    println!(\"{}\",driftingCipher(a0,a1).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc driftingCipher(code string, key int) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    r := driftingCipher(a0, a1)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Decrypting means moving each letter backwards.",
+  "Only the shift modulo 26 matters.",
+  "new = (ord(c) − ord('a') − key − i) mod 26."
+ ],
+ "editorial": "For each position subtract the shift key + i from the letter index and reduce modulo 26. In languages where % can return a negative result, add 26 and reduce again.\n\nTime complexity: O(n)\nSpace complexity: O(n)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"bdf\",1]",
+   "output": "\"abc\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\",1]",
+   "output": "\"z\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"abc\",26]",
+   "output": "\"aaa\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"a\",0]",
+   "output": "\"a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"z\",1000000000]",
+   "output": "\"n\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"hqnhygwmrynhhjfpgqddioxzgvpjomcehpddvdnanawrxgvsxvutcywtplmhgfkwhjlmecveyczqinzxftudtlptcidrkvtkxcaxlvyytjhfowdwsdhujrrzdyzocslywpmknfaybemkkcvxqqqkegovoyktuzzvuqonvvimgmzclhtfdwpbqtdbbrnclyayhctyomkjyalepdqoyjmlooimnewwbgiystzqqnaxobsmzjurdugdbecpgkrjpdkfmjsdnauxdcuvgpkwccuonvwwtgjpriyrkyiczaksqydnqegssctuyjjcozfqrmydkbzxamauufkfekwkvarawlyraxjtphqqjgqihhunsvucfcfapofwepxufyjogumzvkztgaakokosnebvjxvmdymtngizuypkgntmlohgsxcrnmeyqmhjoeirqtcdfeozyrsdaefmpkphhefcyjfiiketgeynqoliuuqutjcnfvlbyrfsnvwbwbailfllgxdvbacbaaljgntqoeayrsnlpwrkdncaxzheqtnewgnewmvnzceucpyjsryjayvghbfpwrszvibhpxeaiqtfmrnhgcvzafficswmnlzahkcacdjacwkhdmlxpubshkyixfxybyybknsksyqfqmsfnjtlzdliafakmewpzovromjfmvirnrnzasidfwkxtddzqgjtpmstqyisvjldvjjlmejzhfkqpaiaexfikougokubglqrociuecjxkbhwntlllbitthbidmdywwgdowyqfuxjamadbsxrxtjrxvgkfcjixfzzzoolcwrfctnjwfgeyqyxmjxrbmpvapwwrzxsnxzzpfmnymjnjobrclxsvdydpjrknixkveuqecxlezmjggohxcbtvjsotfxdxisjvpwokrunnufwuhgajeiefzyszeewvskbucmvqmeqhzkjhisnumrgwypioyzkcmpreiwdesdbtrslzqaphcmqxbaghxotcavlqpmeljdgegkhmstkokcgxroyywrqfkiycozlwbbbvdhjlyxjxupctrdhihlbfbzlcxbxmkkrdmggekmiokhkaeqicxyrrpaoczshtdrdxfkflrazhsenxqbtjmhecxoypdmjwdkzilggbzqldzyktdinpjbdovftimfmzxanytrhyumonitolzoemwrwbwkshvgxmuhgonszojbedkqnkzrlnhbnlyhzodhouqxrhicumgiqeqenbbmzjggjwujezdhpaxmfvtlzdxhmachugtuzeimradxraqylmhwvomjlzedrmqrghqfkyflwiinqygqqbexulzsrukbamhojzflgfsbxwrrqwxlnmbjvilwrnwonevutgkpnoybmlbfbfhylmavsdqpjzhqqhlpyklwuagjkcdxcozihcpnnzrrohfukvbxcfpabwikgviwnwqtcuvzpbueziuwjbnnbtoahoztafajwkmyruqtmxlvgxsmoypousxmirjawzixltmaebfklmrwrkuzkiqgwwnnomecbdchgurvolcgtnryjalqrumjsnqupqodfbmrfomhrhoouzwhtqqubbuhznolkbfgaeydopojiccqkufwiihhrgbeybxkervqifkdsytklyxsffibecpjdtjdmnauenkiotzvzsexbtbpcngfemvnmviejxfkzuaeveizxewrbhkbmxychutoyjwkzvvrgeguqxmjmlyvlrccfsqiweolhxoopfkrrwlqqetwytxleoiduboavmeuniibtmwslitvxlygfnykswzusrjujzifwrqbhlosufelzzxcbdwwwdujaacoargvhgwlzmxpmcesqjgqqdhvjclbzstvcurudzjwagrrxhqmhfdzfaixpzebeoxudpthenngcnpedijhlbysxwpovnbvkgjnsbxpfwxnkjbjakkypqxhszlwlkthfswkojatsrmdvqglxekxyultqbothcaxspsyxkatfsbadorzfdnggiunypeojqbufepqvekwndbcecjnoemaipplzvpueibwazdsrttaahopktdzfhvqzssvsnljqkayaomnyarccdgtwsjrzsjqffmywldleofbpuxukarqhxkxxxstplnirolwamtrwijnvjsajgmkucvmllqbbivuovckozvspxnksusvrcdcbtywetjkgwwvqcmzlglfosleggbzlgyebruwoyxebjpcdzzbcdjqladomyfmyqsvxkxqxyrzvaptfwidvgqpmaeztkfnpafzfqydgadxjaqvtarilbuoqypmtzkgdxfnepknjdezwphjarentjjuxfvedfwznxumqxnxxgbsivafcmlnltgxqfaazvpblbbrdwjlayzfzmosbcwlauekuznmdynqutqwfwyscvpykyczzdocuegolbavybyagiduixbvxkhfvbkhbcbhtrwuzzzmoziolqirveeklqkgzwbensvgkkwswqddcpbpsqikbbgxbnooogrqvmyeaziyfpzghsaggxfmqlqyojuppygjkgkeqizrldztzaiskaqgxskmotlgfafofmarzabxnefonbwgoqbnaqgyopdggdximigjxrausiofgagtsuponqutwjiwyayueyhczwvpznqwayveoveugfnsvgwleadmfqkvrpcliguchyutuprxrxihrcpphedqrudipqtncikwyofgcmtswewzyuaeodgkfcpkuyvyfjgoaxuappdetuoyiepsdsgepwclvkyzjvxbxewriuicyqazlnsrfwbzkdpqdpzipzuyutuixdslobndkzozzjxjbhibylmvushqusvzklkatwurltcjtsqsxcvztjxxwdqwuysluyjowiduivzxbcdinekfdllecsapshdoymvhrcwhbxoapomiybqspgwoygabbsxbxmhzsvnkcdezwrgtklvftadabztecfufewwzujjcapgyvcdaqcpfruhgezmzdslfxrogroucxoxyzfgnzoiirzlofaboegvqbrdbbqvpaowfdcnylxhkijznwoishjrvlplaijgjrxdtfawoplkwtqnzpvdklhcvioowzbfjutvjnutxtnlxnioyvuoomsdlmmuojhwempodlumypjwufvgpuckdesqmoaiunzpwimlpianhzeoqhhatdzlyxqwuzgoolmgwbbtuxfscfypkafjasuvrdhiyurkglvxgwhhkjoryyswvoauutgrtjjwswuibycyfqpafopkjqnibjalvpfizcisydttsgsktftjfjbgbgoslagzzpggriemlgjojrarwgwjrcuunepdhdirtipfipjufeaalqajdgbmjjbjetniwoojhettdmdgutrzvydpzvstjzrolzpnodkgyittacywfepcipzgjwqrsxjsttaldumpnekqkjvxnymzlvvbayiigaredrzkvzcullkrrlowqnwaofhjfrxfondmyjasfxovtuazqxmbexqrzhkuzqocpcbwoawzrmpupsqrikykjbruetojpqogmzrjuddtdptoqtlqyevtnklatkrazbhcqfvzokejyxwkfkcxxcvqrccdthrshpovydvubbvkezzznqesbuzhygjlfajulqlzqcsloippdbzgctnegcprijxaydynthviwmdaxhemfpyffdomovunehvathdzjmrmnttmohbumajjnlfhdpomeckahkdvyozrbvzbsicwsgnpzncbktuatyodnzflbhorvjgtfbptwfilkolofmtrfiaklvgcfbhbutvimuibrhewqireokigrwjkqoyterhwxqciegdjilvhwaerofxpcwnbregjqqtmkprqnoeogaimzudcjmrrzyvlwjvmnhuqhujkiktrephbnelgvlvbwyuwhbxjdsmoaoqblvsdotqzdcxwtirdhgxpmo\",881622893]",
+   "output": "\"muqjzgvkouibabwfveqptyghnbunrodegnazqxgseqlfksgcgdbzhczvqllfdbfqabcctqiqjmiyptebivvdsjmpxcwjbliykolhudfeynkhpwcupzcocjipsmmancugdvroqhbyacjgfwophgfyrszfxgrzzdcxvqnlsrdgzeqsavgrogyjxzifetockwxucwmqfczxlmwoylxudnpnpohkkarquyzohhmcbxjfvhxqclvrcsdzwyvhxagxcpvpvrzjsexzecttdlfqvulecjjieqsxyodvnajcyyholswfhuvgfoeehrqitdissmxbhxurterkjtxrpufscgweznzrzvgpkbjiawfwutfxbdbikgicqoeublsoyqaevizlguibngformpsmcyreroeuobhastjdgwqlrwomogeptxlgevofauvzorzxzhhigpzxppzvyyegaevuqqmhrmonohvhexlnkgcnmhkixpzqfujfxkwqxxbvzxegzedxnsjomnljisplrwspezwooifioiasbpmijqmxzsizioevksjuwxmtfnxfdjtjgcmmfirxrrxsewbipvqxegrxbwpniaddhgibqtiifssyaroppuklerniqozquaqegtcqxooqmlnvxbszevjtotfmhqhuxearvpyzqhziwcxtqmhnvhpknittkztukxjenmhxmoxsottpwfoqdevmzyzzqujqnrwuelcfxeghkpahclrvzddzmrcliobndiwmrihgvblkxqwqyoifenjtabsguwhxivxukohmhwdifpsmiomahazymlhxqkxtjcxjrrohyfdrnatcmotxlrqkroiclmlapvvfsormqcrbjuoqxrvgzgyauiuembwjganfzlhdcjbqusjkxfaepgleoxnyrxojprjioyolxvowqtoohfyeihywsjzryhpjevgwnxvssbvbswkzaqinwwgxgijvylrreolczzreudriclouxvaapfjroixbzvmspikhilhlqqgjevyohdmlicaospehscnxbazszcdeqozmicoebmppnqfidalbvythedjucvurwxsxsoqfitkdxxpolvivrjxirepiptnsxfdkufnwoypegawtndmcpxtflrfnpjiczpjavtemvzdexopzfobpskqczbnxrodtofgeyicylzoveycganuivfvjqcahfjpdxoqouzvrfwpqjcnkwevjxaglgmfuunevopwjuhpcblxgcbdpmauorublhvnczqdgzimzaeqbnnrvybfnpibjyfrrlzxpmijwaylfiiwweswjpueposubirqacuqgtljlaqoztztinsmkwezxrqottghftalxzjdygxvlbzxjmqnnwyigvytwxnzzmgcmywpeltsilowhhrotyaarrkozjrpjvsrctsogdrgqvquwfppjuvqeqdtbuwevvynyqztbmnzqbaneyjpvfyeickwjkvnpkmeobkukexyhxvaxbpksjzuwesfmeruqtxxxbfzraeolshwvlkkhyvtuswuhdgyuknzsvblblppriemgilffcqrmwanvsmvkqpuyueplkntskwnaawuknngjcgqqoigzylenxnyxvudrlngidpiuxrieiaotnddpnhtsumolxqjyngooatckgdimrmphsknelykumkipxomugbfszdrlqtjrukhneyhmoeoyybfrpjscobpkjespqdyesoqoawlqazbnkboveavkazzosyxbptsftvwqtgyhaukqcnhxodvpogxpytlhrstgszxeozgjlfcarbpemiysqafiknoywcpolpnogfekaoedepaqesdbqerdneapqdasoxwilyldlaxppqwnjltoxjmrbafowrlifafzguluyuwfnjrcfsowvnisthfjjgjyunrphflcpiwrtwaidujzzokizgwferhhnwgmxhvtbolxanqkasqoiypjycntykkfvcyiuylfcysoqvtfumxjrprbdkpmvnmnyqaqenhnxpzxhhltyjzollmjpsshobionivqjnwzrlompdbcbhgmssmudyderltlkmiczwcvkhivsscdtdcceqsndkrjzftsyjgulsktjervxtixnlbqconmggbwxrzvrbepvswhhkremtbxcziphxvuyihnzxqwcjmwrnjqfbijgidnnljaebiwllgvusmxgsdxbucfxpqpjgrlchdsuvmvtzvchttonoootzthjtqbhnypqstfrjpphojnbepfqkblusobeyrhbijtxqvfmqslngrhwaxdtjlaslmtjflqavrkryoysupiicyqhiyoaincblnujrpqgivearuapyxfzpequyudbczgsiaoihfatencbqbtfgurrwpbcfnnguibkpycpndxlnqokpxnohqibjuhkgfisfwfgnjywqsuqrwxrhuilefrnkzemibbzepmqnrqpbcmuzvzqybjinnrkfxtxzhlnxazkfibnmkwhuwtklbaeuxiihgxhfjzkpkiqfludjjtafeubhkeipeyicbjqssnqjulbslcxqvvclcrgvlfwxyctnlfjrhnaqxxxshxxfdqktablwixmdssfhgcvfidacpiqjgvaqqjoayztrprusugerstqlunvplhfyhuwbebxfoucrcahlnxmasnpxpzscxugokhubfvqooijohmwudnzypljvvxfjpprkydepqfvvqzfdgnegezehqegjdzlfornpvyubmiejxwjjxxqzidnpznaxhnsajxkktefidjaukvibwnwufgkivlpmwozzlwfntcwzussftymegsdsymakjsfqhmmeammuspdlolnqaaynfheataioxvstxbtwperqouglilewehrvcnhxkwzwzzzdhxcwtazrodkyaojtcpxirbuexsithfcxmocdzpeveleedtxavjdumofbsssmicqcssbkxdfbbyrbyaoywnmoiwvnkyofbhhdsdpeprdbyseqthzsjcypzvahbrzzzeekvjcbjqbdtnnzopdxhwhedrvoylsaxvfpbmvxuujwevoxlmtwlojxeeacjotitnizzusdzvrcrwdjjeyqchgnpqtwgefsvbzcxqnynhmvrpihejtaazgztqelsusgnvmxngspzoygkryqqdavwhozrcrxiljmevharvefvumenitfdvaxbhonjjcrvullnugprjztimpfwxxsdggvqmezdmnvkutvtxzfexayqbutrdnodcojmjwoknioywgkssmkqmgyfvfohwyoqvejncbzmxowhujehycwahkcqvnmbrqaqlsqkmqkrzptcrdkulkcscpsnrzaoujlrkuecxwgktbuwqawvmtnbuobsrliesraiyanlipkmqbkfbbqfwsobqnnbhctcmlrsnksqamrxgmoatttxiqqpvfwmdfcsxcvtefuerdoxwbzwfebukwuhoyilneutrxwpryrnvylbcdyjovdbqyjtjamdtzwwbzpvjxzrjjqxzimczmykictezbsmosmollbcpaypegpdxrwwtkpbsjtbapyjmghjaelqgdwssgyoucabganbqthcvznljwqulfeiauueddsfoocjhnptkiongunhgfsuhucuyfvcefysakaeylbmbtvoutgdagbrkabwijzzmolpjxcpcobqgcyhdkcltzyvfcdjhzpreianidmosmmrqijbumdqyxaxqrmxvsjgncikctvkulunqrhwpidqwxgthfnvvaswlzitydsxdfivrdojwzbjlnlokmciolyaraajtoqlqjbzampwjbqfbslckwfaxueiuuzwfzjvkyyqbgbcydbdmxlordzpgxjcsfughjpoqifjkieetctmtwickioqutayujtfqggzlgwiwwtuczlvmfqgmgujsxrsnoyrmxqexyjwxhqzvfptpxaysqmaitwukbxy\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",1000000000]",
+   "output": "\"nmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvuts\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",1]",
+   "output": "\"yxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbzyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfecbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfdcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjigfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjhgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmljihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqpnmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqonmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvusrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvtsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazywvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbayxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbzyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfe\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"lqa\",0]",
+   "output": "\"lpy\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ahyffpm\",210996890]",
+   "output": "\"agwcbkg\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"gaakgk\",20737281]",
+   "output": "\"ngfojm\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"p\",1]",
+   "output": "\"o\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ww\",836931233]",
+   "output": "\"ba\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"orq\",5]",
+   "output": "\"jlj\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"o\",595040123]",
+   "output": "\"z\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bbff\",8]",
+   "output": "\"tsvu\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"rnzrnnn\",4]",
+   "output": "\"nitkfed\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"yyrry\",8]",
+   "output": "\"qphgm\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bne\",1]",
+   "output": "\"alb\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"xvxxv\",2]",
+   "output": "\"vstsp\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"vzzjzz\",3]",
+   "output": "\"svudsr\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"xzf\",4]",
+   "output": "\"tuz\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ljl\",1]",
+   "output": "\"khi\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"mm\",0]",
+   "output": "\"ml\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"nbqbsbtzowmlojjyflhmvhgzwnjydwmyxhyvjftkfoyyoguupxbzukivreyyajjnxzztl\",513517097]",
+   "output": "\"ylzjzhydrynlnhguafaemxvnjzuimeteclbxkfsicktshylkelolfurdykdcdlknwxwpg\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"rttsynhpralyypwtfyqkwkuvfrorxcmucckydwebsfzyemrbalcqmfipmdseuk\",250129201]",
+   "output": "\"uvusxlelmueqpflhskbufsbbkvrtyclszyfswovrhtmkpwajhrhuphjplbpape\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bzvbxjieilmjpqrysoqonoarjuxjuomnffqzxbperlfnrkepbwjdlvnizmyodjffnfhfsrgkvkpoynuahinmiyozcw\",610389906]",
+   "output": "\"fcxcxigbeggchhhngbczxxiypzbmwpmmdcmuruhvhatadvoyjdpipypjzlwlzezyfwxugesvftxvesydjjnlgvkuwp\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bkbrxaehrlbpnwgseeukflvdydhzdsugbbccqiqlsfcbbcriqabpylyha\",21964]",
+   "output": "\"hpfuzbegpixkhpyjutixrwfmgknehvwhbaazmdkekwsqppdtajjweqckc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"bkkvzmdbwjykkrinlfhkbwlybsmcqcoxbifzadjwfqwmwazzuskakupckbuyeypmoiplwuyrxu\",395414624]",
+   "output": "\"hpoybndaugufekaebuvxnhvhjzshufqybhdwwydpxhmbknlkebshqztfmcuxcvlhibhcmjmejf\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"lkqrhngqjrsiinbhpedlaythobdoqoigsgnswmplyogqvf\",381136437]",
+   "output": "\"sqvvkphqippedhuzgusznkerxjkuvslitgmqtikfrgxgkt\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"kfwimunbjnlarguvfacpbjtlzntoovbshefpgoirfnrk\",421715702]",
+   "output": "\"smcnqxpcjmjxnbooxrsepwfwjwbvuafvjffoelemzgjb\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"uhxxqytmcybsjjlamjkovcqjai\",914096895]",
+   "output": "\"xjyxpwqixsukazaozvvyekxpfm\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"usuntgmhdaucncinppxyibhhauztpzvreuhhpvrf\",188848630]",
+   "output": "\"yvwotfkezvovftycdcjjskpogzdwravqcrdcjojw\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"lchmohfpzauxjioiqnnpvenfmoqjoebtzohwapnrbdxherimvbcxlkjiwi\",167]",
+   "output": "\"aquyzroxggzbmkpiplklqygxdefxbqmdiwocftqtcdwfbndgottnaywuhs\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"zqmylocgbxcmkstklnbskicfzkrsiup\",8]",
+   "output": "\"rhcnzborlgktqxxnnobrifyatdjjyjd\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"ewayqkrvntdzxmmdnjshaqlbkvnyhzkwfbwzghadkvxuyobthspsmh\",877800469]",
+   "output": "\"rilizsybsxgbymlbkfnbticrzjaksjtemhbdjjbdjtuqtiulyiegzt\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"nijgjiuatmszexlyxonkabowmlizjjmonwjltugkqvdwdmqszbkjzqqkuyhlhhqycxvfiyzyucpdjyiletl\",825739072]",
+   "output": "\"lffbdbmrjbgmqivhfvtpeeqxmkgwfeghfnzahhsvaeldjruvbckixnmforzcxweloifoqffdyfrejxgiaof\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"vgduclajlkpbqfmbfmkcuhitzcxvgowrwaewwylyqvqquogahjwjmhtdgrbsqphdnadobh\",576]",
+   "output": "\"rbxnucqyzxbmaouilrofwiisxztqahoimpsjijvhycwvyribhiugicnwyirhectoxjlvhm\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"wjuqvftlbwnprwoqwqcoi\",428000728]",
+   "output": "\"kwgbfobshbrstxopunyjc\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"rwqrqzlvheungatnrbhwgou\",694168154]",
+   "output": "\"nrkkiqbkvrgyqjbuxglzipu\"",
+   "hidden": true
+  }
+ ]
+}

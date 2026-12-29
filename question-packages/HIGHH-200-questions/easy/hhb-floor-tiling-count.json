@@ -1,0 +1,278 @@
+{
+ "id": "hhb-floor-tiling-count",
+ "slug": "floor-tiling-count",
+ "title": "Tiles For A Floor",
+ "difficulty": "Easy",
+ "rating": 800,
+ "topics": [
+  "Math"
+ ],
+ "category": "Algorithms",
+ "description": "A rectangular floor of size length × width must be fully covered with square tiles of side tile. Tiles may be cut, but each tile covers only one rectangular piece and offcuts are thrown away. The tiles are laid in a grid aligned with the floor. Return the number of tiles needed.\n\nInput format\nA JSON array of the arguments, in this order: length (integer); width (integer); tile (integer).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length ≤ 10^6\n• 1 ≤ width ≤ 10^6\n• 1 ≤ tile ≤ 10^6\n\nExamples\nInput: [6,6,4]\nOutput: 4\nExplanation: Two tiles along each side.\n\nInput: [5,1,1]\nOutput: 5\nExplanation: One tile per unit square.\n\nInput: [3,3,10]\nOutput: 1\nExplanation: One big tile suffices.",
+ "input_format": "A JSON array of the arguments, in this order: length (integer); width (integer); tile (integer).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length ≤ 10^6",
+  "1 ≤ width ≤ 10^6",
+  "1 ≤ tile ≤ 10^6"
+ ],
+ "examples": [
+  {
+   "input": "[6,6,4]",
+   "output": "4",
+   "explanation": "Two tiles along each side."
+  },
+  {
+   "input": "[5,1,1]",
+   "output": "5",
+   "explanation": "One tile per unit square."
+  },
+  {
+   "input": "[3,3,10]",
+   "output": "1",
+   "explanation": "One big tile suffices."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "floorTilingCount",
+ "parameters": [
+  {
+   "name": "length",
+   "type": "int"
+  },
+  {
+   "name": "width",
+   "type": "int"
+  },
+  {
+   "name": "tile",
+   "type": "int"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def floorTilingCount(self, length, width, tile):\n        pass",
+  "javascript": "class Solution {\n  floorTilingCount(length, width, tile) {\n  }\n}",
+  "typescript": "class Solution {\n  floorTilingCount(length: number, width: number, tile: number): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic long long rd_i(void){char*e;nx();long long v=strtoll(P,&e,10);P=e;return v;}\n\nlong long floorTilingCount(long long length, long long width, long long tile) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    long long a0=rd_i();long long a1=rd_i();long long a2=rd_i();\n    long long r=floorTilingCount(a0,a1,a2);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long floorTilingCount(long long length, long long width, long long tile) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    long long a0=0;rd(a0);long long a1=0;rd(a1);long long a2=0;rd(a2);\n    wr(floorTilingCount(a0,a1,a2));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long floorTilingCount(long length, long width, long tile) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static long ri(){nx();int q=p++;while(p<s.length()&&Character.isDigit(s.charAt(p)))p++;return Long.parseLong(s.substring(q,p));}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        long a0=ri();long a1=ri();long a2=ri();\n        System.out.println(js(floorTilingCount(a0,a1,a2)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn floorTilingCount(length: i64, width: i64, tile: i64) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.int();let a1=p.int();let a2=p.int();\n    println!(\"{}\",floorTilingCount(a0,a1,a2).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc floorTilingCount(length int, width int, tile int) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 int\n    json.Unmarshal(in[0], &a0)\n    var a1 int\n    json.Unmarshal(in[1], &a1)\n    var a2 int\n    json.Unmarshal(in[2], &a2)\n    r := floorTilingCount(a0, a1, a2)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Handle the two directions separately.",
+  "Along one side you need ceil(side / tile) tiles.",
+  "Use (a + tile − 1) // tile to avoid floating point."
+ ],
+ "editorial": "The grid needs ceil(length / tile) tiles in one direction and ceil(width / tile) in the other; multiply them. The product can be up to 10^12, so use a 64-bit type.\n\nTime complexity: O(1)\nSpace complexity: O(1)",
+ "time_complexity": "O(1)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[6,6,4]",
+   "output": "4",
+   "hidden": false
+  },
+  {
+   "input": "[5,1,1]",
+   "output": "5",
+   "hidden": false
+  },
+  {
+   "input": "[3,3,10]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[1,1,1]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[1000000,1000000,1000000]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[740710,756873,848143]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[2,2,2]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[5,1,5]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[1,9,2]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[2,9,2]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[7,2,2]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[980790,5,435244]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[7,8,3]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[10,6,5]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[3,85446,1]",
+   "output": "256338",
+   "hidden": true
+  },
+  {
+   "input": "[1,10,10]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[3,6,15352]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[4,9,8]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[5,802130,7]",
+   "output": "114590",
+   "hidden": true
+  },
+  {
+   "input": "[4,10,4]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[1,8,7]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[5,4,915364]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[10,554984,99445]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[933259,355892,74650]",
+   "output": "65",
+   "hidden": true
+  },
+  {
+   "input": "[789,647913,29241]",
+   "output": "23",
+   "hidden": true
+  },
+  {
+   "input": "[28999,777204,87687]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[12998,3,22]",
+   "output": "591",
+   "hidden": true
+  },
+  {
+   "input": "[2569,2125,10]",
+   "output": "54741",
+   "hidden": true
+  },
+  {
+   "input": "[890,2,985476]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[989374,670596,14357]",
+   "output": "3243",
+   "hidden": true
+  },
+  {
+   "input": "[4,748545,1423]",
+   "output": "527",
+   "hidden": true
+  },
+  {
+   "input": "[5,21059,5]",
+   "output": "4212",
+   "hidden": true
+  },
+  {
+   "input": "[391770,103,52883]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[9286,14,45934]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[595186,46,488563]",
+   "output": "2",
+   "hidden": true
+  },
+  {
+   "input": "[583172,356723,637907]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[17,5069,4]",
+   "output": "6340",
+   "hidden": true
+  },
+  {
+   "input": "[6653,4,509538]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[524143,614766,9]",
+   "output": "3978189612",
+   "hidden": true
+  },
+  {
+   "input": "[86519,5,133]",
+   "output": "651",
+   "hidden": true
+  }
+ ]
+}

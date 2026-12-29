@@ -1,0 +1,270 @@
+{
+ "id": "hhb-canonical-directory",
+ "slug": "canonical-directory",
+ "title": "Canonical Folder Path",
+ "difficulty": "Medium",
+ "rating": 1250,
+ "topics": [
+  "Stack",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Simplify an absolute Unix-style path. A segment \".\" means the current folder, \"..\" means the parent (the root's parent is the root), repeated slashes count as one, and any other segment, including \"...\", is a folder name. The result starts with a single slash, has no trailing slash unless it is the root, and contains no \".\" or \"..\" segments. path starts with a slash.\n\nInput format\nA JSON array of the arguments, in this order: path (string).\n\nOutput format\nOne JSON value: string.\n\nConstraints\n• 1 ≤ length of path ≤ 3000; path consists of lowercase letters, dots and slashes\n• path starts with '/'\n\nExamples\nInput: [\"/a/./b/../../c/\"]\nOutput: \"/c\"\nExplanation: b and then a are left again.\n\nInput: [\"/../\"]\nOutput: \"/\"\nExplanation: The root has no parent.\n\nInput: [\"//x///...\"]\nOutput: \"/x/...\"\nExplanation: Three dots form an ordinary name.",
+ "input_format": "A JSON array of the arguments, in this order: path (string).",
+ "output_format": "One JSON value: string.",
+ "constraints": [
+  "1 ≤ length of path ≤ 3000; path consists of lowercase letters, dots and slashes",
+  "path starts with '/'"
+ ],
+ "examples": [
+  {
+   "input": "[\"/a/./b/../../c/\"]",
+   "output": "\"/c\"",
+   "explanation": "b and then a are left again."
+  },
+  {
+   "input": "[\"/../\"]",
+   "output": "\"/\"",
+   "explanation": "The root has no parent."
+  },
+  {
+   "input": "[\"//x///...\"]",
+   "output": "\"/x/...\"",
+   "explanation": "Three dots form an ordinary name."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "canonicalDirectory",
+ "parameters": [
+  {
+   "name": "path",
+   "type": "str"
+  }
+ ],
+ "return_type": "str",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def canonicalDirectory(self, path):\n        pass",
+  "javascript": "class Solution {\n  canonicalDirectory(path) {\n  }\n}",
+  "typescript": "class Solution {\n  canonicalDirectory(path: string): string {\n    return \"\";\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nconst char *canonicalDirectory(const char *path) {\n    /* Write your solution here */\n    return \"\";\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    const char *r=canonicalDirectory(a0);\n    printf(\"\\\"%s\\\"\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nstring canonicalDirectory(const string& path) {\n    // Write your solution here\n    return {};\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(canonicalDirectory(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static String canonicalDirectory(String path) {\n        // Write your solution here\n        return \"\";\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(canonicalDirectory(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn canonicalDirectory(path: String) -> String {\n    // Write your solution here\n    String::new()\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",canonicalDirectory(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc canonicalDirectory(path string) string {\n    // Write your solution here\n    return \"\"\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := canonicalDirectory(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Split on slashes.",
+  "Ignore empty and '.' segments.",
+  "'..' pops the last folder."
+ ],
+ "editorial": "Treat the path as a stack of folder names. Splitting on '/' yields the segments; push names, pop on '..' when possible, and join the stack with slashes at the end.\n\nTime complexity: O(n)\nSpace complexity: O(n)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(n)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"/a/./b/../../c/\"]",
+   "output": "\"/c\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"/../\"]",
+   "output": "\"/\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"//x///...\"]",
+   "output": "\"/x/...\"",
+   "hidden": false
+  },
+  {
+   "input": "[\"/./..a//.../.../.../b/c/c/..a//b///...///...//ab/.//..//..././..//..a/.../...//./ab/ab//.//.../b//...//...//.../a//b//..a/..a/..//c//../a/..a/c//.../a//b///./c//b//..//a//b/ab/..a/..//..//.../.../...//..a//c//../.../ab/../b/a/..//b//..//c///ab/ab/c/c//b/c///c//..././c/ab/..a/./a//c/..a/ab//../ab/b/..a//..//..//./..a//a//a///a/..a//b/.../\"]",
+   "output": "\"/..a/.../.../.../b/c/c/..a/b/.../.../..a/.../.../ab/ab/.../b/.../.../.../a/b/..a/a/..a/c/.../a/b/c/a/b/.../.../.../..a/.../b/c/ab/ab/c/c/b/c/c/.../c/ab/..a/a/c/..a/ab/..a/a/a/a/..a/b/...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..//b//c/a//a//ab//b/../...///b//ab/..//.//ab//b/.//b/c//..//ab////.../b//..a/./..a/...//..a/c/../a//a/.../ab/c//.//ab//ab/..///ab/ab///../..a/b/a/c//.../c/a/c/a/././.../c//ab//..a//a/..a/../././/.../.././c/b////.../ab/..a/./../a//b//..a//a/.///..a/..//a//c//b//..a/.//a/ab/c//..a/.../ab/b/./ab/b/b//c//ab//ab//.//.../ab/b//c/..a/a//a/c/ab/.../..//b//../b//a/c/a////a/.../ab/b/...//./ab/ab/a///...//..a/\"]",
+   "output": "\"/b/c/a/a/ab/.../b/ab/b/b/ab/.../b/..a/..a/.../..a/a/a/.../ab/c/ab/ab/..a/b/a/c/.../c/a/c/a/.../c/ab/..a/a/c/b/.../ab/a/b/..a/a/a/c/b/..a/a/ab/c/..a/.../ab/b/ab/b/b/c/ab/ab/.../ab/b/c/..a/a/a/c/ab/b/a/c/a/a/.../ab/b/.../ab/ab/a/.../..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..a/..//..//.../a//.//c//..//..a/ab//.//a/ab/..a/c//..//a/c/b/c/.//./ab/b/../..a/a/ab/c//.../a/ab/./..././a//ab//./c/./a/.././/ab/ab/c/ab//ab/b/b/a/a/ab/..a/b//..///.../ab//..//c/c//.//.//\"]",
+   "output": "\"/.../a/..a/ab/a/ab/..a/a/c/b/c/ab/..a/a/ab/c/.../a/ab/.../a/ab/c/ab/ab/c/ab/ab/b/b/a/a/ab/..a/.../c/c\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/.././a//b//..a/a/.../b//.//.../c///c/..a/.././c/..a/.///c/...//c//ab/ab/c/...//b/b/..a/./c/../a//..a/./b/..a/./b//a//a//.///a/../..//ab///.../a/b//ab//.../..a//ab/ab/../c/.////b//ab/ab/../b/c//ab/\"]",
+   "output": "\"/a/b/..a/a/.../b/.../c/c/c/..a/c/.../c/ab/ab/c/.../b/b/..a/a/..a/b/..a/b/a/ab/.../a/b/ab/.../..a/ab/c/b/ab/b/c/ab\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"//..a//a/./b/a//ab/..a/./a//c//../ab/b//./b/b///ab/c/ab/./.../.../.../////..a/c/./ab///...//..a/..a//..a///././../c/b/a/c//c/../...//..a/c/..a/b/..//c//.../a///./c/c/..a/./c/b/./...//.../...//...//b/..a//ab//./...//b/ab//.../..//..//.../../a//b/b//../a//../a//...//..///./ab//..a//a//..a//..a//c/../.../b///ab//ab/a/b//..a//ab/...//..a/c/..a/ab/ab//b/a/..././/\"]",
+   "output": "\"/..a/a/b/a/ab/..a/a/ab/b/b/b/ab/c/ab/.../.../.../..a/c/ab/.../..a/..a/c/b/a/c/.../..a/c/..a/c/.../a/c/c/..a/c/b/.../.../.../.../b/..a/ab/.../b/a/b/a/ab/..a/a/..a/..a/.../b/ab/ab/a/b/..a/ab/.../..a/c/..a/ab/ab/b/a/...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/\"]",
+   "output": "\"/\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\"]",
+   "output": "\"/\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../..\"]",
+   "output": "\"/\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a\"]",
+   "output": "\"/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/c//.//c/...//..///.../\"]",
+   "output": "\"/c/c/...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"//a/a//c///ab/a/\"]",
+   "output": "\"/a/a/c/ab/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..a/.../ab/../a//./\"]",
+   "output": "\"/..a/.../a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"///c/./...//...//\"]",
+   "output": "\"/c/.../...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"//b/b///a//\"]",
+   "output": "\"/b/b/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/b//..a/..a//a/./ab/../\"]",
+   "output": "\"/b/..a/..a/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"///\"]",
+   "output": "\"/\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/...////..a/\"]",
+   "output": "\"/.../..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..a/b//b/..a/c/..//\"]",
+   "output": "\"/..a/b/b/..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"//..a/...//b//b/\"]",
+   "output": "\"/..a/.../b/b\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/a//\"]",
+   "output": "\"/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/ab//\"]",
+   "output": "\"/ab\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..//...//\"]",
+   "output": "\"/...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/...//..a/./..a/b/...//\"]",
+   "output": "\"/.../..a/..a/b/...\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/ab//a//./a/b/..a//.//..a/..///ab//..//..a//c/c//b//a/.//..a/.//..a//c/a/b/..a////b//...//../b/c/ab//..a/c/..a/b//a/ab/c/..//ab/b//a/ab//..a/b/c//..././c/../b/c//./..a//...//.../a/////c///.//a/../.../..//b/c//\"]",
+   "output": "\"/ab/a/a/b/..a/..a/c/c/b/a/..a/..a/c/a/b/..a/b/b/c/ab/..a/c/..a/b/a/ab/ab/b/a/ab/..a/b/c/.../b/c/..a/.../.../a/c/b/c\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/ab/a//a/../..////b/c/////..//./ab//ab/.../ab/../ab//.../a///...//../ab//.//a/a/..a/.//.//ab/ab/././/a//.//.../...//..a/c/..//a/..//ab//a/ab/...//ab//c/ab///ab/a//.../c/../ab/..//c/./..//b/a//.../c/.//ab/b//b//.../..a/...//c/.././ab//./..a/b//../b/b/../////..//a//b/.../...//a/ab///.//ab/./ab//a/.././c//b/./..a///.../a/b/././/..//c///b/.../...//ab/b/./b/ab/..a/../\"]",
+   "output": "\"/ab/b/ab/ab/.../ab/.../a/ab/a/a/..a/ab/ab/a/.../.../..a/ab/a/ab/.../ab/c/ab/ab/a/.../b/a/.../c/ab/b/b/.../..a/.../ab/..a/a/b/.../.../a/ab/ab/ab/c/b/..a/.../a/c/b/.../.../ab/b/b/ab\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/a/..a//c//c///b//.../.../a//..//..//././..//b//ab//\"]",
+   "output": "\"/a/..a/c/c/b/b/ab\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/...//..//ab/.//b/..a/a/.//ab//b/./a//c/..a/..a/b//b//c/a/ab/ab//c/..a/a////..//./a/..//.//a///b/..a/..a/a/c/../ab/..a/c/..a//..a/ab/b/c/ab/..a/c//.///.../../c//.../../ab/c//..a/c/..a/.../b/ab/./..//...//..///..a//..//./b//...///a//..a/..a/a/./..//..//.../.../a///c/b////./...//b/./c//...//a/ab/a//b//.././//b/..a/../..//a/...///c//../c//c/...//../..//b/./a/.../ab//b/\"]",
+   "output": "\"/ab/b/..a/a/ab/b/a/c/..a/..a/b/b/c/a/ab/ab/c/..a/a/b/..a/..a/a/ab/..a/c/..a/..a/ab/b/c/ab/..a/c/c/ab/c/..a/c/..a/.../b/b/.../a/..a/.../.../a/c/b/.../b/c/.../a/ab/a/a/.../c/b/a/.../ab/b\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/ab/ab/..a//c/ab/ab//..a//a//c/b/b//..//ab//.//../a/b/ab//ab//../b/ab/..///..a/ab/./a/////ab///c/ab/..a//c/ab/..a//a/a//././...//b/./.../c//...//...//...//../.../../.../..././/ab//...//./b/../c/b/.././////a/ab//c/b/..a/..a//..a//a/a/b//..a/ab/..a/a//./../c/a//c/c/b//a/b/ab//ab/..a/.../..//a//./ab/a/.../c//../c/ab//../..//.///c//c/a///\"]",
+   "output": "\"/ab/ab/..a/c/ab/ab/..a/a/c/b/a/b/ab/b/..a/ab/a/ab/c/ab/..a/c/ab/..a/a/a/.../b/.../c/.../.../.../.../ab/.../c/a/ab/c/b/..a/..a/..a/a/a/b/..a/ab/..a/c/a/c/c/b/a/b/ab/ab/..a/a/ab/a/.../c/c/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/a/b//b//..a/b////ab/c//ab/../../..a/.//../c/.../ab/..a/ab/.../b/.././/ab/../c/.../c/c/a/c//a/...//...//b//a/..a//.../ab/..a/..a/\"]",
+   "output": "\"/a/b/b/..a/b/ab/c/.../ab/..a/ab/.../c/.../c/c/a/c/a/.../.../b/a/..a/.../ab/..a/..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/.../c///b//./..//.././/../..a/c///b//./.../ab//..a//./a/..//a//ab/...//c//a//\"]",
+   "output": "\"/..a/c/b/.../ab/..a/a/ab/.../c/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/c//.../b//ab//ab//..a//..a//../b/a///..a///.//c/a//..a/b///b//..///..a/b//ab//c//..a/b/./c/a/a//./c//..a/..a/b//a//..a//./ab//.//////.../a///b/b//b///./...//c/../b//c/..////..a//b//..a//../..a/b////c//..//c//.../b//c//\"]",
+   "output": "\"/c/.../b/ab/ab/..a/b/a/..a/c/a/..a/b/..a/b/ab/c/..a/b/c/a/a/c/..a/..a/b/a/..a/ab/.../a/b/b/b/.../b/..a/b/..a/b/c/.../b/c\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/.../..a//ab/...//c//././..//./c//.../b//a/b/.//ab/a/b/..a/ab/..a//..a//b/..a//.//a/ab/ab/ab//a///a/./b//...//a/..a/..///./\"]",
+   "output": "\"/.../..a/ab/.../c/.../b/a/b/ab/a/b/..a/ab/..a/..a/b/..a/a/ab/ab/ab/a/a/b/.../a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/c//a/.../../..a////.../..a/\"]",
+   "output": "\"/c/a/..a/.../..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/a/.../ab//c/a/b//..///./a/.../../c/..a/\"]",
+   "output": "\"/a/.../ab/c/a/a/c/..a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/c//...//ab//../a/..a/..a/..a//c///c/./a/b/b//c/..//..//ab/c//.../..a/..//./a/../c/b//b/a//ab/../.../.../../b/.../b//..a//.../c/..a/a/..//ab//..a/../ab/b//b/.//..//./...//ab//b/a//ab/..a/b/\"]",
+   "output": "\"/c/.../a/..a/..a/..a/c/c/a/b/ab/c/.../c/b/b/a/.../b/.../b/..a/.../c/..a/ab/ab/b/.../ab/b/a/ab/..a/b\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"/..a/c/..a/..a/b/..a/a/a/..././/...//./a/./a/..a/b/../..////a/ab///.././///a/./../b/..././b//ab/ab/../b/./a/ab//../..//..a//ab/..a/././..a/..a///b/a//c//...//./c//a/a/ab//ab/ab//b//.../..a/../..a/..a//..//.../b//a/a//./b/ab/ab//a/.//ab/b/a/.../..//../..a////ab/..//c//a/b/.//c/ab//.../b/..a/.../..//./..a/a/a//ab/c/a/a///\"]",
+   "output": "\"/..a/c/..a/..a/b/..a/a/a/.../.../a/a/a/b/.../b/ab/b/..a/ab/..a/..a/..a/b/a/c/.../c/a/a/ab/ab/ab/b/.../..a/.../b/a/a/b/ab/ab/a/ab/b/..a/c/a/b/c/ab/.../b/..a/..a/a/a/ab/c/a/a\"",
+   "hidden": true
+  },
+  {
+   "input": "[\"//c//.../ab/../c////b/b//.../.../c/...//ab///..a///.../../ab/..a//..a////ab//c//c/../a//.../../a/.//\"]",
+   "output": "\"/c/.../c/b/b/.../.../c/.../ab/..a/ab/..a/..a/ab/c/a/a\"",
+   "hidden": true
+  }
+ ]
+}

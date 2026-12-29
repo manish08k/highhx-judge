@@ -1,0 +1,269 @@
+{
+ "id": "hhb-tricolour-substrings",
+ "slug": "tricolour-substrings",
+ "title": "Substrings Showing All Three Signals",
+ "difficulty": "Medium",
+ "rating": 1400,
+ "topics": [
+  "Sliding Window",
+  "Strings"
+ ],
+ "category": "Algorithms",
+ "description": "Count the substrings of signals that contain at least one r, one g and one y.\n\nInput format\nA JSON array of the arguments, in this order: signals (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 1 ≤ length of signals ≤ 4000; signals consists of the letters r, g and y\n\nExamples\nInput: [\"rgy\"]\nOutput: 1\nExplanation: Only the whole string.\n\nInput: [\"rgyr\"]\nOutput: 3\nExplanation: rgy, gyr and rgyr.\n\nInput: [\"rrgg\"]\nOutput: 0\nExplanation: There is no y.",
+ "input_format": "A JSON array of the arguments, in this order: signals (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "1 ≤ length of signals ≤ 4000; signals consists of the letters r, g and y"
+ ],
+ "examples": [
+  {
+   "input": "[\"rgy\"]",
+   "output": "1",
+   "explanation": "Only the whole string."
+  },
+  {
+   "input": "[\"rgyr\"]",
+   "output": "3",
+   "explanation": "rgy, gyr and rgyr."
+  },
+  {
+   "input": "[\"rrgg\"]",
+   "output": "0",
+   "explanation": "There is no y."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "tricolourSubstrings",
+ "parameters": [
+  {
+   "name": "signals",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def tricolourSubstrings(self, signals):\n        pass",
+  "javascript": "class Solution {\n  tricolourSubstrings(signals) {\n  }\n}",
+  "typescript": "class Solution {\n  tricolourSubstrings(signals: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long tricolourSubstrings(const char *signals) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=tricolourSubstrings(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long tricolourSubstrings(const string& signals) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(tricolourSubstrings(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long tricolourSubstrings(String signals) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(tricolourSubstrings(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn tricolourSubstrings(signals: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",tricolourSubstrings(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc tricolourSubstrings(signals string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := tricolourSubstrings(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "For each end position, which starts are valid?",
+  "A start is valid if it is no later than the last occurrence of every letter.",
+  "Add min(last r, last g, last y) + 1."
+ ],
+ "editorial": "Remember the most recent index of each letter. A substring ending at i contains all three exactly when it starts at or before the smallest of those indices, giving that index plus one valid starts.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"rgy\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"rgyr\"]",
+   "output": "3",
+   "hidden": false
+  },
+  {
+   "input": "[\"rrgg\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"r\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"y\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"rrrrgygyyggryggrgrrggrgrggrrgyrgggggrgyygggygryyrrryyrygggrggyygygyggyyggggyyyggyggrggrgrggyyrrrgrgyyrryyrgrrgyrryyyrryrrgrrrrrrgygyggggygrgggrgyrrrgyggyyrgrgrrrrggygrgyyyrygygrrgrgyryryryrgrrrgrygrggyrgggrrrgyrrgyyggrryyryrryyrrryyyryrryyyrryygryryrygygyrgrygyyygryyrggggyggrggrryyyrgryrrgyygryggryygrgyryrrggyygrggygyyyyggrryrryrrgygrryrrrgyyyyryggyrggryryygrryrggyryryyrygyyrgryrrggyyrgygryrgrggyyyygyryryyyyrgggyyrrgrgryyyyyyygygrgrgygyyyrrrggyggggrgryyygygyrryryygyrrrgrrrygyyggyggrgyggyygryyyygyrrgygyggrryggggrrgrrrygygrggggyygyygyyggyygryrgrrgyrgrgyggyyryrggrgrgggrrggyrrgrryrryrygyggrryrrrggyggryggggryrygyggyryygyrrgrryyyyryrrryggyrgrggggyggyrrggryyyrryrrrygyygyygggrgyrgryrryyyrryyyyryyggryggggyrgryygyrgygyyrryyryyryrrrrgryygrgygryrrgrggygyyyyggggyrgyryryyrrggygrgggyrgygyyrgggrrrgyrrryrgrryrgygrygrgrygyrgrrrrgrrrryyyggrgryrrgrgrrrryyrygrrgrygggrggggyyrrgyrrrrryyryygyygggggyrgryrgyyyryggyyygyrrgggygyyryyrggyygggryyggrrrgrrrgrrgyrgrrggryrgggryrryyyryggryrrggyrrgyggggygyyrryyrrrrryggygggggyryrgyygygyggyyyrrrrgggyyygyryyyyggggyyyggrgyrrygyyrgyrggrygyrgyrgygyrrygygygyrrgyryggyyggrryrggrygrryyyryrygyrgrrrrgyyryggrgyrryrrgyryyrgygrggggygygygryyygggygryryrgrryrrgyrgyrygggyyrgyyyyygygyyrryryrygyyygygryrgyggrrrrgyyggyrgyyrygryggryrrrryyrgygyrgryryrygygggggyryryrryrrggrrrgyrgrrrrygyggyryrrrrryyrryyyyrrryrryygrryyggyggryygyrggrrggyrgyggrrryrgggygygrgygyyyrgyryryrrrgrrygggrrgyyygggrrgrgyyyggyyryyrrgyyygygygyryrrryyygggggyryyrrrryggyryyrggrggrryygryyggrgyygyygrgrrrgryrrryyrggyrrrggyyyrygryrgrrggryrgrrgrygggryygryrryygggrrgygggyryyyrgyrryrygyryrggrryrgygyyrrryggrygrrrygyyygryyrgrgrgrrggygyrygrygrgrryyyrrrggyyrryyyrrggggggyryggyryggrrgygrryggyrrygyyyrgrryrrggyrrggrgggygryrrrrrggrgrgggyryygrgrrryrygrgrrgyggrgrgrryggrggrrryrgrryrgyygrrygrygyyryygyrrygrgrggygryryggrrggyyrggrrrrrrgrgyrygggyryrgyrgrgggyrryryggyyryrrrygggyyyyygrygrggrgygrrrygygryggrygyrryrgyyyggggggrryyyyygryyrgrgyyryrrgygyrrryrrygrgrryyrgyyrgyyryygygrgrrygggrrgyyryrgryyggrrrrrygryryyyygrygyyyyrgyyrrrgrrrrrrrgyygygrrryyygyyygrgrygrryrrgrygyggrgrrgrygygyrryyrgyyyyrrrryygyyyygrgrrryrggyryryrgrgryyyrgrgyygygyryyryrgrggggrgrygyrygyrgggryyygrygygyggryrrryygrgyryyrrrrrygryggyrrggrggyyggygggryryryggryyyygygrrgyggggrggggggggryrygyrgyyggryryyyrryrryggryrgrrrygrgggrggryygrgyygrygryrrrrgyrgygggyyyrryggryrrggyrrgryggryrgyyyyggryyryyrrryrgrgyrgyrgrygyrrrrryrrgrryryyrryggggygyyryyygrrggyyggryyggrgrrgyrygryygrggyyyygggyrgyryyggrgyrryygyrgryyyyryryrryyrgygryyyrrggyyrggyrggygyrggryyggggyrygggrggyyrgyrgrryygygrgygyryyryggrgrgrggrgygyygrgygyggyyyggyggrygrrgyyyyygyryrrrryrrrrygyggggyrrygrrggrygyyyrrrgrrgygrygggryyyyrgryrgygyyrrgryyrrgrryggrrgygrryyrygyyrrgryryrygryrgyryygygrryyryrrrrgrgggrgygygyyggrrrgryyyyygrygrgyrgggygyrrggyggryrggrrgyrgryryyryryygrgrrygyyyggrgyryyrrgyrygyyryrrrygrrygygrrgyyyrgyrryyyrgyyrrygrgryggyygggrggryyygrgggyygrggyggrygryggryrrygyyrryrryggyyyggyggyggyrgrryrggrygrygyrggggrgggrryrrryyryrrgyyygrgyggyrggryyrryrryrgrrryyrgyrgggyyrgygyyyrgyrggrggrrggryrygyyyyrrrrrrgyggyrryryyyyggryggggrgggyryygryyyyrrygygrryrgygrrrrryyggrggyrgggryyyrgyygyryygryyyrgryrrygrgrrygyyrryrrgrrrygygryyyrrrgrygrrrgrgrrgyyyrrgggyyygyyyrygygrgrryggggryygrgryrggyygryrgrgyyggyryygygyryyyggrrrgrryyryygggyryggryggygrgryggrrrgrryryrggyggygrgyggryyrrggygrryrggrgyyyggyyyrryrryyryrgggryrgyrgygyggrrggyygyrggyrgygygrgrygyyyygrrrrryyryyyggyryyrygyygrrrrgygrgryryggggygyyyrggyyrrrrrggryyryyyrrrrrygrgrryggyygggyyyrrrgryyggryryyygggrgrggyyrrygyyryryrggrrrgyggryryygygrgrrgrrrggyygrrggyryyggrrgyryryyrrgyygyryyyyrygyrygrrrgyyggrrrgygrgyryygrgygygrrrryyryyggyggrrgrgyyygrggyyyyyygrggggyrrgyrrrrrgyygggyygygrygryygygygyyggrgyryyggryrrgryyrgyggrrygrgyrygrryrygyrgrgyygrgrrggyrrrrgyyryygrrggyrrrrrrrgyygyryryryyygrryyrggyyygrgyyrryrrrgyygyryygggyryygryyggygyyyyygyryggyyggrrrgggrygyrrgryggrryyrggygyyrygggggggrryyyygggrygyggrgyggygrrrgyrgyrgyyrrgyrgryrggggyyggrrrrryrygrgrrryyrgrgrygrrggryryygyggrryrrrygrygrrrgygggyyyyryrggrygyyrygrgggyyrrgyyyyyrrgrrrryyyygygggryygyyrygrygrrryyrgyrggyyyrgyrryyyygggyyyrrgygygrgrrgyyggyryryrryrryyrygyyrgr\"]",
+   "output": "7983735",
+   "hidden": true
+  },
+  {
+   "input": "[\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyygggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\"]",
+   "output": "1778222",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyrgyr\"]",
+   "output": "7994001",
+   "hidden": true
+  },
+  {
+   "input": "[\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"gyrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\"]",
+   "output": "3998",
+   "hidden": true
+  },
+  {
+   "input": "[\"grr\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ygyygy\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"yygyrgy\"]",
+   "output": "12",
+   "hidden": true
+  },
+  {
+   "input": "[\"ggrrgy\"]",
+   "output": "4",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgyyygg\"]",
+   "output": "5",
+   "hidden": true
+  },
+  {
+   "input": "[\"yy\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"rg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"g\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"rrrg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"yyyrg\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"yg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"gggr\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"grg\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"yryyrggrrrgyyrrryyygygyrggryyrgryyggrgygr\"]",
+   "output": "708",
+   "hidden": true
+  },
+  {
+   "input": "[\"yyggryygryyryygyggrrrgrgyrrrrggrryryyyrgyygryryryggyygyrg\"]",
+   "output": "1420",
+   "hidden": true
+  },
+  {
+   "input": "[\"rygrgrrygrygg\"]",
+   "output": "58",
+   "hidden": true
+  },
+  {
+   "input": "[\"ryggrrrygrggrggrgrygggrrryggryygyyggyryrrgggrgrggygyrrgrgryrygyggyrrrggryyyygygrryyrrryryg\"]",
+   "output": "3694",
+   "hidden": true
+  },
+  {
+   "input": "[\"rggyrgygrgrrrrgryrr\"]",
+   "output": "119",
+   "hidden": true
+  },
+  {
+   "input": "[\"gygggrryyrrggrgryrgrrggggyrgryyggygryrryyrrrgyyrrygrgrggryrry\"]",
+   "output": "1639",
+   "hidden": true
+  },
+  {
+   "input": "[\"gryrrggyygrrrrrrgrrgrygrgrrrgggyygy\"]",
+   "output": "452",
+   "hidden": true
+  },
+  {
+   "input": "[\"rggrrrygrryyggygggyrrgyryggygyyyrygyggggggryg\"]",
+   "output": "840",
+   "hidden": true
+  },
+  {
+   "input": "[\"yrrrgryrggyrrgrrrgrgggrgyggryyrgggrgyryggyyrrryyrggygyrrrrgyggrrggygyrryggyyrryyrygrr\"]",
+   "output": "3297",
+   "hidden": true
+  },
+  {
+   "input": "[\"ggyryggyrgygggryrrgyygrrggrgrrgggryyryrrrgryyyrgggggrrrygyrrgyrygrryggrygrggyyrgyryr\"]",
+   "output": "3237",
+   "hidden": true
+  },
+  {
+   "input": "[\"gryrygyygggygyyryrgyyyygyygrgryygrygryggrgryggyyyr\"]",
+   "output": "1070",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgrggyygrggrrygrrryrgrgyrrgggryyrrgyyrggyrry\"]",
+   "output": "844",
+   "hidden": true
+  },
+  {
+   "input": "[\"ryyrgggryrrrggrgyyrrgyggrgyyggyyy\"]",
+   "output": "435",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgyygryrrgggyygygrgrryrgyryggrggrrgyyrgggyyyrygryyryggygyyrgyyryrryrgyy\"]",
+   "output": "2287",
+   "hidden": true
+  },
+  {
+   "input": "[\"rgrgyrgyryyryggrggggyrrygyrryyrryyyryggggrygggyrrygrgyyg\"]",
+   "output": "1372",
+   "hidden": true
+  }
+ ]
+}

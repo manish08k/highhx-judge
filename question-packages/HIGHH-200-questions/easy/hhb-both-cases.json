@@ -1,0 +1,269 @@
+{
+ "id": "hhb-both-cases",
+ "slug": "both-cases",
+ "title": "Letters In Both Cases",
+ "difficulty": "Easy",
+ "rating": 850,
+ "topics": [
+  "Strings",
+  "Hash Set"
+ ],
+ "category": "Algorithms",
+ "description": "Return how many letters of the alphabet appear in text both as a lowercase and as an uppercase character.\n\nInput format\nA JSON array of the arguments, in this order: text (string).\n\nOutput format\nOne JSON value: integer.\n\nConstraints\n• 0 ≤ length of text ≤ 4000; text consists of English letters, digits, spaces, periods and commas\n\nExamples\nInput: [\"aAbBc\"]\nOutput: 2\nExplanation: a and b appear in both cases.\n\nInput: [\"hello\"]\nOutput: 0\nExplanation: No uppercase letters.\n\nInput: [\"Xx xX\"]\nOutput: 1\nExplanation: Only x, counted once.",
+ "input_format": "A JSON array of the arguments, in this order: text (string).",
+ "output_format": "One JSON value: integer.",
+ "constraints": [
+  "0 ≤ length of text ≤ 4000; text consists of English letters, digits, spaces, periods and commas"
+ ],
+ "examples": [
+  {
+   "input": "[\"aAbBc\"]",
+   "output": "2",
+   "explanation": "a and b appear in both cases."
+  },
+  {
+   "input": "[\"hello\"]",
+   "output": "0",
+   "explanation": "No uppercase letters."
+  },
+  {
+   "input": "[\"Xx xX\"]",
+   "output": "1",
+   "explanation": "Only x, counted once."
+  }
+ ],
+ "time_limit_ms": 2000,
+ "memory_limit_mb": 128,
+ "mode": "function",
+ "function": "bothCases",
+ "parameters": [
+  {
+   "name": "text",
+   "type": "str"
+  }
+ ],
+ "return_type": "int",
+ "checker": "json",
+ "published": true,
+ "starter": {
+  "python": "class Solution:\n    def bothCases(self, text):\n        pass",
+  "javascript": "class Solution {\n  bothCases(text) {\n  }\n}",
+  "typescript": "class Solution {\n  bothCases(text: string): number {\n    return 0;\n  }\n}",
+  "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdbool.h>\n\n/* Input reader (no need to edit) */\nstatic char *P;\nstatic int nx(void){while(*P==' '||*P==','||*P=='\\n'||*P=='\\r'||*P=='\\t')P++;return *P;}\nstatic char*rd_s(void){nx();char*s=++P;while(*P&&*P!='\"')P++;char*r=calloc(P-s+1,1);memcpy(r,s,P-s);if(*P)P++;return r;}\n\nlong long bothCases(const char *text) {\n    /* Write your solution here */\n    return 0;\n}\n\nint main(void){\n    size_t cap=1<<16,len=0,got;char*buf=malloc(cap+1);\n    while((got=fread(buf+len,1,cap-len,stdin))>0){len+=got;if(len==cap)buf=realloc(buf,(cap*=2)+1);}\n    buf[len]=0;P=buf;nx();P++;\n    char*a0=rd_s();\n    long long r=bothCases(a0);\n    printf(\"%lld\\n\",r);\n    return 0;\n}\n",
+  "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Input/output helpers (no need to edit)\nstatic int nx(){int c;while((c=cin.peek())==' '||c==','||c=='\\n'||c=='\\r'||c=='\\t')cin.get();return c;}\nstatic void rd(long long&v){nx();cin>>v;}\nstatic void rd(string&s){nx();cin.get();getline(cin,s,'\"');}\ntemplate<class T>static void rd(vector<T>&v){nx();cin.get();while(nx()!=']'){v.emplace_back();rd(v.back());}cin.get();}\nstatic void wr(long long v){cout<<v;}\nstatic void wr(bool b){cout<<(b?\"true\":\"false\");}\nstatic void wr(const string&s){cout<<'\"'<<s<<'\"';}\ntemplate<class T>static void wr(const vector<T>&v){cout<<'[';for(size_t i=0;i<v.size();i++){if(i)cout<<',';wr(v[i]);}cout<<']';}\n\nlong long bothCases(const string& text) {\n    // Write your solution here\n    return 0;\n}\n\nint main(){\n    ios::sync_with_stdio(false);\n    nx();cin.get();\n    string a0;rd(a0);\n    wr(bothCases(a0));\n    cout<<'\\n';\n}\n",
+  "java": "import java.util.*;\n\npublic class Main {\n    static long bothCases(String text) {\n        // Write your solution here\n        return 0;\n    }\n\n    // Input/output helpers (no need to edit)\n    static String s; static int p;\n    static char nx(){while(\" ,\\n\\r\\t\".indexOf(s.charAt(p))>=0)p++;return s.charAt(p);}\n    static String rs(){nx();int q=++p;p=s.indexOf('\"',q);return s.substring(q,p++);}\n    static String js(Object o){if(o instanceof String)return \"\\\"\"+o+\"\\\"\";if(o instanceof long[])return Arrays.toString((long[])o).replace(\" \",\"\");if(o instanceof Object[]){StringJoiner j=new StringJoiner(\",\",\"[\",\"]\");for(Object e:(Object[])o)j.add(js(e));return j.toString();}return String.valueOf(o);}\n    public static void main(String[] args) throws java.io.IOException {\n        s=new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);nx();p++;\n        String a0=rs();\n        System.out.println(js(bothCases(a0)));\n    }\n}\n",
+  "rust": "#![allow(dead_code, unused, non_snake_case)]\nuse std::io::Read;\n\n// Input/output helpers (no need to edit)\nstruct P<'a>{b:&'a[u8],i:usize}\nimpl P<'_>{\nfn nx(&mut self)->u8{while b\" ,\\n\\r\\t\".contains(&self.b[self.i]){self.i+=1}self.b[self.i]}\nfn int(&mut self)->i64{self.nx();let s=self.i;self.i+=1;while self.i<self.b.len()&&self.b[self.i].is_ascii_digit(){self.i+=1}std::str::from_utf8(&self.b[s..self.i]).unwrap().parse().unwrap()}\nfn text(&mut self)->String{self.nx();self.i+=1;let s=self.i;while self.b[self.i]!=b'\"'{self.i+=1}self.i+=1;String::from_utf8_lossy(&self.b[s..self.i-1]).into_owned()}\nfn list<T>(&mut self,f:fn(&mut Self)->T)->Vec<T>{self.nx();self.i+=1;let mut v=Vec::new();while self.nx()!=b']'{v.push(f(self))}self.i+=1;v}\n}\ntrait J{fn j(&self)->String;}\nimpl J for i64{fn j(&self)->String{self.to_string()}}\nimpl J for bool{fn j(&self)->String{self.to_string()}}\nimpl J for String{fn j(&self)->String{format!(\"\\\"{}\\\"\",self)}}\nimpl<T:J> J for Vec<T>{fn j(&self)->String{format!(\"[{}]\",self.iter().map(|x|x.j()).collect::<Vec<_>>().join(\",\"))}}\n\nfn bothCases(text: String) -> i64 {\n    // Write your solution here\n    0\n}\n\nfn main(){\n    let mut s=String::new();std::io::stdin().read_to_string(&mut s).unwrap();\n    let mut p=P{b:s.as_bytes(),i:0};p.nx();p.i+=1;\n    let a0=p.text();\n    println!(\"{}\",bothCases(a0).j());\n}\n",
+  "go": "package main\n\nimport (\n    \"encoding/json\"\n    \"fmt\"\n    \"os\"\n)\n\nfunc bothCases(text string) int {\n    // Write your solution here\n    return 0\n}\n\nfunc main() {\n    var in []json.RawMessage\n    json.NewDecoder(os.Stdin).Decode(&in)\n    var a0 string\n    json.Unmarshal(in[0], &a0)\n    r := bothCases(a0)\n    out, _ := json.Marshal(r)\n    fmt.Println(string(out))\n}\n"
+ },
+ "hints": [
+  "Record which characters occur.",
+  "Check each of the 26 letters.",
+  "Count letters c where both c and its uppercase form are in the set."
+ ],
+ "editorial": "Put all characters in a set, then test the 26 letters for membership in both cases. The work after building the set is constant.\n\nTime complexity: O(n)\nSpace complexity: O(1)",
+ "time_complexity": "O(n)",
+ "space_complexity": "O(1)",
+ "batch": "HIGHH-Bulk-200",
+ "cases": [
+  {
+   "input": "[\"aAbBc\"]",
+   "output": "2",
+   "hidden": false
+  },
+  {
+   "input": "[\"hello\"]",
+   "output": "0",
+   "hidden": false
+  },
+  {
+   "input": "[\"Xx xX\"]",
+   "output": "1",
+   "hidden": false
+  },
+  {
+   "input": "[\"\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"xiGpV. GMETDT1kiF,OoSa0IrQUHAjWTQev0jewKaJovFu NoOxHo.kcEaqGVxGsG,oRiVdYHnluRX0zUIu9zzOxwVJV0oNw0nXITBXncCWDtA. SPNuGSTGdkGdqWjXpUKuuZwDyekgmZiYasnMwrkikVVGIDJnXaxQJANDwsw,LAgsaxRAMbTGqqkB .Tq MYHKJvsLQXwfHcZ0,BJvezlNZkLlmrPYGK0XrJcKxrnKsdlX,rLTMUZsyLZCQf1fiegEOeqZBTaY RBHOfVsK9lYDdDA,NpHdX fWU9ojNkKFXGjwNbrxQE ROYJqJkUkHuBfXSV,oeTIShwLNM1bLI 9H1qF,AjeS0nuCgOtxiyJ9wgqaVBtuzvWe9yRt1mUsP9Bf9FHtgcTIUOmKBcUTHq FHc9azJaA0NAdGULtn,.nMTpe MKz.zEdJVXhSTTMkERdvAPoPnxeIJgBJ0KZSnGN9OjqoBoOuDNMkdKMCFggiV1jue.wuF0gX9DYWYRZSoyeiXvLG OiX10GASbzjENCmbJBVLkcUPZLTK0XYLlD.DVcSyq.qCJk1Rot.MIcLGFD1kw,gqdngNs.JeaXfJqGjxkLBrSuBQM1SJMozBXHsgBcVBjvUqoOJwUZ0UQdWcbDxuxfsEFjgRXhyY00GyeCxBoCxRyRpI.PnMwNApX1dxYGQddZhuo9.HabeeJ0o EGQEea0ursiYAqGNTnLMfbTlU.m,gY svYpGZCqhbr9EWY9PxsgC AGMNPVpanKRCNMOjLeNedJfdGdcFKEA1KGiAqAVae,sgBLFDp9rceEAjsHK0pP.bjUaEnOVUOvNKiDAdf,eBLxnjizywooIAXZi1jQvV,tohPYOS9JxH.YVdc0CzNb.HnhLxJS,tnvjkjKCIVwxbDxVVvZxywzcXLRuM1AHFxUJQr iHDuPY0 .xStIfetXZCJciJbOx YeaI0fZvDXWBhxjMlIdvcPXnWbEKoxNMBdwnfiG,OzpcCOsOEDa1zYyUwgHMX9wEdfaB11LEI9JEXFlLsjoxTVgheBswhs.mCq1NU9fIZWlHKNBp,fOonOnBj,nZHDqexI,eXxSyIRSryKtLIViLdifIApUTCHKCKHqOyLibzAqyYUpMdSzYvTcXECqQ1kGLJCFsoxIoXPrsYJxeJltHLAgU 1HXT.uQs jcuBwwuPdSkTQz wgzKGPQTQsA, QqwmkdCysoAnMQJtNYy9LRUv9HXm9WoMbU0gguWXjUMY9Je.GfjXSY0lzvWlRDMYUh,fWaBxYtT9  lnJUUSTEz,nYVPaI0kkJzRwKry,,ODLq.bYuegOVcIWl9WzfFJJly9vaIHEMuPlrYmCTbD1LOfME.EoEODWUpDOtkcVbrAgvU,iZMDYnu0LCJPRCq0IZJ.AIcLijavwtmT,ejlRA, .B9nQxdYMfgw1,LSuGUkbB9cBWtEihT1D.qOLsYPbDlJWm9iuIgFF,OXQ ewYNaKIEmdLMeftddU9oQ0xKwXTwFTsEAPhAFf0SWOQweXCqnwHcrVeRsMn KnWfJnY MGApae,Op9P WiuejF.ADnRy1cehU,SDdmVrMgiAqOq1iziOWynt.m9fVbmObDYnTofKbO wSMYzd0xSPDZhmAdSa ,tkSNbBcHHRfmQSmuIbEWQmwtQPGATie ZyywcxDhiJEmtygy1vBwnbGVWSddtQ9TIQjWWeBmPr0jv9kSaDiFsXLGmnU,Be1uArppnRyyaTv1EFqPz9CiVvQsgGzfc.EiZqtdESSh.hMKNYLKrmPIrL.nRyE0fbLeDGFMKvXS.uuqmdR.hUNhPnHrVTUckfLpAlFU.Klh1WZytqm9fKfQvMKAQSacR1sqIRZiJHQN110jzNcW91ADmI IvcEFkUUzGYGSxXaws.zzAWOeqtFxwAKuCo,AwGw.eoOeH.v0waWAnF9S D0 .z LBCzezlVSJ,JVOezIdS1OMwEwYfSfnlSHjzlYhFzmNCuzHSv OpsqAPlhhiZTND9J 0nvrrnQxOjik.1TOtf0tKFFUI0 b VdLxLCKeAXcXANoTDYjt0NXFJyN.9aVVXaXMk,xZQfOPvRqtHwWoXNrKG0EdBpjGKKehKysNOgQQDJGIBymuRKizlNiXA y.cxfAOZeMgPKARPdgRnVW LGpY0oGo1UQxJOJzGlNI,yCAq,WaIabELaHZR,rOnzUPbMvSxIkFhdLa0CscuqzoZPkiSQZbif11id.GEiBqTHWAkmsgHac,p0l axS kBMtlrx 1j.OX vtca.QIBhjIsRW0NHRbeyHDtT.FOx.0enKIwuLtrBFkbwm.kOO1gvrCVZJo1yyjOGqqTFfmOO,dxMSYQKxsAHKTYcueVJvrtTRpWKNlIgjetEpq0szDBFo1yL k.Foq1 RINcGHbfrqwfZFDwtj.tyL,WDIbhnPnFxwbhwt PrdV,ezyplGo0w0czD0vQRJxfswHtzkqIkaHuw0z.b9rfCw9B9GHxwzQtdjfrwa.heTkevcN00YtrfoVgJXjSCItE1kQAKfwxzHoQ9FgnJPIcDsn,qOPvXmQhjjZfIgQp1.,WKsfcInwoHSCvmoGp1zHgIBKeWn0fmBnFLqkTwsxHM TIr9cR0pimCviDdzbJVvnNAbwzj nd,piFTGZBM1HcFxISkCRpdXSAVhcIM uljfDIcqARju0IYDlrKlVv,VYms0moYihvd1GXeF.QP0szg0YCQzIu9eIGyrYnjnIgePXEJIIiSBY9tKusjJQBEp JDFWpFtFPLNQdUsOtQwip9FEJQfuheWnWSzSYiVNgEpQGUvWRfENz,mQDrIpNNvwdlGSdxX9EaLmOwcMrQX0PdbmnWKHRCXiYcgmFBEwYAlPRcG l ExPezTDUreT11uNfDcphguiwDKqM OkoRR9dAHLNYtQKfR9QNN1CZilYdOXsP1kUVrMVFjylcGzg9,PXua.vG,QhSYNUCHiPQturASdaIUkJrD9FHOksHOJoMZbAajNu1gOxmvqfLkJrXEplJLccG0BUX1nbLzx,wjnYDTihqvZD1dIvk0uIegCJl9xipjFh9Tx1VeOJqGi1hzjLu lekZDCpOfuPor DtvPMM1VOskCUeK GXvjnlejboxznyEIEbCvkggKMEb0hlO.aGWNlghwZnS NB9bQqn.iRTShShKNZTiZJlSMSRZBfiapjvEKnuvQPrJUyPq9e,nIdEvhlToCrMua wnlwRIaaXyBr0fuBK,VJ,KOgTSYpmijIg1mDUhE1,w yeVEXui,ESGqjctvUokuNpclmPNIvhRvh,vTaPObhFslVJcW9hyyvML9uGsftwfOOFQKRHnVZHRGyo0 vEIUuwAOeDbwtqP,JOUJylkGgo,irHPMOYdrMeUCGarR oNgWAlDX9U,Ml.,WA, efocYG9lKlk9lDDRcpnas1xWjBKBmGNMjwWoBQxQimzPoElP9QcSUhmKLljIFz TnhQllJYqGBTGuAxmhMo9G9tYxrwqdXrsezoPBV0G.NIUfopomWkhXDQn.bgNS9YqxawDDOGO.migZjiwazcVWM0GXU.iuZPxmGcb PjyyXjruIXQVpErtCTvkt DbxqrychwaeeynMJ 9ublArqstLsiSENNoYVWzlAZTrbEzhu0zNydIDFyRvJiDrf,uiCKnWULCS.tvdkAftXRIHfoDYHqN1XJl.ARuxWMuXBMIcnrfdFqLAFpqAREEESbMPOCvYlOArBhpsUya9CaKE9HyzfOvPcklydkqj1BsCvEFdxXoZLttfBvRtuGCwYJJRkgbtaWWSqiJYD qDOoLYIy9BGQs1V atQeEicQoFd9fgluASmFMP9eAkWkOfnBa9WuFXF,hNnSB MmQdxyaZBfQVeNWDcQ0UrH.pWucsBNvvBlbAXEtxpDtw0nPv JMAemaJ1cOLqFkwAy, sfYO0gzHFBdIJo.pWv0,XsWegTOjJwe qMcSWChQ\"]",
+   "output": "26",
+   "hidden": true
+  },
+  {
+   "input": "[\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.....................................................................999999999999999999999999999999999999999999999999999999999999999999999111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000                                                                     ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuutttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"]",
+   "output": "26",
+   "hidden": true
+  },
+  {
+   "input": "[\"1D1\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"BS11\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"deeed\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"b\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"F FFU \"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"0YYTT0\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"c\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"I1Eo\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"gyy\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\".\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ZN1\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"H\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"Q\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"rrbr\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"ll\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"U..\"]",
+   "output": "0",
+   "hidden": true
+  },
+  {
+   "input": "[\"00yAzFrk1xcapjRPw\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"QjjXN.NAHOnFUxkFYhW0ZdWZzHI.TgYiF1VkbZIDBOxMRhIj\"]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[\"o,AHoeIOpF0thmGDGrKaTZbYpQWTdqLI1RsQxzqvNyZQ1VYqywWwALuS9C.FAablUETfQIRLppEoYqCkLF\"]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[\"fgXgdlSXuNJfwFN0\"]",
+   "output": "1",
+   "hidden": true
+  },
+  {
+   "input": "[\"MgRoEmadnSiqLsKPQshyKYcQSUyGRhzzy0Cq QUS\"]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[\"nkfNxLuafWXfBdpKlHSNXP9etXaH,JZjapoLoJWkC1YXvUcrw1NLh1UVsInrdYkoadD1QE.,uKjVSWgNIOT,ceZTt\"]",
+   "output": "16",
+   "hidden": true
+  },
+  {
+   "input": "[\"Azqwz.pDZKgmn9gqaERNi\"]",
+   "output": "3",
+   "hidden": true
+  },
+  {
+   "input": "[\"K9MCxVMKyoyUdRRqOocqrmfe.b,mKJ9HkaMg.ZgnISiG1v\"]",
+   "output": "8",
+   "hidden": true
+  },
+  {
+   "input": "[\"iUDvUOHw.,dNh9cwIOTAWk1hqEAgkwArLJ9kUqBdjtAOys.1Ol,NPy.1XhPlv.lR0a\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"ii0LTJNGwGEpMZGbkTicbWTzT1L fllCRYtLtKiMzAWY\"]",
+   "output": "6",
+   "hidden": true
+  },
+  {
+   "input": "[\"JwbEZBgJoVtBp RoDFlSitwBySsX0nFdoxr0zYWYnhN.gsS\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"F,lcRWb1UQTPvgeElvaiJE.NFsSWOoFNEdaG1WSJyFenVgVI\"]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[\"J 1eVjSUWZyGhD.ILxIXPQedNgeTDPzBATkZRRXPjHVEXxQqPt\"]",
+   "output": "9",
+   "hidden": true
+  },
+  {
+   "input": "[\"nVVxG0nsZrLQ pSMkJW fm 9aTjeGimTMxbRKBsNSr0KzJaviDxcExdhx CUwBzzyWhTpmoKAXEcCuQVRqay\"]",
+   "output": "17",
+   "hidden": true
+  },
+  {
+   "input": "[\"WSFJbQdiv0vgOCv,NVZElYZoyz1.ZxYA yhb0xhjJ v,SYcSAtBvSAYjj\"]",
+   "output": "7",
+   "hidden": true
+  },
+  {
+   "input": "[\" KyP0L0ArPOvqFBIDC.T9XbIB1OEVxAwETjq9YhMkDSUxVjd,bIOHbbgYlfwhFlh0qnLlotlr\"]",
+   "output": "11",
+   "hidden": true
+  },
+  {
+   "input": "[\"qNrtoLMr,Fq0GZptOaBoK,q\"]",
+   "output": "1",
+   "hidden": true
+  }
+ ]
+}
