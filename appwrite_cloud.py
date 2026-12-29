@@ -23,6 +23,12 @@ class AppwriteClient:
             with urllib.request.urlopen(urllib.request.Request(self.endpoint+path,data=data,headers=headers,method=method),timeout=15) as r:
                 body=r.read(); return body if raw else json.loads(body) if body else {}
         except urllib.error.HTTPError as e:
+            import logging
+            logging.error(
+                "Appwrite HTTP %s: %s",
+                e.code,
+                e.read().decode("utf-8", errors="replace")[:1000]
+            )
             raise CloudError('Appwrite request failed (HTTP %s)'%e.code) from None
         except (OSError,ValueError): raise CloudError('Appwrite unavailable') from None
     def register(self, name, email, password):
