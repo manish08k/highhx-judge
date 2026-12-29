@@ -385,8 +385,32 @@ if(!developer){
  status.setAttribute('aria-label','Problem status');rating.setAttribute('aria-label','Problem rating');
  toolbar.append(status,rating);
  const ids=['categoryFilter','search','topic','filter'];
+ // HIGHH_PAGINATION_V1
+ let page=1, pageSize=100, filterKey=null;
+ const pager=el('nav'); pager.setAttribute('aria-label','Problem pages');
+ pager.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:20px 0';
+ catalog.querySelector('table').after(pager);
+ const size=el('select'); size.setAttribute('aria-label','Questions per page');
+ for(const n of [25,50,100,200])size.add(new Option(n+' / page',String(n)));
+ size.value='100'; size.onchange=()=>{pageSize=Number(size.value);page=1;render()};
+ function paginate(all){
+   const key=JSON.stringify([ ...ids.map(id=>$(id).value),status.value,rating.value,reviewOnly]);
+   if(key!==filterKey){page=1;filterKey=key}
+   const total=all.length, pages=Math.max(1,Math.ceil(total/pageSize));
+   page=Math.min(Math.max(1,page),pages);
+   const start=(page-1)*pageSize;
+   pager.replaceChildren(el('span',`Showing ${total?start+1:0}–${Math.min(start+pageSize,total)} of ${total} problems`),size);
+   function go(n){page=n;render();toolbar.scrollIntoView({block:'start',behavior:'smooth'})}
+   function add(label,n,disabled=false,active=false){const b=button(label,()=>go(n));b.disabled=disabled;if(active){b.setAttribute('aria-current','page');b.style.cssText='background:#0f766e;color:white'}pager.append(b)}
+   add('Previous',page-1,page===1);
+   let last=0;
+   for(const n of [...new Set([1,pages,...Array.from({length:5},(_,i)=>page+i-2)].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b)){if(n-last>1)pager.append(el('span','…'));add(String(n),n,false,n===page);last=n}
+   add('Next',page+1,page===pages);
+   return all.slice(start,start+pageSize);
+ }
+
  function matching(){const submitted=history.filter(r=>r.submit&&!['queued','running'].includes(r.status));const solved=new Set(submitted.filter(r=>r.status==='accepted').map(r=>r.problem)), attempted=new Set(submitted.map(r=>r.problem));const query=$('search').value.trim().toLowerCase();const bounds=rating.value.split(':').map(Number);return problems.filter(p=>{const topics=p.topics||[];const state=solved.has(p.id)?'solved':attempted.has(p.id)?'attempted':'unsolved';return (!$('categoryFilter').value||(p.category||'Algorithms')===$('categoryFilter').value)&&(!$('topic').value||topics.includes($('topic').value))&&(!$('filter').value||String(p.difficulty).toLowerCase()===$('filter').value.toLowerCase())&&(!status.value||state===status.value)&&(!reviewOnly||state!=='solved')&&(!rating.value||(p.rating!=null&&Number(p.rating)>=bounds[0]&&Number(p.rating)<=bounds[1]))&&(!query||[p.id,p.title,...topics,problems.indexOf(p)+1].join(' ').toLowerCase().includes(query));});}
- render=function(){const submitted=history.filter(r=>r.submit&&!['queued','running'].includes(r.status));const solved=new Set(submitted.filter(r=>r.status==='accepted').map(r=>r.problem));$('stats').replaceChildren(...[`${problems.length} problems`,`${solved.size} solved`,`${submitted.length} submissions`].map(x=>el('div',x)));const rows=matching();$('rows').replaceChildren();for(const p of rows){const tr=el('tr'),name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+(problems.indexOf(p)+1)+'. '+p.title,()=>open(p)));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),el('td',String(p.rating??'—')));$('rows').append(tr)}if(!rows.length){const tr=el('tr'),td=el('td',problems.length?'No problems match these filters.':'No problems available.');td.colSpan=4;tr.append(td);$('rows').append(tr)}for(const b of catalog.querySelectorAll('.category-chips button'))b.classList.toggle('chosen',b.textContent===($('categoryFilter').value||'All problems'));};
+ render=function(){const submitted=history.filter(r=>r.submit&&!['queued','running'].includes(r.status));const solved=new Set(submitted.filter(r=>r.status==='accepted').map(r=>r.problem));$('stats').replaceChildren(...[`${problems.length} problems`,`${solved.size} solved`,`${submitted.length} submissions`].map(x=>el('div',x)));const rows=paginate(matching());$('rows').replaceChildren();for(const p of rows){const tr=el('tr'),name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+(problems.indexOf(p)+1)+'. '+p.title,()=>open(p)));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),el('td',String(p.rating??'—')));$('rows').append(tr)}if(!rows.length){const tr=el('tr'),td=el('td',problems.length?'No problems match these filters.':'No problems available.');td.colSpan=4;tr.append(td);$('rows').append(tr)}for(const b of catalog.querySelectorAll('.category-chips button'))b.classList.toggle('chosen',b.textContent===($('categoryFilter').value||'All problems'));};
  for(const id of ids){const control=$(id);control.setAttribute('aria-label',id==='filter'?'Difficulty':id==='categoryFilter'?'Category':id);control[id==='search'?'oninput':'onchange']=()=>render();}
  status.onchange=rating.onchange=()=>render();
  toolbar.append(button('Reset filters',()=>{for(const id of ids)$(id).value='';status.value=rating.value='';reviewOnly=false;render()}));
