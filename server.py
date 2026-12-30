@@ -197,6 +197,27 @@ class Handler(BaseHTTPRequestHandler):
                         assert p['kind'] in ('discussion','solution') and 0<len(p['body'].strip())<=100000 and 0<len(p['name'].strip())<=80
                         post=dict(kind=p['kind'],name=p['name'].strip(),body=p['body'].strip(),date=time.strftime('%Y-%m-%d %H:%M'))
                         c.execute('insert into posts values (?,?,?)',(str(uuid.uuid4()),path[1],json.dumps(post)));return self.reply(post,201)
+                if method=='GET' and path==['problem-index']:
+                    fields=('id','title','difficulty','topics','category','rating','slug')
+                    result=[]
+                    for (raw,) in c.execute('select data from problems'):
+                        item=json.loads(raw)
+                        if not item.get('published'):continue
+                        summary={k:item[k] for k in fields if k in item}
+                        summary.setdefault('rating',{'Easy':800,'Medium':1400,'Hard':2200}.get(item.get('difficulty'),1200))
+                        result.append(summary)
+                    return self.reply(result)
+                if method=='GET' and len(path)==2 and path[0]=='problem-detail':
+                    from urllib.parse import unquote
+                    row=c.execute('select data from problems where id=?',(unquote(path[1]),)).fetchone()
+                    if not row:return self.reply({'error':'Problem not found'},404)
+                    item=json.loads(row[0])
+                    if not item.get('published'):return self.reply({'error':'Problem not found'},404)
+                    item['cases']=[x for x in item.get('cases',[]) if not x.get('hidden')]
+                    item.pop('reference',None)
+                    if item['id'] in embargo and not is_admin(self):
+                        for field in ('editorial','hints','solution','solutions'):item.pop(field,None)
+                    return self.reply(item)
                 if method=='GET' and path in (['problems'],['admin','problems']):
                     rows=[json.loads(r[0]) for r in c.execute('select data from problems')]
                     if path==['problems']:
