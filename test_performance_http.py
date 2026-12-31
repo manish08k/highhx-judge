@@ -54,6 +54,30 @@ class HTTPTests(unittest.TestCase):
             data=r.read()
             if r.headers.get('Content-Encoding')=='gzip':data=gzip.decompress(data)
             return r.code, json.loads(data) if data else None,dict(r.headers.items())
+    def test_workspace_deep_links(self):
+        for path, marker in (
+            ('/problems/two-sum/description/', 'id="workspace"'),
+            ('/problems/two-sum/editorial', 'id="workspace"'),
+            ('/problems/two-sum/solutions/', 'id="workspace"'),
+            ('/problems/two-sum/discussion/', 'id="workspace"'),
+            ('/problems/two-sum/submissions/', 'id="workspace"'),
+            ('/system-design/url-shortener/', 'id="diagram"'),
+            ('/low-level-design/parking/', 'id="source"'),
+            ('/hld.html', 'id="diagram"'),
+            ('/lld.html', 'id="source"'),
+        ):
+            with urllib.request.urlopen(self.base + path, timeout=10) as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn(marker, response.read().decode())
+                if path.startswith('/problems/'):
+                    self.assertEqual(response.headers.get('X-Robots-Tag'), 'noindex, follow')
+        with urllib.request.urlopen(self.base+'/problems/two-sum/',timeout=10) as response:
+            self.assertIn('/problems/two-sum/description/', response.read().decode())
+        for path in ('/problems/nonexistent/', '/problems/two-sum/unrecognized/', '/system-design/a/b/'):
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                urllib.request.urlopen(self.base + path, timeout=10)
+            with caught.exception as response:
+                self.assertEqual(response.code, 404)
     def test_conditional_cache_and_admin_mutation(self):
         code,rows,headers=self.call('/api/problem-index',headers={'Accept-Encoding':'gzip'})
         self.assertEqual(code,200);self.assertEqual(headers['Content-Encoding'],'gzip')

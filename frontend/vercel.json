@@ -25,6 +25,42 @@
       "destination": "https://highhx-judge-api.onrender.com/problems/"
     },
     {
+      "source": "/problems/:id/description",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/problems/:id/editorial",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/problems/:id/solutions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/problems/:id/discussion",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/problems/:id/submissions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/system-design",
+      "destination": "/hld.html"
+    },
+    {
+      "source": "/system-design/:id",
+      "destination": "/hld.html"
+    },
+    {
+      "source": "/low-level-design",
+      "destination": "/lld.html"
+    },
+    {
+      "source": "/low-level-design/:id",
+      "destination": "/lld.html"
+    },
+    {
       "source": "/problems/:path*",
       "destination": "https://highhx-judge-api.onrender.com/problems/:path*"
     },
@@ -62,6 +98,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/problems/:id/:tab(description|editorial|solutions|discussion|submissions)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

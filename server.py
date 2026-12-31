@@ -317,15 +317,18 @@ class Handler(BaseHTTPRequestHandler):
             elif remote_runner.docker_backend() and scale_queue.enabled(): health['judge']=judge_health.status()
             return self.reply(health)
         if self.path.startswith('/api/'): return self.handle_api()
-        if seo.handle(self,db,self.path.split('?')[0]): return
         import mimetypes
         from urllib.parse import urlsplit, unquote
+        from workspace_routes import workspace_file
         path=urlsplit(self.path).path
-        if seo.handle(self,db,path): return
+        workspace=workspace_file(path)
+        if not workspace and seo.handle(self,db,path): return
         root=(ROOT/'frontend').resolve()
-        target=(root/(unquote(urlsplit(self.path).path).lstrip('/') or 'index.html')).resolve()
+        target=(root/(workspace or unquote(path).lstrip('/') or 'index.html')).resolve()
         if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
-        data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
+        data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));
+        if workspace=='index.html': self.send_header('X-Robots-Tag','noindex, follow')
+        self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
 def xp_backfill():
     import logging
