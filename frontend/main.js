@@ -8,6 +8,7 @@ function showNotice(message){let n=document.getElementById('notice');if(!n){n=do
 import {EditorManager} from './editor-manager.js';
 import {CatalogIndex, submissionProgress} from './catalog-index.js';
 import {createHandleLookup} from './public-handles.js';
+import {fetchProblemDetail as problemDetail,problemDeadline} from './problem-load.js';
 import {problemTabs, problemPath, parseProblemRoute, isSlug, updateLocation} from './workspace-routes.js';
 const homeTitle=document.title, canonicalLink=document.querySelector('link[rel="canonical"]');
 const homeCanonical=canonicalLink?.href;
@@ -28,11 +29,11 @@ if(r.status===401){
     throw Error('Please sign in to use this feature.');
 }
 if(r.status===402){const e=Error(data.error||'Pro required');e.status=402;throw e}if(!r.ok){const e=Error(data.error||`Request failed (${r.status})`);e.status=r.status;throw e}return data}
-function show(id){if(routeReady&&id!=='workspace'){openRevision++;if(parseProblemRoute(location))updateLocation('/');document.title=homeTitle;if(canonicalLink)canonicalLink.href=homeCanonical;clearRouteError()}for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.start('practice')}}
+function show(id){if(routeReady&&id!=='workspace'){invalidateProblemOpen();if(parseProblemRoute(location))updateLocation('/');document.title=homeTitle;if(canonicalLink)canonicalLink.href=homeCanonical;clearRouteError()}for(const x of ['dashboard','workspace','admin'])$(x).hidden=x!==id;editor.layout();if(id==='workspace'&&!editorStarted){editorStarted=true;editor.start('practice')}}
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
 function render(){const solved=new Set(history.filter(x=>x.status==='accepted'&&x.submit).map(x=>x.problem));$('stats').replaceChildren(...[catalogLoaded?`${problems.length} problems${catalogComplete?'':' · loading more…'}`:'Loading problems…',`${solved.size} solved`,`${history.length} submissions`].map(x=>el('div',x)));$('rows').replaceChildren();for(const p of problems.filter(p=>(!$('categoryFilter')?.value||(p.category||'Algorithms')===$('categoryFilter').value)&&(!onlySaved||bookmarks.includes(p.id))&&(!reviewOnly||!solved.has(p.id))&&(!$('topic')?.value||(p.topics||[]).includes($('topic').value))&&(!$('filter').value||p.difficulty===$('filter').value)&&`${p.id} ${p.title} ${p.topics}`.toLowerCase().includes($('search').value.toLowerCase()))){const tr=el('tr');const name=el('td');name.append(button((solved.has(p.id)?'✓ ':'')+p.title,()=>open(p)));const mark=el('td',String(p.rating??'—'));tr.append(name,el('td',p.difficulty,p.difficulty),el('td',(p.topics||[]).join(', ')),mark);$('rows').append(tr)}}
-let catalogLoaded=false,catalogRequest=null,openRevision=0;
+let catalogLoaded=false,catalogRequest=null,openRevision=0,pendingProblem=null;
 let catalogComplete=false,lastCatalogSync=0,historyRequest=null,historyToken=null,catalogETag=null;
 function updateProgress(){
  const next=submissionProgress(history);
@@ -52,7 +53,6 @@ async function syncHistory(force=false){
  historyRequest=request;
  return request;
 }
-async function problemDetail(p){return api('problem-detail/'+encodeURIComponent(p.id));}
 function acceptCatalog(rows,complete){
  if(!Array.isArray(rows)||!rows.every(p=>p&&typeof p.id==='string'&&typeof p.title==='string'))throw Error('Invalid problem catalog');
  problems=rows;catalogIndex=new CatalogIndex(rows);catalogLoaded=true;catalogComplete=complete;
@@ -83,19 +83,55 @@ async function refresh(){
 function functionStarter(p,lang){if(p?.mode!=='function')return '';if(lang==='typescript')return p.starter?.javascript||'';return '// Read the JSON argument array from stdin and print the JSON result to stdout.\n';}
 function draftKey(){return `draft:${current?.id}:${$('lang').value}`}
 function loadCode(){const prior=loadingPracticeCode;loadingPracticeCode=true;try{monaco.editor.setModelLanguage(editor.getModel(),$('lang').value==='c'?'cpp':$('lang').value);editor.setValue(read(draftKey(),current?.starter?.[$('lang').value]||functionStarter(current,$('lang').value)))}finally{loadingPracticeCode=prior}}
-editor.onDidChangeModelContent(()=>{if(current)store(draftKey(),editor.getValue())});
+let draftStorageWarned=false;editor.onDidChangeModelContent(()=>{if(current&&!loadingPracticeCode){try{store(draftKey(),editor.getValue());draftStorageWarned=false}catch{if(!draftStorageWarned){draftStorageWarned=true;showNotice('Browser storage is full or unavailable. Copy your code before leaving this page.')}}}});
 function clearRouteError(){document.getElementById('problem-route-error')?.remove()}
-function showRouteError(message){clearRouteError();const notice=el('div','','dash-card');notice.id='problem-route-error';notice.setAttribute('role','alert');notice.append(el('p',message),button('Retry problem',restoreProblemRoute),button('Back to problems',()=>$('home').click()));$('dashboard').prepend(notice)}
+function clearProblemStatus(){document.getElementById('problem-open-status')?.remove()}
+function invalidateProblemOpen(){
+ openRevision++;
+ if(pendingProblem){pendingProblem.deadline.cancel();clearTimeout(pendingProblem.slow);pendingProblem=null}
+ clearProblemStatus();clearRouteError();
+}
+function showRouteError(message,retry=restoreProblemRoute){
+ clearRouteError();const notice=el('div','','problem-open-panel');notice.id='problem-route-error';notice.setAttribute('role','alert');
+ notice.append(el('strong','Could not open problem'),el('p',message),button('Retry problem',retry),button('Back to problems',()=>$('home').click()));document.body.append(notice)
+}
+function startProblemOpen(p,tab,direct){
+ invalidateProblemOpen();const deadline=problemDeadline(),revision=openRevision;
+ const panel=el('div','','problem-open-panel');panel.id='problem-open-status';panel.setAttribute('role','status');
+ const label=el('strong','Opening '+(p.title||'problem')+'…'),description=el('p','Loading problem details and public examples.');
+ panel.append(label,description,button('Cancel',()=>{invalidateProblemOpen();if(direct)$('home').click()}));document.body.append(panel);
+ const request={id:p.id,tab,deadline,revision};
+ request.slow=setTimeout(()=>{description.textContent='The problem service is taking longer than expected. You can wait or cancel.'},1800);
+ pendingProblem=request;return request;
+}
+function finishProblemOpen(request){
+ request.deadline.finish();clearTimeout(request.slow);
+ if(pendingProblem===request){pendingProblem=null;clearProblemStatus()}
+}
 function applyProblemTab(tab,mode){routeTab=tab;updateLocation(problemPath(current.id,tab),mode);document.title=current.title+' · '+tab[0].toUpperCase()+tab.slice(1)+' | HIGHH';if(canonicalLink&&isSlug(current.id))canonicalLink.href=new URL('/problems/'+current.id+'/',homeCanonical).href}
 function selectProblemTab(tab,mode){selectingRouteTab=true;try{applyProblemTab(tab,mode);$(problemTabs[tab]).click()}finally{selectingRouteTab=false}}
 async function restoreProblemRoute(){
  const route=parseProblemRoute(location);
  if(busy){if(current&&!$('workspace').hidden)applyProblemTab(routeTab,'replace');showNotice('Wait for the current run to finish.');return}
- if(!route){openRevision++;clearRouteError();if(routeReady)$('home').click();return}
- if(current?.id===route.id&&!$('workspace').hidden){openRevision++;selectProblemTab(route.tab,'replace');return}
+ if(!route){invalidateProblemOpen();if(routeReady)$('home').click();return}
+ if(current?.id===route.id&&!$('workspace').hidden){invalidateProblemOpen();selectProblemTab(route.tab,'replace');return}
  await open({id:route.id},{tab:route.tab,routeMode:'replace',direct:true});
 }
-async function open(p,{tab='description',routeMode='push',direct=false}={}){if(busy)return false;const revision=++openRevision;clearRouteError();try{p=await problemDetail(p)}catch(e){if(revision===openRevision){if(direct){const saved=routeReady;routeReady=false;try{show('dashboard')}finally{routeReady=saved}document.title='Problem unavailable | HIGHH';if(canonicalLink)canonicalLink.href=homeCanonical;showRouteError(e.message)}else showNotice(e.message)}return false}if(revision!==openRevision||busy)return false;window.scrollTo(0,0);current=p;if($('notesText')){$('notesText').value=read('notes:'+p.id,'');$('verdict').textContent='';}show('workspace');$('problemTitle').textContent=p.title;for(const opt of $('lang').options)opt.disabled=p.languages?.length?!p.languages.includes(opt.value):p.mode==='function'?!['python','javascript','typescript','c','cpp','java','rust','go'].includes(opt.value):['sql','shell'].includes(opt.value);for(const opt of $('lang').options){if(runnable&&!runnable.includes(opt.value))opt.disabled=true;opt.hidden=false}const usable=[...$('lang').options].find(o=>!o.disabled);$('run').disabled=$('submit').disabled=!usable;if(!usable){$('lang').selectedIndex=0;$('verdict').textContent='Running this problem is not available yet.'}else if(!$('lang').selectedOptions[0]||$('lang').selectedOptions[0].disabled)$('lang').value=usable.value;loadCode();$('caseTabs').replaceChildren();(p.cases||[]).forEach((c,i)=>$('caseTabs').append(button(`Case ${i+1}`,()=>{custom=false;$('stdin').value=c.input;$('stdin').readOnly=true;$('expected').textContent='Expected: '+c.output})));if($('caseTabs').firstChild)$('caseTabs').firstChild.click();else $('custom').click();$('result').textContent='';selectProblemTab(tab,routeMode);return true}
+async function open(p,{tab='description',routeMode='push',direct=false}={}){
+ if(busy){showNotice('Wait for the current run to finish.');return false}
+ if(pendingProblem?.id===p.id&&pendingProblem.tab===tab)return false;
+ const target=p,request=startProblemOpen(p,tab,direct);
+ try{p=await problemDetail(p,request.deadline.controller.signal)}
+ catch(e){
+  if(request.revision!==openRevision)return false;
+  finishProblemOpen(request);
+  const message=request.deadline.timedOut?'The problem service did not respond in time. Please retry.':e instanceof SyntaxError?'The problem service returned an invalid response. Please retry.':e.message||'Unable to reach the problem service. Please retry.';
+  if(direct){const saved=routeReady;routeReady=false;try{show('dashboard')}finally{routeReady=saved}document.title='Problem unavailable | HIGHH';if(canonicalLink)canonicalLink.href=homeCanonical}
+  showRouteError(message,()=>open(target,{tab,routeMode,direct}));return false;
+ }
+ finally{finishProblemOpen(request)}
+ if(request.revision!==openRevision||busy)return false;
+ window.scrollTo(0,0);current=p;if($('notesText')){$('notesText').value=read('notes:'+p.id,'');$('verdict').textContent='';}show('workspace');$('problemTitle').textContent=p.title;for(const opt of $('lang').options)opt.disabled=p.languages?.length?!p.languages.includes(opt.value):p.mode==='function'?!['python','javascript','typescript','c','cpp','java','rust','go'].includes(opt.value):['sql','shell'].includes(opt.value);for(const opt of $('lang').options){if(runnable&&!runnable.includes(opt.value))opt.disabled=true;opt.hidden=false}const usable=[...$('lang').options].find(o=>!o.disabled);$('run').disabled=$('submit').disabled=!usable;if(!usable){$('lang').selectedIndex=0;$('verdict').textContent='Running this problem is not available yet.'}else if(!$('lang').selectedOptions[0]||$('lang').selectedOptions[0].disabled)$('lang').value=usable.value;loadCode();$('caseTabs').replaceChildren();(p.cases||[]).forEach((c,i)=>$('caseTabs').append(button(`Case ${i+1}`,()=>{custom=false;$('stdin').value=c.input;$('stdin').readOnly=true;$('expected').textContent='Expected: '+c.output})));if($('caseTabs').firstChild)$('caseTabs').firstChild.click();else $('custom').click();$('result').textContent='';selectProblemTab(tab,routeMode);return true}
 $('descTab').onclick=()=>{$('problemText').textContent=`${current.difficulty}\n\n${current.description}`};$('editorialTab').onclick=()=>{$('problemText').textContent=current.editorial||'No editorial yet.'};$('subTab').onclick=()=>{$('problemText').textContent=history.filter(x=>x.problem===current.id).map(x=>`${x.date}  ${x.language}  ${x.status}`).join('\n')||'No submissions yet.'};$('lang').onchange=loadCode;$('reset').onclick=()=>{if(confirm('Reset code?'))editor.setValue(current.starter?.[$('lang').value]||functionStarter(current,$('lang').value))};$('custom').onclick=()=>{custom=true;$('stdin').readOnly=false;$('stdin').value='';$('expected').textContent='Custom input (no expected output)'};
 function renderJudgeResult(r){
  const host=$('result');host.replaceChildren();
@@ -107,7 +143,7 @@ function renderJudgeResult(r){
  if(r.status==='error')host.append(el('div','Judge service interrupted. Please retry.'));
 }
 async function execute(submit){if(busy)return;busy=true;$('run').disabled=$('submit').disabled=true;const p=current,language=$('lang').value,code=editor.getValue();try{const j=await api(submit?'submit':'run',{method:'POST',headers:submit&&globalThis.crypto?.randomUUID?{'Idempotency-Key':crypto.randomUUID()}:{},body:JSON.stringify({problem_id:p.id,language,code,contest:activeContest,stdin:$('stdin').value,custom})});for(let i=0;i<900;i++){const r=await api(`check/${j.id}/${j.token}`);if($('verdict')){$('verdict').textContent=r.status.replaceAll('_',' ').toUpperCase();$('verdict').dataset.status=r.status;} renderJudgeResult(r);if(!['queued','running'].includes(r.status)){if(submit){try{await syncHistory(true);render()}catch(e){showNotice('Submission completed; history refresh failed: '+e.message)}}if(r.error)showNotice(r.error);return}await new Promise(r=>setTimeout(r,Math.min(1000,150+i*100)))}throw Error('Polling timed out')}catch(e){$('result').textContent=e.message;if(e.status===402){const a=el('a',' View Pro plans');a.href='/pricing.html';$('result').append(a)}}finally{busy=false;$('run').disabled=$('submit').disabled=false}}
-$('run').onclick=()=>execute(false);$('submit').onclick=()=>execute(true);$('home').onclick=()=>{openRevision++;show('dashboard');refresh()};$('all').onclick=()=>{onlySaved=false;reviewOnly=false;render();$('historyList').replaceChildren()};$('saved').onclick=()=>{onlySaved=true;reviewOnly=false;render()};$('history').onclick=()=>{$('historyList').replaceChildren(...history.map(x=>el('p',`${x.date} · ${catalogIndex.get(x.problem)?.title||x.title} · ${x.status}`)))};$('search').oninput=render;$('filter').onchange=render;$('theme').onclick=()=>{document.body.classList.toggle('light');monaco.editor.setTheme(document.body.classList.contains('light')?'vs':'vs-dark')};$('manage').onclick=()=>show('admin');
+$('run').onclick=()=>execute(false);$('submit').onclick=()=>execute(true);$('home').onclick=()=>{invalidateProblemOpen();show('dashboard');refresh()};$('all').onclick=()=>{onlySaved=false;reviewOnly=false;render();$('historyList').replaceChildren()};$('saved').onclick=()=>{onlySaved=true;reviewOnly=false;render()};$('history').onclick=()=>{$('historyList').replaceChildren(...history.map(x=>el('p',`${x.date} · ${catalogIndex.get(x.problem)?.title||x.title} · ${x.status}`)))};$('search').oninput=render;$('filter').onchange=render;$('theme').onclick=()=>{document.body.classList.toggle('light');monaco.editor.setTheme(document.body.classList.contains('light')?'vs':'vs-dark')};$('manage').onclick=()=>show('admin');
 function drawCases(){$('caseEditor').replaceChildren();cases.forEach((c,i)=>{const box=el('div','','case');box.append(el('strong',`Case ${i+1}`));for(const k of ['input','output']){const l=el('label',k),t=el('textarea');t.value=c[k];t.oninput=()=>c[k]=t.value;l.append(t);box.append(l)}const l=el('label','Hidden '),ch=el('input');ch.type='checkbox';ch.checked=c.hidden;ch.onchange=()=>c.hidden=ch.checked;l.append(ch);box.append(l,button('Remove',()=>{cases.splice(i,1);drawCases()}));$('caseEditor').append(box)})}
 function fill(p={}){editing=p.id||null;$('categoryEdit').value=p.category||'Algorithms';$('allowedLanguages').value=(p.languages||[]).join(',');for(const k of ['title','description','editorial','function'])$(k).value=p[k]||'';$('difficulty').value=p.difficulty||'Easy';$('topics').value=(p.topics||[]).join(',');$('mode').value=p.mode||'stdin';$('checker').value=p.checker||'exact';$('starter').value=JSON.stringify(p.starter||{},null,2);$('published').checked=p.published!==false;cases=structuredClone(p.cases||[{input:'',output:'',hidden:false}]);drawCases()}
 function payload(){return {id:editing,category:$('categoryEdit').value,languages:$('allowedLanguages').value.split(',').map(x=>x.trim()).filter(Boolean),title:$('title').value,difficulty:$('difficulty').value,topics:$('topics').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('description').value,editorial:$('editorial').value,mode:$('mode').value,function:$('function').value,checker:$('checker').value,starter:JSON.parse($('starter').value),published:$('published').checked,cases}}
@@ -409,7 +445,7 @@ if(!developer){
  const contestHost=el('main','','contest-workspace');contestHost.hidden=true;$('workspace').after(contestHost);
  let contestEditor=null, contestBusy=false, contestSubmit=null, contestRun=null, contestClock=null;
  async function workspace(r,p){
-  if(contestBusy||busy)return;const revision=++openRevision;try{p=await problemDetail(p)}catch(e){showNotice(e.message);return}if(revision!==openRevision||contestBusy||busy)return;
+  if(contestBusy||busy)return;invalidateProblemOpen();const revision=openRevision;try{p=await problemDetail(p)}catch(e){showNotice(e.message);return}if(revision!==openRevision||contestBusy||busy)return;
   show('dashboard');$('dashboard').hidden=true;contestHost.hidden=false;round=r;activeContest=r.id;
   contestHost.replaceChildren();const head=el('div','','contest-head');contestClock=el('strong','','round-clock');head.append(button('← Contest',()=>detail(r)),el('strong',r.title),contestClock);
   for(const [i,id] of r.problems.entries()){const q=catalogIndex.get(id);if(q){const b=button(String.fromCharCode(65+i),()=>workspace(r,q));b.classList.toggle('chosen',id===p.id);head.append(b)}}
@@ -580,12 +616,12 @@ if(!developer&&!read('v5-session',null)?.token){const menu=document.querySelecto
 if(!developer){
  routeReady=true;
  for(const [tab,id] of Object.entries(problemTabs))$(id).addEventListener('click',()=>{
-   if(!selectingRouteTab&&current&&!$('workspace').hidden){openRevision++;applyProblemTab(tab,'push')}
+   if(!selectingRouteTab&&current&&!$('workspace').hidden){invalidateProblemOpen();applyProblemTab(tab,'push')}
  },true);
  window.addEventListener('popstate',()=>{
    if(parseProblemRoute(location)){restoreProblemRoute();return}
    const profile=new URLSearchParams(location.search).get('profile');
-   if(profile){openRevision++;showPublicProfile(profile);return}
+   if(profile){invalidateProblemOpen();showPublicProfile(profile);return}
    restoreProblemRoute();
  });
  if(parseProblemRoute(location))restoreProblemRoute();

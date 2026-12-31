@@ -50,7 +50,7 @@ def main():
                     conn.executemany("insert or ignore into problems(id,data) values (?,?)",
                         ((row["id"],json.dumps({**row,"published":True})) for row in rows))
                 browser_env = dict(os.environ, BASE_URL=base)
-                for name in ("tsx-browser.cjs", "workspace-browser.cjs", "catalog-browser.cjs"):
+                for name in ("tsx-browser.cjs", "workspace-browser.cjs", "catalog-browser.cjs", "workspace-loading-browser.cjs"):
                     subprocess.run(["node", "tests/" + name], cwd=ROOT, env=browser_env, check=True)
             finally:
                 server.terminate()

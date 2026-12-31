@@ -5,5 +5,5 @@ export const pages = Object.freeze([
   'levels', 'lld', 'pricing', 'progress', 'projects'
 ]);
 export const typedModules = Object.freeze([
-  'catalog-index', 'community-state', 'public-handles', 'workspace-routes'
+  'catalog-index', 'community-state', 'problem-load', 'public-handles', 'workspace-routes'
 ]);

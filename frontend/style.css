@@ -57,3 +57,7 @@ body.light .Easy{color:#08734c}body.light .Medium{color:#916000}body.light .Hard
 
 @media(min-width:901px){#workspace .coding{display:flex;flex-direction:column;overflow:hidden}#workspace .coding>.toolbar{flex:0 0 auto}#workspace #editor{height:auto;min-height:140px;flex:1 1 45%;resize:none}#workspace .coding>.tests{flex:1 1 45%;min-height:0;overflow:auto}}
 #workspace #result{max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#workspace #result details{margin-top:10px}#workspace #result summary{cursor:pointer}#workspace #result details>div{padding:6px 0;border-bottom:1px solid var(--line)}
+
+/* Keep navigation responsive while a public problem detail is being fetched. */
+.problem-open-panel{position:fixed;top:78px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 96px);overflow:auto;z-index:90;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--panel);color:var(--text);box-shadow:0 8px 32px #0003}
+.problem-open-panel strong{font-size:16px;display:block;overflow-wrap:anywhere}.problem-open-panel p{margin:8px 0 12px;color:var(--muted);overflow-wrap:anywhere}.problem-open-panel button{margin:0 8px 4px 0}.problem-open-panel[role=alert]{border-left-color:#c17837}
