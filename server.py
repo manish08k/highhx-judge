@@ -5,6 +5,7 @@ import projects
 import lld
 import engagement
 import social
+import community_hub
 import user_profiles
 import practice_library
 import remote_runner
@@ -21,7 +22,7 @@ import cloud_records
 import snapshot
 import billing
 from production import is_admin
-import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil
+import json, sqlite3, uuid, subprocess, tempfile, pathlib, time, os, signal, threading, shutil, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from judge import compare, wrap
 import platform_api, extras, v7, v8, v9, upgrade
@@ -181,6 +182,8 @@ class Handler(BaseHTTPRequestHandler):
                 if path[0]=="collaboration":return collaboration.handle(c,self,path[1:],p)
                 if path[0]=="engagement":return engagement.handle(c,self,path[1:],p)
                 if path[0]=="social":return social.handle(c,self,path[1:],p)
+                if path[0]=="community":return community_hub.handle(c,self,path[1:],p)
+                if path[:2]==["admin","community"]:return community_hub.moderate(c,self,path[2:],p)
                 if path[0]=="contest23":return contest23.handle(c,self,path[1:],p)
                 if path[0]=="integrity":return integrity.handle(c,self,path[1:],p)
                 # Contest problems remain available, but authored help is embargoed
@@ -321,13 +324,19 @@ class Handler(BaseHTTPRequestHandler):
         from urllib.parse import urlsplit, unquote
         from workspace_routes import workspace_file
         path=urlsplit(self.path).path
+        thread=re.fullmatch(r'/community/post/([a-f0-9]{32})/?',path)
+        if thread:
+            with db() as c:
+                try: community_hub.active(c,thread[1])
+                except community_hub.Invalid:
+                    return seo.send(self,(ROOT/'frontend'/'404.html').read_text(),status=404)
         workspace=workspace_file(path)
         if not workspace and seo.handle(self,db,path): return
         root=(ROOT/'frontend').resolve()
         target=(root/(workspace or unquote(path).lstrip('/') or 'index.html')).resolve()
         if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
         data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));
-        if workspace=='index.html': self.send_header('X-Robots-Tag','noindex, follow')
+        if workspace=='index.html' or thread: self.send_header('X-Robots-Tag','noindex, follow')
         self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
 def xp_backfill():

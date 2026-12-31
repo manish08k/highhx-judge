@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HIGHH Community — Coding Discussions, Projects &amp; Issues</title>
+  <meta name="description" content="Join the HIGHH developer community to ask programming questions, discuss algorithms, share GitHub projects, and work through software issues.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://highh.space/community/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:site_name" content="HIGHH">
+  <meta property="og:title" content="HIGHH Developer Community">
+  <meta property="og:description" content="Ask coding questions, share projects, and solve software issues together.">
+  <meta property="og:url" content="https://highh.space/community/">
+  <link rel="stylesheet" href="/community-hub.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"HIGHH Developer Community","url":"https://highh.space/community/","inLanguage":"en","isPartOf":{"@id":"https://highh.space/#website"},"publisher":{"@id":"https://highh.space/#organization"}}</script>
+</head>
+<body>
+  <script src="/theme.js"></script>
+  <header class="hub-header">
+    <a class="brand" href="/"><span class="brand-mark">H</span> HIGHH</a>
+    <nav aria-label="HIGHH"><a href="/problems/">Problems</a><a href="/system-design/">Design</a><a href="/guides/">Guides</a><a href="/community/" aria-current="page">Community</a></nav>
+    <a id="identity" class="account" href="/account.html?mode=login&amp;next=%2Fcommunity%2F">Sign in</a>
+  </header>
+  <main class="hub-shell">
+    <div class="hub-intro"><div><h1>HIGHH Community</h1><p>Ask programming questions, share GitHub projects, and solve software issues together.</p></div><button type="button" id="new-post" class="primary">New post</button></div>
+    <div class="hub-grid">
+      <aside class="hub-sidebar" aria-label="Community navigation">
+        <h2>Explore</h2>
+        <div id="kinds" class="filter-list">
+          <button type="button" data-kind="" aria-pressed="true">All discussions</button>
+          <button type="button" data-kind="question" aria-pressed="false">Ask a question</button>
+          <button type="button" data-kind="project" aria-pressed="false">GitHub projects</button>
+          <button type="button" data-kind="issue" aria-pressed="false">Issue solving</button>
+          <button type="button" data-kind="profile" aria-pressed="false">Developer profiles</button>
+          <button type="button" data-kind="discussion" aria-pressed="false">General discussions</button>
+        </div>
+        <h2>My space</h2>
+        <button type="button" id="saved-filter" aria-pressed="false">Saved posts</button>
+        <button type="button" id="share-profile">Share my profile</button>
+      </aside>
+      <section class="hub-center" aria-label="Community posts">
+        <a id="back-feed" href="/community/" hidden>← All discussions</a>
+        <form id="composer" class="panel composer" hidden>
+          <div class="panel-title"><h2>Create a post</h2><button id="close-composer" type="button">Cancel</button></div>
+          <div class="form-row"><label>Post type<select name="kind"><option value="discussion">Discussion</option><option value="question">Question</option><option value="project">Project showcase</option><option value="issue">GitHub issue</option><option value="profile">Profile</option></select></label>
+          <label>Category<select name="category" id="post-category"></select></label></div>
+          <label>Title<input name="title" required maxlength="200" placeholder="What would you like to share?"></label>
+          <label>Details<textarea name="body" required maxlength="20000" rows="6" placeholder="Describe your question, approach, or project. Include relevant code as text."></textarea></label>
+          <label>GitHub link (optional)<input name="github" type="url" maxlength="500" placeholder="https://github.com/username/repository"></label>
+          <p class="muted">Posts and replies are public. Never include passwords, private tokens or hidden test data.</p>
+          <button type="submit" class="primary">Publish post</button>
+        </form>
+        <form id="filters" class="panel filters">
+          <label class="search-box"><span>Search</span><input name="q" maxlength="150" placeholder="Search titles and posts"></label>
+          <label>Topic<select name="category" id="category-filter"><option value="">All topics</option></select></label>
+          <label>Status<select name="state"><option value="">Any status</option><option value="open">Open questions &amp; issues</option><option value="resolved">Resolved</option></select></label>
+          <button type="submit">Search</button>
+        </form>
+        <p id="status" role="status" aria-live="polite" class="status"></p>
+        <div id="feed" class="feed"></div>
+        <button id="more" type="button" class="more" hidden>Load more posts</button>
+        <noscript><p>Enable JavaScript to browse and participate in the live community. <a href="/guides/">Read the public learning guides</a>.</p></noscript>
+      </section>
+      <aside class="hub-right" aria-label="Community resources">
+        <section class="panel side-panel"><h2>Build together</h2><p>Ask for help with a clear question, share an approach, or post a public GitHub repository.</p><a href="/guides/">Explore learning guides →</a></section>
+        <section class="panel side-panel"><h2>Community rules</h2><ul><li>Respect other developers.</li><li>Share only content you may publish.</li><li>Do not disclose private credentials, test cases or active contest solutions.</li><li>Report spam and abuse.</li></ul></section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="report-dialog"><form method="dialog" id="report-form"><h2>Report content</h2><label>Reason<textarea required maxlength="1000" name="reason" rows="4"></textarea></label><p class="muted">Reports are reviewed by HIGHH moderators.</p><div class="actions"><button type="button" id="cancel-report">Cancel</button><button type="submit" class="primary">Submit report</button></div></form></dialog>
+  <footer><a href="/">HIGHH</a><a href="/about/">About</a><a href="/problems/">Problem catalog</a><a href="/guides/">Guides</a></footer>
+  <script type="module" src="/community-hub.js"></script>
+</body>
+</html>

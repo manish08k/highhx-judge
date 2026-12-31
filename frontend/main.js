@@ -593,3 +593,6 @@ if(!developer){
 
 // Analytics is optional; never block application startup.
 import('./analytics-dist/analytics.js').catch(error => console.warn('Analytics unavailable', error));
+
+// Public community has its own shareable URLs and reuses the existing discussion data.
+if (!developer) $('discussNav').onclick=()=>location.assign('/community/');

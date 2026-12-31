@@ -1,0 +1,73 @@
+"""Original educational guides, deliberately separate from judge content."""
+GUIDES = {
+    'dsa': ('Data structures and algorithms practice',
+            'Learn to choose data structures, derive complexity, and test edge cases.', '/problems/',
+            [
+                ('How should I start learning DSA?', 'Start with arrays and strings. Learn hashing and sorting, then study binary search, stacks, queues, linked lists, trees and graphs. Use the easy problems to practice expressing an invariant before moving to harder problems.'),
+                ('How do I choose the right algorithm?', 'Write down the input size and operations first. An unordered membership check suggests a set; an ordered threshold suggests binary search; an unweighted shortest path suggests BFS. State the time and auxiliary space costs before coding.'),
+                ('How can I review a solved problem?', 'Recreate the solution without looking, list edge cases, and compare it with a simpler baseline. Explain why it works, not just why it passed.'),
+            ]),
+    'system-design': ('System design practice',
+            'Learn requirements, capacity estimation, architecture and reliability.', '/hld.html',
+            [
+                ('What is high-level design?', 'High-level design describes system boundaries, services, data stores, communication and failure handling. Start by identifying the critical user journeys and the requirements that influence architecture.'),
+                ('How do I estimate capacity?', 'Separate average traffic from peak traffic. For example, at 1,000 requests per second and 2 KB per request, the input traffic is approximately 2 MB per second before protocol overhead. Estimate reads, writes, bandwidth and retention independently.'),
+                ('How do I evaluate a design?', 'Trace a request from client to storage, identify bottlenecks and single points of failure, and explain what happens when a cache is cold or a service becomes unavailable. Compare alternatives rather than assuming a single correct architecture.'),
+            ]),
+    'low-level-design': ('Low-level design practice',
+            'Practice class responsibilities, interfaces, relationships and testable behavior.', '/lld.html',
+            [
+                ('What is low-level design?', 'Low-level design focuses on objects, interfaces, responsibilities and interactions within a software component. Identify the important operations and invariants before defining classes.'),
+                ('When should I use a design pattern?', 'Use a pattern when a concrete design problem motivates it. A strategy is useful when interchangeable behavior is required; composition is useful when a component can delegate behavior without inheriting unrelated responsibilities.'),
+                ('How do I test an object design?', 'Test public behavior, boundaries and invalid transitions. For a parking system, for example, test capacity limits, repeated entry, exit, and fee calculation independently. Avoid coupling tests to private implementation details.'),
+            ]),
+    'engineering': ('Software engineering practice',
+            'Practice requirements, implementation, debugging and verification.', '/projects.html',
+            [
+                ('How do I approach an engineering challenge?', 'Define the input, output, failure cases and acceptance criteria. Implement the smallest end-to-end behavior, then add tests before expanding the design.'),
+                ('How should I debug a failure?', 'Reproduce the issue, isolate the smallest failing input and inspect assumptions. Add a test that fails before the fix and passes afterward.'),
+                ('What is a maintainable solution?', 'A maintainable solution has clear boundaries, readable names and tests that protect important behavior. Prefer measured improvements over unnecessary abstraction.'),
+            ]),
+    'coding-contests': ('Competitive programming practice',
+            'Learn timed problem solving, validation and post-contest review.', '/contests23.html',
+            [
+                ('How should I approach a contest?', 'Read all constraints and choose a solvable problem first. Allocate time for validation and reserve a few minutes for edge cases. A simple correct solution is better than a complex incorrect one.'),
+                ('What should I do after a contest?', 'Revisit unsolved problems without time pressure. Record which concepts or assumptions caused difficulty and build small practice sets around them.'),
+                ('How can I track improvement?', 'Compare solved difficulty and correctness over several contests rather than treating one result as a permanent skill measurement.'),
+            ]),
+    'coding-battles': ('Coding battle practice',
+            'Practice competitive reasoning, correctness and time management.', '/battles.html',
+            [
+                ('How should I prepare for a coding battle?', 'Practice identifying constraints, writing a correct baseline, and testing boundary inputs quickly. Choose an approach that matches the available time.'),
+                ('How do I avoid preventable mistakes?', 'Check empty input, repeated values, off-by-one boundaries and overflow where relevant. Confirm the expected input and output format before submitting.'),
+                ('How should I review a match?', 'Compare the reasoning and edge cases of attempted solutions. Identify a single technique to practice before the next match.'),
+            ]),
+    'binary-search': ('Binary search practice guide',
+            'Learn boundary invariants, monotone conditions and logarithmic search.', '/problems/',
+            [
+                ('When does binary search work?', 'Binary search needs an ordered search space or a monotone predicate. For example, in a sorted array, the condition value greater than or equal to a target changes from false to true at most once.'),
+                ('What invariant should I maintain?', 'For a lower-bound search over a half-open interval, every index below the left boundary is known to fail the predicate and every index at or beyond the right boundary is known to satisfy it or lie outside the array. Update the boundaries so the candidate interval always shrinks.'),
+                ('What are the complexity and edge cases?', 'Each comparison removes roughly half the remaining candidates, giving O(log n) comparisons and O(1) auxiliary space for an iterative implementation. Test empty arrays, duplicate values, missing targets and endpoints.'),
+            ]),
+    'graph-traversal': ('BFS and DFS practice guide',
+            'Understand graph traversal, shortest paths and dependency exploration.', '/problems/',
+            [
+                ('What is the difference between BFS and DFS?', 'BFS explores vertices in layers using a queue. DFS explores along a branch using a stack or recursion. For an unweighted graph, BFS can find a minimum-edge path from a source; ordinary DFS does not guarantee that property.'),
+                ('Why do we keep a visited set?', 'A visited set prevents repeated processing and cycles from causing an endless traversal. In BFS, mark vertices when enqueued so multiple incoming edges do not create duplicate queue entries.'),
+                ('What is the time complexity?', 'With an adjacency list, both traversals take O(V + E) time and O(V) auxiliary space in the worst case. For disconnected graphs, start another traversal from each unvisited vertex if the whole graph must be explored.'),
+            ]),
+    'dynamic-programming': ('Dynamic programming practice guide',
+            'Define states, transitions and base cases for dynamic programming.', '/problems/',
+            [
+                ('How can I recognize a dynamic programming problem?', 'Look for a decomposition into smaller states whose answers can be reused. A state must contain enough information to determine its answer independently of the path used to reach it.'),
+                ('How do I turn a recurrence into code?', 'Define the state in words, write a transition and base cases, and identify a valid evaluation order. Memoization evaluates reachable states on demand; tabulation evaluates them in a chosen dependency order.'),
+                ('How should I estimate complexity?', 'Multiply the number of reachable states by the work required for each transition. If only a previous row is needed, a rolling array may reduce memory, but keep enough information for any required reconstruction.'),
+            ]),
+    'hashing': ('Hash map and set practice guide',
+            'Use hashing for membership, frequency counts and grouping.', '/problems/',
+            [
+                ('When should I use a set or map?', 'Use a set for membership and uniqueness. Use a map when each key needs associated data, such as the frequency or previous index of a value.'),
+                ('What complexity should I expect?', 'Under ordinary hashing assumptions, membership, insertion and lookup take constant average time. Collisions, resizing and adversarial inputs can affect individual operations; space grows with the number of stored keys.'),
+                ('How do I avoid mistakes?', 'Decide whether repeated values should overwrite a key, increment a counter or append to a list. When searching for a pair, avoid matching a value with its own index unless the problem explicitly allows it.'),
+            ]),
+}

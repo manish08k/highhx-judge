@@ -1,87 +1,377 @@
-"""Public discovery routes. Only explicitly allowed fields leave the database."""
-import os, re, json, html, hashlib, urllib.request, urllib.parse
+"""Public, server-rendered discovery pages. No judge data or account records."""
+import hashlib
+import html
+import json
+import os
+import re
+import urllib.parse
+import urllib.request
 from xml.etree.ElementTree import Element, SubElement, tostring
-from pathlib import Path
+
+from seo_guides import GUIDES
+from seo_public import CACHE, DIFFICULTIES, PublicIndex, topic_id
+
 BASE = os.getenv('HIGHH_SITE_URL', 'https://highh.space').rstrip('/')
-ROOT = Path(__file__).resolve().parent
-SECTIONS = {'/': ('HIGHH — Coding & Competitive Programming Platform', 'HIGHH is a coding practice platform for DSA problems, competitive programming contests, system design and software engineering.'), '/hld.html': ('System Design | HIGHH', 'Practice high-level system design.'), '/lld.html': ('Low-Level Design | HIGHH', 'Practice object-oriented design and design challenges.'), '/projects.html': ('Engineering Challenges | HIGHH', 'Explore practical software engineering challenges.'), '/battles.html': ('Coding Battles | HIGHH', 'Explore competitive coding battles.'), '/collaboration.html': ('Collaborative Coding | HIGHH', 'Explore collaborative coding workspaces.'), '/contests23.html': ('Coding Contests | HIGHH', 'Explore programming contests and standings.')}
-E = lambda s: html.escape(str(s), quote=True)
-def public_rows(db):
-    with db() as c:
-        rows = [json.loads(r[0]) for r in c.execute('select data from problems')]
-    return sorted([{k:p.get(k) for k in ('id','title','description','difficulty','topics')} for p in rows if p.get('published') and re.fullmatch(r'[A-Za-z0-9_-]+',str(p.get('id','')))], key=lambda p:p['id'])
-def url(p): return '/problems/'+p['id']+'/'
-GUIDES = {
- 'dsa': ('Data structures and algorithms practice', 'Start with arrays and strings, then study hashing, binary search, trees and graphs. Solve problems by topic, test edge cases and compare time and space complexity.', '/problems/'),
- 'system-design': ('System design practice', 'Start with functional requirements, estimate capacity, define APIs and data models, then discuss caching, replication and failure recovery.', '/hld.html'),
- 'low-level-design': ('Low-level design practice', 'Identify responsibilities, define interfaces, model relationships and test behavior. Use SOLID principles when they simplify changes.', '/lld.html'),
- 'engineering': ('Software engineering practice', 'Practice implementation, debugging and testing. Define acceptance criteria before changing code and verify behavior with automated tests.', '/projects.html'),
- 'coding-contests': ('Competitive programming practice', 'Practice under time limits, read constraints carefully, test edge cases and review unsolved problems after a contest.', '/contests23.html'),
- 'coding-battles': ('Coding battle practice', 'Practice solving a problem under shared judging conditions. Review correctness and complexity before submitting.', '/battles.html'),
+PAGE_SIZE = 100
+SITEMAP_CHUNK = 10_000
+# Only indexable, canonical public feature pages. Contest UI is noindex;
+# its original educational guide is public and indexable.
+SECTIONS = {
+    '/': ('HIGHH — Coding Practice & Software Engineering', 'Practice coding problems, contests, system design and engineering challenges.'),
+    '/community/': ('HIGHH Developer Community', 'Ask coding questions, share projects and resolve issues with developers.'),
+    '/hld.html': ('System Design | HIGHH', 'Practice high-level system design.'),
+    '/lld.html': ('Low-Level Design | HIGHH', 'Practice object-oriented design and design challenges.'),
+    '/projects.html': ('Engineering Challenges | HIGHH', 'Explore practical software engineering challenges.'),
+    '/battles.html': ('Coding Battles | HIGHH', 'Explore competitive coding battles.'),
+    '/collaboration.html': ('Collaborative Coding | HIGHH', 'Explore collaborative coding workspaces.'),
+    '/levels.html': ('Levels and XP | HIGHH', 'Explore HIGHH progression levels.'),
+    '/pricing.html': ('HIGHH Pro | HIGHH', 'Explore HIGHH subscription options.'),
 }
-def topic_id(topic):
-    return re.sub(r'[^a-z0-9]+','-',topic.lower()).strip('-')+'-'+hashlib.sha256(topic.encode()).hexdigest()[:8]
-def topics_map(rows):
-    return {topic_id(t):t for p in rows for t in (p.get('topics') or []) if isinstance(t,str) and t.strip()}
+E = lambda value: html.escape(str(value), quote=True)
+ORGANIZATION = BASE + '/#organization'
+WEBSITE = BASE + '/#website'
+
+
+def public_rows(db):
+    return CACHE.get(db).rows
+
+
+def url(problem):
+    return '/problems/' + problem['id'] + '/'
+
+
+def as_index(rows):
+    return rows if isinstance(rows, PublicIndex) else PublicIndex(rows)
+
+
+def paged_path(base, number):
+    return base if number == 1 else base + 'page/' + str(number) + '/'
+
+
+def page_count(rows):
+    return max(1, (len(rows) + PAGE_SIZE - 1) // PAGE_SIZE)
+
+
 def discovery_paths(rows):
-    return [ '/discover/', '/about/', '/guides/', *('/guides/'+k+'/' for k in GUIDES), '/topics/', *('/topics/'+k+'/' for k in sorted(topics_map(rows)))]
+    index = as_index(rows)
+    return ['/discover/', '/about/', '/guides/',
+            *('/guides/' + key + '/' for key in GUIDES), '/topics/', '/difficulty/',
+            *('/topics/' + key + '/' for key in sorted(index.topics)),
+            *('/difficulty/' + key + '/' for key in index.by_difficulty)]
+
+
+def all_paths(rows):
+    index = as_index(rows)
+    paths = [*SECTIONS, *discovery_paths(index), '/problems/']
+    for base, group in [('/problems/', index.rows),
+                        *(('/topics/' + key + '/', group) for key, group in sorted(index.by_topic.items())),
+                        *(('/difficulty/' + key + '/', group) for key, group in index.by_difficulty.items())]:
+        paths.extend(paged_path(base, i) for i in range(2, page_count(group) + 1))
+    paths.extend(url(row) for row in index.rows)
+    return list(dict.fromkeys(paths))
+
+
 def links(items):
-    return '<ul>'+''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for u,t in items)+'</ul>'
-def discovery(path,rows):
-    topics=topics_map(rows)
-    if path=='/discover/':
-        return page('HIGHH coding practice platform','Explore HIGHH coding problems, design and engineering practice.',path,'<h1>HIGHH coding practice platform</h1><p>HIGHH provides coding exercises and software engineering practice.</p>'+links([('/problems/','Coding problems'),('/topics/','Practice by topic'),('/guides/','Practice guides'),('/about/','About HIGHH')]+[(u,t) for u,(t,d) in SECTIONS.items() if u!='/']), {'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':BASE+'/#organization','name':'HIGHH','url':BASE+'/'},{'@type':'WebSite','@id':BASE+'/#website','name':'HIGHH','url':BASE+'/'},{'@type':'SoftwareApplication','name':'HIGHH','url':BASE+'/','applicationCategory':'EducationalApplication','operatingSystem':'Web browser','publisher':{'@id':BASE+'/#organization'}}]})
-    if path=='/about/': return page('About HIGHH','Learn what HIGHH provides.',path,'<h1>About HIGHH</h1><p>HIGHH is a web platform for coding practice, system design and software engineering exercises.</p>'+links([('/discover/','Explore HIGHH'),('/problems/','Problem catalog')]))
-    if path=='/guides/': return page('Coding practice guides | HIGHH','Study programming and design fundamentals.',path,'<h1>Practice guides</h1>'+links([('/guides/'+k+'/',v[0]) for k,v in GUIDES.items()]))
-    if path=='/topics/': return page('Coding topics | HIGHH','Browse exercises by algorithm and data structure.',path,'<h1>Coding topics</h1>'+links([('/topics/'+k+'/',v) for k,v in sorted(topics.items(),key=lambda x:x[1])]))
-    key=path.strip('/').split('/')[-1]
-    if path.startswith('/guides/') and key in GUIDES:
-        title,desc,target=GUIDES[key]; return page(title+' | HIGHH',desc,path,f'<article><h1>{E(title)}</h1><p>{E(desc)}</p><h2>Where can I practice?</h2><p><a href="{E(target)}">Open the practice workspace</a>.</p></article>'+links([('/guides/','All guides'),('/topics/','Coding topics')]))
-    if path.startswith('/topics/') and key in topics:
-        topic=topics[key]; matches=[p for p in rows if topic in (p.get('topics') or [])]; return page(topic+' problems | HIGHH','Practice '+topic+' with coding exercises on HIGHH.',path,f'<h1>{E(topic)} problems</h1><p>{len(matches)} published exercises.</p>'+links([(url(p),p['title']) for p in matches])+links([('/topics/','All topics')]))
+    return '<ul>' + ''.join(f'<li><a href="{E(path)}">{E(label)}</a></li>' for path, label in items) + '</ul>'
+
+
+def entity_graph():
+    return [
+        {'@type': 'Organization', '@id': ORGANIZATION, 'name': 'HIGHH',
+         'url': BASE + '/', 'logo': BASE + '/favicon.svg'},
+        {'@type': 'WebSite', '@id': WEBSITE, 'name': 'HIGHH', 'url': BASE + '/',
+         'inLanguage': 'en', 'publisher': {'@id': ORGANIZATION}},
+    ]
+
+
+def graph(*nodes):
+    return {'@context': 'https://schema.org', '@graph': [*entity_graph(), *nodes]}
+
+
+def breadcrumbs(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': name, 'item': BASE + path}
+        for i, (name, path) in enumerate(items, 1)]}
+
+
+def crumb_html(items):
+    return '<nav class="seo-crumbs" aria-label="Breadcrumb">' + ' / '.join(
+        f'<a href="{E(path)}">{E(name)}</a>' for name, path in items) + '</nav>'
+
 
 def metadata(title, desc, path, schema=None, index=True):
-    canonical=BASE+path
-    data=schema or {'@context':'https://schema.org','@type':'WebPage','name':title,'url':canonical}
-    js=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
-    return f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{"index,follow" if index else "noindex,follow"}"><link rel="canonical" href="{E(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="HIGHH"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canonical)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><script type="application/ld+json">{js}</script>'
+    canonical = BASE + path
+    data = schema or graph({'@type': 'WebPage', 'name': title, 'url': canonical,
+                            'inLanguage': 'en', 'isPartOf': {'@id': WEBSITE}})
+    js = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
+    return (f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">'
+            f'<meta name="robots" content="{"index,follow" if index else "noindex,follow"}">'
+            f'<link rel="canonical" href="{E(canonical)}"><meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="HIGHH"><meta property="og:title" content="{E(title)}">'
+            f'<meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canonical)}">'
+            f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}">'
+            f'<meta name="twitter:description" content="{E(desc)}">'
+            f'<script type="application/ld+json">{js}</script>')
+
+
 def page(title, desc, path, body, schema=None, index=True):
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+metadata(title,desc,path,schema,index)+'<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/seo-public.css"></head><body><header><nav aria-label="Main navigation"><a href="/">HIGHH</a> · <a href="/problems/">Problems</a> · <a href="/topics/">Topics</a> · <a href="/guides/">Guides</a></nav></header><main id="main">'+body+'</main><footer><a href="/">Practice workspace</a></footer></body></html>'
-def listing(rows):
-    return page('Coding Problems | HIGHH','Browse public coding problems by topic and difficulty.','/problems/','<h1>Coding problems</h1><p>Explore programming exercises and open the interactive workspace to practice.</p><ul>'+''.join(f'<li><a href="{url(p)}">{E(p["title"])}</a> — {E(p["difficulty"])}</li>' for p in rows)+'</ul>')
-def detail(p, rows):
-    path=url(p); title=p['title']+' | HIGHH'; desc=' '.join(str(p['description']).split())[:155]; topics=p.get('topics') or []
-    related=[q for q in rows if q['id']!=p['id'] and set(topics)&set(q.get('topics') or [])][:8]
-    schema={'@context':'https://schema.org','@graph':[{'@type':'LearningResource','name':p['title'],'description':desc,'url':BASE+path,'learningResourceType':'Coding exercise'},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':BASE+u} for i,(n,u) in enumerate([('HIGHH','/'),('Problems','/problems/'),(p['title'],path)],1)]}]}
-    return page(title,desc,path,f'<article><h1>{E(p["title"])}</h1><p>{E(p["difficulty"])} · {E(", ".join(topics))}</p><div class="statement">{E(p["description"])}</div><p><a class="cta" href="{E(path)}description/">Open coding workspace</a></p></article>'+links([('/topics/'+topic_id(t)+'/',t) for t in topics if isinstance(t,str) and t.strip()])+'<section><h2>Related problems</h2><ul>'+''.join(f'<li><a href="{url(q)}">{E(q["title"])}</a></li>' for q in related)+'</ul></section>',schema)
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            + metadata(title, desc, path, schema, index)
+            + '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+              '<link rel="stylesheet" href="/seo-public.css"></head>'
+              '<body><header><nav aria-label="Main navigation"><a href="/">HIGHH</a> · '
+              '<a href="/problems/">Problems</a> · <a href="/topics/">Topics</a> · '
+              '<a href="/difficulty/">Difficulty</a> · <a href="/guides/">Guides</a></nav></header>'
+              '<main id="main">' + body + '</main><footer><a href="/">Practice workspace</a> · '
+              '<a href="/about/">About HIGHH</a> · <a href="/discover/">Explore features</a></footer></body></html>')
+
+
+def pagination(base, number, total):
+    if total == 1:
+        return ''
+    candidates = sorted({1, total, *range(max(1, number-2), min(total, number+2)+1)})
+    parts = []
+    if number > 1:
+        parts.append(f'<a href="{E(paged_path(base, number-1))}">Previous</a>')
+    previous = 0
+    for n in candidates:
+        if previous and n > previous + 1:
+            parts.append('<span>…</span>')
+        if n == number:
+            parts.append(f'<strong aria-current="page">{n}</strong>')
+        else:
+            parts.append(f'<a href="{E(paged_path(base, n))}">{n}</a>')
+        previous = n
+    if number < total:
+        parts.append(f'<a href="{E(paged_path(base, number+1))}">Next</a>')
+    return '<nav class="seo-pagination" aria-label="Problem pages">' + ' '.join(parts) + '</nav>'
+
+
+def collection(label, desc, base, rows, number=1):
+    path = paged_path(base, number)
+    total = page_count(rows)
+    subset = rows[(number-1)*PAGE_SIZE:number*PAGE_SIZE]
+    title = label + (f' — Page {number}' if number != 1 else '') + ' | HIGHH'
+    crumb = [('HIGHH', '/'), ('Problems', '/problems/')]
+    if base != '/problems/':
+        crumb.append((label, base))
+    if number > 1:
+        crumb.append((f'Page {number}', path))
+    items = [{'@type': 'ListItem', 'position': (number-1)*PAGE_SIZE + i,
+              'url': BASE + url(p), 'name': p['title']} for i, p in enumerate(subset, 1)]
+    schema = graph({'@type': 'CollectionPage', 'name': title, 'url': BASE + path,
+                    'description': desc, 'inLanguage': 'en', 'isPartOf': {'@id': WEBSITE},
+                    'mainEntity': {'@type': 'ItemList', 'itemListElement': items}},
+                   breadcrumbs(crumb))
+    body = (crumb_html(crumb) + f'<h1>{E(label)}</h1><p>{E(desc)}</p><p>{len(rows):,} published problems.'
+            + (f' Showing {(number-1)*PAGE_SIZE+1}–{(number-1)*PAGE_SIZE+len(subset)}.' if subset else '')
+            + '</p>' + pagination(base, number, total) + '<ul class="seo-problems">'
+            + ''.join(f'<li><a href="{E(url(p))}">{E(p["title"])}</a> <span>{E(p.get("difficulty", ""))}</span></li>' for p in subset)
+            + '</ul>' + pagination(base, number, total)
+            + '<p>Browse <a href="/topics/">topics</a> or <a href="/difficulty/">difficulty levels</a>.</p>')
+    return page(title, desc, path, body, schema)
+
+
+def detail(problem, rows):
+    index = as_index(rows)
+    path = url(problem)
+    title = problem['title'] + ' — Coding Problem | HIGHH'
+    text = problem.get('description') or ''
+    summary = ' '.join(text.split())[:155] or 'Practice this coding problem on HIGHH.'
+    topics = problem.get('topics') or []
+    crumb = [('HIGHH', '/'), ('Problems', '/problems/'), (problem['title'], path)]
+    resource = {'@type': 'LearningResource', '@id': BASE + path + '#problem', 'name': problem['title'],
+                'description': summary, 'url': BASE + path, 'learningResourceType': 'Coding exercise',
+                'inLanguage': 'en', 'publisher': {'@id': ORGANIZATION}, 'isPartOf': {'@id': WEBSITE}}
+    if problem.get('difficulty'):
+        resource['educationalLevel'] = problem['difficulty']
+    if topics:
+        resource['about'] = [{'@type': 'Thing', 'name': topic} for topic in topics]
+    body = (crumb_html(crumb) + f'<article><h1>{E(problem["title"])}</h1>'
+            + f'<p>Difficulty: {E(problem.get("difficulty") or "Not specified")}</p>'
+            + (f'<p>Category: {E(problem["category"])}</p>' if problem.get('category') else '')
+            + '<h2>Problem statement</h2><div class="statement">' + E(text) + '</div>'
+            + f'<p><a class="cta" href="{E(path)}description/">Solve this problem on HIGHH</a></p></article>')
+    if topics:
+        body += '<section><h2>Practice these topics</h2>' + links(
+            [('/topics/' + topic_id(t) + '/', t) for t in topics]) + '</section>'
+    related = index.related(problem)
+    if related:
+        body += '<section><h2>Related coding problems</h2>' + links([(url(p), p['title']) for p in related]) + '</section>'
+    return page(title, summary, path, body, graph(resource, breadcrumbs(crumb)))
+
+
+def discovery(path, rows):
+    index = as_index(rows)
+    if path == '/discover/' or path == '/about/':
+        about = path == '/about/'
+        title = 'About HIGHH' if about else 'Explore HIGHH — Coding & Software Engineering'
+        desc = 'HIGHH is a web-based practice platform for programming, system design and software engineering.'
+        body = f'<h1>{E(title)}</h1><p>{E(desc)}</p>'
+        if about:
+            body += (f'<p>The HIGHH public catalog currently contains {len(index.rows):,} published coding problems. '
+                     'HIGHH separates public learning materials from interactive workspaces and account-specific records.</p>'
+                     '<h2>Learning approach</h2><p>Build confidence in algorithmic reasoning, validate your code against stated requirements, '
+                     'and use design challenges to practice explaining engineering trade-offs.</p>'
+                     '<h2>How to use the platform</h2><p>Browse a problem statement, open the workspace, choose a supported language, '
+                     'and run or submit your solution. Account and submission features are available through the interactive application.</p>'
+                     + links([('/problems/', 'Public problem catalog'), ('/guides/', 'Learning guides'), ('/discover/', 'Explore HIGHH features')]))
+        else:
+            body += (f'<h2>Coding practice</h2><p>Choose from {len(index.rows):,} published problems; filter by topic or difficulty in the public catalog.</p>'
+                     + links([('/problems/', 'Coding problems'), ('/topics/', 'Algorithm topics'), ('/difficulty/', 'Difficulty levels'), ('/guides/', 'Programming guides')])
+                     + '<h2>Software engineering and competitive practice</h2><p>Use the system design studio for architecture, '
+                     'low-level design for object interactions, and engineering projects for implementation practice. '
+                     'Explore coding battles and collaboration through their interactive workspaces.</p>'
+                     + links([(u, t) for u, (t, _) in SECTIONS.items() if u != '/'] + [('/contests23.html', 'Contest workspace'), ('/about/', 'About HIGHH')]))
+        return page(title, desc, path, body,
+                    graph({'@type': 'AboutPage' if about else 'WebPage', 'name': title, 'url': BASE + path,
+                           'isPartOf': {'@id': WEBSITE}, 'about': {'@id': ORGANIZATION}}, breadcrumbs([('HIGHH', '/'), (title, path)])))
+    if path == '/guides/':
+        return page('Coding practice guides | HIGHH', 'Study programming and design fundamentals.', path,
+                    '<h1>Programming and system design guides</h1>' + links([('/guides/' + key + '/', guide[0]) for key, guide in GUIDES.items()]))
+    if path == '/topics/':
+        return page('Coding topics | HIGHH', 'Browse exercises by algorithm and data structure.', path,
+                    '<h1>Coding topics</h1>' + links([('/topics/' + key + '/', value + f' ({len(index.by_topic[key])})')
+                    for key, value in sorted(index.topics.items(), key=lambda item: item[1].casefold())]))
+    if path == '/difficulty/':
+        return page('Coding problems by difficulty | HIGHH', 'Choose easy, medium or hard programming problems.', path,
+                    '<h1>Coding problems by difficulty</h1>' + links([('/difficulty/' + key + '/', key.title() + f' ({len(group)})')
+                    for key, group in index.by_difficulty.items()]))
+    key = path.strip('/').split('/')[-1]
+    if path.startswith('/guides/') and key in GUIDES:
+        title, desc, target, sections = GUIDES[key]
+        crumb = [('HIGHH', '/'), ('Guides', '/guides/'), (title, path)]
+        body = (crumb_html(crumb) + f'<article><h1>{E(title)}</h1><p>{E(desc)}</p>'
+                + ''.join(f'<section><h2>{E(question)}</h2><p>{E(answer)}</p></section>' for question, answer in sections)
+                + f'<p><a class="cta" href="{E(target)}">Practice on HIGHH</a></p></article>'
+                + '<h2>Related guides</h2>' + links([('/guides/' + k + '/', g[0]) for k, g in GUIDES.items() if k != key]))
+        return page(title + ' | HIGHH', desc, path, body,
+                    graph({'@type': 'LearningResource', 'name': title, 'url': BASE + path,
+                           'description': desc, 'inLanguage': 'en', 'learningResourceType': 'Study guide',
+                           'publisher': {'@id': ORGANIZATION}, 'isPartOf': {'@id': WEBSITE}}, breadcrumbs(crumb)))
+
+
+def sitemap_document(paths, kind='urlset'):
+    root = Element(kind, xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in paths:
+        SubElement(SubElement(root, 'url' if kind == 'urlset' else 'sitemap'), 'loc').text = BASE + path
+    return tostring(root, encoding='utf-8', xml_declaration=True)
+
+
 def sitemap(rows):
-    root=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for path in [*SECTIONS,*discovery_paths(rows),'/problems/',*(url(p) for p in rows)]: SubElement(SubElement(root,'url'),'loc').text=BASE+path
-    return tostring(root,encoding='utf-8',xml_declaration=True)
+    paths = all_paths(rows)
+    if len(paths) <= SITEMAP_CHUNK:
+        return sitemap_document(paths)
+    return sitemap_document(['/sitemap-' + str(i) + '.xml' for i in range(1, (len(paths)+SITEMAP_CHUNK-1)//SITEMAP_CHUNK+1)], 'sitemapindex')
+
+
+def llms(index):
+    return ('# HIGHH\n\n> Coding practice and software engineering platform.\n\n'
+            f'HIGHH has {len(index.rows):,} published coding exercises in its current public catalog. '
+            'The public problem statements and guides do not include hidden judge cases or account data.\n\n'
+            '## Public resources\n'
+            + '\n'.join(f'- [{title}]({BASE + route})' for route, (title, _) in SECTIONS.items())
+            + f'\n- [About HIGHH]({BASE}/about/)\n- [Problem catalog]({BASE}/problems/)\n'
+              f'- [Topics]({BASE}/topics/)\n- [Difficulty]({BASE}/difficulty/)\n- [Sitemap]({BASE}/sitemap.xml)\n'
+            + '\n## Learning guides\n' + '\n'.join(f'- [{title}]({BASE}/guides/{key}/)' for key, (title, _, _, _) in GUIDES.items()) + '\n')
+
+
 def send(h, body, mime='text/html; charset=utf-8', status=200):
-    if isinstance(body,str): body=body.encode()
-    h.send_response(status); h.send_header('Content-Type',mime); h.send_header('Content-Length',str(len(body))); h.send_header('Cache-Control','public, max-age=0, must-revalidate'); h.send_header('X-Content-Type-Options','nosniff'); h.end_headers(); h.wfile.write(body)
-def handle(h,db,path):
-    if not (path in ('/discover','/discover/','/about','/about/','/guides','/guides/','/topics','/topics/') or path.startswith(('/guides/','/topics/'))) and path not in ('/sitemap.xml','/llms.txt','/problems','/problems/') and not path.startswith('/problems/'): return False
-    rows=public_rows(db)
-    if path.rstrip('/')+'/' in discovery_paths(rows):
-        if not path.endswith('/'):
-            h.send_response(308); h.send_header('Location',path+'/'); h.end_headers()
-        else: send(h,discovery(path,rows))
-    elif path=='/sitemap.xml': send(h,sitemap(rows),'application/xml; charset=utf-8')
-    elif path=='/llms.txt': send(h,'# HIGHH\n\n> Coding practice and software engineering platform.\n\n## Public resources\n'+ '\n'.join(f'- [{t}]({BASE+u})' for u,(t,d) in SECTIONS.items())+f'\n- [Practice guides]({BASE}/guides/)\n- [Topic directory]({BASE}/topics/)\n- [About HIGHH]({BASE}/about/)\n- [Problem catalog]({BASE}/problems/)\n- [Sitemap]({BASE}/sitemap.xml)\n','text/plain; charset=utf-8')
-    elif path=='/problems/': send(h,listing(rows))
-    elif path=='/problems' or any(path==url(p).rstrip('/') for p in rows):
-        h.send_response(308); h.send_header('Location',path+'/'); h.end_headers()
+    if isinstance(body, str):
+        body = body.encode()
+    etag = 'W/"' + hashlib.sha256(body).hexdigest() + '"'
+    requested = getattr(h, 'headers', {}).get('If-None-Match', '')
+    if status == 200 and (requested == '*' or any(tag.strip().removeprefix('W/') == etag.removeprefix('W/') for tag in requested.split(','))):
+        h.send_response(304)
+        h.send_header('ETag', etag)
+        h.send_header('Cache-Control', 'public, max-age=0, must-revalidate')
+        h.end_headers()
+        return
+    h.send_response(status)
+    h.send_header('Content-Type', mime)
+    h.send_header('Content-Length', str(len(body)))
+    h.send_header('Cache-Control', 'public, max-age=0, must-revalidate')
+    h.send_header('X-Content-Type-Options', 'nosniff')
+    if status == 200:
+        h.send_header('ETag', etag)
     else:
-        p=next((p for p in rows if url(p)==path),None)
-        if p: send(h,detail(p,rows))
-        else: send(h,page('Page not found | HIGHH','Page not found.',path,'<h1>Page not found</h1><a href="/problems/">Browse problems</a>',index=False),status=404)
+        h.send_header('X-Robots-Tag', 'noindex, follow')
+    h.end_headers()
+    h.wfile.write(body)
+
+
+def redirect(h, path):
+    h.send_response(308)
+    h.send_header('Location', path)
+    h.send_header('Content-Length', '0')
+    h.end_headers()
+
+
+def handle(h, db, path):
+    shard = re.fullmatch(r'/sitemap-([1-9][0-9]{0,5})\.xml', path)
+    if path not in ('/sitemap.xml', '/llms.txt') and not shard and not any(
+            path == '/' + name or path.startswith('/' + name + '/') for name in ('discover', 'about', 'guides', 'topics', 'problems', 'difficulty')):
+        return False
+    index = CACHE.get(db)
+    if path == '/sitemap.xml':
+        send(h, sitemap(index), 'application/xml; charset=utf-8')
+    elif shard:
+        paths = all_paths(index)
+        start = (int(shard[1])-1)*SITEMAP_CHUNK
+        if len(paths) > SITEMAP_CHUNK and start < len(paths):
+            send(h, sitemap_document(paths[start:start+SITEMAP_CHUNK]), 'application/xml; charset=utf-8')
+        else:
+            send(h, 'Sitemap not found', 'text/plain; charset=utf-8', status=404)
+    elif path == '/llms.txt':
+        send(h, llms(index), 'text/plain; charset=utf-8')
+    else:
+        normalized = path.rstrip('/') + '/'
+        body = None
+        canonical = normalized
+        if normalized in ('/discover/', '/about/', '/guides/', '/topics/', '/difficulty/') or normalized in (
+                '/guides/' + key + '/' for key in GUIDES):
+            body = discovery(normalized, index)
+        else:
+            listing_match = re.fullmatch(r'(/problems/|/topics/[A-Za-z0-9_-]+/|/difficulty/(?:easy|medium|hard)/)(?:page/([1-9][0-9]{0,5})/)?', normalized)
+            if listing_match:
+                base, number = listing_match[1], int(listing_match[2] or 1)
+                if base == '/problems/':
+                    group, title, desc = index.rows, 'Coding problems', 'Browse public coding problems by topic and difficulty.'
+                elif base.startswith('/topics/'):
+                    key = base.strip('/').split('/')[-1]
+                    group = index.by_topic.get(key)
+                    title = index.topics.get(key, '') + ' coding problems'
+                    desc = 'Practice ' + index.topics.get(key, '') + ' with coding exercises on HIGHH.'
+                else:
+                    level = base.strip('/').split('/')[-1]
+                    group = index.by_difficulty[level]
+                    title = level.title() + ' coding problems'
+                    desc = 'Practice ' + level + ' coding problems on HIGHH.'
+                if group is not None and number <= page_count(group):
+                    canonical = paged_path(base, number)
+                    body = collection(title, desc, base, group, number)
+            else:
+                match = re.fullmatch(r'/problems/([A-Za-z0-9_-]+)/', normalized)
+                if match and match[1] in index.by_id:
+                    body = detail(index.by_id[match[1]], index)
+        if body is None:
+            send(h, page('Page not found | HIGHH', 'Page not found.', path,
+                         '<h1>Page not found</h1><a href="/problems/">Browse problems</a>', index=False), status=404)
+        elif canonical != path:
+            redirect(h, canonical)
+        else:
+            send(h, body)
     return True
 
+
 def notify(paths):
-    key=os.getenv('HIGHH_INDEXNOW_KEY','')
-    if not re.fullmatch(r'[A-Za-z0-9-]{8,128}',key): return False
-    payload={'host':urllib.parse.urlsplit(BASE).hostname,'key':key,'keyLocation':BASE+'/'+key+'.txt','urlList':[BASE+p for p in paths]}
-    req=urllib.request.Request('https://api.indexnow.org/indexnow',json.dumps(payload).encode(),{'Content-Type':'application/json'})
-    with urllib.request.urlopen(req,timeout=8) as r: return r.status in (200,202)
+    key = os.getenv('HIGHH_INDEXNOW_KEY', '')
+    if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', key):
+        return False
+    payload = {'host': urllib.parse.urlsplit(BASE).hostname, 'key': key,
+               'keyLocation': BASE + '/' + key + '.txt', 'urlList': [BASE + p for p in paths]}
+    request = urllib.request.Request('https://api.indexnow.org/indexnow', json.dumps(payload).encode(),
+                                    {'Content-Type': 'application/json'})
+    with urllib.request.urlopen(request, timeout=8) as response:
+        return response.status in (200, 202)

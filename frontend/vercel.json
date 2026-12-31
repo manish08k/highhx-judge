@@ -13,8 +13,28 @@
       "destination": "https://highhx-judge-api.onrender.com/api/:path*"
     },
     {
+      "source": "/community",
+      "destination": "/community.html"
+    },
+    {
+      "source": "/community/",
+      "destination": "/community.html"
+    },
+    {
+      "source": "/community/post/:id",
+      "destination": "https://highhx-judge-api.onrender.com/community/post/:id"
+    },
+    {
+      "source": "/community/post/:id/",
+      "destination": "https://highhx-judge-api.onrender.com/community/post/:id/"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "https://highhx-judge-api.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/sitemap-:part.xml",
+      "destination": "https://highhx-judge-api.onrender.com/sitemap-:part.xml"
     },
     {
       "source": "/llms.txt",
@@ -97,11 +117,35 @@
       "destination": "/lld.html"
     },
     {
+      "source": "/problems/",
+      "destination": "https://highhx-judge-api.onrender.com/problems/"
+    },
+    {
+      "source": "/problems/page/:number",
+      "destination": "https://highhx-judge-api.onrender.com/problems/page/:number"
+    },
+    {
+      "source": "/problems/page/:number/",
+      "destination": "https://highhx-judge-api.onrender.com/problems/page/:number/"
+    },
+    {
+      "source": "/problems/:id",
+      "destination": "https://highhx-judge-api.onrender.com/problems/:id"
+    },
+    {
+      "source": "/problems/:id/",
+      "destination": "https://highhx-judge-api.onrender.com/problems/:id/"
+    },
+    {
       "source": "/problems/:path*",
       "destination": "https://highhx-judge-api.onrender.com/problems/:path*"
     },
     {
       "source": "/discover",
+      "destination": "https://highhx-judge-api.onrender.com/discover/"
+    },
+    {
+      "source": "/discover/",
       "destination": "https://highhx-judge-api.onrender.com/discover/"
     },
     {
@@ -113,12 +157,28 @@
       "destination": "https://highhx-judge-api.onrender.com/about/"
     },
     {
+      "source": "/about/",
+      "destination": "https://highhx-judge-api.onrender.com/about/"
+    },
+    {
       "source": "/about/:path*",
       "destination": "https://highhx-judge-api.onrender.com/about/:path*"
     },
     {
       "source": "/guides",
       "destination": "https://highhx-judge-api.onrender.com/guides/"
+    },
+    {
+      "source": "/guides/",
+      "destination": "https://highhx-judge-api.onrender.com/guides/"
+    },
+    {
+      "source": "/guides/:id",
+      "destination": "https://highhx-judge-api.onrender.com/guides/:id"
+    },
+    {
+      "source": "/guides/:id/",
+      "destination": "https://highhx-judge-api.onrender.com/guides/:id/"
     },
     {
       "source": "/guides/:path*",
@@ -129,8 +189,52 @@
       "destination": "https://highhx-judge-api.onrender.com/topics/"
     },
     {
+      "source": "/topics/",
+      "destination": "https://highhx-judge-api.onrender.com/topics/"
+    },
+    {
+      "source": "/topics/:id/page/:number",
+      "destination": "https://highhx-judge-api.onrender.com/topics/:id/page/:number"
+    },
+    {
+      "source": "/topics/:id/page/:number/",
+      "destination": "https://highhx-judge-api.onrender.com/topics/:id/page/:number/"
+    },
+    {
+      "source": "/topics/:id",
+      "destination": "https://highhx-judge-api.onrender.com/topics/:id"
+    },
+    {
+      "source": "/topics/:id/",
+      "destination": "https://highhx-judge-api.onrender.com/topics/:id/"
+    },
+    {
       "source": "/topics/:path*",
       "destination": "https://highhx-judge-api.onrender.com/topics/:path*"
+    },
+    {
+      "source": "/difficulty",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty"
+    },
+    {
+      "source": "/difficulty/",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty/"
+    },
+    {
+      "source": "/difficulty/:id/page/:number",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty/:id/page/:number"
+    },
+    {
+      "source": "/difficulty/:id/page/:number/",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty/:id/page/:number/"
+    },
+    {
+      "source": "/difficulty/:id",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty/:id"
+    },
+    {
+      "source": "/difficulty/:id/",
+      "destination": "https://highhx-judge-api.onrender.com/difficulty/:id/"
     }
   ],
   "headers": [
@@ -145,6 +249,96 @@
     },
     {
       "source": "/problems/:id/:tab(description|editorial|solutions|discussion|submissions)/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/system-design",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/system-design/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/system-design/:id",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/system-design/:id/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/low-level-design",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/low-level-design/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/low-level-design/:id",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/low-level-design/:id/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/community/post/:id",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/community/post/:id/",
       "headers": [
         {
           "key": "X-Robots-Tag",

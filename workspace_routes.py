@@ -9,6 +9,8 @@ _DESIGN = {
 
 
 def workspace_file(path):
+    if re.fullmatch(r'/community(?:/post/[a-f0-9]{32})?/?', path):
+        return 'community.html'
     if _PROBLEM.fullmatch(path):
         return 'index.html'
     for section, filename in _DESIGN.items():
