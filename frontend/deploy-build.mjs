@@ -1,4 +1,9 @@
+import { execFileSync } from 'node:child_process';
 import { mkdir, readdir, copyFile, cp, rm } from 'node:fs/promises';
+
+// Fail closed if authored TypeScript and checked-in deployment artifacts differ.
+execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], {stdio:'inherit'});
+execFileSync(process.execPath, ['scripts/render-pages.mjs', '--check'], {stdio:'inherit'});
 
 await import('./editor-build.mjs');
 

@@ -3,7 +3,10 @@
   "type": "module",
   "scripts": {
     "build": "node deploy-build.mjs",
-    "build:editor": "node editor-build.mjs"
+    "build:editor": "node editor-build.mjs",
+    "generate": "tsc -p tsconfig.json && node scripts/render-pages.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check:generated": "tsc -p tsconfig.json && node scripts/render-pages.mjs --check"
   },
   "dependencies": {
     "@codemirror/lang-cpp": "^6.0.3",
@@ -20,11 +23,17 @@
     "codejar": "^5.0.0",
     "codemirror": "^6.0.2",
     "monaco-editor": "^0.52.2",
-    "prismjs": "^1.30.0"
+    "prismjs": "^1.30.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "name": "highhx-judge-frontend",
   "version": "17.0.0",
   "devDependencies": {
+    "@types/node": "22.19.15",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.9.3",
     "vite": "^6.4.6"
   }
 }

@@ -2,3 +2,6 @@
 .env*
 
 alternative-dist/
+
+# Temporary TSX compilation files, never deploy or commit.
+.tsx-build/
