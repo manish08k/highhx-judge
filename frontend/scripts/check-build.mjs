@@ -11,6 +11,6 @@ for(const [name,route] of Object.entries(routes)){
     assert(!/\b(?:href|content)="(?:https:\/\/(?:www\.)?highh\.space)?\/[a-z0-9-]+\.html(?:[?"#]|$)/i.test(html),name+' contains a legacy page URL');
     assert(config.redirects.some(r=>r.source==='/'+name+'.html'&&r.destination===route&&r.permanent));
     if(name!=='404'&&name!=='index') assert(config.rewrites.some(r=>r.source===route&&r.destination==='/_pages/'+name+'.html'));
-    for(const [,asset] of html.matchAll(/\b(?:src|href)="(\/[^"]+\.(?:js|css|svg|webmanifest))"/g)) await access(new URL(asset.slice(1),out));
+    for(const [,asset] of html.matchAll(/\b(?:src|href)="(\/[^"]+\.(?:js|css|svg|png|webmanifest))"/g)) await access(new URL(asset.slice(1),out));
 }
 console.log('Build contract: all '+Object.keys(routes).length+' pages, canonical routes, redirects and local assets verified.');

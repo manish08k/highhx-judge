@@ -12,12 +12,14 @@ from seo_guides import GUIDES
 from seo_public import CACHE, DIFFICULTIES, PublicIndex, topic_id
 
 BASE = os.getenv('HIGHH_SITE_URL', 'https://highh.space').rstrip('/')
+BRAND_TITLE = 'HIGHH — Coding Practice & Competitive Programming'
+BRAND_DESCRIPTION = 'HIGHH (highh.space) is a coding practice and competitive programming platform for DSA problems, contests, system design, and developer collaboration.'
 PAGE_SIZE = 100
 SITEMAP_CHUNK = 10_000
 # Only indexable, canonical public feature pages. Contest UI is noindex;
 # its original educational guide is public and indexable.
 SECTIONS = {
-    '/': ('HIGHH — Coding Practice & Software Engineering', 'Practice coding problems, contests, system design and engineering challenges.'),
+    '/': (BRAND_TITLE, BRAND_DESCRIPTION),
     '/community/': ('HIGHH Developer Community', 'Ask coding questions, share projects and resolve issues with developers.'),
     '/system-design/': ('System Design | HIGHH', 'Practice high-level system design.'),
     '/low-level-design/': ('Low-Level Design | HIGHH', 'Practice object-oriented design and design challenges.'),
@@ -78,9 +80,10 @@ def links(items):
 def entity_graph():
     return [
         {'@type': 'Organization', '@id': ORGANIZATION, 'name': 'HIGHH',
-         'url': BASE + '/', 'logo': BASE + '/favicon.svg'},
+         'url': BASE + '/', 'alternateName': 'highh.space', 'description': BRAND_DESCRIPTION,
+         'logo': {'@type': 'ImageObject', 'url': BASE + '/highh-logo.png', 'width': 192, 'height': 192}},
         {'@type': 'WebSite', '@id': WEBSITE, 'name': 'HIGHH', 'url': BASE + '/',
-         'inLanguage': 'en', 'publisher': {'@id': ORGANIZATION}},
+         'alternateName': 'highh.space', 'inLanguage': 'en', 'publisher': {'@id': ORGANIZATION}},
     ]
 
 
@@ -109,7 +112,12 @@ def metadata(title, desc, path, schema=None, index=True):
             f'<link rel="canonical" href="{E(canonical)}"><meta property="og:type" content="website">'
             f'<meta property="og:site_name" content="HIGHH"><meta property="og:title" content="{E(title)}">'
             f'<meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canonical)}">'
-            f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}">'
+            f'<meta property="og:image" content="{E(BASE + "/highh-share.png")}">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{E(BRAND_TITLE)}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">'
+            f'<meta name="twitter:image" content="{E(BASE + "/highh-share.png")}">'
+            f'<meta name="twitter:image:alt" content="{E(BRAND_TITLE)}">'
             f'<meta name="twitter:description" content="{E(desc)}">'
             f'<script type="application/ld+json">{js}</script>')
 
@@ -118,7 +126,7 @@ def page(title, desc, path, body, schema=None, index=True):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             + metadata(title, desc, path, schema, index)
-            + '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+            + '<link rel="icon" href="/highh-logo.png" type="image/png" sizes="192x192">'
               '<link rel="stylesheet" href="/seo-public.css"></head>'
               '<body><header><nav aria-label="Main navigation"><a href="/">HIGHH</a> · '
               '<a href="/problems/">Problems</a> · <a href="/topics/">Topics</a> · '
@@ -206,17 +214,28 @@ def discovery(path, rows):
     index = as_index(rows)
     if path == '/discover/' or path == '/about/':
         about = path == '/about/'
-        title = 'About HIGHH' if about else 'Explore HIGHH — Coding & Software Engineering'
-        desc = 'HIGHH is a web-based practice platform for programming, system design and software engineering.'
+        title = 'About HIGHH — Coding Practice & Competitive Programming' if about else 'Explore HIGHH — Coding & Software Engineering'
+        desc = BRAND_DESCRIPTION if about else 'Explore HIGHH coding problems, design studios, engineering challenges, contests and the developer community.'
         body = f'<h1>{E(title)}</h1><p>{E(desc)}</p>'
         if about:
             body += (f'<p>The HIGHH public catalog currently contains {len(index.rows):,} published coding problems. '
-                     'HIGHH separates public learning materials from interactive workspaces and account-specific records.</p>'
-                     '<h2>Learning approach</h2><p>Build confidence in algorithmic reasoning, validate your code against stated requirements, '
-                     'and use design challenges to practice explaining engineering trade-offs.</p>'
-                     '<h2>How to use the platform</h2><p>Browse a problem statement, open the workspace, choose a supported language, '
-                     'and run or submit your solution. Account and submission features are available through the interactive application.</p>'
-                     + links([('/problems/', 'Public problem catalog'), ('/guides/', 'Learning guides'), ('/discover/', 'Explore HIGHH features')]))
+                     'The platform is for learners and developers who want to practice problem solving and software design.</p>'
+                     '<h2>What can I practice on HIGHH?</h2>'
+                     '<ul class="brand-features">'
+                     '<li><a href="/problems/">Coding problems and DSA</a> — solve problems and review their difficulty, topics and public statements.</li>'
+                     '<li><a href="/system-design/">High-level system design</a> — build architecture diagrams and explore traffic, storage and capacity trade-offs.</li>'
+                     '<li><a href="/low-level-design/">Low-level design</a> — work through object-oriented design and class interactions.</li>'
+                     '<li><a href="/engineering/">Engineering challenges</a> — practice implementation with project files and milestones.</li>'
+                     '<li><a href="/guides/coding-contests/">Competitive programming</a> — learn timed problem-solving strategies, or open <a href="/battles/">coding battles</a>.</li>'
+                     '<li><a href="/collaboration/">Collaborative coding</a> — create private pair-programming or interview rooms.</li>'
+                     '<li><a href="/community/">Developer community</a> — discuss coding questions, share GitHub projects and work on software issues.</li>'
+                     '</ul>'
+                     '<h2>How do I get started?</h2><p>Browse the <a href="/problems/">public problem catalog</a>, choose a topic or difficulty, '
+                     'and open a problem workspace. The workspace lets you choose a language, write code, run available test cases, '
+                     'and submit solutions. Runtime availability depends on the judge configuration. Sign in to use account-specific features.</p>'
+                     '<h2>What is the official HIGHH website?</h2><p>HIGHH is the coding platform hosted at '
+                     f'<a href="{E(BASE + "/")}">{E(BASE + "/")}</a>. Use the official site to access the problem library and other workspaces.</p>'
+                     + links([('/guides/', 'Learning guides'), ('/discover/', 'Explore HIGHH features'), ('/pricing/', 'Subscription options')]))
         else:
             body += (f'<h2>Coding practice</h2><p>Choose from {len(index.rows):,} published problems; filter by topic or difficulty in the public catalog.</p>'
                      + links([('/problems/', 'Coding problems'), ('/topics/', 'Algorithm topics'), ('/difficulty/', 'Difficulty levels'), ('/guides/', 'Programming guides')])
@@ -267,7 +286,7 @@ def sitemap(rows):
 
 
 def llms(index):
-    return ('# HIGHH\n\n> Coding practice and software engineering platform.\n\n'
+    return ('# HIGHH\n\n> ' + BRAND_DESCRIPTION + '\n\n'
             f'HIGHH has {len(index.rows):,} published coding exercises in its current public catalog. '
             'The public problem statements and guides do not include hidden judge cases or account data.\n\n'
             '## Public resources\n'

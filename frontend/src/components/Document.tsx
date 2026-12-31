@@ -50,7 +50,15 @@ export function SearchMetadata({ title, description, robots, canonical }: Search
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta name="twitter:card" content="summary" />
+      {robots === 'index,follow' ? <>
+        <meta property="og:image" content="https://highh.space/highh-share.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="HIGHH — Coding Practice &amp; Competitive Programming" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://highh.space/highh-share.png" />
+        <meta name="twitter:image:alt" content="HIGHH — Coding Practice &amp; Competitive Programming" />
+      </> : <meta name="twitter:card" content="summary" />}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
     </>

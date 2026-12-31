@@ -1,4 +1,4 @@
-import { Document, PageScript, ThemeScript } from '../components/Document.js';
+import { Document, SearchMetadata, PageScript, ThemeScript } from '../components/Document.js';
 
 export default function PricingPage() {
   return (
@@ -9,16 +9,8 @@ export default function PricingPage() {
           <link rel="stylesheet" href="/style.css" />
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/pricing.css" />
-          <title>HIGHH Pro | Subscription options</title>
-          <meta name="description" content="Explore HIGHH Pro monthly and yearly subscription options." />
-          <meta name="robots" content="index,follow" />
-          <link rel="canonical" href="https://highh.space/pricing/" />
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="HIGHH" />
-          <meta property="og:title" content="HIGHH Pro | Subscription options" />
-          <meta property="og:description" content="Explore HIGHH Pro monthly and yearly subscription options." />
-          <meta property="og:url" content="https://highh.space/pricing/" />
+          <SearchMetadata title={"HIGHH Pro | Subscription options"} description={"Explore HIGHH Pro monthly and yearly subscription options."} robots="index,follow" canonical="https://highh.space/pricing/" />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </>
     }>
       <ThemeScript />

@@ -1,7 +1,7 @@
 {
   "name": "HIGHH",
   "short_name": "HIGHH",
-  "description": "Coding practice, contests and software engineering.",
+  "description": "Coding practice, competitive programming, system design and developer collaboration.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
@@ -12,6 +12,12 @@
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/highh-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

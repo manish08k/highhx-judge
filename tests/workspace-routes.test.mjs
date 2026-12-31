@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {problemPath,parseProblemRoute,designPath,parseDesignRoute,challengeSlug,problemTabs,updateLocation} from '../frontend/public-build/workspace-routes.js';
+import {problemPath,parseProblemRoute,designPath,parseDesignRoute,isDesignLanding,challengeSlug,problemTabs,updateLocation} from '../frontend/public-build/workspace-routes.js';
 import {challenges} from '../frontend/public-build/hld-model.js';
 const root=new URL('../',import.meta.url);
 const summaries=['highh-first-page.txt','highh-rest.txt'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('frontend/'+name,root))));
@@ -21,6 +21,10 @@ const names=Object.keys(challenges).map(challengeSlug);
 assert.equal(new Set(names).size,names.length);
 for(const name of names)assert.equal(parseDesignRoute(designPath('system-design',name),'system-design'),name);
 assert.equal(parseDesignRoute('/low-level-design/parking/','low-level-design'),'parking');
+for(const section of ['system-design','low-level-design']){
+    for(const suffix of ['', '/'])assert.equal(isDesignLanding('/'+section+suffix,section),true);
+    assert.equal(isDesignLanding('/'+section+'/challenge/',section),false);
+}
 const config=JSON.parse(fs.readFileSync(new URL('frontend/vercel.json',root)));
 const fallback=config.rewrites.findIndex(rule=>rule.source==='/problems/:path*');
 // Vercel matches these sources exactly when trailingSlash is unset.

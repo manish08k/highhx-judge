@@ -1,4 +1,5 @@
-import { Document, SearchMetadata, JsonLd, PageScript, ThemeScript } from '../components/Document.js';
+import { Document, SearchMetadata, PageScript, ThemeScript } from '../components/Document.js';
+import { BRAND, BrandIdentity } from '../components/Brand.js';
 
 export default function IndexPage() {
   return (
@@ -14,8 +15,9 @@ export default function IndexPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"HIGHH — Coding Practice, DSA & System Design"} description={"Practice data structures and algorithms, programming problems, coding contests, high-level and low-level design, and engineering challenges on HIGHH."} robots={"index,follow"} canonical={"https://highh.space/"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://highh.space/#organization\", \"name\": \"HIGHH\", \"url\": \"https://highh.space/\", \"logo\": \"https://highh.space/favicon.svg\"}, {\"@type\": \"WebSite\", \"@id\": \"https://highh.space/#website\", \"name\": \"HIGHH\", \"url\": \"https://highh.space/\", \"publisher\": {\"@id\": \"https://highh.space/#organization\"}, \"inLanguage\": \"en\"}, {\"@type\": \"SoftwareApplication\", \"@id\": \"https://highh.space/#application\", \"name\": \"HIGHH\", \"url\": \"https://highh.space/\", \"description\": \"Practice data structures and algorithms, programming problems, coding contests, high-level and low-level design, and engineering challenges on HIGHH.\", \"applicationCategory\": \"EducationalApplication\", \"operatingSystem\": \"Web browser\", \"publisher\": {\"@id\": \"https://highh.space/#organization\"}}]}"} />
+          <SearchMetadata title={BRAND.title} description={BRAND.description} robots="index,follow" canonical={BRAND.url} />
+          <link rel="icon" type="image/png" sizes="192x192" href="/highh-logo.png" />
+          <BrandIdentity />
       </>
     }>
       <ThemeScript />
@@ -71,10 +73,10 @@ function ProblemCatalog() {
         <button id="progress">Progress report</button>
       </aside>
       <section className="catalog">
-        <h1>Practice problems</h1>
-        <p>
-          {"HIGHH is a coding practice and developer community for algorithms, system design and software engineering. "}
-          <a href="/problems/">Browse all coding problems</a>
+        <h1>Problem library</h1>
+        <p className="highh-brand-intro">
+          {BRAND.description}{' '}
+          <a href="/about/">About HIGHH</a>
         </p>
         <div id="stats" className="stats">
           <div role="status">Loading problems…</div>
@@ -286,8 +288,10 @@ function ProblemAdmin() {
 
 function PublicResources() {
   return (
-    <footer aria-label="Public resources">
-      <a href="/discover/">About HIGHH</a>
+    <footer className="highh-public-links" aria-label="Public resources">
+      <a href="/about/">About HIGHH</a>
+      {" · "}
+      <a href="/discover/">Explore HIGHH</a>
       {" · "}
       <a href="/problems/">Problem catalog</a>
       {" · "}
@@ -296,6 +300,14 @@ function PublicResources() {
       <a href="/difficulty/">Difficulty</a>
       {" · "}
       <a href="/guides/">Guides</a>
+      {" · "}
+      <a href="/guides/coding-contests/">Competitive programming</a>
+      {" · "}
+      <a href="/system-design/">System design</a>
+      {" · "}
+      <a href="/low-level-design/">Low-level design</a>
+      {" · "}
+      <a href="/engineering/">Engineering</a>
       {" · "}
       <a href="/community/">Developer community</a>
     </footer>

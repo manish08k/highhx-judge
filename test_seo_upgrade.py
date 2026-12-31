@@ -1,4 +1,6 @@
 import io
+import html
+import struct
 import json
 import pathlib
 import re
@@ -162,6 +164,47 @@ class DiscoveryUpgrade(unittest.TestCase):
             self.assertNotIn('content="noindex,follow"', html)
         for name in ('arena', 'integrity', 'progress', 'account', 'developer', 'advanced', 'contests23'):
             self.assertIn('content="noindex,follow"', pathlib.Path('frontend/public-build/_pages', name + '.html').read_text())
+
+    def test_brand_identity_and_crawlable_links(self):
+        out = pathlib.Path('frontend/public-build')
+        home = (out / 'index.html').read_text()
+        # React and Python agree on one authoritative organization/site identity.
+        def read_graph(document):
+            raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', document)[1]
+            return {node['@type']: node for node in json.loads(raw)['@graph']}
+        home_graph = read_graph(home)
+        brand = home_graph['WebSite']
+        self.assertEqual(brand['name'], 'HIGHH')
+        self.assertEqual(brand['alternateName'], 'highh.space')
+        self.assertEqual(brand['url'], seo.BASE + '/')
+        self.assertEqual(brand['publisher']['@id'], seo.ORGANIZATION)
+        self.assertEqual(home_graph['Organization']['description'], seo.BRAND_DESCRIPTION)
+        self.assertEqual(home_graph['WebApplication']['publisher']['@id'], seo.ORGANIZATION)
+        self.assertNotIn('aggregateRating', home_graph['WebApplication'])
+        self.assertEqual(home.count('rel="canonical"'), 1)
+        self.assertIn('rel="canonical" href="' + seo.BASE + '/"', home)
+        self.assertIn('<title>' + html.escape(seo.BRAND_TITLE) + '</title>', home)
+        self.assertIn('<p class="highh-brand-intro">' + html.escape(seo.BRAND_DESCRIPTION), home)
+        self.assertNotIn('intro.hidden=true', (out / 'main.js').read_text())
+        _, about = self.request('/about/')
+        about_graph = read_graph(about)
+        for kind in ('Organization', 'WebSite'):
+            self.assertEqual(home_graph[kind], about_graph[kind])
+        self.assertIn(seo.BRAND_DESCRIPTION, about)
+        self.assertIn('205 published coding problems', about)
+        for href in ('/about/', '/problems/', '/system-design/', '/low-level-design/',
+                     '/engineering/', '/community/', '/guides/coding-contests/'):
+            self.assertIn('href="' + href + '"', home)
+            self.assertIn(href, seo.all_paths(self.cache.get(self.db)))
+        for page in (home, about, self.request('/problems/problem-0000/')[1]):
+            self.assertIn('property="og:image" content="' + seo.BASE + '/highh-share.png"', page)
+            self.assertIn('name="twitter:card" content="summary_large_image"', page)
+        for name, expected in [('highh-logo.png', (192, 192)), ('highh-share.png', (1200, 630))]:
+            binary = (out / name).read_bytes()
+            self.assertEqual(binary[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual(struct.unpack('>II', binary[16:24]), expected)
+            self.assertEqual(binary, (pathlib.Path('frontend') / name).read_bytes())
+        self.assertIn(seo.BRAND_DESCRIPTION, self.request('/llms.txt')[1])
 
     def test_indexnow_explicit_dry_run_validation(self):
         self.assertEqual(seo_indexnow.paths_for(['/problems/problem-0000/', seo.BASE+'/problems/problem-0000/']), ['/problems/problem-0000/'])

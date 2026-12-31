@@ -1,4 +1,4 @@
-import { Document, PageScript } from '../components/Document.js';
+import { Document, SearchMetadata, PageScript } from '../components/Document.js';
 
 export default function LevelsPage() {
   return (
@@ -8,16 +8,8 @@ export default function LevelsPage() {
           <meta name="viewport" content="width=device-width,initial-scale=1" />
           <link rel="stylesheet" href="/style.css" />
           <link rel="stylesheet" href="/levels.css" />
-          <title>Levels and XP | HIGHH</title>
-          <meta name="description" content="Explore HIGHH progression levels and verified achievements." />
-          <meta name="robots" content="index,follow" />
-          <link rel="canonical" href="https://highh.space/levels/" />
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="HIGHH" />
-          <meta property="og:title" content="Levels and XP | HIGHH" />
-          <meta property="og:description" content="Explore HIGHH progression levels and verified achievements." />
-          <meta property="og:url" content="https://highh.space/levels/" />
+          <SearchMetadata title={"Levels and XP | HIGHH"} description={"Explore HIGHH progression levels and verified achievements."} robots="index,follow" canonical="https://highh.space/levels/" />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </>
     }>
       <main className="hx-shell">

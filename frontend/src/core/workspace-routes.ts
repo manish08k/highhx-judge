@@ -34,6 +34,11 @@ export function designPath(section: DesignSection, id: string) {
     if (!['system-design', 'low-level-design'].includes(section) || !isSlug(id)) throw Error('Invalid design route');
     return '/' + section + '/' + id + '/';
 }
+/** Visiting a studio landing page must not replace its crawlable URL. */
+export function isDesignLanding(pathname: string, section: DesignSection) {
+    return pathname === '/' + section || pathname === '/' + section + '/';
+}
+
 export function parseDesignRoute(pathname: string, section: DesignSection) {
     if (!['system-design', 'low-level-design'].includes(section)) return null;
     const pieces = pathname.replace(/\/$/, '').split('/');

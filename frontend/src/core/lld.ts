@@ -1,5 +1,5 @@
 import {EditorManager} from './editor-manager.js';
-import {designPath,isSlug,parseDesignRoute,updateLocation} from './workspace-routes.js';
+import {designPath,isSlug,parseDesignRoute,isDesignLanding,updateLocation} from './workspace-routes.js';
 const $=(id:string):any=>document.getElementById(id), editor=new EditorManager($('source')); editor.language('python');editor.start('lld');
 let catalog=[], files={}, current='solution.py', nodes=[], edges=[], selected=null, loading=false, loadedChallenge=null;
 const key=()=>`lld:${loadedChallenge}`;
@@ -8,8 +8,9 @@ editor.onDidChangeModelContent(save);
 async function api(path,body:any=undefined){const session=JSON.parse(localStorage.getItem('v5-session')||'null');const r=await fetch('/api/lld/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?.token||'')},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok)throw Error(data.error||r.status);return data;}
 function tabs(){loading=true;$('files').replaceChildren(...Object.keys(files).map(n=>new Option(n,n)));$('files').value=current;editor.setValue(files[current]);loading=false;}
 function load(){loadedChallenge=$('challenge').value;const c=catalog.find(c=>c.id===loadedChallenge);$('description').textContent=c.description+' Required class: '+c.className+'; methods: '+c.methods.join(', ');let state;try{state=JSON.parse(localStorage.getItem(key())||'null')}catch{}files=state?.files||structuredClone(c.starter);nodes=state?.nodes||[{name:c.className,x:30,y:30,methods:c.methods}];edges=state?.edges||[];current='solution.py';selected=null;tabs();draw();}
-function changeChallenge(id,mode:'push'|'replace'='push'){if(!catalog.some(c=>c.id===id))return;if(loadedChallenge&&loadedChallenge!==id)save();$('challenge').value=id;load();$('result').textContent='';$('records').replaceChildren();if(isSlug(id))updateLocation(designPath('low-level-design',id),mode);document.title=catalog.find(c=>c.id===id).title+' · Low-Level Design | HIGHH'}
-function restoreChallenge(){if(!catalog.length)return;const slug=parseDesignRoute(location.pathname,'low-level-design');const match=catalog.find(c=>c.id===slug);changeChallenge((match||catalog[0]).id,'replace');if(slug&&!match)$('result').textContent='Challenge not found; showing '+catalog[0].title+'.'}
+const landingTitle=document.title;
+function changeChallenge(id,mode:'push'|'replace'='push',keepLanding=false){if(!catalog.some(c=>c.id===id))return;if(loadedChallenge&&loadedChallenge!==id)save();$('challenge').value=id;load();$('result').textContent='';$('records').replaceChildren();if(!keepLanding){if(isSlug(id))updateLocation(designPath('low-level-design',id),mode);document.title=catalog.find(c=>c.id===id).title+' · Low-Level Design | HIGHH'}else document.title=landingTitle}
+function restoreChallenge(){if(!catalog.length)return;const slug=parseDesignRoute(location.pathname,'low-level-design');const match=catalog.find(c=>c.id===slug);changeChallenge((match||catalog[0]).id,'replace',isDesignLanding(location.pathname,'low-level-design'));if(slug&&!match)$('result').textContent='Challenge not found; showing '+catalog[0].title+'.'}
 $('challenge').onchange=()=>changeChallenge($('challenge').value);
 window.addEventListener('popstate',restoreChallenge);$('files').onchange=()=>{save();current=$('files').value;tabs();};
 $('addFile').onclick=()=>{const n=prompt('Python filename','model.py');if(!n||! /^[a-zA-Z][a-zA-Z0-9_]*\.py$/.test(n)||n in files)return;save();files[n]='';current=n;tabs();save();};

@@ -28,6 +28,12 @@ if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(base))throw Error('Disposable loopback UR
   const publicPage=await page.request.get(base+'/problems/two-sum/');
   assert.equal(publicPage.status(),200);assert.match(await publicPage.text(),/\/problems\/two-sum\/description\//);
   assert.equal((await page.request.get(base+'/problems/missing-test-id/')).status(),404);
+  await page.goto(base+'/system-design/');
+  await page.waitForFunction(()=>document.querySelector('#challenge').value);
+  assert.equal(new URL(page.url()).pathname,'/system-design/');
+  await page.goto(base+'/low-level-design/');
+  await page.waitForFunction(()=>document.querySelector('#challenge').value);
+  assert.equal(new URL(page.url()).pathname,'/low-level-design/');
   await page.goto(base+'/system-design/url-shortener/');assert.equal(await page.locator('#challenge').inputValue(),'URL Shortener');
   await page.selectOption('#challenge','WhatsApp');await path('/system-design/whatsapp/');
   await page.goBack();await path('/system-design/url-shortener/');assert.equal(await page.locator('#challenge').inputValue(),'URL Shortener');

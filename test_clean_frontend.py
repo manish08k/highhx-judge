@@ -58,8 +58,13 @@ class CleanPageHTTP(unittest.TestCase):
                     self.assertEqual(response.code,308)
                     self.assertEqual(response.headers['Location'],path+'?code=fixture&state=fixture%2B1')
 
+    def test_post_deploy_brand_checker(self):
+        from verify_brand_seo import verify
+        checks = verify(self.base)
+        self.assertEqual(len(checks), 13)
+
     def test_assets_and_private_paths(self):
-        for asset in ('main.js','theme.js','catalog-index.js','community-hub-v2.js','highh-first-page.txt','style.css','arena-react.js'):
+        for asset in ('main.js','theme.js','catalog-index.js','community-hub-v2.js','highh-first-page.txt','style.css','arena-react.js','highh-logo.png','highh-share.png'):
             with urllib.request.urlopen(self.base+'/'+asset,timeout=10) as response:
                 self.assertEqual(response.read(),(OUT/asset).read_bytes())
         for path in ('/src/core/main.ts','/routes.json','/package.json','/../server.py','/_pages/account.html','/%5fpages/account%2ehtml','/does-not-exist/','/404/'):

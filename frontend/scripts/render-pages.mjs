@@ -32,7 +32,7 @@ for (const name of controllers) {
     await publish(name+'.js',js);
 }
 for (const file of await readdir(root)) {
-    if (/\.(css|svg|webmanifest|txt)$/.test(file)) await copyFile(resolve(root,file),resolve(output,file));
+    if (/\.(css|svg|png|webmanifest|txt)$/.test(file)) await copyFile(resolve(root,file),resolve(output,file));
 }
 await build({
     configFile:false, root, logLevel:'warn', mode:'production',

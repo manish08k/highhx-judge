@@ -1,4 +1,4 @@
-import { Document, JsonLd, PageScript, ThemeScript } from '../components/Document.js';
+import { Document, SearchMetadata, JsonLd, PageScript, ThemeScript } from '../components/Document.js';
 
 export default function CommunityPage() {
   return (
@@ -6,15 +6,8 @@ export default function CommunityPage() {
       <>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width,initial-scale=1" />
-          <title>{"HIGHH Community — Coding Discussions, Projects & Issues"}</title>
-          <meta name="description" content="Join the HIGHH developer community to ask programming questions, discuss algorithms, share GitHub projects, and work through software issues." />
-          <meta name="robots" content="index,follow" />
-          <link rel="canonical" href="https://highh.space/community/" />
+          <SearchMetadata title={"HIGHH Community \u2014 Coding Discussions, Projects & Issues"} description={"Join the HIGHH developer community to ask programming questions, discuss algorithms, share GitHub projects, and work through software issues."} robots="index,follow" canonical="https://highh.space/community/" />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-          <meta property="og:site_name" content="HIGHH" />
-          <meta property="og:title" content="HIGHH Developer Community" />
-          <meta property="og:description" content="Ask coding questions, share projects, and solve software issues together." />
-          <meta property="og:url" content="https://highh.space/community/" />
           <link rel="stylesheet" href="/community-hub-v2.css" />
           <JsonLd json={"{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"HIGHH Developer Community\",\"url\":\"https://highh.space/community/\",\"inLanguage\":\"en\",\"isPartOf\":{\"@id\":\"https://highh.space/#website\"},\"publisher\":{\"@id\":\"https://highh.space/#organization\"}}"} />
       </>
