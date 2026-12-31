@@ -1,7 +1,7 @@
 // Reproducible catalog algorithm benchmark; pure JavaScript, not DOM/network.
 // Run: node --expose-gc benchmarks/catalog.mjs
 import { performance } from 'node:perf_hooks';
-import { CatalogIndex, submissionProgress } from '../frontend/catalog-index.js';
+import { CatalogIndex, submissionProgress } from '../frontend/public-build/catalog-index.js';
 import assert from 'node:assert/strict';
 
 function summary(samples) {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {problemPath,parseProblemRoute,designPath,parseDesignRoute,challengeSlug,problemTabs,updateLocation} from '../frontend/workspace-routes.js';
-import {challenges} from '../frontend/hld-model.js';
+import {problemPath,parseProblemRoute,designPath,parseDesignRoute,challengeSlug,problemTabs,updateLocation} from '../frontend/public-build/workspace-routes.js';
+import {challenges} from '../frontend/public-build/hld-model.js';
 const root=new URL('../',import.meta.url);
 const summaries=['highh-first-page.txt','highh-rest.txt'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('frontend/'+name,root))));
 const loc=path=>new URL(path,'https://highh.space');
@@ -26,10 +26,10 @@ const fallback=config.rewrites.findIndex(rule=>rule.source==='/problems/:path*')
 // Vercel matches these sources exactly when trailingSlash is unset.
 assert.equal(config.trailingSlash,undefined,'Preserve existing SEO slash behavior');
 for(const tab of Object.keys(problemTabs))for(const suffix of ['', '/']){
-    const i=config.rewrites.findIndex(rule=>rule.source==='/problems/:id/'+tab+suffix&&rule.destination==='/index.html');
+    const i=config.rewrites.findIndex(rule=>rule.source==='/problems/:id/'+tab+suffix&&rule.destination==='/_pages/index.html');
     assert(i>=0&&i<fallback,'Both workspace URL forms must precede the SEO proxy');
 }
-for(const [section,destination] of [['system-design','/hld.html'],['low-level-design','/lld.html']]){
+for(const [section,destination] of [['system-design','/_pages/hld.html'],['low-level-design','/_pages/lld.html']]){
     for(const segment of ['', '/:id'])for(const suffix of ['', '/']){
         assert(config.rewrites.some(rule=>rule.source==='/'+section+segment+suffix&&rule.destination===destination),
             'Missing design route '+section+segment+suffix);

@@ -14,8 +14,8 @@ export default function ProjectsPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Engineering Challenges | HIGHH"} description={"Explore practical software engineering challenges."} robots={"index,follow"} canonical={"https://highh.space/projects.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Engineering Challenges | HIGHH\", \"url\": \"https://highh.space/projects.html\"}"} />
+          <SearchMetadata title={"Engineering Challenges | HIGHH"} description={"Explore practical software engineering challenges."} robots={"index,follow"} canonical={"https://highh.space/engineering/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Engineering Challenges | HIGHH\", \"url\": \"https://highh.space/engineering/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
         <nav>
           <a href="/">Practice</a>
           <a href="/low-level-design/">LLD</a>
-          <a href="/account.html">Account</a>
+          <a href="/account/">Account</a>
         </nav>
       </header>
       <div className="engineering">

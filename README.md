@@ -1,3 +1,5 @@
+> Current frontend build and deployment instructions: [FRONTEND-TSX-MIGRATION.md](FRONTEND-TSX-MIGRATION.md). Older commands below describe historical releases.
+
 # V28 deployment candidate
 See DEPLOYMENT.md for Render and Vercel setup and limitations.
 

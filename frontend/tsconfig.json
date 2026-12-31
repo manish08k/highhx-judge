@@ -3,7 +3,11 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "jsx": "react-jsx",
     "strict": true,
     "noEmitOnError": true,
@@ -14,6 +18,20 @@
     "declaration": false,
     "esModuleInterop": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["node_modules", "public-build", "editor-dist", "alternative-dist"]
+  "include": [
+    "src/pages/**/*.tsx",
+    "src/components/**/*.tsx",
+    "src/client/**/*.tsx",
+    "src/core/catalog-index.ts",
+    "src/core/community-state.ts",
+    "src/core/problem-load.ts",
+    "src/core/public-handles.ts",
+    "src/core/workspace-routes.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "public-build",
+    "editor-dist",
+    "alternative-dist"
+  ]
 }

@@ -119,8 +119,8 @@ class DiscoveryUpgrade(unittest.TestCase):
     def test_sitemap_splits_and_matches_public_pages(self):
         paths = seo.all_paths(self.cache.get(self.db))
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertNotIn('/contests23.html', paths)
-        self.assertNotIn('/account.html', paths)
+        self.assertNotIn('/contests/', paths)
+        self.assertNotIn('/account/', paths)
         self.assertNotIn('/problems/problem-9999/', paths)
         self.assertIn('/difficulty/easy/page/3/', paths)
         with patch.object(seo, 'SITEMAP_CHUNK', 20):
@@ -155,16 +155,17 @@ class DiscoveryUpgrade(unittest.TestCase):
         for path in ('/problems/:id/', '/problems/page/:number/'):
             self.assertLess(rules[path], rules['/problems/:path*'])
         for path in seo.SECTIONS:
-            file = pathlib.Path('frontend') / ('community.html' if path == '/community/' else path.strip('/') or 'index.html')
+            from workspace_routes import workspace_file
+            file = pathlib.Path('frontend/public-build') / workspace_file(path)
             html = file.read_text()
             self.assertIn('rel="canonical" href="' + seo.BASE + path + '"', html)
             self.assertNotIn('content="noindex,follow"', html)
         for name in ('arena', 'integrity', 'progress', 'account', 'developer', 'advanced', 'contests23'):
-            self.assertIn('content="noindex,follow"', pathlib.Path('frontend', name + '.html').read_text())
+            self.assertIn('content="noindex,follow"', pathlib.Path('frontend/public-build/_pages', name + '.html').read_text())
 
     def test_indexnow_explicit_dry_run_validation(self):
         self.assertEqual(seo_indexnow.paths_for(['/problems/problem-0000/', seo.BASE+'/problems/problem-0000/']), ['/problems/problem-0000/'])
-        for path in ('https://example.org/', '/account.html', '/api/problems', '/problems/foo/description/', '/problems/foo/?x=1'):
+        for path in ('https://example.org/', '/account/', '/api/problems', '/problems/foo/description/', '/problems/foo/?x=1'):
             with self.assertRaises(ValueError):
                 seo_indexnow.paths_for([path])
 

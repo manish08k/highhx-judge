@@ -2,7 +2,7 @@
   "framework": null,
   "buildCommand": "node deploy-build.mjs",
   "outputDirectory": "public-build",
-  "installCommand": "npm install",
+  "installCommand": "npm ci --include=dev",
   "rewrites": [
     {
       "source": "/api/health",
@@ -13,12 +13,108 @@
       "destination": "https://highhx-judge-api.onrender.com/api/:path*"
     },
     {
+      "source": "/engineering",
+      "destination": "/_pages/projects.html"
+    },
+    {
+      "source": "/engineering/",
+      "destination": "/_pages/projects.html"
+    },
+    {
+      "source": "/progress",
+      "destination": "/_pages/progress.html"
+    },
+    {
+      "source": "/progress/",
+      "destination": "/_pages/progress.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/_pages/pricing.html"
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/_pages/pricing.html"
+    },
+    {
+      "source": "/levels",
+      "destination": "/_pages/levels.html"
+    },
+    {
+      "source": "/levels/",
+      "destination": "/_pages/levels.html"
+    },
+    {
+      "source": "/integrity",
+      "destination": "/_pages/integrity.html"
+    },
+    {
+      "source": "/integrity/",
+      "destination": "/_pages/integrity.html"
+    },
+    {
+      "source": "/developer",
+      "destination": "/_pages/developer.html"
+    },
+    {
+      "source": "/developer/",
+      "destination": "/_pages/developer.html"
+    },
+    {
+      "source": "/contests",
+      "destination": "/_pages/contests23.html"
+    },
+    {
+      "source": "/contests/",
+      "destination": "/_pages/contests23.html"
+    },
+    {
+      "source": "/collaboration",
+      "destination": "/_pages/collaboration.html"
+    },
+    {
+      "source": "/collaboration/",
+      "destination": "/_pages/collaboration.html"
+    },
+    {
+      "source": "/battles",
+      "destination": "/_pages/battles.html"
+    },
+    {
+      "source": "/battles/",
+      "destination": "/_pages/battles.html"
+    },
+    {
+      "source": "/arena",
+      "destination": "/_pages/arena.html"
+    },
+    {
+      "source": "/arena/",
+      "destination": "/_pages/arena.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/_pages/advanced.html"
+    },
+    {
+      "source": "/insights/",
+      "destination": "/_pages/advanced.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/_pages/account.html"
+    },
+    {
+      "source": "/account/",
+      "destination": "/_pages/account.html"
+    },
+    {
       "source": "/community",
-      "destination": "/community.html"
+      "destination": "/_pages/community.html"
     },
     {
       "source": "/community/",
-      "destination": "/community.html"
+      "destination": "/_pages/community.html"
     },
     {
       "source": "/community/post/:id",
@@ -46,75 +142,75 @@
     },
     {
       "source": "/problems/:id/description",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/description/",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/editorial",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/editorial/",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/solutions",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/solutions/",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/discussion",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/discussion/",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/submissions",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/problems/:id/submissions/",
-      "destination": "/index.html"
+      "destination": "/_pages/index.html"
     },
     {
       "source": "/system-design",
-      "destination": "/hld.html"
+      "destination": "/_pages/hld.html"
     },
     {
       "source": "/system-design/",
-      "destination": "/hld.html"
+      "destination": "/_pages/hld.html"
     },
     {
       "source": "/system-design/:id",
-      "destination": "/hld.html"
+      "destination": "/_pages/hld.html"
     },
     {
       "source": "/system-design/:id/",
-      "destination": "/hld.html"
+      "destination": "/_pages/hld.html"
     },
     {
       "source": "/low-level-design",
-      "destination": "/lld.html"
+      "destination": "/_pages/lld.html"
     },
     {
       "source": "/low-level-design/",
-      "destination": "/lld.html"
+      "destination": "/_pages/lld.html"
     },
     {
       "source": "/low-level-design/:id",
-      "destination": "/lld.html"
+      "destination": "/_pages/lld.html"
     },
     {
       "source": "/low-level-design/:id/",
-      "destination": "/lld.html"
+      "destination": "/_pages/lld.html"
     },
     {
       "source": "/problems/",
@@ -239,6 +335,15 @@
   ],
   "headers": [
     {
+      "source": "/_pages/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/problems/:id/:tab(description|editorial|solutions|discussion|submissions)",
       "headers": [
         {
@@ -257,24 +362,6 @@
       ]
     },
     {
-      "source": "/system-design",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/system-design/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
       "source": "/system-design/:id",
       "headers": [
         {
@@ -285,24 +372,6 @@
     },
     {
       "source": "/system-design/:id/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/low-level-design",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/low-level-design/",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -362,6 +431,93 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/404.html",
+      "destination": "/404/",
+      "permanent": true
+    },
+    {
+      "source": "/account.html",
+      "destination": "/account/",
+      "permanent": true
+    },
+    {
+      "source": "/advanced.html",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/arena.html",
+      "destination": "/arena/",
+      "permanent": true
+    },
+    {
+      "source": "/battles.html",
+      "destination": "/battles/",
+      "permanent": true
+    },
+    {
+      "source": "/collaboration.html",
+      "destination": "/collaboration/",
+      "permanent": true
+    },
+    {
+      "source": "/community.html",
+      "destination": "/community/",
+      "permanent": true
+    },
+    {
+      "source": "/contests23.html",
+      "destination": "/contests/",
+      "permanent": true
+    },
+    {
+      "source": "/developer.html",
+      "destination": "/developer/",
+      "permanent": true
+    },
+    {
+      "source": "/hld.html",
+      "destination": "/system-design/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/integrity.html",
+      "destination": "/integrity/",
+      "permanent": true
+    },
+    {
+      "source": "/levels.html",
+      "destination": "/levels/",
+      "permanent": true
+    },
+    {
+      "source": "/lld.html",
+      "destination": "/low-level-design/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/progress.html",
+      "destination": "/progress/",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/engineering/",
+      "permanent": true
     }
   ]
 }

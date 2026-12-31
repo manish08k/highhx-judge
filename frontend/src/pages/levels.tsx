@@ -11,13 +11,13 @@ export default function LevelsPage() {
           <title>Levels and XP | HIGHH</title>
           <meta name="description" content="Explore HIGHH progression levels and verified achievements." />
           <meta name="robots" content="index,follow" />
-          <link rel="canonical" href="https://highh.space/levels.html" />
+          <link rel="canonical" href="https://highh.space/levels/" />
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="HIGHH" />
           <meta property="og:title" content="Levels and XP | HIGHH" />
           <meta property="og:description" content="Explore HIGHH progression levels and verified achievements." />
-          <meta property="og:url" content="https://highh.space/levels.html" />
+          <meta property="og:url" content="https://highh.space/levels/" />
       </>
     }>
       <main className="hx-shell">

@@ -5,3 +5,6 @@ alternative-dist/
 
 # Temporary TSX compilation files, never deploy or commit.
 .tsx-build/
+
+# Browser documents and JS are emitted only to public-build, never tracked.
+# Do not put authored page code here: use src/pages or src/core.

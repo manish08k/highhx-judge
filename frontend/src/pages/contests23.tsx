@@ -13,8 +13,8 @@ export default function Contests23Page() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Contests23 | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/contests23.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Contests23 | HIGHH\", \"url\": \"https://highh.space/contests23.html\"}"} />
+          <SearchMetadata title={"Contests23 | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/contests/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Contests23 | HIGHH\", \"url\": \"https://highh.space/contests/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -22,7 +22,7 @@ export default function Contests23Page() {
         <strong>HIGHH</strong>
         <nav>
           <a className="portal-link" href="/">Problems</a>
-          <a className="portal-link" href="/contests23.html" aria-current="page">Contests</a>
+          <a className="portal-link" href="/contests/" aria-current="page">Contests</a>
         </nav>
       </header>
       <main className="contest-page">

@@ -19,13 +19,13 @@ SITEMAP_CHUNK = 10_000
 SECTIONS = {
     '/': ('HIGHH — Coding Practice & Software Engineering', 'Practice coding problems, contests, system design and engineering challenges.'),
     '/community/': ('HIGHH Developer Community', 'Ask coding questions, share projects and resolve issues with developers.'),
-    '/hld.html': ('System Design | HIGHH', 'Practice high-level system design.'),
-    '/lld.html': ('Low-Level Design | HIGHH', 'Practice object-oriented design and design challenges.'),
-    '/projects.html': ('Engineering Challenges | HIGHH', 'Explore practical software engineering challenges.'),
-    '/battles.html': ('Coding Battles | HIGHH', 'Explore competitive coding battles.'),
-    '/collaboration.html': ('Collaborative Coding | HIGHH', 'Explore collaborative coding workspaces.'),
-    '/levels.html': ('Levels and XP | HIGHH', 'Explore HIGHH progression levels.'),
-    '/pricing.html': ('HIGHH Pro | HIGHH', 'Explore HIGHH subscription options.'),
+    '/system-design/': ('System Design | HIGHH', 'Practice high-level system design.'),
+    '/low-level-design/': ('Low-Level Design | HIGHH', 'Practice object-oriented design and design challenges.'),
+    '/engineering/': ('Engineering Challenges | HIGHH', 'Explore practical software engineering challenges.'),
+    '/battles/': ('Coding Battles | HIGHH', 'Explore competitive coding battles.'),
+    '/collaboration/': ('Collaborative Coding | HIGHH', 'Explore collaborative coding workspaces.'),
+    '/levels/': ('Levels and XP | HIGHH', 'Explore HIGHH progression levels.'),
+    '/pricing/': ('HIGHH Pro | HIGHH', 'Explore HIGHH subscription options.'),
 }
 E = lambda value: html.escape(str(value), quote=True)
 ORGANIZATION = BASE + '/#organization'
@@ -223,7 +223,7 @@ def discovery(path, rows):
                      + '<h2>Software engineering and competitive practice</h2><p>Use the system design studio for architecture, '
                      'low-level design for object interactions, and engineering projects for implementation practice. '
                      'Explore coding battles and collaboration through their interactive workspaces.</p>'
-                     + links([(u, t) for u, (t, _) in SECTIONS.items() if u != '/'] + [('/contests23.html', 'Contest workspace'), ('/about/', 'About HIGHH')]))
+                     + links([(u, t) for u, (t, _) in SECTIONS.items() if u != '/'] + [('/contests/', 'Contest workspace'), ('/about/', 'About HIGHH')]))
         return page(title, desc, path, body,
                     graph({'@type': 'AboutPage' if about else 'WebPage', 'name': title, 'url': BASE + path,
                            'isPartOf': {'@id': WEBSITE}, 'about': {'@id': ORGANIZATION}}, breadcrumbs([('HIGHH', '/'), (title, path)])))

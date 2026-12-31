@@ -12,7 +12,7 @@ export default function ArenaPage() {
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="manifest" href="/manifest.webmanifest" />
           <meta name="theme-color" content="#08766d" />
-          <link rel="stylesheet" href="style.css" />
+          <link rel="stylesheet" href="/style.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
       </>
     }>

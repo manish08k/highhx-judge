@@ -1,3 +1,5 @@
+> Current frontend build and deployment instructions: [FRONTEND-TSX-MIGRATION.md](FRONTEND-TSX-MIGRATION.md). Older commands below describe historical releases.
+
 # HIGHH Community and brand discovery
 
 ## Upgrade scope

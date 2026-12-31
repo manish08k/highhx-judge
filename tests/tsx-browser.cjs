@@ -36,12 +36,12 @@ async function run() {
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.type()==='error'&&/hydration|Minified React error/i.test(m.text()))errors.push(m.text())});
     await page.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
-    const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'tsx-baseline-dom.json'),'utf8'));
-    for (const [filename,expected] of Object.entries(manifest)) {
-      const html=fs.readFileSync(path.join(__dirname,'../frontend',filename),'utf8');
-      assert.equal(digest(await page.evaluate(domContract,html)),expected,filename+' changed its initial DOM contract');
+    const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'tsx-clean-page-baseline.json'),'utf8'));
+    for (const [name,expected] of Object.entries(manifest)) {
+      const html=fs.readFileSync(path.join(__dirname,'../frontend/public-build/_pages',name+'.html'),'utf8');
+      assert.equal(crypto.createHash('sha256').update(html).digest('hex'),expected,name+' changed its original document contract');
     }
-    assert.equal(Object.keys(manifest).length,16);
+    assert.equal(Object.keys(manifest).length,17);
     // Real public shell; controlled responses cover success and failure without
     // changing the database or posting to the community.
     let fail=false;
@@ -63,7 +63,7 @@ async function run() {
     await page.setViewportSize({width:390,height:844});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Community mobile page overflows horizontally');
     await page.getByRole('button',{name:'New post',exact:false}).first().click();
-    await page.waitForURL(url=>url.pathname==='/account.html'&&url.searchParams.get('next')==='/community/');
+    await page.waitForURL(url=>url.pathname==='/account/'&&url.searchParams.get('next')==='/community/');
     await page.setViewportSize({width:1280,height:900});
     // Actual React component hydration and typed request boundary. Only local
     // mocked endpoints receive the disposable key.
@@ -74,7 +74,7 @@ async function run() {
       assert.equal(r.request().headers()['x-admin-key'],'disposable-test-key');
       reviewed=true;return r.fulfill({status:403,json:{error:'Forbidden'}});
     });
-    await page.goto(base+'/arena.html');
+    await page.goto(base+'/arena/');
     await page.waitForFunction(()=>document.querySelector('#contest').value==='fixture-contest');
     await page.locator('#standings').click();
     await page.waitForFunction(()=>document.querySelector('#result').textContent.includes('fixture-user'));
@@ -83,7 +83,7 @@ async function run() {
     await page.waitForFunction(()=>document.querySelector('#result').textContent==='Forbidden');
     assert(reviewed);
     assert.deepEqual(errors,[]);
-    console.log('TSX browser: 16 original DOM contracts, community empty/filter/error/retry/login/mobile, React Arena hydration/standings/authorization/error passed.');
+    console.log('TSX browser: 17 original document contracts, community empty/filter/error/retry/login/mobile, React Arena hydration/standings/authorization/error passed.');
   } finally { await browser.close(); }
 }
 if (require.main === module) run().catch(e=>{console.error(e);process.exitCode=1});

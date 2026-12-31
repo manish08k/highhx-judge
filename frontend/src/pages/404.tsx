@@ -6,8 +6,8 @@ export default function NotFoundPage() {
       <>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width,initial-scale=1" />
-          <SearchMetadata title={"Page not found | HIGHH"} description={"Page not found."} robots={"noindex,follow"} canonical={"https://highh.space/404.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Page not found | HIGHH\", \"url\": \"https://highh.space/404.html\"}"} />
+          <SearchMetadata title={"Page not found | HIGHH"} description={"Page not found."} robots={"noindex,follow"} canonical={"https://highh.space/404/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Page not found | HIGHH\", \"url\": \"https://highh.space/404/\"}"} />
           <link rel="icon" href="/favicon.svg" />
           <link rel="stylesheet" href="/seo-public.css" />
       </>

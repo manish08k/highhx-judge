@@ -10,12 +10,12 @@ export default function IntegrityPage() {
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="manifest" href="/manifest.webmanifest" />
           <meta name="theme-color" content="#08766d" />
-          <link rel="stylesheet" href="style.css" />
+          <link rel="stylesheet" href="/style.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
       </>
     }>
       <ThemeScript />
-      <a href="/developer.html">Developer studio</a>
+      <a href="/developer/">Developer studio</a>
       <h1>Contest integrity</h1>
       <select id="contest" />
       <input id="key" type="password" placeholder="Admin key" />
@@ -32,7 +32,7 @@ export default function IntegrityPage() {
       <button id="appeals">Load appeals</button>
       <section id="appealRows" />
       <p id="status" role="status" />
-      <PageScript src="integrity.js" />
+      <PageScript src="/integrity.js" />
     </Document>
   );
 }

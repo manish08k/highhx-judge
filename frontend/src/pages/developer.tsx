@@ -13,8 +13,8 @@ export default function DeveloperPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Developer | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/developer.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Developer | HIGHH\", \"url\": \"https://highh.space/developer.html\"}"} />
+          <SearchMetadata title={"Developer | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/developer/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Developer | HIGHH\", \"url\": \"https://highh.space/developer/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -34,12 +34,12 @@ function WorkspaceHeader() {
       <nav>
         <a className="portal-link" href="/">Open practice ↗</a>
         <button id="home" hidden>Problems</button>
-        <a className="portal-link" href="/developer.html" target="_blank">Developer portal ↗</a>
+        <a className="portal-link" href="/developer/" target="_blank">Developer portal ↗</a>
         <button id="manage" hidden>Manage questions</button>
         <button id="theme">Theme</button>
       </nav>
-      <a href="/advanced.html?studio=1">Advanced tools</a>
-      <a href="/integrity.html">Integrity review</a>
+      <a href="/insights/?studio=1">Advanced tools</a>
+      <a href="/integrity/">Integrity review</a>
       <button id="lessonAdmin">Manage lessons</button>
     </header>
   );

@@ -12,14 +12,14 @@ export default function AccountPage() {
           <link rel="stylesheet" href="/account-public.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Account | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/account.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Account | HIGHH\", \"url\": \"https://highh.space/account.html\"}"} />
+          <SearchMetadata title={"Account | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/account/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Account | HIGHH\", \"url\": \"https://highh.space/account/\"}"} />
       </>
     }>
       <ThemeScript />
       <header>
         <a href="/">HIGHH</a>
-        <a href="/pricing.html">Subscription</a>
+        <a href="/pricing/">Subscription</a>
         <a href="/">Browse problems →</a>
       </header>
       <main>
@@ -56,7 +56,7 @@ export default function AccountPage() {
               <input id="recover-email" type="email" autoComplete="email" required />
             </label>
             <button className="primary">Send reset link</button>
-            <a href="/account.html?mode=login">Back to sign in</a>
+            <a href="/account/?mode=login">Back to sign in</a>
           </form>
           <form id="new-password" hidden>
             <label>

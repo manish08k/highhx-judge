@@ -12,13 +12,13 @@ export default function PricingPage() {
           <title>HIGHH Pro | Subscription options</title>
           <meta name="description" content="Explore HIGHH Pro monthly and yearly subscription options." />
           <meta name="robots" content="index,follow" />
-          <link rel="canonical" href="https://highh.space/pricing.html" />
+          <link rel="canonical" href="https://highh.space/pricing/" />
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="HIGHH" />
           <meta property="og:title" content="HIGHH Pro | Subscription options" />
           <meta property="og:description" content="Explore HIGHH Pro monthly and yearly subscription options." />
-          <meta property="og:url" content="https://highh.space/pricing.html" />
+          <meta property="og:url" content="https://highh.space/pricing/" />
       </>
     }>
       <ThemeScript />
@@ -28,7 +28,7 @@ export default function PricingPage() {
         </a>
         <nav>
           <a href="/">Problems</a>
-          <a href="/account.html">Account</a>
+          <a href="/account/">Account</a>
         </nav>
       </header>
       <main className="pricing">

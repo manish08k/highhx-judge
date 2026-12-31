@@ -37,21 +37,21 @@ function WorkspaceHeader() {
       <strong>HIGHH</strong>
       <nav>
         <a href="/system-design/">System Design</a>
-        <a href="/collaboration.html">Collaborate</a>
-        <a href="/battles.html">Battles</a>
+        <a href="/collaboration/">Collaborate</a>
+        <a href="/battles/">Battles</a>
         <button id="engagementNav">Progress</button>
         <button id="home">Problems</button>
         <a href="/low-level-design/">LLD</a>
-        <a href="/projects.html">Engineering</a>
+        <a href="/engineering/">Engineering</a>
         <button id="learnNav">Learn</button>
         <button id="contestNav">Contests</button>
         <button id="rankNav">Rankings</button>
         <button id="discussNav">Community</button>
         <button id="manage" hidden>Manage questions</button>
-        <a href="/advanced.html">Insights</a>
-        <a href="/pricing.html" className="subscription-link">Upgrade to Pro</a>
+        <a href="/insights/">Insights</a>
+        <a href="/pricing/" className="subscription-link">Upgrade to Pro</a>
         <button id="theme">Theme</button>
-        <a id="accountFallback" href="/account.html">Account</a>
+        <a id="accountFallback" href="/account/">Account</a>
       </nav>
     </header>
   );

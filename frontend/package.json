@@ -4,9 +4,10 @@
   "scripts": {
     "build": "node deploy-build.mjs",
     "build:editor": "node editor-build.mjs",
-    "generate": "tsc -p tsconfig.json && node scripts/render-pages.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check:generated": "tsc -p tsconfig.json && node scripts/render-pages.mjs --check"
+    "generate": "tsc -p tsconfig.json && tsc -p tsconfig.controllers.json --noEmit false && node scripts/render-pages.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.controllers.json",
+    "check:generated": "node scripts/check-build.mjs",
+    "dev": "npm run build && vite --config vite.config.mjs"
   },
   "dependencies": {
     "@codemirror/lang-cpp": "^6.0.3",

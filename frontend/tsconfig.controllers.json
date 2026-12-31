@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": false,
+    "noImplicitAny": false,
+    "noEmit": true
+  },
+  "include": [
+    "src/core/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "public-build",
+    "editor-dist",
+    "alternative-dist"
+  ]
+}

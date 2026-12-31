@@ -13,8 +13,8 @@ export default function AdvancedPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Advanced | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/advanced.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Advanced | HIGHH\", \"url\": \"https://highh.space/advanced.html\"}"} />
+          <SearchMetadata title={"Advanced | HIGHH"} description={"HIGHH account or interactive workspace."} robots={"noindex,follow"} canonical={"https://highh.space/insights/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Advanced | HIGHH\", \"url\": \"https://highh.space/insights/\"}"} />
       </>
     }>
       <ThemeScript />

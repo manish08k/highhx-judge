@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {fetchProblemDetail,problemDeadline} from '../frontend/problem-load.js';
+import {fetchProblemDetail,problemDeadline} from '../frontend/public-build/problem-load.js';
 const problem={id:'two-sum',title:'Two Sum',description:'Example'};
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status});
 let sent;

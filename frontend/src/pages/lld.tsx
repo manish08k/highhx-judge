@@ -14,8 +14,8 @@ export default function LldPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Low-Level Design | HIGHH"} description={"Practice object-oriented design and design challenges."} robots={"index,follow"} canonical={"https://highh.space/lld.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Low-Level Design | HIGHH\", \"url\": \"https://highh.space/lld.html\"}"} />
+          <SearchMetadata title={"Low-Level Design | HIGHH"} description={"Practice object-oriented design and design challenges."} robots={"index,follow"} canonical={"https://highh.space/low-level-design/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Low-Level Design | HIGHH\", \"url\": \"https://highh.space/low-level-design/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -23,7 +23,7 @@ export default function LldPage() {
         <strong>HIGHH / LLD</strong>
         <nav>
           <a href="/">Problems</a>
-          <a href="/account.html">Account</a>
+          <a href="/account/">Account</a>
         </nav>
       </header>
       <div className="lld-layout">

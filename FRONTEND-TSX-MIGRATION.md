@@ -1,167 +1,146 @@
-# HIGHH frontend — React + strict TypeScript migration (v1)
+# HIGHH — TypeScript source-only frontend and clean public routes
 
-## Scope
+## What changed
 
-All 17 existing authored HTML documents now have a corresponding React TSX
-page in `frontend/src/pages/`. These are rendered at build time by React DOM
-Server, using the shared document, SEO metadata, JSON-LD and script components.
-The workspace and developer page are also divided into named navigation,
-catalog, coding-workspace and problem-administration components.
+The entire frontend has been audited against the provided source archive and
+the preceding workspace-recovery patch. All 17 page documents are now
+maintained exclusively as React TSX in `frontend/src/pages`. The remaining
+23 formerly authored JavaScript controllers and editor entry points have moved
+to TypeScript in `frontend/src/core`. Five previously typed shared modules and
+the React Arena client are retained. No HTML or ordinary JS source is tracked
+under the frontend root. Build scripts/configuration remain Node ESM (.mjs).
+CSS remains CSS; the Python judge and dynamic SEO renderer remain Python.
+The project challenges can still contain user-editable HTML/JS example files.
 
-This is an incremental migration, **not a wholesale React SPA rewrite**.
-The existing large DOM controllers (including main.js, editor-manager.js,
-community-hub-v2.js and other feature scripts) continue to own their existing
-DOM. Replacing those controllers in one change would risk the editor, logged-in
-sessions, hidden-test protection and durable submissions. Do not hydrate a
-legacy DOM-owned page without first moving its controller into React.
+React DOM renders the static page shells during the build. Arena is a
+React-managed interactive panel; the migrated existing TypeScript controllers
+still own the other interactive DOM. This deliberately avoids changing the
+editor/judge/authentication behavior during a source migration. The page,
+component, React client and five core modules use strict TypeScript; the older
+DOM controllers use a separately checked transitional TypeScript configuration
+with inferred/explicit dynamic types and strictness disabled. Both compiler
+passes fail on type errors; no blanket @ts-nocheck is used.
 
-The contest standings page (`arena.html`) is the first fully React-managed
-interactive panel: state, request cancellation, standings, similarity review
-and error handling are implemented in `ArenaPanel.tsx` and hydrated from
-`src/client/arena.tsx`. The existing backend and authorization remain unchanged.
-The admin key is not persisted and is only sent to the existing authorized
-endpoint. The previous arena.js remains available for a staggered deployment
-or rollback.
+Generated HTML and JS exist only in ignored build output, with JS at the same
+asset URLs as before. Every browser needs generated HTML. Do not commit it.
+The old root HTML files are deleted, not copied or maintained.
 
-Four shared browser logic modules are now strict TypeScript:
-- catalog-index.ts — indexed search and submission progress.
-- community-state.ts — filter normalization, pagination, request deadlines and
-  safe sign-in intent validation.
-- public-handles.ts — batched lookups, bounded LRU cache, deduplication and TTL.
-- workspace-routes.ts — typed problem tabs and workspace URLs.
+## Routes
 
-The old public .js names remain generated compatibility output, and all existing
-URL paths and imported names are preserved. No question data, test cases,
-accounts, XP, ratings, backend schema or judge execution changes are included.
-A duplicate pre-existing popstate listener in main.js was fenced so the final
-router owns Back/Forward navigation after initialization.
+| Feature | Clean URL | Legacy bookmark |
+|---|---|---|
+| Practice | / | /index.html |
+| Problems | /problems/two-sum/description/ | /?problem=two-sum |
+| Collaboration | /collaboration/ | /collaboration.html |
+| System design | /system-design/ | /hld.html |
+| Low-level design | /low-level-design/ | /lld.html |
+| Engineering | /engineering/ | /projects.html |
+| Contests | /contests/ | /contests23.html |
+| Battles | /battles/ | /battles.html |
+| Community | /community/ | /community.html |
+| Account | /account/ | /account.html |
+| Levels | /levels/ | /levels.html |
+| Progress | /progress/ | /progress.html |
+| Pricing | /pricing/ | /pricing.html |
+| Insights | /insights/ | /advanced.html |
+| Arena | /arena/ | /arena.html |
+| Integrity | /integrity/ | /integrity.html |
+| Developer | /developer/ | /developer.html |
+| Not found | /404/ (404 status) | /404.html |
 
-## Why generated HTML is still committed
+All old page links redirect permanently (308), preserving query strings.
+The existing configured Google OAuth redirect URI need not change; old
+account callback links redirect with code/state intact. Do not change the
+provider configuration unless updating both the registered redirect URI and
+backend environment consistently. Existing problem slugs, tab routes, design
+challenge routes, community thread routes, and SEO routes remain compatible.
+Vercel rewrites to internal build documents instead of old public URLs;
+Python serves only the build directory, not source files or package metadata.
+Dynamic SEO pages, sitemap and public guide links now use clean routes.
+The internal generated documents are marked noindex on Vercel.
 
-Browsers render HTML, and the Python Render backend serves the existing
-`frontend/*.html` paths (including community threads and problem workspaces)
-without a Node build. Vercel also serves the same paths and existing SEO routes.
-Keeping the generated files under their existing names allows both hosts to
-deploy without a database migration, extra backend process, or mandatory Node
-installation on Render. Do not edit these generated documents directly.
-The HTML source of truth is now TSX.
+## Apply and verify (from the existing repository)
 
-All 16 non-Arena page DOM contracts are preserved, including IDs, attributes,
-script order, SEO metadata, JSON-LD and meaningful text. The Arena panel changes
-intentionally. Static rendering means the main workspace, catalog and community
-do not download a React runtime as a result of this migration; the React
-browser bundle is only loaded by Arena. Existing CSS is unchanged.
-
-## Local development
-
-Node 22.12+ is recommended; validation used Node 24.24.0 and npm 11.21.3.
-React 18.3.1 and TypeScript 5.9.3 are pinned; existing editor dependencies remain.
-
-```bash
-cd ~/Desktop/highhx-judge/frontend
-npm ci
-npm run typecheck
-npm run generate
-npm run check:generated
-npm run build
-```
-
-- Edit `src/pages/*.tsx`, `src/components/*.tsx`, `src/client/*.tsx`, or
-  `src/core/*.ts`.
-- Run `npm run generate` after edits. Commit both the changed source and the
-  generated HTML/JS artifacts. Do not commit .tsx-build, node_modules, or editor
-  build directories.
-- The existing production build now fails if generated output is stale. It
-  then builds the Monaco editor, alternative editors, optional analytics, and
-  the static public-build artifacts using the existing Vercel configuration.
-- No Vercel rewrites were changed. Render's existing Python build is unchanged.
-- Existing Python-generated SEO pages (sitemap, dynamic problem discovery
-  pages, guides, etc.) are deliberately still rendered by Python. They are not
-  authored HTML frontend pages and do not require a new React server.
-
-## Verification
-
-From the repository root, using a clean working tree before applying the patch:
-
-```bash
-git apply --check ~/Downloads/HIGHH-React-TypeScript-v1.patch
-git apply ~/Downloads/HIGHH-React-TypeScript-v1.patch
-cd frontend
-npm ci
-npm run typecheck
-npm run check:generated
-npm run build
-cd ..
-python3 -m unittest discover -v
-node tests/community-state.test.mjs
-node tests/catalog-index.test.mjs
-node tests/public-handles.test.mjs
-node tests/workspace-routes.test.mjs
-git diff --check
-```
-
-Optional browser verification (requires Playwright plus Chromium installed
-separately; neither is added as an application dependency):
-
-```bash
-# Run against a disposable local backend; never production.
-CHROMIUM_PATH=/path/to/chromium python3 tests/run-tsx-browser.py
-```
-
-The test runner creates a temporary SQLite database, seeds only the published
-CDN summaries missing from the 151-problem local base catalog, and blocks
-external browser requests. It does not modify or restore production data.
-The DOM contract fixture was computed from the provided original ZIP, using
-Chromium DOMParser. It ignores attribute ordering, equivalent boolean spelling
-and formatting-only whitespace. Sixteen legacy page contracts are checked;
-the intentional React Arena change has separate functional browser coverage.
-When intentionally changing the UI in a future release, review the fixture
-rather than blindly rewriting it.
-
-Validation performed on the provided 1,339-summary archive:
-- 17 TSX document builds, 4 typed ES modules, 1 React-client bundle.
-- Strict TypeScript compilation and generated artifact check (including
-  NODE_ENV=production).
-- Complete Vercel build including Monaco, alternative editors and analytics.
-- 118 Python tests: 102 passed, 16 skipped for environment-dependent Linux
-  sandbox, Redis and PostgreSQL integration prerequisites.
-- Four Node regression suites, including all 1,339 catalog IDs and five
-  workspace tabs; 1,280 filter combinations.
-- Chromium 131: baseline DOM parity for 16 pages; community empty/filter/error/
-  retry/login/mobile; Arena hydration, standings, 403/admin header; workspace
-  routes, all tabs, Back/Forward, refresh, SEO, HLD/LLD; first 100 catalog
-  rows, pagination, search, difficulty, problem detail and mobile menu.
-- Initial older browser tests reproduced timeouts on the unmodified archive:
-  the disposable backend seeded 151 instead of the 1,339 CDN summaries, and
-  two legacy popstate handlers competed. The test fixture and narrow UI
-  router fix above address those separately.
-
-No production deployment/real-account operation was performed. Safari, full
-authenticated code execution, distributed judge and long-running load testing
-are not covered by the browser suite. No performance improvement is claimed
-from changing language/framework; the browser tests establish compatibility,
-not a production latency guarantee.
-
-## Deployment and rollback
-
-Review `git diff --stat` and `git status` before committing. This is a source
-and generated-artifact-only patch. The existing build and Vercel release flow
-remains valid.
+The incremental patch is based on the previous React/TypeScript migration
+and workspace recovery. It changes no question package, catalog export,
+submission, account, database, XP/rating or hidden-test data.
 
 ```bash
 cd ~/Desktop/highhx-judge
-git add frontend tests/tsx-browser.cjs tests/tsx-baseline-dom.json tests/run-tsx-browser.py FRONTEND-TSX-MIGRATION.md
-git commit -m "Migrate HIGHH page templates to React and TypeScript"
+git status
+git apply --check ~/Downloads/HIGHH-TypeScript-Clean-Routes-v2.patch && \
+git apply ~/Downloads/HIGHH-TypeScript-Clean-Routes-v2.patch
+
 cd frontend
-npx vercel --prod
+npm ci --include=dev
+npm run typecheck
+npm run build
+npm run check:generated
 cd ..
-git push origin main
+
+python3 -m unittest discover -v
+for test in tests/*.test.mjs; do node "$test" || break; done
+git diff --check
+git add -A
+git ls-files '*.html'    # expected: no output
+git ls-files 'frontend/*.js' # expected: no output
+git diff --cached --stat
 ```
 
-Deploy Vercel first so the new Arena browser asset is available; then verify
-Render has updated to the same commit (its existing Python server returns the
-generated HTML). This is a user-controlled deployment, not an automated action.
-Verify homepage, problem details, account, community, HLD/LLD, and Arena
-on the production site after both deploy. In the event of a problem, revert
-only the migration commit via `git revert <migration-commit>`, then redeploy
-both hosts from the reverted commit. Do not reset or replace your database.
+Only stage this patch after checking that unrelated edits are not present.
+Never apply if the check fails; take a fresh ZIP/diff instead.
+Do not replace a live database using the source ZIP. If using the ZIP, it is
+a source snapshot, not a production data backup.
+
+Local test: `bash start.sh` after the frontend build, then open the reported
+localhost port. The default is not trusted-local code execution. For feature
+development `npm run dev` also requires a running Python backend (set API_PORT
+to the matching port). `npm run generate` creates page shells and controllers
+only; use `npm run build` for full editors and analytics.
+
+## Verification from the source snapshot
+
+- Full Vite production build: 17 React documents, 30 TypeScript controller/
+  shared source modules (including bundled entries), Arena client, Monaco,
+  alternative editors and analytics.
+- Exact byte-level parity for all 17 previous rendered documents with only
+  intentional clean route and absolute asset reference substitutions.
+- 121 Python tests: 105 passed; 16 skipped (Linux sandbox, Redis and PostgreSQL
+  prerequisites). HTTP regression checks all 17 canonical pages and legacy
+  redirects, query preservation, static asset bytes, and source-file denial.
+- Five Node suites: 1,339 catalog IDs, all five tabs (6,695 ID/tab combinations),
+  1,280 filter combinations, community, LRU/TTL and problem request handling.
+- Public catalog files and all existing question package files unchanged.
+- No real-account test or production deployment. Chromium executable is not
+  installed in this environment, so full interactive browser regression and
+  Safari/Google provider sign-in remain to be checked. Typechecking and HTTP
+  regressions cannot guarantee zero possible runtime errors.
+
+Optional local browser checks (existing Playwright/Chromium prerequisites):
+```bash
+CHROMIUM_PATH=/path/to/chromium python3 tests/run-tsx-browser.py
+```
+
+## Deployment
+
+After verification, commit only the reviewed patch and push to the branch
+connected to Render. Render now runs `npm ci --include=dev && npm run build`
+in its existing build script to generate the same frontend assets. There is
+no additional service or new persistent storage requirement. Verify Render
+health and successful build first, then deploy the same source to Vercel
+(Root Directory: frontend, install: npm ci --include=dev, build:
+node deploy-build.mjs, output: public-build).
+
+```bash
+git commit -m "Migrate HIGHH to source-only TypeScript and clean routes"
+git push origin main
+cd frontend
+npx vercel --prod
+```
+
+Use existing environment settings, Appwrite backups and judge configuration.
+Do not intentionally regenerate the problem catalog unless changing questions.
+Verify homepage, problem tabs (including refresh), collaboration, design,
+engineering, account, community and SEO sitemap after both deployments.
+Rollback: `git revert <migration-commit>` and deploy the reverted commit to
+both hosts. Do not reset or restore the database.

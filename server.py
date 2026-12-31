@@ -322,21 +322,39 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith('/api/'): return self.handle_api()
         import mimetypes
         from urllib.parse import urlsplit, unquote
-        from workspace_routes import workspace_file
-        path=urlsplit(self.path).path
+        from workspace_routes import workspace_file, legacy_redirect
+        parts=urlsplit(self.path)
+        path=parts.path
+        redirect=legacy_redirect(path)
+        if redirect:
+            self.send_response(308)
+            self.send_header('Location',redirect+('?' + parts.query if parts.query else ''))
+            self.send_header('Content-Length','0')
+            self.end_headers()
+            return
+        root=(ROOT/'frontend'/'public-build').resolve()
+        def not_found():
+            page=root/'404.html'
+            return seo.send(self,page.read_text() if page.is_file() else '<!doctype html><title>Not found</title><h1>Page not found</h1>',status=404)
         thread=re.fullmatch(r'/community/post/([a-f0-9]{32})/?',path)
         if thread:
             with db() as c:
                 try: community_hub.active(c,thread[1])
-                except community_hub.Invalid:
-                    return seo.send(self,(ROOT/'frontend'/'404.html').read_text(),status=404)
+                except community_hub.Invalid: return not_found()
         workspace=workspace_file(path)
         if not workspace and seo.handle(self,db,path): return
-        root=(ROOT/'frontend').resolve()
-        target=(root/(workspace or unquote(path).lstrip('/') or 'index.html')).resolve()
-        if not target.is_relative_to(root) or not target.is_file(): return seo.send(self,(root/'404.html').read_text(),status=404)
+        decoded=unquote(path)
+        if not workspace and (decoded.startswith('/_pages/') or decoded.endswith('.html')):
+            return not_found()
+        target=(root/(workspace or decoded.lstrip('/'))).resolve()
+        if not target.is_relative_to(root): return not_found()
+        if not workspace and (target.suffix=='.html' or target.is_relative_to(root/'_pages')): return not_found()
+        if workspace and not target.is_file():
+            return seo.send(self,'<!doctype html><title>Frontend unavailable</title><h1>Frontend build unavailable</h1><p>Run npm ci --include=dev and npm run build in frontend.</p>',status=503)
+        if not target.is_file(): return not_found()
         data=target.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(target.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(data)));
-        if workspace=='index.html' or thread: self.send_header('X-Robots-Tag','noindex, follow')
+        if path.startswith('/problems/') or thread or re.fullmatch(r'/(system-design|low-level-design)/[^/]+/?',path):
+            self.send_header('X-Robots-Tag','noindex, follow')
         self.end_headers();self.wfile.write(data)
     do_POST=do_DELETE=handle_api
 def xp_backfill():

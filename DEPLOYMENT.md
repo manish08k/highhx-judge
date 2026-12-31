@@ -1,8 +1,10 @@
+> Current frontend build and deployment instructions: [FRONTEND-TSX-MIGRATION.md](FRONTEND-TSX-MIGRATION.md). Older commands below describe historical releases.
+
 # V28 deployment candidate
 1. Push this directory to GitHub (do not commit secrets or database files).
 2. Render: New Blueprint, select repository, apply render.yaml. This uses a paid persistent disk and one web instance. Copy the HTTPS onrender.com URL and retrieve ADMIN_KEY from the Render environment.
 3. Vercel: import same repository, set Root Directory to frontend, Framework Preset Other, and RENDER_API_URL to the Render HTTPS URL (no /api suffix). Deploy. The included serverless API proxy forwards same-origin requests.
-4. Open /account.html, register, sign in, and verify problem browsing. Developer portal: /developer.html. Never share ADMIN_KEY with users.
+4. Open /account/, register, sign in, and verify problem browsing. Developer portal: /developer/. Never share ADMIN_KEY with users.
 5. Back up the SQLite database using SQLite's online backup API. Do not scale to multiple instances with this disk architecture.
 
 ## Limitations

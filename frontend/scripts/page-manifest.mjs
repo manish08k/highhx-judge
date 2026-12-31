@@ -1,9 +1,3 @@
-// Explicit public entries; directory contents are checked before publishing.
-export const pages = Object.freeze([
-  '404', 'account', 'advanced', 'arena', 'battles', 'collaboration',
-  'community', 'contests23', 'developer', 'hld', 'index', 'integrity',
-  'levels', 'lld', 'pricing', 'progress', 'projects'
-]);
-export const typedModules = Object.freeze([
-  'catalog-index', 'community-state', 'problem-load', 'public-handles', 'workspace-routes'
-]);
+import { readFileSync } from 'node:fs';
+export const routes = Object.freeze(JSON.parse(readFileSync(new URL('../routes.json', import.meta.url),'utf8')));
+export const pages = Object.freeze(Object.keys(routes));

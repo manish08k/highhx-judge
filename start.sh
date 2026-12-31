@@ -10,6 +10,10 @@ try:s.bind(('127.0.0.1',int(os.environ['API_PORT'])))
 except OSError:sys.exit('Port occupied. Try UI_PORT=13027 bash start.sh')
 finally:s.close()
 PY
+if [[ ! -f frontend/public-build/index.html ]]; then
+    echo "Build the frontend first: cd frontend && npm ci --include=dev && npm run build"
+    exit 1
+fi
 echo "Practice: http://127.0.0.1:$API_PORT/"
-echo "Developer: http://127.0.0.1:$API_PORT/developer.html"
+echo "Developer: http://127.0.0.1:$API_PORT/developer/"
 exec python3 server.py

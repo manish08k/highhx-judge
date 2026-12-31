@@ -15,8 +15,8 @@ export default function CollaborationPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Collaborative Coding | HIGHH"} description={"Explore collaborative coding workspaces."} robots={"index,follow"} canonical={"https://highh.space/collaboration.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Collaborative Coding | HIGHH\", \"url\": \"https://highh.space/collaboration.html\"}"} />
+          <SearchMetadata title={"Collaborative Coding | HIGHH"} description={"Explore collaborative coding workspaces."} robots={"index,follow"} canonical={"https://highh.space/collaboration/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Collaborative Coding | HIGHH\", \"url\": \"https://highh.space/collaboration/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -24,7 +24,7 @@ export default function CollaborationPage() {
         <strong>HIGHH / Collaboration</strong>
         <nav>
           <a href="/">Practice</a>
-          <a href="/account.html">Account</a>
+          <a href="/account/">Account</a>
         </nav>
       </header>
       <main className="collab-main">

@@ -1,4 +1,4 @@
-import {createHandleLookup} from '../frontend/public-handles.js';
+import {createHandleLookup} from '../frontend/public-build/public-handles.js';
 import assert from 'node:assert/strict';
 let now=0,calls=[];
 const lookup=createHandleLookup(async names=>{

@@ -49,7 +49,7 @@ if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(base||''))throw Error('Disposable loopbac
   let catalogFail=true,privateRequests=0;
   await page.route('**/api/projects/catalog',r=>catalogFail?r.fulfill({status:503,json:{error:'Engineering temporarily unavailable'}}):r.continue());
   await page.route('**/api/projects/progress',r=>{privateRequests++;return r.fulfill({status:401,json:{error:'Sign in required'}})});
-  await page.goto(base+'/projects.html');
+  await page.goto(base+'/engineering/');
   await page.getByRole('button',{name:'Retry loading projects'}).waitFor();
   assert.equal(await page.locator('#run').isEnabled(),false);
   catalogFail=false;await page.getByRole('button',{name:'Retry loading projects'}).click();

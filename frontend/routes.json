@@ -1,0 +1,19 @@
+{
+  "404": "/404/",
+  "account": "/account/",
+  "advanced": "/insights/",
+  "arena": "/arena/",
+  "battles": "/battles/",
+  "collaboration": "/collaboration/",
+  "community": "/community/",
+  "contests23": "/contests/",
+  "developer": "/developer/",
+  "hld": "/system-design/",
+  "index": "/",
+  "integrity": "/integrity/",
+  "levels": "/levels/",
+  "lld": "/low-level-design/",
+  "pricing": "/pricing/",
+  "progress": "/progress/",
+  "projects": "/engineering/"
+}

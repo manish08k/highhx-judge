@@ -14,8 +14,8 @@ export default function HldPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"System Design | HIGHH"} description={"Practice high-level system design."} robots={"index,follow"} canonical={"https://highh.space/hld.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"System Design | HIGHH\", \"url\": \"https://highh.space/hld.html\"}"} />
+          <SearchMetadata title={"System Design | HIGHH"} description={"Practice high-level system design."} robots={"index,follow"} canonical={"https://highh.space/system-design/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"System Design | HIGHH\", \"url\": \"https://highh.space/system-design/\"}"} />
       </>
     }>
       <ThemeScript />

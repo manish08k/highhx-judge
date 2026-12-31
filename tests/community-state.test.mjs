@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {normalizeFilters,feedParams,emptyFeed,readPage,validIntent,requestJSON} from '../frontend/community-state.js';
+import {normalizeFilters,feedParams,emptyFeed,readPage,validIntent,requestJSON} from '../frontend/public-build/community-state.js';
 
 const initial = normalizeFilters();
 assert.deepEqual(initial,{kind:'',category:'',q:'',state:'',saved:false});

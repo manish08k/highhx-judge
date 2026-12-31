@@ -26,3 +26,6 @@ curl --fail --location --retry 3 \
 echo "2c218412cb8b17e46ee91bea7556ec38f5b9b6bd6312fddd3ceeed14aa71eaaa  runtimes/javascript/qjs.wasm" | sha256sum -c -
 
 python build_runtimes.py
+
+# Generate crawlable React page documents and typed browser assets.
+(cd frontend && npm ci --include=dev && npm run build)

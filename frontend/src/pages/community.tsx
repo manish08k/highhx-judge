@@ -33,7 +33,7 @@ export default function CommunityPage() {
             <a href="/guides/">Guides</a>
             <a href="/community/" aria-current="page">Community</a>
           </nav>
-          <a id="identity" className="account" href={"/account.html?mode=login&next=%2Fcommunity%2F"}>Sign in</a>
+          <a id="identity" className="account" href={"/account/?mode=login&next=%2Fcommunity%2F"}>Sign in</a>
         </div>
       </header>
       <main className="hub-shell" id="community-main">

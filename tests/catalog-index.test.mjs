@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {CatalogIndex, submissionProgress} from '../frontend/catalog-index.js';
+import {CatalogIndex, submissionProgress} from '../frontend/public-build/catalog-index.js';
 import fs from 'node:fs';
 
 const rows = JSON.parse(fs.readFileSync(new URL('../frontend/highh-first-page.txt',import.meta.url))).concat(

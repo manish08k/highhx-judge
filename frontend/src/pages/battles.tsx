@@ -14,8 +14,8 @@ export default function BattlesPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Coding Battles | HIGHH"} description={"Explore competitive coding battles."} robots={"index,follow"} canonical={"https://highh.space/battles.html"} />
-          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Coding Battles | HIGHH\", \"url\": \"https://highh.space/battles.html\"}"} />
+          <SearchMetadata title={"Coding Battles | HIGHH"} description={"Explore competitive coding battles."} robots={"index,follow"} canonical={"https://highh.space/battles/"} />
+          <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Coding Battles | HIGHH\", \"url\": \"https://highh.space/battles/\"}"} />
       </>
     }>
       <ThemeScript />
@@ -23,7 +23,7 @@ export default function BattlesPage() {
         <strong>HIGHH / Battle Arena</strong>
         <nav>
           <a href="/">Practice</a>
-          <a href="/account.html">Account</a>
+          <a href="/account/">Account</a>
         </nav>
       </header>
       <main className="battle-main">
