@@ -23,10 +23,23 @@ for(const name of names)assert.equal(parseDesignRoute(designPath('system-design'
 assert.equal(parseDesignRoute('/low-level-design/parking/','low-level-design'),'parking');
 const config=JSON.parse(fs.readFileSync(new URL('frontend/vercel.json',root)));
 const fallback=config.rewrites.findIndex(rule=>rule.source==='/problems/:path*');
-for(const tab of Object.keys(problemTabs)){
-    const i=config.rewrites.findIndex(rule=>rule.source==='/problems/:id/'+tab&&rule.destination==='/index.html');
-    assert(i>=0&&i<fallback,'Workspace routes must precede SEO proxy');
+// Vercel matches these sources exactly when trailingSlash is unset.
+assert.equal(config.trailingSlash,undefined,'Preserve existing SEO slash behavior');
+for(const tab of Object.keys(problemTabs))for(const suffix of ['', '/']){
+    const i=config.rewrites.findIndex(rule=>rule.source==='/problems/:id/'+tab+suffix&&rule.destination==='/index.html');
+    assert(i>=0&&i<fallback,'Both workspace URL forms must precede the SEO proxy');
 }
+for(const [section,destination] of [['system-design','/hld.html'],['low-level-design','/lld.html']]){
+    for(const segment of ['', '/:id'])for(const suffix of ['', '/']){
+        assert(config.rewrites.some(rule=>rule.source==='/'+section+segment+suffix&&rule.destination===destination),
+            'Missing design route '+section+segment+suffix);
+    }
+}
+for(const suffix of ['', '/']){
+    assert(config.headers.some(rule=>rule.source==='/problems/:id/:tab(description|editorial|solutions|discussion|submissions)'+suffix&&
+        rule.headers.some(header=>header.key==='X-Robots-Tag'&&header.value==='noindex, follow')),'Workspace SEO header must handle both forms');
+}
+assert.equal(new Set(config.rewrites.map(rule=>rule.source)).size,config.rewrites.length,'Duplicate rewrite source');
 const calls=[];
 globalThis.location={pathname:'/',search:'',hash:''};
 const change=(mode,path)=>{calls.push([mode,path]);const next=loc(path);Object.assign(location,{pathname:next.pathname,search:next.search,hash:next.hash})};
