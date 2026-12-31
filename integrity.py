@@ -17,13 +17,19 @@ def signatures(code,language):
 
 def evidence(c,contest):
  rows=c.execute('select id,name,problem,language,code from submissions where contest=? order by created desc limit 200',(contest,)).fetchall(); out=[]
+ reviews={(a,b):(decision,reason) for a,b,decision,reason in c.execute('select first,second,decision,reason from reviews where contest=?',(contest,))}
+ # Memoize signatures within this bounded review request; preserve pair order.
+ cache={}
+ def signature(row):
+  if row[0] not in cache:cache[row[0]]=signatures(row[4],row[3])
+  return cache[row[0]]
  for a,b in itertools.combinations(rows,2):
   if a[1]==b[1] or a[2:4]!=b[2:4]:continue
-  x,y=signatures(a[4],a[3]),signatures(b[4],b[3]); exact=a[4]==b[4]
+  x,y=signature(a),signature(b); exact=a[4]==b[4]
   if not exact and (min(len(x[0]),len(y[0]))<25 or max(len(x[0]),len(y[0]))>3000):continue
   scores=[round(difflib.SequenceMatcher(None,u,v).ratio(),3) if u and v else None for u,v in zip(x,y)]
   if exact or max(scores[0:2])>=.8:
-   first,second=sorted((a[0],b[0])); review=c.execute('select decision,reason from reviews where contest=? and first=? and second=?',(contest,first,second)).fetchone()
+   first,second=sorted((a[0],b[0])); review=reviews.get((first,second))
    out.append(dict(first=first,second=second,users=[a[1],b[1]],problem=a[2],exact=exact,token=scores[0],renamed=scores[1],structure=scores[2],review=review))
  return out
 

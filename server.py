@@ -14,7 +14,8 @@ import judge_health
 import docker_runner
 import sql_runner
 import durable_jobs
-from runtime_controls import LIMITER, record, metrics, compress
+from runtime_controls import LIMITER, record, metrics, compress, accepts_gzip
+import catalog_cache, performance_indexes, submission_requests
 import wasm_runner
 import cloud_records
 import snapshot
@@ -107,7 +108,8 @@ with db() as c:
     import contest_storage
     contest23.init(c); contest_storage.restore(c); cloud_records.restore(c); social.restore(c); user_profiles.restore(c); engagement.init(c)
 
-with db() as c: progression.init(c)
+with db() as c: progression.init(c); performance_indexes.init(c); catalog_cache.init(c); submission_requests.init(c)
+PUBLIC_CATALOG = catalog_cache.CatalogCache()
 
 class Server(ThreadingHTTPServer):
     request_queue_size=1024  # the default of 5 drops connections when hundreds submit together
@@ -117,20 +119,26 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self,data,status=200):
         b=json.dumps(data).encode()
         b, zipped=compress(b,self.headers.get('Accept-Encoding',''))
+        return self.reply_bytes(b,status,zipped)
+    def reply_bytes(self,b,status=200,zipped=False,etag=None):
         record(status)
         self.send_response(status)
         self.send_header('Content-Type','application/json')
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Vary','Accept-Encoding')
+        if etag: self.send_header('ETag',etag)
         if zipped: self.send_header('Content-Encoding','gzip')
         if status==429: self.send_header('Retry-After','60')
-        self.send_header('Content-Length',str(len(b)))
-        self.end_headers(); self.wfile.write(b)
+        if status!=304:self.send_header('Content-Length',str(len(b)))
+        self.end_headers()
+        if status!=304:self.wfile.write(b)
     def within_limit(self,path):
         # Signed-in users are limited per account. Guests are limited per forwarded
         # client address, with a shared ceiling because that header can be forged.
-        with db() as c: name=platform_api.user(c,self)
+        name=None
+        if self.headers.get('Authorization') not in (None,'','Bearer '):
+            with db() as c: name=platform_api.user(c,self)
         ip=self.headers.get('X-Forwarded-For','').split(',')[0].strip()[:64] or self.client_address[0]
         who='user:'+name if name else 'ip:'+ip
         if path[:1]==['check']: return LIMITER.allow('check:'+who,600)
@@ -153,6 +161,14 @@ class Handler(BaseHTTPRequestHandler):
             if path[0]=='admin' and not is_admin(self):return self.reply({'error':'Invalid admin key'},403)
             with db() as c:
                 if path==['languages']:return self.reply(remote_runner.available_languages() if CONFIG.production or scale_queue.enabled() or os.getenv("HIGHHX_TRUSTED_LOCAL") != "1" else list(remote_runner.LANGUAGES))
+                if method=='GET' and path==['problem-index']:
+                    value=PUBLIC_CATALOG.get(c)
+                    requested=self.headers.get('If-None-Match','')
+                    if value.etag in [x.strip() for x in requested.split(',')] or requested.strip()=='*':
+                        return self.reply_bytes(b'',304,etag=value.etag)
+                    encoding=self.headers.get('Accept-Encoding','')
+                    zipped=value.compressed is not None and accepts_gzip(encoding)
+                    return self.reply_bytes(value.compressed if zipped else value.body,200,zipped,etag=value.etag)
                 if path==['local-preview']:return self.reply({'error':'Preview login disabled'},410)
                 if path==['platform','me']:
                     name=platform_api.user(c,self)
@@ -197,16 +213,6 @@ class Handler(BaseHTTPRequestHandler):
                         assert p['kind'] in ('discussion','solution') and 0<len(p['body'].strip())<=100000 and 0<len(p['name'].strip())<=80
                         post=dict(kind=p['kind'],name=p['name'].strip(),body=p['body'].strip(),date=time.strftime('%Y-%m-%d %H:%M'))
                         c.execute('insert into posts values (?,?,?)',(str(uuid.uuid4()),path[1],json.dumps(post)));return self.reply(post,201)
-                if method=='GET' and path==['problem-index']:
-                    fields=('id','title','difficulty','topics','category','rating','slug')
-                    result=[]
-                    for (raw,) in c.execute('select data from problems'):
-                        item=json.loads(raw)
-                        if not item.get('published'):continue
-                        summary={k:item[k] for k in fields if k in item}
-                        summary.setdefault('rating',{'Easy':800,'Medium':1400,'Hard':2200}.get(item.get('difficulty'),1200))
-                        result.append(summary)
-                    return self.reply(result)
                 if method=='GET' and len(path)==2 and path[0]=='problem-detail':
                     from urllib.parse import unquote
                     row=c.execute('select data from problems where id=?',(unquote(path[1]),)).fetchone()
@@ -238,12 +244,18 @@ class Handler(BaseHTTPRequestHandler):
                 if path[0]=='check':
                     r=c.execute('select data from jobs where id=? and token=?',(path[1],path[2])).fetchone();return self.reply(json.loads(r[0]) if r else {},200 if r else 404)
                 if path[0] in ('run','submit','precheck') and method=='POST':
+                    name=platform_api.user(c,self)
+                    if not name:return self.reply({'error':'Sign in required'},401)
+                    request_key=submission_requests.normalize(self.headers.get('Idempotency-Key')) if path[0]=='submit' else None
+                    digest=submission_requests.fingerprint(p) if request_key else None
+                    if request_key:
+                        try: previous=submission_requests.find(c,name,request_key,digest)
+                        except submission_requests.Conflict as e:return self.reply({'error':str(e)},409)
+                        if previous:return self.reply(previous)
                     if CONFIG.production and not remote_runner.enabled():return self.reply({'error':'Remote execution not configured'},503)
-                    if not platform_api.user(c,self):return self.reply({'error':'Sign in required'},401)
-                    if not p.get('contest') and billing.locked(c,platform_api.user(c,self),p['language']):return self.reply({'error':'This language needs Pro. See Subscription.'},402)
+                    if not p.get('contest') and billing.locked(c,name,p['language']):return self.reply({'error':'This language needs Pro. See Subscription.'},402)
                     r=c.execute('select data from problems where id=?',(p['problem_id'],)).fetchone();assert r
                     if p.get('contest'):
-                        name=platform_api.user(c,self); assert name,'Sign in required'
                         reg=c.execute('select r.start,c.duration,c.problems from registrations r join contests c on r.contest=c.id where r.name=? and r.contest=?',(name,p['contest'])).fetchone()
                         assert reg and reg[0]<=time.time()<reg[0]+reg[1] and p['problem_id'] in json.loads(reg[2]),'Contest not active or registration missing'
                         r=c.execute('select data from contest_problem_snapshot where contest=? and problem=?',(p['contest'],p['problem_id'])).fetchone() or r
@@ -260,8 +272,16 @@ class Handler(BaseHTTPRequestHandler):
                     assert not problem.get('languages') or p['language'] in problem['languages']
                     if problem.get('mode')=='function':assert p['language'] in ('python','javascript','typescript','c','cpp','java','rust','go')
                     cases=[{**x,**{k:problem.get(k) for k in ('mode','function','checker')}} for x in cases]
-                    id,token=str(uuid.uuid4()),str(uuid.uuid4());c.execute('insert into jobs values (?,?,?)',(id,token,json.dumps({'status':'queued'})));
-                    name=platform_api.user(c,self)
+                    id,token=str(uuid.uuid4()),str(uuid.uuid4())
+                    if request_key:
+                        # First write atomically claims the key; a concurrent
+                        # retry sees the committed job, not a second execution.
+                        try: previous=submission_requests.reserve(c,name,request_key,digest,id)
+                        except submission_requests.Conflict as e:
+                            c.rollback();return self.reply({'error':str(e)},409)
+                        if previous:
+                            c.rollback();return self.reply(previous)
+                    c.execute('insert into jobs values (?,?,?)',(id,token,json.dumps({'status':'queued'})))
                     if path[0]=='submit' and name:
                         contest=p.get('contest'); now=int(time.time())
                         if contest:

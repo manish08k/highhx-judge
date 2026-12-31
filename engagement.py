@@ -30,13 +30,16 @@ def published(c):
 
 def maintain(c, now=None):
     now=int(time.time() if now is None else now)
+    week=604800; anchor=3*86400 # Sunday 00:00 UTC
+    start=((now-anchor)//week+1)*week+anchor
+    key='weekly-'+str(start)
+    if c.execute('select 1 from contests where id=?',(key,)).fetchone():
+        return
     c.execute('begin immediate')
-    pool=published(c)
-    if pool:
-        week=604800; anchor=3*86400 # Sunday 00:00 UTC
-        start=((now-anchor)//week+1)*week+anchor
-        key='weekly-'+str(start)
-        if not c.execute('select 1 from contests where id=?',(key,)).fetchone():
+    # Check again under the existing lock; concurrent maintenance must not duplicate.
+    if not c.execute('select 1 from contests where id=?',(key,)).fetchone():
+        pool=published(c)
+        if pool:
             offset=(start//week*4)%len(pool)
             chosen=(pool[offset:]+pool[:offset])[:4]
             contest=(key,'HIGHHX Weekly '+dt.datetime.fromtimestamp(start,dt.timezone.utc).date().isoformat(),start,7200,json.dumps([q for q,_ in chosen]))
@@ -45,7 +48,8 @@ def maintain(c, now=None):
             contest_storage.save('create',[(contest,options,snapshots)])
             c.execute('insert into contests values (?,?,?,?,?)',contest)
             c.execute('insert into contest_options values (?,?,?,?,?,?)',options)
-            c.executemany('insert into contest_problem_snapshot values (?,?,?)',snapshots)
+            for row in snapshots:
+                c.execute('insert into contest_problem_snapshot values (?,?,?)',row)
     c.commit()
 
 

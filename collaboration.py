@@ -57,7 +57,9 @@ def handle(c,h,path,p):
             code,lang=s['code'],s['language']
         else:code,lang=p.get('code'),p.get('language')
         if not isinstance(code,str) or len(code)>100000 or lang not in LANGS:return err('Invalid source')
-        rev=r['rev']+1;c.execute('UPDATE collab_room SET code=?,language=?,rev=? WHERE id=?',(code,lang,rev,rid));c.execute('INSERT INTO collab_snapshot VALUES(?,?,?,?,?,?)',(rid,rev,code,lang,n,now));return h.reply({'rev':rev})
+        rev=r['rev']+1
+        if not c.execute('UPDATE collab_room SET code=?,language=?,rev=? WHERE id=? AND rev=?',(code,lang,rev,rid,r['rev'])).rowcount:return err('Revision conflict',409)
+        c.execute('INSERT INTO collab_snapshot VALUES(?,?,?,?,?,?)',(rid,rev,code,lang,n,now));return h.reply({'rev':rev})
     if a=='run' and edit:
         stdin=p.get('stdin','');expected=p.get('expected','')
         if not isinstance(stdin,str) or not isinstance(expected,str) or max(len(stdin),len(expected))>20000:return err('Invalid test')

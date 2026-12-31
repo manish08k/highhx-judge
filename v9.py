@@ -4,7 +4,8 @@ import platform_api
 CATEGORIES=['Algorithms','SQL','Shell','Pandas','Concurrency','Mathematics','Language practice']
 def init(c):
  c.executescript('create table if not exists lessons(id text primary key,data text); create table if not exists learning(owner text,lesson text,primary key(owner,lesson));')
- for x in json.load(open(os.path.join(os.path.dirname(__file__),'lessons.json'))): c.execute('insert or ignore into lessons values (?,?)',(x['id'],json.dumps(x)))
+ with open(os.path.join(os.path.dirname(__file__),'lessons.json'),encoding='utf-8') as source:
+  for x in json.load(source): c.execute('insert or ignore into lessons values (?,?)',(x['id'],json.dumps(x)))
 from sql_runner import query as sql
 def handle(c,h,path,p):
  a=path[0]; name=platform_api.user(c,h)

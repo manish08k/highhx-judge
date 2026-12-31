@@ -11,13 +11,17 @@ LEASE = 120
 def init(c):
     c.execute('create table if not exists judge_outbox(id text primary key, payload text, attempts integer not null default 0)')
     if hasattr(c, 'raw'):
+        c.execute('alter table judge_outbox add column if not exists enqueued_at double precision not null default 0')
         c.execute('alter table judge_outbox add column if not exists owner text')
         c.execute('alter table judge_outbox add column if not exists lease_until double precision')
         c.execute('create index if not exists judge_outbox_lease on judge_outbox(lease_until, attempts, id)')
+    elif 'enqueued_at' not in {r[1] for r in c.execute('pragma table_info(judge_outbox)')}:
+        c.execute('alter table judge_outbox add column enqueued_at real not null default 0')
+    c.execute('create index if not exists highh_outbox_fifo on judge_outbox(attempts, enqueued_at, id)')
 
 
 def enqueue(c, id, token, lang, code, cases):
-    c.execute('insert into judge_outbox(id,payload) values (?,?)', (id, json.dumps([id,token,lang,code,cases])))
+    c.execute('insert into judge_outbox(id,payload,enqueued_at) values (?,?,?)', (id, json.dumps([id,token,lang,code,cases]),time.time()))
 
 
 def claim(c, owner, skip=()):
@@ -29,7 +33,7 @@ def claim(c, owner, skip=()):
         query += ' where lease_until is null or lease_until < extract(epoch from clock_timestamp())'
     elif skip:
         query += ' where id not in (' + ','.join('?' * len(skip)) + ')'
-    query += ' order by attempts,id limit 1'
+    query += ' order by attempts,enqueued_at,id limit 1'
     if pg: query += ' for update skip locked'
     row = c.execute(query, () if pg else tuple(skip)).fetchone()
     if not row: return None

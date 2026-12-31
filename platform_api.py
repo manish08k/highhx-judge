@@ -47,13 +47,15 @@ def handle(c,h,path,p):
  if action=='logout' and method=='POST':
   c.execute('delete from sessions where token=?',(hashlib.sha256(h.headers.get('Authorization','').removeprefix('Bearer ').encode()).hexdigest(),));return reply({'ok':True})
  if action in ('profile','submissions','leaderboard'):
-  rows=[dict(id=r[0],name=r[1],problem=r[2],language=r[3],created=r[4],contest=r[5],**json.loads(r[6])) for r in c.execute('select s.id,s.name,s.problem,s.language,s.created,s.contest,j.data from submissions s join jobs j on s.id=j.id order by s.created desc')]
   if action=='leaderboard':
+   # Stream only the required fields; never retain full result JSON for all users.
    scores={}
-   for r in rows:
-    if r['status']=='accepted':scores.setdefault(r['name'],set()).add(r['problem'])
+   for n,q,d in c.execute('select s.name,s.problem,j.data from submissions s join jobs j on s.id=j.id'):
+    if json.loads(d)['status']=='accepted':scores.setdefault(n,set()).add(q)
    return reply([dict(name=n,solved=len(v)) for n,v in sorted(scores.items(),key=lambda x:(-len(x[1]),x[0]))])
-  require(); mine=[r for r in rows if r['name']==name]
+  # Authorization and owner filtering happen before materializing any rows.
+  require()
+  mine=[dict(id=r[0],name=r[1],problem=r[2],language=r[3],created=r[4],contest=r[5],**json.loads(r[6])) for r in c.execute('select s.id,s.name,s.problem,s.language,s.created,s.contest,j.data from submissions s join jobs j on s.id=j.id where s.name=? order by s.created desc',(name,))]
   if action=='submissions':return reply(mine)
   days={}
   for r in mine:

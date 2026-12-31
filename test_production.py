@@ -1,5 +1,11 @@
-"""Real processes only: a real sandbox, Redis server and Celery worker (no mocks)."""
+"""Loopback HTTP admission checks and optional real sandbox/Redis/Celery integration."""
 import os
+import importlib.util
+import json
+import urllib.error
+import urllib.request
+from contextlib import closing
+import sqlite3
 import shutil
 import socket
 import subprocess
@@ -102,7 +108,12 @@ class Sandbox(Environment, unittest.TestCase):
         self.assertEqual(done.stdout.strip(), '[[1]]', done.stderr)
 
 
-@unittest.skipUnless(CAN_SANDBOX and shutil.which('redis-server'), 'needs the sandbox and redis-server')
+HAS_REDIS = bool(shutil.which('redis-server') and importlib.util.find_spec('redis'))
+HAS_CELERY = bool(importlib.util.find_spec('celery'))
+
+
+@unittest.skipUnless(CAN_SANDBOX and HAS_REDIS and HAS_CELERY,
+                     'needs Linux sandbox, redis-server, Python redis and celery')
 class Distributed(Environment, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -192,50 +203,146 @@ class Dispatcher(unittest.TestCase):
             self.assertEqual((len(attempts), backlog()), (2, 0))
 
 
-@unittest.skipUnless(shutil.which('redis-server'), 'needs redis-server')
 class Backpressure(unittest.TestCase):
-    def test_full_queue_returns_429(self):
-        import json
-        import urllib.error
-        import urllib.request
-        with tempfile.TemporaryDirectory() as directory, socket.socket() as a, socket.socket() as b:
-            a.bind(('127.0.0.1', 0)); b.bind(('127.0.0.1', 0))
-            redis_port, port = a.getsockname()[1], b.getsockname()[1]
-            a.close(); b.close()
-            app = Path(directory, 'app')
-            shutil.copytree(ROOT, app, ignore=shutil.ignore_patterns('*.sqlite3*', '__pycache__', 'runtimes', '.git'))
-            redis = subprocess.Popen(['redis-server', '--port', str(redis_port), '--save', ''], cwd=directory,
-                                     stdout=subprocess.DEVNULL)
-            env = {**os.environ, 'API_PORT': str(port), 'HIGHHX_REDIS_URL': f'redis://127.0.0.1:{redis_port}/0',
-                   'HIGHHX_NATIVE_BACKEND': 'docker', 'HIGHHX_FREE_MODE': '1', 'HIGHHX_MAX_BACKLOG': '1'}
-            server = subprocess.Popen([sys.executable, 'server.py'], cwd=app, env=env,
-                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    """Exercise real HTTP admission and durable database transactions.
 
-            def call(path, data=None, token=''):
-                request = urllib.request.Request(f'http://127.0.0.1:{port}{path}',
-                    data=json.dumps(data).encode() if data else None, headers={'Authorization': 'Bearer ' + token})
-                return json.load(urllib.request.urlopen(request, timeout=10))
+    The dispatcher is deliberately not started: queued jobs must stay queued.
+    Only worker discovery is simulated in the dependency-free case.
+    """
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(prefix='highh-backpressure-')
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.db = self.root / 'queue.sqlite3'
+        self.env = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG', 'SYSTEMROOT')
+                    if k in os.environ}
+        self.env.update(HIGHHX_DB_PATH=str(self.db), HIGHHX_ENV='development',
+                        HIGHHX_TRUSTED_LOCAL='0', HIGHHX_NATIVE_BACKEND='docker',
+                        HIGHHX_FREE_MODE='1', HIGHHX_MAX_BACKLOG='1')
+
+    @staticmethod
+    def free_port():
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0))
+            return sock.getsockname()[1]
+
+    def process(self, arguments, **kwargs):
+        proc = subprocess.Popen(arguments, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, **kwargs)
+        def stop():
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=10)
+        self.addCleanup(stop)
+        return proc
+
+    def wait_for(self, predicate, message, proc=None):
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            if proc is not None and proc.poll() is not None:
+                self.fail(f'{message}: process exited ({proc.returncode})')
             try:
-                for _ in range(100):
-                    try:
-                        health = call('/health')
-                        break
-                    except OSError:
-                        time.sleep(0.1)
-                self.assertEqual(health['judge'], {'workers': 0, 'languages': []})
-                self.assertFalse(health['execution_enabled'])
-                # A worker announces itself but never consumes, so the queue fills up.
-                subprocess.run(['redis-cli', '-p', str(redis_port), 'set', 'highh:judge:worker:x', '["python"]'],
-                               check=True, stdout=subprocess.DEVNULL)
-                time.sleep(3.5)
-                token = call('/api/platform/register', {'name': 'queueuser', 'password': 'testpassword'})['token']
-                submit = {'problem_id': 'two-sum', 'language': 'python', 'code': 'pass'}
-                self.assertIn('id', call('/api/submit', submit, token))
-                with self.assertRaises(urllib.error.HTTPError) as full:
-                    call('/api/submit', submit, token)
-                self.assertEqual(full.exception.code, 429)
-            finally:
-                server.terminate(); server.wait(); redis.terminate(); redis.wait()
+                if predicate():
+                    return
+            except OSError:
+                pass
+            time.sleep(0.1)
+        self.fail(message)
+
+    def call(self, path, data=None, token='', key=None):
+        headers = {'Authorization': 'Bearer ' + token,
+                   'Content-Type': 'application/json'}
+        if key:
+            headers['Idempotency-Key'] = key
+        request = urllib.request.Request(self.base + path,
+            data=json.dumps(data).encode() if data is not None else None,
+            headers=headers)
+        try:
+            response = urllib.request.urlopen(request, timeout=5)
+        except urllib.error.HTTPError as exc:
+            response = exc
+        with response:
+            return response.status, json.load(response)
+
+    def start_api(self, redis_port, simulate=False):
+        port = self.free_port()
+        self.base = f'http://127.0.0.1:{port}'
+        self.env.update(API_PORT=str(port),
+                        HIGHHX_REDIS_URL=f'redis://127.0.0.1:{redis_port}/0')
+        # This is test-only process setup, not a production configuration flag.
+        script = 'import server\n'
+        if simulate:
+            self.marker = self.root / 'worker-ready'
+            script += (
+                'from pathlib import Path\n'
+                f'marker = Path({str(self.marker)!r})\n'
+                'def status():\n'
+                '    return {"workers": 1, "languages": ["python"]} if marker.exists() else {"workers": 0, "languages": []}\n'
+                'server.judge_health.status = status\n'
+            )
+        script += (
+            'with server.Server((server.CONFIG.host, server.CONFIG.port), server.Handler) as httpd:\n'
+            '    httpd.serve_forever()\n'
+        )
+        proc = self.process([sys.executable, '-c', script], cwd=ROOT, env=self.env)
+        self.wait_for(lambda: self.call('/health')[0] == 200,
+                      'Local API did not start', proc)
+        return proc
+
+    def assert_admission(self, proc, announce):
+        status, health = self.call('/health')
+        self.assertEqual(status, 200)
+        self.assertEqual(health['judge'], {'workers': 0, 'languages': []})
+        self.assertFalse(health['execution_enabled'])
+        status, account = self.call('/api/platform/register',
+                                    {'name': 'queueuser', 'password': 'testpassword'})
+        self.assertEqual(status, 200, account)
+        token = account['token']
+        submit = {'problem_id': 'two-sum', 'language': 'python', 'code': 'pass'}
+        key1 = '01234567-89ab-cdef-0123-456789abcdef'
+        key2 = '11234567-89ab-cdef-0123-456789abcdef'
+        self.assertEqual(self.call('/api/submit', submit, token, key1)[0], 503)
+        announce()
+        self.wait_for(lambda: self.call('/health')[1]['execution_enabled'],
+                      'Test worker was not discovered', proc)
+        status, accepted = self.call('/api/submit', submit, token, key1)
+        self.assertEqual(status, 200, accepted)
+        self.assertIn('id', accepted)
+        self.assertEqual(self.call('/api/submit', submit, token, key1), (200, accepted))
+        self.assertEqual(self.call('/api/submit', submit, token, key2)[0], 429)
+        with closing(sqlite3.connect(self.db)) as c:
+            for table in ('jobs', 'submissions', 'judge_outbox', 'submission_requests'):
+                self.assertEqual(c.execute(f'SELECT count(*) FROM {table}').fetchone()[0],
+                                 1, table)
+            self.assertEqual(c.execute('SELECT id FROM jobs').fetchone()[0], accepted['id'])
+
+    def test_full_queue_returns_429(self):
+        proc = self.start_api(self.free_port(), simulate=True)
+        self.assert_admission(proc, self.marker.touch)
+
+    @unittest.skipUnless(HAS_REDIS, 'real Redis integration needs redis-server and Python redis')
+    def test_full_queue_with_real_redis(self):
+        import redis
+        port = self.free_port()
+        process = self.process(['redis-server', '--port', str(port), '--save', '',
+                                '--appendonly', 'no', '--bind', '127.0.0.1'],
+                               cwd=self.root, env=self.env)
+        store = redis.Redis(host='127.0.0.1', port=port, socket_timeout=1,
+                            socket_connect_timeout=1)
+        self.addCleanup(store.close)
+        def ping():
+            try:
+                return store.ping()
+            except redis.exceptions.ConnectionError:
+                return False
+        self.wait_for(ping, 'Local Redis did not start', process)
+        proc = self.start_api(port)
+        self.assert_admission(proc, lambda: store.set('highh:judge:worker:test',
+                                                     '["python"]', ex=60))
 
 
 if __name__ == '__main__':

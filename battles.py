@@ -32,7 +32,7 @@ def active(c,n):
 def sweep(c,now):
     c.execute('DELETE FROM battle_queue WHERE seen<?',(now-30,))
     c.execute("UPDATE battle_match SET state='cancelled' WHERE state='waiting' AND seen_a<?",(now-300,))
-    for m in rows(c,"SELECT * FROM battle_match WHERE state='active'"):
+    for m in rows(c,"SELECT * FROM battle_match WHERE state='active' AND (deadline<=? OR seen_a<? OR seen_b<?)",(now,now-GRACE,now-GRACE)):
         a=now-m['seen_a']>GRACE;b=now-m['seen_b']>GRACE
         if now>=m['deadline'] or (a and b):finish(c,m,None)
         elif a or b:finish(c,m,m['b'] if a else m['a'])
@@ -69,8 +69,12 @@ def handle(c,h,path,p):
         if m:return h.reply({'error':'Already in a battle'},409)
         ranked=int(bool(p.get('ranked')));r=rating(c,n)
         if action=='queue':
-            candidates=rows(c,'SELECT q.*,COALESCE(r.rating,1200) rating FROM battle_queue q LEFT JOIN battle_rating r ON q.name=r.name WHERE q.name<>? AND q.ranked=? ORDER BY q.joined',(n,ranked))
-            opponent=next((x['name'] for x in candidates if not ranked or abs(x['rating']-r)<=min(600,150+int(now-x['joined'])*5)),None)
+            # SQL narrows ranked candidates by the maximum possible rating window;
+            # stream the ordered cursor to retain the existing waiting-time rule.
+            query='SELECT q.name,q.joined,COALESCE(r.rating,1200) FROM battle_queue q LEFT JOIN battle_rating r ON q.name=r.name WHERE q.name<>? AND q.ranked=?'
+            args=(n,ranked)
+            if ranked:query+=' AND COALESCE(r.rating,1200) BETWEEN ? AND ?';args+=(r-600,r+600)
+            opponent=next((name for name,joined,score in c.execute(query+' ORDER BY q.joined',args) if not ranked or abs(score-r)<=min(600,150+int(now-joined)*5)),None)
             if opponent:
                 create(c,opponent,n,ranked,now);c.execute('DELETE FROM battle_queue WHERE name IN (?,?)',(n,opponent))
             else:c.execute('INSERT INTO battle_queue VALUES(?,?,?,?) ON CONFLICT(name) DO UPDATE SET ranked=excluded.ranked,seen=excluded.seen',(n,ranked,now,now))

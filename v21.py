@@ -3,9 +3,13 @@ import platform_api, v20
 
 def submissions(c, owner, problem='', language='', status=''):
     rows=[]
-    for i,q,l,code,t,contest,d in c.execute('SELECT s.id,s.problem,s.language,s.code,s.created,s.contest,j.data FROM submissions s JOIN jobs j ON s.id=j.id WHERE s.name=? ORDER BY s.created DESC,s.id',(owner,)):
+    sql='SELECT s.id,s.problem,s.language,s.code,s.created,s.contest,j.data FROM submissions s JOIN jobs j ON s.id=j.id WHERE s.name=?'
+    args=[owner]
+    if problem: sql+=' AND s.problem=?'; args.append(problem)
+    if language: sql+=' AND s.language=?'; args.append(language)
+    for i,q,l,code,t,contest,d in c.execute(sql+' ORDER BY s.created DESC,s.id',tuple(args)):
         r=json.loads(d)
-        if problem and q!=problem or language and l!=language or status and r['status']!=status: continue
+        if status and r['status']!=status: continue
         rows.append(dict(id=i,problem=q,language=l,code=code,created=t,contest=contest,**r))
     return rows
 

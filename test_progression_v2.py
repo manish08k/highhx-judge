@@ -1,3 +1,4 @@
+from contextlib import closing
 import json, sqlite3, unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -65,7 +66,7 @@ class ProgressionTests(unittest.TestCase):
     def test_ledger_survives_database_backup(self):
         progression.award(self.c,'alice','Engineering','api',200)
         self.c.commit()
-        with sqlite3.connect(':memory:') as clone:
+        with closing(sqlite3.connect(':memory:')) as clone, clone:
             self.c.backup(clone)
             self.assertEqual(progression.profile(clone,'alice')['total_xp'],200)
 if __name__=='__main__':unittest.main()

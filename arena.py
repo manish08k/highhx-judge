@@ -24,11 +24,13 @@ def handle(c,h,path,p):
     if path[0]=='standings' and h.command=='GET':return h.reply(__import__('contest24').board(c,path[1],is_admin(h))['standings'])
     if path[0]=='integrity' and h.command=='GET':
         if not is_admin(h):return h.reply({'error':'Admin required'},403)
-        rows=c.execute('select id,name,problem,language,code from submissions where contest=? order by created desc limit 200',(path[1],)).fetchall(); pairs=[]
+        rows=c.execute('select id,name,problem,language,code from submissions where contest=? order by created desc limit 200',(path[1],)).fetchall(); pairs=[]; signatures={}
         for i,a in enumerate(rows):
             for b in rows[i+1:]:
                 if a[1]==b[1] or a[2:4]!=b[2:4]:continue
-                x,y=fingerprint(a[4]),fingerprint(b[4]);
+                if a[0] not in signatures:signatures[a[0]]=fingerprint(a[4])
+                if b[0] not in signatures:signatures[b[0]]=fingerprint(b[4])
+                x,y=signatures[a[0]],signatures[b[0]];
                 if min(len(x),len(y))<25 or max(len(x),len(y))>3000:continue
                 score=difflib.SequenceMatcher(None,x,y,autojunk=True).ratio()
                 if score>=.8:pairs.append(dict(first=a[0],second=b[0],users=[a[1],b[1]],problem=a[2],similarity=round(score,3)))

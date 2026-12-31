@@ -23,32 +23,38 @@ def problem_reward(c,owner,pid,result):
 
 def sync(c,owner):
     # Collect completions from server records, never from client XP claims.
-    for pid,result in list(c.execute('select s.problem,j.data from submissions s join jobs j on j.id=s.id where s.name=? order by s.created,s.id',(owner,))):
-        problem_reward(c,owner,pid,json.loads(result))
+    init(c)
+    earned={(kind,source) for kind,source in c.execute('select kind,source from xp_events where owner=?',(owner,))}
+    def missing(kind,source,xp):
+        if (kind,source) not in earned:
+            award(c,owner,kind,source,xp)
+            earned.add((kind,source))
+    first={}
+    for pid,t,result in c.execute('select s.problem,s.created,j.data from submissions s join jobs j on j.id=s.id where s.name=? order by s.created,s.id',(owner,)):
+        r=json.loads(result)
+        if r.get('status')=='accepted' and r.get('total',0)>0 and r.get('passed')==r['total']:
+            if pid not in first:
+                if ('Problems',pid) not in earned:problem_reward(c,owner,pid,r)
+                first[pid]=t
     for key,result in list(c.execute('select challenge,result from lld_submissions where owner=?',(owner,))):
-        if json.loads(result).get('accepted') is True: award(c,owner,'LLD',key,150)
+        if json.loads(result).get('accepted') is True: missing('LLD',key,150)
     for key,result in list(c.execute('select project,result from engineering_progress where owner=?',(owner,))):
         r=json.loads(result)
-        if r.get('total',0)>0 and r.get('completed')==r['total']: award(c,owner,'Engineering',key,200)
+        if r.get('total',0)>0 and r.get('completed')==r['total']: missing('Engineering',key,200)
     for key, in list(c.execute('select contest from ratings18 where name=?',(owner,))):
-        award(c,owner,'Contests',key,100)
+        missing('Contests',key,100)
     for a,b in list(c.execute("select a,b from battle_match where ranked=1 and state='finished' and winner=? and ((a=? and verdict_a='accepted') or (b=? and verdict_b='accepted'))",(owner,owner,owner))):
-        award(c,owner,'Battles',b if a==owner else a,100)
+        missing('Battles',b if a==owner else a,100)
     for key, in list(c.execute('select l.lesson from learning l join lessons t on t.id=l.lesson where l.owner=?',(owner,))):
-        award(c,owner,'Learn',key,40)
+        missing('Learn',key,40)
     # Only distinct UTC dates of first accepted problems count toward streak rewards.
-    first={}
-    for pid,t,d in c.execute('select s.problem,s.created,j.data from submissions s join jobs j on j.id=s.id where s.name=?',(owner,)):
-        r=json.loads(d)
-        if r.get('status')=='accepted' and r.get('total',0)>0 and r.get('passed')==r['total']:
-            first[pid]=min(first.get(pid,t),t)
     dates=sorted({dt.datetime.fromtimestamp(t,dt.timezone.utc).date() for t in first.values()})
     longest=run=0; prev=None
     for day in dates:
         run=run+1 if prev and (day-prev).days==1 else 1
         longest=max(longest,run); prev=day
     for days,xp in ((7,100),(30,500),(100,2000),(365,10000)):
-        if longest>=days: award(c,owner,'Consistency',str(days),xp)
+        if longest>=days: missing('Consistency',str(days),xp)
 
 def level(total):
     n=1

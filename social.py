@@ -63,9 +63,22 @@ def stats(c,n):
     rating=history[-1]['rating'] if history else None
     return dict(streak=engagement.streak(rows,today),longest=longest,history=history,rating=rating,tier=v18.tier(rating) if rating is not None else 'Unrated',name=n,solved=len(solved),submissions=total,accepted=accepted,acceptance=round(100*accepted/total,1) if total else 0,heatmap=days,badges=badges)
 
+def handles(c,names):
+    # Public labels only, using one parameterized query for up to 100 owners.
+    names=list(dict.fromkeys(n for n in names if re.fullmatch('[a-z0-9_]{3,32}',n) and n!='local_preview'))
+    if not names:return {}
+    sql='select u.name,coalesce(p.handle,u.name) from users u left join user_profiles p on p.name=u.name where u.name in ('+','.join('?' for _ in names)+')'
+    return dict(c.execute(sql,tuple(names)))
+
 def handle(c,h,path,p):
     from platform_api import user
-    me=user(c,h); action=path[0] if path else ''
+    action=path[0] if path else ''
+    if action=='handles' and h.command=='GET':
+        from urllib.parse import parse_qs,urlsplit
+        names=parse_qs(urlsplit(h.path).query).get('names',[''])[0].split(',')
+        if len(names)>100 or any(len(n)>32 for n in names):return h.reply({'error':'Too many or invalid names'},400)
+        return h.reply(handles(c,names))
+    me=user(c,h)
     if action=='profile' and h.command=='GET' and len(path)==2:
         n=path[1]
         import user_profiles
