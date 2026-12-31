@@ -70,3 +70,44 @@ All new tables are included by the existing full SQLite/Appwrite snapshot mechan
 ## Rollback
 
 Revert the community commit and deploy the prior tested frontend/backend. The additive tables can remain in the database, preserving posts and replies. Do not reset the database, delete question data or use a destructive Git reset. An old application will not honor new visibility tombstones; if rolling back on a live moderated forum, temporarily disable public community routes or keep the visibility filters until the issue is fixed. This is necessary to avoid republishing previously hidden content.
+
+## Community UI polish v2 (incremental)
+
+This revision changes the community page shell, styling and browser modules only.
+No changes to database schema, questions, accounts, existing posts, permissions,
+SEO canonical URLs, or API semantics. Real posts are loaded from the existing
+API; no sample posts are inserted into production. The empty state offers ways
+to participate, filter misses offer a reset, and saved posts have their own
+empty state. The public feed loads independently of account validation. Requests
+show a slow-connection message after 7 seconds and expire after 75 seconds,
+including the response body; the actual Vercel proxy may impose a shorter limit.
+Failed writes are never automatically retried. Search requests cancel obsolete
+reads, and load-more requests keep the active filter snapshot.
+
+The new page references versioned community-hub-v2.js and community-hub-v2.css,
+plus community-state.js. The old CSS and JavaScript files are kept for any old
+thread shells served by Render during the rollout. Deploy the new Vercel assets
+before deploying Render's updated thread shell. Render's Python logic is unchanged,
+but its source copy of community.html must also be updated for thread pages.
+
+Checks:
+- node tests/community-state.test.mjs
+- node --check frontend/community-hub-v2.js
+- node --check frontend/community-state.js
+- python3 -m unittest discover -v
+- node tests/catalog-index.test.mjs
+- node tests/public-handles.test.mjs
+- node tests/workspace-routes.test.mjs
+- git diff --check
+
+Manual smoke check after deploy: open /community/ as a guest, search for a
+nonexistent title, clear filters, refresh, sign in using a test account, and
+create/reply/vote/save only in a staging environment. Resize to mobile width,
+check keyboard focus, light and dark modes, and open a direct thread URL.
+Simulate an offline or failed request locally and confirm Retry is available.
+A full browser binary was unavailable here, so visual and authenticated
+browser interaction checks remain necessary. Do not claim the upgrade fixes
+a production API outage without checking the production service.
+
+Rollback: revert only the v2 UI commit, deploy the previous frontend and Render
+shell, and retain the database. No migration or data restore is necessary.
