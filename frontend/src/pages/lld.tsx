@@ -14,7 +14,7 @@ export default function LldPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Low-Level Design | HIGHH"} description={"Practice object-oriented design and design challenges."} robots={"index,follow"} canonical={"https://highh.space/low-level-design/"} />
+          <SearchMetadata title={"Low-Level Design | HIGHH"} description={"Practice object-oriented design with class diagrams, relationships, source files, and design challenges on HIGHH."} robots={"index,follow"} canonical={"https://highh.space/low-level-design/"} />
           <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Low-Level Design | HIGHH\", \"url\": \"https://highh.space/low-level-design/\"}"} />
       </>
     }>
@@ -29,6 +29,7 @@ export default function LldPage() {
       <div className="lld-layout">
         <section>
           <h1>Design challenges</h1>
+          <p className="highh-brand-intro">Model classes, relationships and responsibilities before implementing your design. <a href="/guides/low-level-design/">Low-level design practice guide</a>.</p>
           <select id="challenge" />
           <p id="description" />
           <h2>Design reference</h2>

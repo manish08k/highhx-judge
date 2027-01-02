@@ -10,7 +10,8 @@ from xml.etree import ElementTree as ET
 
 CANONICAL = 'https://highh.space'
 PUBLIC = ('/', '/about/', '/discover/', '/problems/', '/system-design/',
-          '/low-level-design/', '/engineering/', '/community/', '/guides/coding-contests/')
+          '/low-level-design/', '/engineering/', '/community/', '/guides/coding-contests/',
+          '/guides/getting-started/', '/guides/test-cases/', '/guides/algorithm-complexity/')
 
 
 class Page(HTMLParser):
@@ -91,10 +92,12 @@ def verify(base):
     body, _, _ = fetch(base, '/robots.txt')
     robots = RobotFileParser()
     robots.parse(body.decode('utf-8').splitlines())
-    for path in PUBLIC:
-        require(robots.can_fetch('Googlebot', CANONICAL + path), 'robots blocks ' + path)
+    for agent in ('Googlebot', 'bingbot', 'OAI-SearchBot'):
+        for path in PUBLIC:
+            require(robots.can_fetch(agent, CANONICAL + path), agent + ' blocked at ' + path)
+        require(not robots.can_fetch(agent, CANONICAL + '/api/problems'), agent + ': API crawl rule missing')
     require(CANONICAL + '/sitemap.xml' in (robots.site_maps() or []), 'robots: sitemap missing')
-    checks.append('robots.txt permits Googlebot and advertises sitemap')
+    checks.append('robots.txt permits Googlebot, Bingbot and OAI-SearchBot on public pages; excludes API paths')
 
     body, _, _ = fetch(base, '/sitemap.xml')
     root = ET.fromstring(body)
@@ -110,6 +113,12 @@ def verify(base):
     for path in PUBLIC:
         require(CANONICAL + path in urls, path + ': absent from primary sitemap')
     checks.append('Sitemap includes major canonical pages')
+
+    body, _, _ = fetch(base, '/llms.txt')
+    content = body.decode('utf-8')
+    for path in PUBLIC:
+        require(CANONICAL + path in content, 'llms.txt missing ' + path)
+    checks.append('Public resource index (llms.txt) includes major canonical pages')
 
     for name, dimensions in [('highh-logo.png', (192, 192)), ('highh-share.png', (1200, 630))]:
         body, headers, _ = fetch(base, '/' + name)

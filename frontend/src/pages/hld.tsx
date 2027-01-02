@@ -14,7 +14,7 @@ export default function HldPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"System Design | HIGHH"} description={"Practice high-level system design."} robots={"index,follow"} canonical={"https://highh.space/system-design/"} />
+          <SearchMetadata title={"System Design | HIGHH"} description={"Build architecture diagrams, connect services and estimate traffic, capacity and storage in the HIGHH system design studio."} robots={"index,follow"} canonical={"https://highh.space/system-design/"} />
           <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"System Design | HIGHH\", \"url\": \"https://highh.space/system-design/\"}"} />
       </>
     }>
@@ -28,6 +28,7 @@ export default function HldPage() {
       <main className="hld">
         <div className="studio-heading">
           <h1>System design studio</h1>
+          <p className="highh-brand-intro">Build architecture diagrams and explore capacity and failure assumptions. <a href="/guides/system-design/">System design practice guide</a>.</p>
           <label>
             {"Challenge "}
             <select id="challenge" />

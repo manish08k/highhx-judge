@@ -14,7 +14,7 @@ export default function ProjectsPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Engineering Challenges | HIGHH"} description={"Explore practical software engineering challenges."} robots={"index,follow"} canonical={"https://highh.space/engineering/"} />
+          <SearchMetadata title={"Engineering Challenges | HIGHH"} description={"Practice software engineering with project files, milestones, an execution console and isolated application previews on HIGHH."} robots={"index,follow"} canonical={"https://highh.space/engineering/"} />
           <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Engineering Challenges | HIGHH\", \"url\": \"https://highh.space/engineering/\"}"} />
       </>
     }>
@@ -30,6 +30,7 @@ export default function ProjectsPage() {
       <div className="engineering">
         <aside>
           <h2>Projects</h2>
+          <p className="highh-brand-intro">Work through project milestones and test your implementation. <a href="/guides/engineering/">Engineering practice guide</a>.</p>
           <select id="project" />
           <p id="description" />
           <h3>Milestones</h3>

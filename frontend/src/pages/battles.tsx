@@ -14,7 +14,7 @@ export default function BattlesPage() {
           <link rel="stylesheet" href="/design-system.css" />
           <link rel="stylesheet" href="/platform-polish.css" />
           <link rel="stylesheet" href="/highhxcode.css" />
-          <SearchMetadata title={"Coding Battles | HIGHH"} description={"Explore competitive coding battles."} robots={"index,follow"} canonical={"https://highh.space/battles/"} />
+          <SearchMetadata title={"Coding Battles | HIGHH"} description={"Practice competitive programming with ranked or casual 1v1 coding battles and private rooms on HIGHH."} robots={"index,follow"} canonical={"https://highh.space/battles/"} />
           <JsonLd json={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Coding Battles | HIGHH\", \"url\": \"https://highh.space/battles/\"}"} />
       </>
     }>
@@ -28,6 +28,7 @@ export default function BattlesPage() {
       </header>
       <main className="battle-main">
         <h1>1v1 Coding Battles</h1>
+          <p className="highh-brand-intro">Choose ranked or casual matchmaking or create a private battle. <a href="/guides/coding-battles/">Coding battle practice guide</a>.</p>
         <p id="status" aria-live="polite" />
         <div className="battle-lobby">
           <section>

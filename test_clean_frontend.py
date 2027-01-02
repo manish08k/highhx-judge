@@ -61,7 +61,7 @@ class CleanPageHTTP(unittest.TestCase):
     def test_post_deploy_brand_checker(self):
         from verify_brand_seo import verify
         checks = verify(self.base)
-        self.assertEqual(len(checks), 13)
+        self.assertEqual(len(checks), 17)
 
     def test_assets_and_private_paths(self):
         for asset in ('main.js','theme.js','catalog-index.js','community-hub-v2.js','highh-first-page.txt','style.css','arena-react.js','highh-logo.png','highh-share.png'):

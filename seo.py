@@ -177,7 +177,9 @@ def collection(label, desc, base, rows, number=1):
             + '</p>' + pagination(base, number, total) + '<ul class="seo-problems">'
             + ''.join(f'<li><a href="{E(url(p))}">{E(p["title"])}</a> <span>{E(p.get("difficulty", ""))}</span></li>' for p in subset)
             + '</ul>' + pagination(base, number, total)
-            + '<p>Browse <a href="/topics/">topics</a> or <a href="/difficulty/">difficulty levels</a>.</p>')
+            + '<p>Browse <a href="/topics/">topics</a> or <a href="/difficulty/">difficulty levels</a>. '
+            'New to HIGHH? <a href="/guides/getting-started/">Start practicing</a> or '
+            'read the <a href="/guides/test-cases/">test cases guide</a>.</p>')
     return page(title, desc, path, body, schema)
 
 
@@ -219,7 +221,8 @@ def discovery(path, rows):
         body = f'<h1>{E(title)}</h1><p>{E(desc)}</p>'
         if about:
             body += (f'<p>The HIGHH public catalog currently contains {len(index.rows):,} published coding problems. '
-                     'The platform is for learners and developers who want to practice problem solving and software design.</p>'
+                     'HIGHH is an educational coding practice platform for learners and developers who want to practice problem solving and software design.</p>'
+                     '<h2>Who is HIGHH for?</h2><p>Students preparing for coding interviews, programmers practicing data structures and algorithms, and developers learning software design can use HIGHH for hands-on practice. The problem library, educational guides and interactive workspaces are different parts of the same platform.</p>'
                      '<h2>What can I practice on HIGHH?</h2>'
                      '<ul class="brand-features">'
                      '<li><a href="/problems/">Coding problems and DSA</a> — solve problems and review their difficulty, topics and public statements.</li>'
@@ -235,7 +238,7 @@ def discovery(path, rows):
                      'and submit solutions. Runtime availability depends on the judge configuration. Sign in to use account-specific features.</p>'
                      '<h2>What is the official HIGHH website?</h2><p>HIGHH is the coding platform hosted at '
                      f'<a href="{E(BASE + "/")}">{E(BASE + "/")}</a>. Use the official site to access the problem library and other workspaces.</p>'
-                     + links([('/guides/', 'Learning guides'), ('/discover/', 'Explore HIGHH features'), ('/pricing/', 'Subscription options')]))
+                     + links([('/guides/getting-started/', 'Getting started with HIGHH'), ('/guides/test-cases/', 'Testing and debugging on HIGHH'), ('/guides/', 'Learning guides'), ('/discover/', 'Explore HIGHH features'), ('/pricing/', 'Subscription options')]))
         else:
             body += (f'<h2>Coding practice</h2><p>Choose from {len(index.rows):,} published problems; filter by topic or difficulty in the public catalog.</p>'
                      + links([('/problems/', 'Coding problems'), ('/topics/', 'Algorithm topics'), ('/difficulty/', 'Difficulty levels'), ('/guides/', 'Programming guides')])
@@ -248,7 +251,10 @@ def discovery(path, rows):
                            'isPartOf': {'@id': WEBSITE}, 'about': {'@id': ORGANIZATION}}, breadcrumbs([('HIGHH', '/'), (title, path)])))
     if path == '/guides/':
         return page('Coding practice guides | HIGHH', 'Study programming and design fundamentals.', path,
-                    '<h1>Programming and system design guides</h1>' + links([('/guides/' + key + '/', guide[0]) for key, guide in GUIDES.items()]))
+                    '<h1>Programming and system design guides</h1>'
+                    '<p>Use these HIGHH guides to learn a technique, work through examples and choose exercises to practice.</p>'
+                    '<h2>Start practicing</h2>' + links([('/guides/' + key + '/', GUIDES[key][0]) for key in ('getting-started', 'test-cases', 'algorithm-complexity')])
+                    + '<h2>Algorithms and software engineering</h2>' + links([('/guides/' + key + '/', guide[0]) for key, guide in GUIDES.items() if key not in ('getting-started', 'test-cases', 'algorithm-complexity')]))
     if path == '/topics/':
         return page('Coding topics | HIGHH', 'Browse exercises by algorithm and data structure.', path,
                     '<h1>Coding topics</h1>' + links([('/topics/' + key + '/', value + f' ({len(index.by_topic[key])})')
@@ -290,10 +296,10 @@ def llms(index):
             f'HIGHH has {len(index.rows):,} published coding exercises in its current public catalog. '
             'The public problem statements and guides do not include hidden judge cases or account data.\n\n'
             '## Public resources\n'
-            + '\n'.join(f'- [{title}]({BASE + route})' for route, (title, _) in SECTIONS.items())
-            + f'\n- [About HIGHH]({BASE}/about/)\n- [Problem catalog]({BASE}/problems/)\n'
+            + '\n'.join(f'- [{title}]({BASE + route}): {desc}' for route, (title, desc) in SECTIONS.items())
+            + f'\n- [About HIGHH]({BASE}/about/)\n- [Explore HIGHH]({BASE}/discover/)\n- [Problem catalog]({BASE}/problems/)\n'
               f'- [Topics]({BASE}/topics/)\n- [Difficulty]({BASE}/difficulty/)\n- [Sitemap]({BASE}/sitemap.xml)\n'
-            + '\n## Learning guides\n' + '\n'.join(f'- [{title}]({BASE}/guides/{key}/)' for key, (title, _, _, _) in GUIDES.items()) + '\n')
+            + '\n## Learning guides\n' + '\n'.join(f'- [{title}]({BASE}/guides/{key}/): {desc}' for key, (title, desc, _, _) in GUIDES.items()) + '\n')
 
 
 def send(h, body, mime='text/html; charset=utf-8', status=200):

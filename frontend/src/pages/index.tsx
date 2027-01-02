@@ -74,10 +74,6 @@ function ProblemCatalog() {
       </aside>
       <section className="catalog">
         <h1>Problem library</h1>
-        <p className="highh-brand-intro">
-          {BRAND.description}{' '}
-          <a href="/about/">About HIGHH</a>
-        </p>
         <div id="stats" className="stats">
           <div role="status">Loading problems…</div>
         </div>
@@ -300,6 +296,8 @@ function PublicResources() {
       <a href="/difficulty/">Difficulty</a>
       {" · "}
       <a href="/guides/">Guides</a>
+      {" · "}
+      <a href="/guides/getting-started/">Getting started</a>
       {" · "}
       <a href="/guides/coding-contests/">Competitive programming</a>
       {" · "}

@@ -184,7 +184,10 @@ class DiscoveryUpgrade(unittest.TestCase):
         self.assertEqual(home.count('rel="canonical"'), 1)
         self.assertIn('rel="canonical" href="' + seo.BASE + '/"', home)
         self.assertIn('<title>' + html.escape(seo.BRAND_TITLE) + '</title>', home)
-        self.assertIn('<p class="highh-brand-intro">' + html.escape(seo.BRAND_DESCRIPTION), home)
+        # Keep brand metadata and the public About link without a marketing
+        # paragraph inside the interactive problem library.
+        self.assertNotIn('<p class="highh-brand-intro">', home)
+        self.assertIn('name="description" content="' + html.escape(seo.BRAND_DESCRIPTION, quote=True) + '"', home)
         self.assertNotIn('intro.hidden=true', (out / 'main.js').read_text())
         _, about = self.request('/about/')
         about_graph = read_graph(about)
@@ -205,6 +208,27 @@ class DiscoveryUpgrade(unittest.TestCase):
             self.assertEqual(struct.unpack('>II', binary[16:24]), expected)
             self.assertEqual(binary, (pathlib.Path('frontend') / name).read_bytes())
         self.assertIn(seo.BRAND_DESCRIPTION, self.request('/llms.txt')[1])
+
+    def test_public_learning_and_platform_descriptions(self):
+        new_guides = ('getting-started', 'test-cases', 'algorithm-complexity')
+        guide_index = self.request('/guides/')[1]
+        sitemap = self.request('/sitemap.xml')[1]
+        llms = self.request('/llms.txt')[1]
+        for slug in new_guides:
+            path = '/guides/' + slug + '/'
+            _, body = self.request(path)
+            self.assertIn('rel="canonical" href="' + seo.BASE + path + '"', body)
+            self.assertIn('href="' + path + '"', guide_index)
+            self.assertIn(seo.BASE + path, sitemap)
+            self.assertIn(seo.BASE + path, llms)
+            self.assertGreaterEqual(body.count('<h2>'), 5)
+            self.assertNotIn('HIDDEN_SENTINEL', body)
+        for source in ('/about/', '/problems/'):
+            self.assertIn('href="/guides/getting-started/"', self.request(source)[1])
+        out = pathlib.Path('frontend/public-build/_pages')
+        for page, guide in [('index', 'getting-started'), ('hld', 'system-design'),
+                            ('lld', 'low-level-design'), ('projects', 'engineering'), ('battles', 'coding-battles')]:
+            self.assertIn('href="/guides/' + guide + '/"', (out / (page + '.html')).read_text())
 
     def test_indexnow_explicit_dry_run_validation(self):
         self.assertEqual(seo_indexnow.paths_for(['/problems/problem-0000/', seo.BASE+'/problems/problem-0000/']), ['/problems/problem-0000/'])
